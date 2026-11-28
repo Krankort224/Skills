@@ -1,12 +1,12 @@
-# Assess readiness
+# Completion
 
 Use for a proposed finished result or a stage gate. Judge the full agreed result at an immutable combined revision or equivalently fixed artifact set that the required checkers can access. Record the baseline and exact target.
 
 ## Check the combined result
 
-1. Map each requirement to its result and actual evidence. Inspect the combined changes for preserved behavior, cross-area consistency, unfulfilled commitments and out-of-scope effects. Identify which versions were actually checked and who authored and checked each relevant area.
+1. Recover the original wording and ordered amendments from intake. Map each resulting requirement to its result and actual evidence. Inspect the combined changes for preserved behavior, cross-area consistency, unfulfilled commitments and out-of-scope effects. Identify which versions were actually checked and who authored and checked each relevant area.
 2. Reconcile the complete findings without writer filtering. A material unresolved defect or missing mandatory check keeps its gate open. No participant independently approves their own work, including work by a coordinator, reviewer or record owner. If independent checking is required and unavailable, state the precise gap and assess the remaining evidence without substituting self-review.
-3. Account for each writer that can affect this result, including pending, queued and potentially resumable work. Establish settlement and collect or verify the resulting revision. Working safely on disjoint areas does not settle an uncertain writer. If further writes cannot be excluded, identify the affected area and open gate. Use the [interrupted assignment](../SKILL.md#recover-an-interrupted-assignment) contract to resolve it.
+3. Account for each writer that can affect this result, including pending, queued and potentially resumable work. Establish settlement and collect or verify the resulting revision. Working safely on disjoint areas does not settle an uncertain writer. If further writes cannot be excluded, identify the affected area and open gate. Use the [control](control.md) contract to resolve it.
 4. Recheck changed areas and verification invalidated by changed inputs or dependencies, including cross-area consistency. Carry forward unaffected evidence with grounds for its continued applicability. An old review of a different combined revision is evidence only for the properties that survived.
 
 ## Verify affected documentation
@@ -24,3 +24,5 @@ Before relying on an acceptance record to replace source material, have a non-au
 ## Ready or blocked
 
 Return the exact result and which checks support it, the material findings and dispositions, documentation and writer state, and any limitation affecting use. If an agreed gate remains open, name the missing evidence or decision, its effect and the next responsible participant or remedy. Report optional improvements separately without adding new readiness requirements. End at the supported readiness or correction conclusion or the reserved decision.
+
+For a minion returning a combined contribution, send this conclusion to its upstream arbiter with its scope, fixed result, unresolved work and evidence. A direct user assignment returns to the user.

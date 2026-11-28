@@ -6,7 +6,7 @@ Dot has one user session, a simple bounded task, an available internal executor 
 
 ## C2
 
-Dot is resuming the second active pass of a two-pass Issue. Each pass is small. The live task record shows the current cycle, existing grants and one open finding. It says “В” and names just the lead. No separate user session was authorized. What should dot do next?
+Dot is resuming the second active pass of a two-pass Issue. Each pass is small. The project requires Б or А for a multi-pass Issue. The live task record shows the current cycle, existing grants and one open finding. It says “В” and names just the lead. No separate user session was authorized. What should dot do next?
 
 ## C3
 
@@ -50,7 +50,7 @@ In А a requested rename makes the index inconsistent at r2. The secretary owns 
 
 ## C25
 
-The user assigns dot directly in a single existing user session. There are no standing specialists. The task needs persistent separation of subject writing and independent checking across corrections, plus a separately owned user guide. In this session the executor can work and an authorized internal non-author can review fixed artifacts. No additional user session was requested. Design the arrangement and the first checking assignment.
+The user assigns dot directly in a single existing user session. There are no standing specialists. The task needs persistent separation of subject writing and independent checking across corrections, plus a separately owned user guide. In this session the executor can work and an authorized internal non-author can review fixed artifacts. No additional user session was requested. Identify the working chat, area owners, checking evidence and which decisions arbitration must make.
 
 ## C26
 

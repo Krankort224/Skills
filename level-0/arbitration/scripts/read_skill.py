@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read UTF-8 material from an immutable Krankort224/Skills commit."""
+"""Resolve a configured Git ref immediately before reading a UTF-8 file by commit."""
 
 import argparse
 import base64
@@ -11,79 +11,152 @@ from pathlib import Path
 import re
 import subprocess
 import sys
-from urllib.parse import quote
+import tempfile
+from urllib.error import HTTPError
+from urllib.parse import quote, urlsplit
 from urllib.request import Request, urlopen
 
 
-REPOSITORY = "Krankort224/Skills"
-CANONICAL = f"https://github.com/{REPOSITORY}.git"
-DEFAULT_PATH = "level-0/arbitration/SKILL.md"
-TIMEOUT = 10
+TIMEOUT = 15
+SHA = re.compile(r"(?:[a-fA-F0-9]{40}|[a-fA-F0-9]{64})\Z")
 
 
 def revision(value):
-    if not re.fullmatch(r"[0-9a-fA-F]{40}", value):
-        raise argparse.ArgumentTypeError("expected a full 40-character Git commit SHA")
+    if not SHA.fullmatch(value):
+        raise argparse.ArgumentTypeError("expected a full Git commit ID")
     return value.lower()
+
+
+def source_url(value):
+    if Path(value).is_absolute():
+        return Path(value).as_uri()
+    try:
+        url = urlsplit(value)
+        if (url.scheme in {"file", "https", "http", "ssh", "git"} and url.path
+                and (url.hostname or url.scheme == "file") and url.password is None
+                and (url.username is None or url.scheme == "ssh")
+                and not url.query and not url.fragment and not any(c.isspace() for c in value)):
+            return value
+    except ValueError:
+        pass
+    raise argparse.ArgumentTypeError("expected a credential-free Git URL or an absolute repository path")
+
+
+def ref_name(value):
+    if value == "HEAD":
+        return value
+    ref = value if value.startswith("refs/") else f"refs/heads/{value}"
+    if (not ref.startswith(("refs/heads/", "refs/tags/")) or ref.endswith(".")
+            or ".." in ref or "@{" in ref or re.search(r"[\x00-\x20\x7f~^:?*\[\\]", ref)
+            or any(not part or part.startswith(".") or part.endswith(".lock") for part in ref.split("/"))):
+        raise argparse.ArgumentTypeError("expected HEAD, a branch, refs/heads/... or refs/tags/...")
+    return ref
 
 
 def repository_path(value):
     if (any(part in {"", ".", ".."} for part in value.split("/"))
             or any(c in value for c in "\\:")
             or any(ord(c) < 32 or ord(c) == 127 for c in value)):
-        raise argparse.ArgumentTypeError("expected a file path relative to the Skills repository")
+        raise argparse.ArgumentTypeError("expected a file path relative to the source repository")
     return value
 
 
-def command(*args, cwd=None):
-    result = subprocess.run(args, cwd=cwd, stdin=subprocess.DEVNULL, capture_output=True,
-                            timeout=TIMEOUT, check=True,
-                            env={**os.environ, "GIT_TERMINAL_PROMPT": "0",
-                                 "GIT_NO_LAZY_FETCH": "1", "GH_PROMPT_DISABLED": "1"})
-    return result.stdout
+def command(*args):
+    return subprocess.run(args, stdin=subprocess.DEVNULL, capture_output=True,
+                          timeout=TIMEOUT, check=True,
+                          env={**os.environ, "GIT_TERMINAL_PROMPT": "0",
+                               "GIT_NO_LAZY_FETCH": "1", "GH_PROMPT_DISABLED": "1"}).stdout
 
 
-def github(endpoint, accept):
-    """Try the authenticated GitHub CLI, then the public HTTPS API."""
+def github_repo(source):
+    url = urlsplit(source)
+    path = url.path.strip("/")
+    if path.endswith(".git"):
+        path = path[:-4]
+    if (url.scheme in {"https", "http", "ssh", "git"} and url.hostname == "github.com"
+            and url.port is None and re.fullmatch(r"[\w.-]+/[\w.-]+", path, re.ASCII)):
+        return path
+    return None
+
+
+def github(endpoint, accept="application/vnd.github+json"):
     try:
         return command("gh", "api", "--hostname", "github.com", "-H", f"Accept: {accept}",
                        endpoint), "github-cli"
     except (OSError, subprocess.SubprocessError):
         request = Request("https://api.github.com/" + endpoint,
-                          headers={"Accept": accept, "User-Agent": "Skills-read-skill",
+                          headers={"Accept": accept, "User-Agent": "git-skill-reader",
                                    "Cache-Control": "no-cache"})
         with urlopen(request, timeout=TIMEOUT) as response:
             return response.read(), "github-https"
 
 
-def live_main():
+def github_ref(repository, ref):
+    prefix = "repos/" + repository
+    if ref == "HEAD":
+        metadata, _ = github(prefix)
+        ref = "refs/heads/" + json.loads(metadata)["default_branch"]
     try:
-        row = command("git", "ls-remote", "--exit-code", CANONICAL, "refs/heads/main")
-        sha, ref = row.decode("ascii").strip().split("\t")
-        if ref == "refs/heads/main" and re.fullmatch(r"[0-9a-f]{40}", sha):
-            return sha, "git-ls-remote"
-    except (OSError, subprocess.SubprocessError, ValueError):
+        data, route = github(f"{prefix}/git/ref/{quote(ref[5:])}")
+    except HTTPError as exc:
+        if exc.code == 404:
+            # An inaccessible private repository can also return 404.
+            github(prefix)
+            raise ValueError(f"repository has no {ref}") from exc
+        raise
+    result = json.loads(data)
+    if not isinstance(result, dict) or result.get("ref") != ref:
+        raise ValueError("unexpected ref in repository response")
+    target = result.get("object")
+    while isinstance(target, dict) and SHA.fullmatch(str(target.get("sha"))):
+        if target.get("type") == "commit":
+            return target["sha"], route
+        if target.get("type") != "tag":
+            break
+        body, route = github(f"{prefix}/git/tags/{target['sha']}")
+        target = json.loads(body).get("object")
+    raise ValueError("configured ref did not identify a commit")
+
+
+def live_ref(source, ref):
+    peeled = ref + "^{}"
+    try:
+        rows = command("git", "ls-remote", "--exit-code", "--", source, ref, peeled)
+    except subprocess.CalledProcessError as exc:
+        if exc.returncode == 2:
+            raise ValueError(f"remote has no {ref}") from exc
+    except (OSError, subprocess.SubprocessError):
         pass
-    data, source = github(f"repos/{REPOSITORY}/git/ref/heads/main",
-                          "application/vnd.github+json")
-    ref = json.loads(data)
-    if (not isinstance(ref, dict) or ref.get("ref") != "refs/heads/main"
-            or not isinstance(ref.get("object"), dict) or ref["object"].get("type") != "commit"
-            or not re.fullmatch(r"[0-9a-f]{40}", str(ref["object"].get("sha")))):
-        raise ValueError("GitHub returned an invalid main ref")
-    return ref["object"]["sha"], source
+    else:
+        matches = {}
+        for line in rows.decode("utf-8").splitlines():
+            sha, name = line.split("\t", 1)
+            if name in (ref, peeled) and SHA.fullmatch(sha):
+                matches[name] = sha
+        if ref not in matches:
+            raise ValueError(f"remote did not return the exact ref {ref}")
+        return matches.get(peeled, matches[ref]), "git-ls-remote"
+    repository = github_repo(source)
+    if not repository:
+        raise OSError("Git could not contact the configured source")
+    return github_ref(repository, ref)
 
 
-def content_at(repo, sha, path):
-    if repo is not None:
-        try:
-            prefix = ("git", "--no-replace-objects", "-C", str(repo))
-            if command(*prefix, "cat-file", "-t", sha).strip() == b"commit":
-                return command(*prefix, "cat-file", "blob", f"{sha}:{path}"), "git-object"
-        except (OSError, subprocess.SubprocessError):
-            pass
-    body, source = github(f"repos/{REPOSITORY}/contents/{quote(path, safe='/')}?ref={sha}",
-                          "application/vnd.github.object+json")
+def git_file(repo, sha, path):
+    prefix = ("git", "--no-replace-objects", "--literal-pathspecs", "-C", str(repo))
+    if command(*prefix, "cat-file", "-t", sha).strip() != b"commit":
+        raise ValueError("selected revision is not a commit")
+    row = command(*prefix, "ls-tree", "--full-tree", "-z", sha, "--", path)
+    if not row.startswith((b"100644 blob ", b"100755 blob ")):
+        raise ValueError(f"{path} is not a regular file at {sha}")
+    oid = row.split(b"\t", 1)[0].split()[2]
+    return command(*prefix, "cat-file", "blob", oid)
+
+
+def github_file(repository, sha, path):
+    prefix = f"repos/{repository}"
+    body, route = github(f"{prefix}/contents/{quote(path)}?ref={sha}",
+                         "application/vnd.github.object+json")
     file = json.loads(body)
     if (not isinstance(file, dict) or file.get("type") != "file" or file.get("path") != path
             or not re.fullmatch(r"[0-9a-f]{40}", str(file.get("sha")))):
@@ -91,18 +164,38 @@ def content_at(repo, sha, path):
     if file.get("encoding") == "base64" and isinstance(file.get("content"), str):
         data = base64.b64decode("".join(file["content"].splitlines()), validate=True)
     else:
-        data, source = github(f"repos/{REPOSITORY}/git/blobs/{file['sha']}",
-                              "application/vnd.github.raw+json")
+        data, route = github(f"{prefix}/git/blobs/{file['sha']}", "application/vnd.github.raw+json")
     if hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest() != file["sha"]:
-        raise ValueError(f"GitHub file content does not match its blob at {sha}")
-    return data, source
+        raise ValueError(f"file bytes do not match the returned blob at {sha}")
+    return data, route
 
 
-def cached_content(file, receipt_file, path, sha):
+def content_at(source, repo, sha, path, online):
+    if repo is not None:
+        try:
+            return git_file(repo, sha, path), "git-object"
+        except (OSError, subprocess.SubprocessError):
+            pass
+    if not online:
+        raise ValueError("offline read requires the selected Git object or a receipt-checked file")
+    repository = github_repo(source)
+    if repository:
+        try:
+            return github_file(repository, sha, path)
+        except (OSError, HTTPException):
+            pass
+    # Hosts without a file-by-commit API can still serve an immutable Git fetch.
+    with tempfile.TemporaryDirectory() as tmp:
+        object_format = "sha256" if len(sha) == 64 else "sha1"
+        command("git", "init", "--bare", "-q", f"--object-format={object_format}", tmp)
+        command("git", "-C", tmp, "fetch", "-q", "--no-tags", "--depth=1", "--", source, sha)
+        return git_file(tmp, sha, path), "git-fetch"
+
+
+def cached_content(file, receipt_file, identity):
     receipt = json.loads(receipt_file.read_bytes())
-    if (not isinstance(receipt, dict) or receipt.get("repository") != REPOSITORY
-            or receipt.get("path") != path or receipt.get("revision") != sha):
-        raise ValueError("saved receipt does not identify the requested repository, path and revision")
+    if not isinstance(receipt, dict) or any(receipt.get(k) != v for k, v in identity.items()):
+        raise ValueError("saved receipt does not identify the requested source, ref, path and revision")
     data = file.read_bytes()
     if hashlib.sha256(data).hexdigest() != receipt.get("sha256"):
         raise ValueError("cached file differs from the digest in its saved receipt")
@@ -110,45 +203,39 @@ def cached_content(file, receipt_file, path, sha):
 
 
 def read(args):
-    if args.connector_main:
-        current, main_source = args.connector_main, "caller-github-connector"
-    else:
+    current, route = args.connector_head, "caller-connector"
+    if current is None:
         try:
-            current, main_source = live_main()
-        except (OSError, HTTPException, ValueError) as exc:
-            if not args.offline_known:
-                raise ValueError(f"cannot resolve Skills main ({exc}); use a fresh connector "
-                                 "observation, or --offline-known if all routes are unavailable") from exc
-            current, main_source = None, "unavailable"
+            current, route = live_ref(args.source, args.ref)
+        except (OSError, HTTPException) as exc:
+            if not (args.revision or args.offline_known):
+                raise ValueError("cannot resolve the configured ref; supply a fresh connector "
+                                 "observation or an explicitly known offline revision") from exc
+            route = "unavailable"
     sha = args.revision or current or args.offline_known
+    identity = {"repository": args.source, "ref": args.ref, "path": args.path, "revision": sha}
     if current is None and args.cached_file is not None:
-        data, source = cached_content(args.cached_file, args.receipt, args.path, sha)
+        data, origin = cached_content(args.cached_file, args.receipt, identity)
     else:
-        data, source = content_at(args.repo, sha, args.path)
+        data, origin = content_at(args.source, args.repo, sha, args.path, current is not None)
     data.decode("utf-8")
-    receipt = {"repository": REPOSITORY, "path": args.path, "revision": sha,
-               "selection": "explicit" if args.revision else "main" if current else "offline-known",
-               "live_main": current, "main_source": main_source,
-               "freshness": "connector-reported" if args.connector_main else "live" if current else "unverified",
-               "source": source, "sha256": hashlib.sha256(data).hexdigest()}
+    receipt = {**identity, "selection": "explicit" if args.revision else "ref" if current else "offline-known",
+               "observed_revision": current, "ref_source": route,
+               "freshness": "connector-reported" if args.connector_head else "live" if current else "unverified",
+               "source": origin, "sha256": hashlib.sha256(data).hexdigest()}
     return data, receipt
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("path", nargs="?", default=DEFAULT_PATH, type=repository_path,
-                        help="repository-relative UTF-8 file (default: arbitration/SKILL.md)")
-    # A flattened installation need not carry a Git checkout.
-    bundle = Path(__file__).resolve().parent
-    checkout = next((p for p in bundle.parents if (p / ".git").exists()), None)
-    parser.add_argument("--repo", type=Path, default=checkout, help="optional Skills Git object store")
-    parser.add_argument("--revision", type=revision, help="explicitly requested historical commit")
-    parser.add_argument("--offline-known", type=revision,
-                        help="known Skills revision if all authorized GitHub routes are unavailable")
-    parser.add_argument("--connector-main", type=revision,
-                        help="fresh canonical main SHA just observed by the caller via GitHub connector")
-    parser.add_argument("--cached-file", type=Path,
-                        help="offline file from a prior successful read; requires its trusted --receipt")
+    parser.add_argument("path", type=repository_path, help="repository-relative UTF-8 file")
+    parser.add_argument("--source", required=True, type=source_url, help="authoritative Git repository")
+    parser.add_argument("--ref", required=True, type=ref_name, help="HEAD, branch or full branch/tag ref")
+    parser.add_argument("--repo", type=Path, help="optional local Git object store")
+    parser.add_argument("--revision", type=revision, help="explicit immutable revision to read")
+    parser.add_argument("--offline-known", type=revision, help="fallback commit when the source is unreachable")
+    parser.add_argument("--connector-head", type=revision, help="commit just resolved for this source and ref")
+    parser.add_argument("--cached-file", type=Path, help="offline file from a prior trusted read")
     parser.add_argument("--receipt", type=Path, help="JSON receipt for the offline --cached-file")
     args = parser.parse_args(argv)
     if (args.cached_file is None) != (args.receipt is None):
@@ -158,7 +245,7 @@ def main(argv=None):
         sys.stdout.buffer.write(data)
         sys.stdout.buffer.flush()
         print(json.dumps(receipt), file=sys.stderr)
-    except (OSError, HTTPException, ValueError) as exc:
+    except (OSError, HTTPException, ValueError, KeyError, subprocess.SubprocessError) as exc:
         print(f"read_skill: {args.path}: {exc}", file=sys.stderr)
         return 1
     return 0

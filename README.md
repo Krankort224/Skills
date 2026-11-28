@@ -27,7 +27,7 @@ Skills/
     └── project-space/
 ```
 
-Each skill owns its `SKILL.md` and supporting resources. [AGENTS.md](AGENTS.md#usage) owns selection rules: Level 0 is for dot or an assigned equivalent; Level 1 applies to every agent; Level 2 supplies semantically selected general/domain expertise; Level 3 supplies expertise for an established software context and operation. `word/` retains the `style-transfer` skill identifier.
+Each skill owns its `SKILL.md` and supporting resources. [AGENTS.md](AGENTS.md#usage) owns selection rules: Level 0 applies to an assigned arbiter coordinating working chats; Level 1 applies to every agent; Level 2 supplies semantically selected general/domain expertise; Level 3 supplies expertise for an established software context and operation. `word/` retains the `style-transfer` skill identifier.
 
 Skill levels classify responsibility, not complexity, instruction priority or subagent depth. Level 2 and Level 3 may be used directly by root or workers and may compose. Operation-specific loading remains progressive. The [migration and adoption map](#migration-and-adoption) records changed paths, preserved identities and adoption checks. The prospective `mep` skill is not created by this migration.
 
@@ -35,9 +35,9 @@ Skill levels classify responsibility, not complexity, instruction priority or su
 
 ### Level 0
 
-[Arbitration](level-0/arbitration/SKILL.md) keeps the user's goal with the arbiter and routes subject work to a bounded internal worker or an independently addressable owner. Its [two tools](level-0/arbitration/references/tools.md) resolve the Skills revision at reading time and review each exact outgoing assignment at dispatch time. The arbiter [adjudicates findings](level-0/arbitration/references/adjudicate.md) and [assesses readiness](level-0/arbitration/references/assess-readiness.md). A specialist assigned a direct task may execute it.
+[Arbitration](level-0/arbitration/SKILL.md) keeps the user's goal across working chats. An arbiter can report as a minion upstream and coordinate owners downstream. Its [dispatch operation](level-0/arbitration/operations/dispatch.md) decides whether a separate working chat is needed and checks each exact order to another chat. Its [tools](level-0/arbitration/references/tools.md) resolve the configured source immediately before reading and bind a dispatch decision to its inputs. [Organization](level-0/arbitration/references/organization.md) defines В/Б/А and area ownership. [Adjudication](level-0/arbitration/operations/adjudicate.md) resolves findings and [completion](level-0/arbitration/operations/completion.md) assesses the combined result.
 
-The [Codex dot arrangement](level-0/arbitration/references/codex-dot.md) defines В/Б/А, area writers and checkers, and changes of session or role. A permitted internal reviewer can check a fixed revision in the same user session. The [Hermes arrangement](level-0/arbitration/references/hermes.md) describes direct specialist intake and factual consultations between independently addressable participants under their existing grants.
+For Codex, make the complete skill visible in a supported skills directory such as the project's `.agents/skills/arbitration/`. For Hermes, install the complete directory under the profile's `skills/` or add its parent to `skills.external_dirs`. A selective URL installer can omit `operations/`. Verify that the active interface reads `operations/dispatch.md` and that its execution backend can run both scripts. Configure the source/ref/entry separately in the standing instruction. A current host catalog entry alone cannot establish which bytes a turn applied.
 
 ### Level 1
 
@@ -190,8 +190,11 @@ The arbitration and delegation reorganization starts at `e43d96842c1a11e134d1b77
 
 | Skill | Previous entry | Current destination |
 | --- | --- | --- |
-| Arbitration | `references/coordination.md` | [Shared assignments and return](level-0/arbitration/SKILL.md), [Codex dot organization](level-0/arbitration/references/codex-dot.md), [readiness checks](level-0/arbitration/references/assess-readiness.md) |
-| Arbitration | `references/adjudication.md` | [Adjudicate](level-0/arbitration/references/adjudicate.md) |
+| Arbitration | `references/coordination.md` | [Shared assignments and return](level-0/arbitration/SKILL.md), [area ownership](level-0/arbitration/references/organization.md), [readiness checks](level-0/arbitration/operations/completion.md) |
+| Arbitration | `references/adjudication.md` | [Adjudicate](level-0/arbitration/operations/adjudicate.md) |
+| Arbitration | `references/codex-dot.md`, `references/hermes.md` | [Role relationships and intake](level-0/arbitration/operations/intake.md), [inter-chat dispatch](level-0/arbitration/operations/dispatch.md), [area ownership](level-0/arbitration/references/organization.md) |
+| Arbitration | `references/adjudicate.md`, `references/assess-readiness.md`, `operations/assess-readiness.md` | [Adjudicate](level-0/arbitration/operations/adjudicate.md), [completion](level-0/arbitration/operations/completion.md). Install the whole directory at a single revision. |
+| Arbitration | Reader's implicit source and entry, `--connector-main`; reviewer's free-text comparison | Configure source, ref and entry, use `--connector-head`; supply the [four assessed questions](level-0/arbitration/references/tools.md). Renew detached receipts using the configured source and ref. |
 | Arbitration | `tests/scenarios.md` | [Common cases](level-0/arbitration/tests/common.md), [Codex dot](level-0/arbitration/tests/codex-dot.md), [Hermes](level-0/arbitration/tests/hermes.md) |
 | Delegation | `operations/plan.md` | [Direct work or child](level-1/delegation/SKILL.md), [selection](level-1/delegation/SKILL.md#choose-how-to-call-a-subagent), [assignment and tree limits](level-1/delegation/operations/dispatch.md) |
 | Delegation | `operations/recover.md`, `operations/integrate.md` | [Collect, recover and verify](level-1/delegation/operations/collect.md). The [dispatch package anchor](level-1/delegation/operations/dispatch.md#prepare-an-accessible-task-package) remains available. |
@@ -211,7 +214,7 @@ Selection checks distinguish ordinary roots from assigned arbitration, workers f
 
 A project's `AGENTS.md` identifies this repository, the applicable skill paths, its local context entry/map and any project-owned adaptations. Every agent reads the Level-1 roots, then only applicable operations; Level 0 remains an assigned arbitration role. Selection and composition stay owned by [AGENTS.md](AGENTS.md#usage), and model choices stay in delegation. A project constraint or explicit user instruction is not erased by switching the source of a method.
 
-Read shared files with an already authorized GitHub connector or an identified local checkout. Resolve `main` to a commit for the current task, or use an explicitly adopted pin, and load all dependent resources at that revision. Record the actual revision in the task evidence and the project's existing provenance record when adopting it. Do not change the active task's revision merely because upstream moved. Shared changes can be read by subsequent tasks without distributing independent procedure copies.
+Read shared files with an already authorized GitHub connector or an identified local checkout. Resolve `main` to a commit for the current task, or use an explicitly adopted pin, and load all dependent resources at that revision. Record the actual revision in the task evidence and the project's existing provenance record when adopting it. For a skill required every turn, check the skill source immediately before the new read. Preserve separate pins for task artifacts and any expressly selected skill version. Shared changes can be read by subsequent tasks without distributing independent procedure copies.
 
 A remote skill's relative links refer to its source directory at that commit. The target map and its links remain target-owned. A local context `SKILL.md` can be a short router to the shared context method plus its own `references/repository.md`; it adds project facts/adaptations rather than another implementation of context. Keep other valid adaptations at existing project owners and explicitly route to them before using a generic procedure. Source templates remain here; adapt them to completed project files.
 

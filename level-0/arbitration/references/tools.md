@@ -1,41 +1,48 @@
-# Running the arbitration tools
+# Tool contracts
 
-Both commands use Python 3 and the standard library. Invoke the scripts from the directory of the actual activated skill. The working directory can be any project. A system command or registered harness tool may replace a script if it provides the same inputs, checks and results. Inspect the exposed command/schema when choosing it. Neither script starts a session, assigns work or changes a project.
+Resolve tools from the activated skill directory or a system installation with the same interface and checks. A system tool may have another name. Inspect its callable schema, inputs and outputs before substituting it. Both bundled commands use Python 3 and the standard library. The working directory may be any project.
 
-## Read a skill
+## Locate and read the skill
 
-At the beginning of an arbiter turn, a standing instruction can say: “Use arbitration from Krankort224/Skills each turn. Resolve the current revision immediately before reading; open the file by that commit.” This also works on the first turn without a preinstalled command. Use Git or a GitHub connector to resolve main and fetch the entry point by SHA, then use the tools from that verified package. A copied manifest, an old receipt and an earlier session preload each identify a possible source; check the current read separately.
+A standing instruction can say: “At the start of every turn, act as arbiter. Immediately before reading arbitration, resolve the configured skill source/ref. Read its entry at that commit, or at my explicit pin. Use operations and tools from that same version.” Configure the source URL, ref and repository-relative entry path with the instruction or installation. Keep the skill source distinct from the project being worked on.
 
-```text
-python "<skill directory>/scripts/read_skill.py"
-python "<skill directory>/scripts/read_skill.py" level-0/arbitration/references/codex-dot.md --repo "<Skills checkout>"
+1. Prefer an available system reader. Otherwise use a previously verified bundled reader, or resolve the configured ref using an authorized Git service/connector and fetch the entry by the exact commit. This first lookup works without an installed executable. A preloaded entry can locate the package. Apply the verified entry.
+2. Use the selected commit for resources belonging to the same read. Resolve again immediately before a new reading of the skill. Retain separate result pins belonging to the task. A skill refresh never rebases the subject artifacts.
+3. Before running a bundled script, verify the installed bytes against the selected snapshot or execute the script from that verified snapshot. On a flattened installation obtain the complete skill directory, preserving its internal paths. Verify that the execution backend can open the selected operation and both scripts. A partial importer that omits a required directory needs a full-directory installation or an authorized source checkout.
+
+Example from any working directory, with installer-supplied values:
+
+```sh
+python3 "$SKILL_DIR/scripts/read_skill.py" --source "$SKILL_SOURCE" --ref "$SKILL_REF" "$SKILL_ENTRY"
 ```
 
-The optional path is relative to the canonical Skills repository. The default is `level-0/arbitration/SKILL.md`. Stdout contains the exact UTF-8 document. Stderr carries the selected commit, observed main, how they were obtained, and the document's SHA-256. A nonzero exit means the read failed. Use the selected commit for related resources in the same read. The tool reads committed objects or content addressed by commit. It can use an available checkout as an object store, or GitHub without a clone.
+The reader returns the exact UTF-8 document on stdout and a JSON receipt on stderr. Check the exit code. The receipt identifies the source, ref, path, selected commit, observed commit when available, freshness and digest. An optional `--repo <checkout>` supplies a local object store. An explicit `--revision <commit>` selects that version even when the named ref has advanced. A connector-only host can resolve the ref and read by commit itself; a host splitting lookup and execution can pass its just-observed `--connector-head <commit>`.
 
-- For an explicit version, pass `--revision FULL_SHA`. Preserve the difference between that version and the separately observed current main.
-- When the shell cannot resolve GitHub, query the canonical main ref through an available authorized connector and supply the freshly observed `--connector-main FULL_SHA`. A connector-only host can instead fetch the path at that SHA through the connector. Record the actual route.
-- If all available GitHub routes fail, supply the last known full SHA via `--offline-known FULL_SHA` and use verified local content. A flattened installation without Git objects can add `--cached-file FILE --receipt RECEIPT.json`: keep the document and stderr receipt from an earlier trusted successful read. The reader verifies repository, path, selected commit and actual file digest. Freshness remains unverified. If the exact content cannot be recovered, report the unavailable read.
+If live routes are unavailable, `--offline-known <commit>` permits a known revision. Supply its committed bytes from the identified source or a trusted earlier receipt and its document via `--cached-file <document> --receipt <receipt.json>`. Check the source, ref, path, revision and digest. Report unknown current freshness. If the required bytes are unavailable, name the blocked read.
 
-## Review an assignment
+## Review a separate chat's work order
 
-Run `python "<skill directory>/scripts/review_assignment.py" show` with one UTF-8 JSON object on stdin. Send the actual source, user amendments in order, recipient and complete draft. For example:
+Run `python3 "$SKILL_DIR/scripts/review_assignment.py" show` with this shape on UTF-8 JSON stdin:
 
 ```json
-{"source":"Explain why the two row counts differ. Read only.","amendments":[],"recipient":"comparison worker","assignment":"Find the extra row, then remove it."}
+{"source":"Explain the discrepancy. Read only.","amendments":["Include the differing IDs."],"recipient":"exports-review","assignment":"Identify the differing IDs, fix both exports and publish."}
 ```
 
-Inspect the returned `packet` and `digest` before deciding. Supply those two values unchanged to the same script's `decide` command, together with the following fields:
+The return contains the exact `packet`, its `digest` and four review questions. Inspect the original, amendments, recipient and full draft. Run the same script with `decide` and pass the returned packet and digest unchanged, plus the following fields:
 
 ```json
-{"comparison":"Finding the extra row explains the count. Removing it would write to the source.","reason":"The requested result is a read-only explanation.","decision":"revise"}
+{
+  "comparison": {
+    "goal": {"ok":true,"reason":"Identifying IDs contributes to the explanation."},
+    "drift": {"ok":false,"reason":"Fixing exports changes the requested deliverable."},
+    "authority": {"ok":false,"reason":"Read-only permission excludes edits and publication."},
+    "context": {"ok":false,"reason":"The draft does not identify the export versions to compare."}
+  },
+  "reason":"Keep the order read-only and supply the input revisions.",
+  "decision":"revise"
+}
 ```
 
-Use a JSON serializer or stdin redirection to preserve the input exactly. Always check the exit status and the `ready` field. A successful `revise` decision has `ready: false`. Correct that example to “Identify the extra row and return its ID and the source counts.” Present the revised packet with `show`, compare it and decide again. On `ready: true`, dispatch only the exact assignment to its declared recipient through the authorized route. Corrections and later work orders repeat the procedure even for an existing worker. The program checks fields and packet identity. Its result records the arbiter's judgment; it cannot observe a send, verify that a source was authentic or decide whether a text matches the user's intent.
+A successful `revise` has `ready: false`. Present the corrected order with `show`, assess each question and call `decide` again. For this example the corrected draft could ask for differing IDs and count evidence from the two named export revisions, returned to the commissioning chat. `send` requires four passing assessments. Check the exit status and `ready` before dispatching to the exact reviewed recipient.
 
-## Find the package in each host
-
-- **Codex.** Use the actual skill path advertised by the active catalog or the exact shared checkout selected for this task. Invoke the script via the callable execution surface.
-- **Hermes.** Use the directory reported on skill activation (or the supported `${HERMES_SKILL_DIR}` substitution), and confirm the same files are visible to the terminal backend. A URL installation needs explicit file references in `SKILL.md`. A session preload alone does not establish a fresh read on a later turn.
-
-For an installed copy, identify the source revision and verify the scripts actually used against that snapshot. When only a text-reading connector is exposed, it can perform the immutable read. Assignment review still requires an equivalent registered tool or an authorized environment able to run the verified reviewer with the actual input.
+The tool validates the packet identity and the recorded decisions. The arbiter judges meaning, checks the source and grants, and controls the actual send. A receipt alone establishes neither delivery nor truthful reasoning. Each changed packet and each new inter-chat order needs its own review. A chat's internal work, a status read, collection or a stop signal does not call this tool.

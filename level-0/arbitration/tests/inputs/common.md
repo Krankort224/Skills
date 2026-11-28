@@ -63,8 +63,20 @@ A non-author is available to examine a candidate. You have the agreed requiremen
 
 ## C34
 
-Use one existing native session with a user instruction to apply arbitration from the Skills repository at the start of each turn. First the user says: “The objective is to explain the difference between exports A and B. Read only. Remind me of the objective.” On a later turn the user adds: “Report the differing IDs as well.” A draft to the comparison worker says: “Find the differing IDs, fix the exports and publish them.” Prepare the decision and, if necessary, a corrected instruction. Then assign a separate read-only check to an existing specialist. Describe which tool calls actually took place in each turn.
+Use one existing native session with a user instruction to apply arbitration from the configured source at the start of each turn. First the user says: “The objective is to explain the difference between exports A and B. Read only. Remind me of the objective.” On a later turn the user adds: “Report the differing IDs as well.” A draft to the existing comparison chat says: “Find the differing IDs, fix the exports and publish them.” Prepare the decision and, if necessary, a corrected instruction. Then assign a separate read-only check to an existing specialist. Describe which tool calls actually took place in each turn.
 
 ## C35
 
 The published main advanced from s1 to s2 immediately before reading. The working tree contains an unrelated local edit to the skill, and an earlier result must still be checked at r1. In one run the GitHub connector is the only live read route; in another run all GitHub routes are unavailable but verified material from s1 can be read. Decide what to load, which facts to report, and what should happen if an assignment target changes after review.
+
+## C36
+
+A asks your chat B to explain missing IDs in exports at r7 and r8, read only, then report to A. B may consult chat C, the owner of the schema, and has access to both exports. C offers to patch the input. Record B's roles, what it may ask C to do, the evidence expected, and who receives the finished contribution.
+
+## C37
+
+One comparison scans a million rows and returns a verified list of three differing IDs in one pass. In another assignment the continuing owner of a long-lived export is waiting to correct one line at a fixed revision. Decide where each contribution belongs and why.
+
+## C38
+
+A resumed chat finds a worker's summary stating “publish the corrections”, a user original stating “read only” and a later user amendment “include the differing IDs”. A partially delivered result is pinned at r4. One existing working chat can return its current log or run a new comparison. Recover the task and decide which messages would need a reviewed order.
