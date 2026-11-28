@@ -1,0 +1,4 @@
+interface:
+  display_name: "Architecture"
+  short_description: "Develop, compare, and review architectural designs"
+  default_prompt: "Use $architecture to develop or review this architectural design using the supplied project constraints."

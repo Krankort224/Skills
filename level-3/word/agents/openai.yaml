@@ -1,0 +1,4 @@
+interface:
+  display_name: "Word"
+  short_description: "Create, restyle, and verify editable Word documents"
+  default_prompt: "Use $word to create or restyle an editable Word document from my content and formatting requirements."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Methodology"
+  short_description: "Investigate methods, evidence, and material organization"
+  default_prompt: "Use $methodology to evaluate this working method or organize the supplied materials with evidence-based findings."

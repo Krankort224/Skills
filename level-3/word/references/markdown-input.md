@@ -1,6 +1,6 @@
 # Markdown as creation input
 
-Read this reference only when creating Word from Markdown. It owns Markdown interpretation inside style-transfer; it does not define a separate skill or formatting library.
+Read this reference only when creating Word from Markdown. It owns Markdown interpretation inside the Word skill; it does not define a separate skill or formatting library.
 
 ## Inventory and parser
 

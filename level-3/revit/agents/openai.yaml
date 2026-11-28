@@ -1,0 +1,4 @@
+interface:
+  display_name: "Revit"
+  short_description: "Inspect Revit models and develop or diagnose automation"
+  default_prompt: "Use $revit to inspect this Revit task and implement or verify the requested model or automation change."

@@ -1,9 +1,9 @@
 ---
-name: style-transfer
+name: word
 description: Capture Word DOCX formatting as a reusable Markdown preset, restyle an existing Word document, or create an editable Word document. Use for borrowing visual examples, extending the preset library, and producing verified reports, portfolios, proposals or academic documents.
 ---
 
-# Style transfer
+# Word
 
 Common principles live here; procedures in `operations/`, implementation references in `references/`, and single-file presets in `assets/presets/`.
 

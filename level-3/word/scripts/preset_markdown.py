@@ -1,4 +1,4 @@
-"""Strict, dependency-free Markdown parameter tables for style-transfer presets."""
+"""Strict, dependency-free Markdown parameter tables for Word presets."""
 import math
 import re
 

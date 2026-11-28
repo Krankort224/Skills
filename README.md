@@ -27,7 +27,7 @@ Skills/
     └── project-space/
 ```
 
-Each skill owns its `SKILL.md` and supporting resources. [AGENTS.md](AGENTS.md#usage) owns selection rules: Level 0 applies to an assigned arbiter coordinating working chats; Level 1 applies to every agent; Level 2 supplies semantically selected general/domain expertise; Level 3 supplies expertise for an established software context and operation. `word/` retains the `style-transfer` skill identifier.
+Each skill owns its `SKILL.md` and supporting resources. [AGENTS.md](AGENTS.md#usage) owns selection rules: Level 0 applies to an assigned arbiter coordinating working chats; Level 1 applies to every agent; Level 2 supplies semantically selected general/domain expertise; Level 3 supplies expertise for an established software context and operation. `word/` uses the `word` skill identifier.
 
 Skill levels classify responsibility, not complexity, instruction priority or subagent depth. Level 2 and Level 3 may be used directly by root or workers and may compose. Operation-specific loading remains progressive. The [migration and adoption map](#migration-and-adoption) records changed paths, preserved identities and adoption checks. The prospective `mep` skill is not created by this migration.
 
@@ -112,7 +112,7 @@ Four bounded Python tools support preliminary area, apparent-solar geometry, gla
 
 #### Word
 
-[style-transfer](level-3/word/SKILL.md) combines the Word lifecycle and a reusable formatting library. Common principles live in `SKILL.md`; three procedures stay together in `operations/`: borrow formatting from a Word example, adapt an existing Word document, and create a new one. Detailed design, composition, DOCX mechanics, toolkit and validation materials remain in `references/` and load as needed.
+[Word](level-3/word/SKILL.md) combines the Word lifecycle and a reusable formatting library. Common principles live in `SKILL.md`; three procedures stay together in `operations/`: borrow formatting from a Word example, adapt an existing Word document, and create a new one. Detailed design, composition, DOCX mechanics, toolkit and validation materials remain in `references/` and load as needed.
 
 Each preset is one Markdown file in `assets/presets/` containing all exact parameters and reusable rules. The starting library preserves technical, corporate, minimal and academic designs with their visual examples in `assets/examples/`. There is no parallel JSON preset representation. The Python toolkit reads the typed Markdown table and can extract a bounded draft from a DOCX. Captured drafts identify observed properties and base defaults and require review and visual reproduction before application.
 
@@ -161,7 +161,7 @@ Issue #9 Pass A migrated the source hierarchy from baseline `c11000bae812d9a87b3
 | Previous source | Current source | Skill identifier |
 | --- | --- | --- |
 | `level-2/revit-scripting/` | `level-3/revit/` | `revit-scripting` → `revit` |
-| `level-2/word/` | `level-3/word/` | `style-transfer` unchanged |
+| `level-2/word/` | `level-3/word/` | `style-transfer` → `word` |
 | `level-2/project-space/` | `level-3/project-space/` | `project-space` unchanged |
 
 The former `level-1/learning` was retired. Its [last Level-1 contract](https://github.com/Krankort224/Skills/blob/dc835ea066f8907df62ca6e519dc31231f2778b4/level-1/learning/SKILL.md) remains available for historical pins. Method evaluation now has a [direct entry in methodology](level-2/methodology/operations/investigate.md#design-or-evaluate-a-working-method).

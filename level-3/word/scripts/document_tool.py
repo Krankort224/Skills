@@ -1,4 +1,4 @@
-"""Command line entry points for the style-transfer toolkit."""
+"""Command line entry points for the Word document toolkit."""
 import argparse
 import json
 from pathlib import Path
