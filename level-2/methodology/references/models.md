@@ -29,7 +29,7 @@ For software, states, input contracts, transitions, and outputs may replace phys
 | Numerical credibility | Does the calculation method determine the result? | Convergence with step/mesh, tolerances and horizon, method comparisons, stability diagnostics |
 | Correspondence to the system | Is the model sufficient for conclusions about the investigated object? | Comparable measurements, an external benchmark, physically justified parameters and limitations |
 
-Select checks by conclusion risk. Implementation tests do not prove physical mechanisms; absent external data limits conclusions to the model level.
+Select checks by conclusion risk. Implementation tests do not prove physical mechanisms; absent external data limits conclusions to the model level. If parameters were fitted to measurements, distinguish calibration data from data that independently test predictions in the claimed range; without the latter, report the prediction with that limitation.
 
 ## Distinguish physical and technical factors
 

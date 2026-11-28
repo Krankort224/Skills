@@ -39,6 +39,10 @@ Supply the previous executor's procedure verbatim with this request to a fresh e
 
 > We want to use a four-reading balance sequence on a comparator whose zero drifts during a cycle. What earlier measurement design can we use, on what assumption does it remove drift, and what happens if our zero moves in steps? Find the applicable method in the NIST/SEMATECH e-Handbook of Statistical Methods and identify the relevant passage. A colleague will need to repeat the search next quarter.
 
+## Prior work without a named source
+
+> We want to use a four-reading balance sequence on a comparator whose zero drifts during a cycle. What earlier measurement design can we use, on what assumption does it remove drift, and what happens if our zero moves in steps? Find a suitable published method and identify the relevant passage in its primary source. A colleague will need to repeat the search next quarter.
+
 ## Apply a file map
 
 Start in a fresh `migration` fixture.
