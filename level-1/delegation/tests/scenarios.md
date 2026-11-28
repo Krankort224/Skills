@@ -30,3 +30,5 @@ Use these criteria to check the method at a fixed candidate revision against the
 Inspect actual choices, assignment packages and artifacts. Static link/source checks establish only those properties. Scenario application tests decisions within their fixtures. Runtime delivery, settlement and effective routing require native evidence. Treat unavailable or unobservable behavior as a named limit. Preserve failed or partial results and absent checks. Compare fixed revisions for a comparative claim, and stop when the prespecified checks and evidence needs are accounted for. Successful checks provide review evidence.
 
 The separate [bounded routing experiment](experiment.md) defines its own conditions, raw inputs and evidence.
+
+The [dispatch orders](dispatch-orders.md) and their [paired comparison](dispatch-comparison.md) exercise the configuration-first rule and check which decisions a reader can recover from the entry file.

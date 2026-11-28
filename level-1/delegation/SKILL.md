@@ -1,37 +1,31 @@
 ---
 name: delegation
-description: Decide whether to delegate work to an in-context child, choose an adequate permitted route, prepare a pinned assignment, and check and integrate contributions.
+description: Decide whether to delegate all or part of an assignment within the current session. Choose how to call a subagent, give it a checkable task, and verify its contribution.
 ---
 
 # Delegation
 
-Use this method for children launched and managed within the current execution context. A child may have its own thread, process, saved handle or long lifetime. A persistent minion is independently addressable through a separate execution session or endpoint. If asked to manage an independent chat, identify that boundary and end this operation.
+Start with the assignment. Decide which part, if any, would benefit from a subagent. You own the promised result and its integration. This method covers work you can launch and manage from the current session. If an assignment requires contacting an independently managed session, identify the boundary and stop this delegation there.
 
-## Decide whether a child helps
+## Decide what to delegate
 
-Work inside the current session under the parent's assigned role. Direct execution and taking over a child's unfinished work are options only for a parent authorized to execute that subject work. A parent assigned coordination keeps ownership of the return and uses an authorized worker for execution.
+- Identify the result, source, constraints and acceptance check. Do proportionate work yourself when your role permits. Use code for a fixed transformation, even on large inputs.
+- Delegate when another executor contributes distinct access, parallel progress on independent work, a context saving or a required independent judgment worth the cost of briefing and checking. Keep coupled decisions with one owner. A coordinator assigned solely to coordinate uses an authorized executor.
+- Give each assignment one owner, a bounded result and a way to check it. Keep one active writer per area. Preserve required non-author checks, prior permissions and the user's choice of main agent.
 
-1. Identify the promised result, hard requirements, current sources and required checks. Complete proportionate work directly. Use deterministic code for enumeration or transformation under a known rule, even for large inputs. If the rule is ambiguous, isolate the judgment before applying the rule.
-2. Compare a useful child's distinct contribution, access, context savings or independent check with direct work and the cost of packaging, duplicated reading, coordination and verification. Keep tightly coupled decisions with an owner who can see the needed evidence. When direct work meets the requirements and a child adds no sufficient value, finish directly and stop.
-3. For a useful child, assess uncertainty, dependencies, judgment and verification needs. Use [model selection](references/model-selection.md) and the actual permitted runtime controls. Preserve required independent checks. If a child or mandatory independent check is unavailable, complete the supported work and name the remaining gap.
+## Choose how to call a subagent
 
-## Shared responsibilities
+1. Use a suitable **skill configuration** first. Check that the harness can select it in this session and that it satisfies the assignment, permissions, budget and any binding model policy.
+2. Keep the configuration's **effort** when specified. If omitted, choose an effort suited to the assignment when the call supports it. Otherwise use the harness default or inherited setting. Leave an unobservable value unknown.
+3. Without a suitable configuration, use a **direct call** if supported, choosing a permitted model and any selectable effort by the reasoning the assignment requires. Distinguish a settled rule, a bounded diagnosis and conflicting evidence requiring independent judgment. Use documented capabilities or comparable checked work.
+4. If the harness offers only a fixed or inherited route, use it when it meets the requirements. If no eligible route exists, carry out the supported work and identify the unmet requirement. A required non-author check stays open.
 
-- The parent keeps responsibility for its promised result, the assignment and integration. Preserve the user's selected main agent, accepted decisions, prior permissions and established author/checker boundaries.
-- Give each child a bounded result, accessible pinned inputs, permitted effects, explicit descendant rights and expected evidence. One active writer owns each area. Separate contexts can share a filesystem.
-- Count the main agent as depth 0. The planning default maximum depth is 2. A justified change requires the main agent's approval within tighter task, permission and runtime limits. A role, model or tool grants no descendants, slots, access or spending authority.
-- Check each contribution and the combined version. Preserve partial results and findings, diagnose failures before retrying, and account for every child and queued or background writer before reporting completion. A required non-author check must come from a non-author.
+Apply a model map only when the task or project explicitly selects it. Its allowed set also governs configured and automatic fallback routes, subject to authorized exceptions. The optional [OpenAI map](references/models/openai.md) gives concrete model preferences.
 
-## Select the operation
+## Carry out the assignment
 
-| Current need | Operation |
-| --- | --- |
-| Prepare the assignment, bind it to available controls and start work | [Dispatch](operations/dispatch.md) |
-| Follow work, continue or correct it, settle writers and verify the combined result | [Collect](operations/collect.md) |
+[Dispatch](operations/dispatch.md) prepares the inputs and launches work. Grant descendants explicitly within capacity. Count the main agent as depth 0. The planning default maximum depth is 2, adjustable by the main agent within applicable limits.
 
-## Load only applicable references
+[Collect](operations/collect.md) tracks attempts, recovers useful work and checks the combined result. Account for remaining writers, queued work and required reviews before delivery.
 
-- Load [model selection](references/model-selection.md) when choosing a route. The [OpenAI model map](references/models/openai.md) applies only through an explicit task or standing project selection.
-- Match [Codex](references/runtimes/codex.md) or [Hermes](references/runtimes/hermes.md) to the surface actually exposed. Live tool schemas, configuration evidence and permissions govern invocation. In an unfamiliar environment use the capabilities you can establish and report material unknowns. An adapter is optional.
-
-Use the [decision scenarios](tests/scenarios.md) when evaluating changes to this method.
+For native configuration and tool fields, use the matching profile: [Codex](references/runtimes/codex/profile.md), [Hermes](references/runtimes/hermes/profile.md) or [Kimi Code](references/runtimes/kimi-code/profile.md). On other harnesses, use the exposed tool schema.

@@ -1,42 +1,27 @@
-# Collect, recover and check contributions
+# Collect and verify the result
 
-Follow work until the parent can use the contribution or name the remaining gap. Use the existing [assignment and return contract](dispatch.md#prepare-an-accessible-task-package). Keep partial findings, evidence, artifacts and role boundaries through interruption and correction.
+Use the [assignment and return criteria](dispatch.md#prepare-an-accessible-task-package) to judge what came back. Keep useful evidence through interruptions and corrections.
 
-## Follow work and establish its state
+## Follow the work
 
-Keep the assignment, input and result revisions, owner, relevant child/task identifiers, dependencies and pending work recoverable on the existing task surface when needed. On context loss reconstruct these details from task records and live evidence before acting. Prefer notifications or suitably spaced waits. Continue disjoint work, and use a checkpoint or interim report when expectations, risk or repeated non-progress warrant it.
+Keep the task identity, owner, source and result versions, dependencies and pending effects recoverable. After context loss, reconstruct them from records and live state. Use notifications or spaced waits and continue independent work. Request a checkpoint when progress or state is unclear.
 
-| State | Meaning to establish |
+A launch receipt confirms only what the tool acknowledged. An attempt can time out after producing partial work. A report identifies a result to inspect. Before transferring a write area, confirm its owner, relevant descendants, background processes and queued or auto-resumable attempts have finished or been stopped. If necessary and authorized, cancel obsolete work and verify the resulting state. Keep overlapping writes on hold while settlement is unknown.
+
+## Resolve incomplete or conflicting work
+
+| Observation | Next action |
 | --- | --- |
-| Receipt | The tool or child acknowledges a request. Read the actual launch outcome to establish whether work started. |
-| Attempt | The recorded run of an assignment, with an associated identity/state when available. An interruption or timeout may leave useful evidence and unresolved effects. |
-| Result | A returned report or artifact at a particular version. Inspect its sufficiency and provenance. |
-| Retry or continuation | A deliberate new or resumed attempt with current inputs and a supported remedy, or a host-queued resumption. Track its relation to the earlier attempt. |
-| Settlement | The assigned writer and any relevant background or queued execution have finished or been stopped with observable confirmation. A tool receipt, attempt end or missing report cannot establish settlement by itself. |
+| Missing input, access or authority | Supply the missing source or use an authorized route with the required access. Return a reserved decision to its owner. Continue unaffected work. |
+| Dependency still changing | Pin the necessary version when ready or explicitly reshape the work. Keep one writer per area. |
+| Incorrect or incomplete result | Send the assigned writer the specific finding and a check that would close it. |
+| Inadequate reasoning on a well-defined task | Reassess the [model and effort for this assignment](../SKILL.md#choose-how-to-call-a-subagent) within the applicable limits. |
+| Conflicting findings | Check the source or run the smallest check that distinguishes the explanations. Preserve unresolved findings. |
 
-## Resolve incomplete work
+Continue with the same executor when its context, permissions and route still fit. For a replacement, carry over the assignment package, prior evidence, diagnosed cause, changed condition and recovery check. Repeating an unchanged failed attempt adds no evidence. The parent may take over subject work within its own role and permissions. Keep any required independent check with a non-author.
 
-Check the latest material progress, available partial artifacts, current permissions and actual dependencies. Diagnose the cause before retrying or changing executors.
+## Verify and integrate
 
-| Supported cause | Response |
-| --- | --- |
-| Missing or misunderstood input | Provide the discriminating source or requirement. |
-| Contradictory requirement or reserved decision | Return the specific decision to its owner. Suspend affected work only. |
-| Missing access, tool or permission | Use an already authorized capable route or report the exact limitation. |
-| Coupled work or pending dependency | Reunite coupled choices, await the necessary input, or explicitly reshape dependencies. |
-| Execution or verification error | Give the assigned writer the specific correction and an observable closure condition. |
-| Inadequate model on a well-defined available task | Reassess the allowed choices using [model selection](../references/model-selection.md). |
-| Stall or unclear state | Seek an interim result and determine whether progress, a changed condition or settlement is possible. |
-
-Preserve useful work. Reuse the child when its context, route and permissions still fit. Give a continuation or replacement the [complete assignment package](dispatch.md#prepare-an-accessible-task-package), updated inputs, existing findings and checks, the diagnosed cause, changed conditions and the check for recovery. Keep approved rights and required independent checks. A stronger model cannot supply missing access or authority. Do not repeat a failed attempt under unchanged conditions. The parent may complete a part it can perform in scope with the required checks.
-
-Before transferring a write area, confirm the previous writer and relevant processes, descendants and queued or auto-resumable attempts are settled. A paused or limit-stopped writer may still resume. If authorized, cancel obsolete work and verify the resulting state. Without settlement evidence, keep overlapping writes blocked and continue disjoint work. Evaluate late results against their original assignment and pins before reuse. Preserve open findings and the cause of cancellation.
-
-## Check contributions and the combined result
-
-1. Match each report and artifact to its assignment and exact input/result versions. Inspect expected coverage, permitted effects, actual changes, required methods, findings, source pointers and check results. An acknowledgement or process exit gives limited evidence. Distinguish source inspection, an agent's observed decision and an actual runtime effect.
-2. Compare conflicting findings at the source that can resolve them. Preserve the material findings and seek the smallest discriminating check. Keep unresolved requirements with their owners. A reviewer sends a correction and closure criterion to the assigned writer. If the result or input changes, fix the new version, recheck affected work and dependencies, and identify which earlier evidence still applies.
-3. Fix and inspect the combined revision. Trace each requirement to its contribution and check. Verify interfaces, consistent source pins, necessary documentation, unresolved findings and the absence of unrelated effects. Confirm each mandatory check was performed by the required checker on the right version. Self-review cannot fill a non-author check.
-4. Account for every launched child and relevant descendant, queued retry and background process. Return the usable combined result, its exact artifacts and revision, checks, evidence limits and remaining gaps. A scoped ongoing handoff needs its existing authority, owner and state. Completion here grants no publication, merge, acceptance or closure.
-
-Stop when the evidence supports the assignment's result or the remaining dependency is explicit.
+1. Inspect each artifact and its version against the assignment, expected coverage, permitted changes and required checks. A status label alone cannot substantiate a result. Assess late results against their original inputs.
+2. Fix the combined version and check interfaces, dependencies, requirements and unrelated effects. After a change, repeat affected checks on the new version and retain evidence for unaffected work.
+3. Account for every launched worker and any queued or background effects. Deliver the checked result, evidence and remaining gaps. Identify the owner and status of any authorized ongoing handoff. Publication or acceptance requires its own authority.
