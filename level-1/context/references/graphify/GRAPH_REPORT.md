@@ -1,70 +1,67 @@
-# Graph Report - Skills  (2026-11-28)
+# Graph Report - arbitration-main  (2026-11-28)
 
 ## Corpus Check
 - PLANNED-RANGE SEMANTIC: active-agent extraction was performed; coverage is limited to the explicit validated scope, not universal understanding.
 
 ## Summary
-- 669 nodes · 836 edges · 44 communities (43 shown, 1 thin omitted)
+- 689 nodes · 820 edges · 41 communities (40 shown, 1 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 18 edges (avg confidence: 0.92)
 - Subscription-agent token usage: unknown (host did not expose counters).
 
 ## Community Hubs (Navigation)
-- Command-line tools and calculator implementations
-- Architecture brief, concept and design review
-- Evidence from applied architecture methods
-- Project-space task and material operations
-- Issue definition and cycle handoff
-- Word preset, content and visual verification
-- Architecture coverage and test history
-- Revit creation and MCP guidance
-- Housing transformations and exhaust continuity
-- Architectural calculator test cases
-- Repository inventory and adoption guide
-- Mixed graph construction and maintenance
-- Project reading and graph recovery
-- Exhibition layout and exposure
-- Revit transaction receipt
-- Methodology migration and context routing
-- Issue review and acceptance
-- Codex dot coordination
-- Graphify host qualification
-- Territorial service design
-- Direct solar intervals in building groups
-- Skill selection and integration
-- Readiness and decision authority
-- Delegation and semantic readers
-- Reference ownership and final-state maintenance
-- Graph currency and source-backed review
-- Vehicle and parking geometry
-- File organization and migration
-- Review finding adjudication
-- Hermes specialist consultation
-- Arbitration tooling
-- Graph queries and source verification
-- Graph publication and reuse interfaces
-- Arbiter assignment procedure
-- Graph presentation and interchange
-- Delegation collection and correction
-- Delegation dispatch
-- Graphify runtime setup
-- Reference review procedure
-- Context project representation
-- Method investigation procedure
-- Arbitration assignment ownership
-- Graph refresh procedure
-- Methodology entry and authority
+- Architectural verification across changed inputs
+- Calculator and graph-query interfaces
+- Architectural design operations and preliminary calculations
+- Project-space tasks, materials and publication
+- Issue definition, review and acceptance
+- Editable Word reports and technical presets
+- Coursework coverage ledger and evaluated design passes
+- Revit session, modeling and recovery
+- Housing section and air-path continuity
+- Investigation and controlled migration
+- Within-session subagent dispatch and collection
+- Architectural calculator regression cases
+- Skill catalog, levels and adoption routes
+- Source ownership and bounded graph reading
+- Exhibition planning, light and handling
+- Revit transaction receipts
+- Issue execution and handoff
+- Current graph recovery and refresh
+- Maintaining project maps and derived graphs
+- Evidence for extraction and review
+- Project context lookup in everyday work
+- Supported Graphify environment
+- Eligible service capacity and parcel fit
+- Skill activation and project integration
+- Completion, acceptance and upstream return
+- Ownership and review at inter-chat dispatch
+- Adjudication and correction of findings
+- Fresh skill reads and assignment-review tools
+- Arbiter activation and chat relationships
+- Graph presentation, export and namespaces
+- Graph maintenance and publication interfaces
+- Building-volume geometry and boundaries
+- Portable graph provenance and atomic publication
+- Repository adoption and the arbitration migration
+- Arbitration category and area ownership
+- Compatibility with current host permissions
+- Progress control and uncertain writers
+- Intake of instructions and inherited grants
+- Graph build operations
+- Review of project references
+- Priority of retained arbitration context
 
 ## God Nodes (most connected - your core abstractions)
 1. `CalculatorTests` - 22 edges
 2. `calculate()` - 21 edges
 3. `Architectural knowledge coverage and verification boundary` - 14 edges
-4. `Territorial service capacity and residential groups` - 10 edges
-5. `Multi-building shadows and direct-sun intervals` - 10 edges
-6. `Regular, turning and end residential sections` - 9 edges
-7. `Exhibition: objects, viewers, light and replacement` - 9 edges
-8. `Native transaction with verification receipt` - 9 edges
-9. `Vehicle routes and parking geometry` - 9 edges
-10. `Architectural topology of natural exhaust` - 9 edges
+4. `Multi-building shadows and direct-sun intervals` - 10 edges
+5. `Territorial service capacity and residential groups` - 10 edges
+6. `run()` - 9 edges
+7. `Vehicle routes and parking geometry` - 9 edges
+8. `Exhibition: objects, viewers, light and replacement` - 9 edges
+9. `Regular, turning and end residential sections` - 9 edges
+10. `Native transaction with verification receipt` - 9 edges
 
 ## Surprising Connections (you probably didn't know these)
 - ``area`` --references--> `area()`  [INFERRED]
@@ -81,187 +78,175 @@
 ## Import Cycles
 - None detected.
 
-## Communities (44 total, 1 thin omitted)
+## Communities (41 total, 1 thin omitted)
 
-### Community 0 - "Command-line tools and calculator implementations"
-Cohesion: 0.08
-Nodes (35): coverage(), current_policy(), describe(), investigate(), list_summary(), main(), Resolved node source location and bounded neighbors, read_trio() (+27 more)
-
-### Community 1 - "Architecture brief, concept and design review"
-Cohesion: 0.04
-Nodes (43): Brief, Inputs, Procedure, Activity and overlap demand, Room and route packing test, Shared-resource occupancy timeline, Result, Concept (+35 more)
-
-### Community 2 - "Evidence from applied architecture methods"
+### Community 0 - "Architectural verification across changed inputs"
 Cohesion: 0.05
-Nodes (43): Bounded meaning of local, tested and partial coverage, Reachability counts as diagnostics of skill structure, Subset seat deficit despite sufficient aggregate capacity, Historical coursework benchmark on the reviewed revision, Pinned primary coursework inspection scope, Dwelling channel separation and supply/transfer/extract continuity, Object-specific viewing and exposure without coursework solution, Exhibition-light test with supplied appendix guidance (+35 more)
+Nodes (44): Local, tested and partial coverage, Vehicle sweep and changed-vehicle evidence, Exhibition exposure budget and instantaneous limit, Complete geometric solar transition verification, Coursework evidence and regulatory authority, Ground bypass and street approach verification, Original 26/9 coursework benchmark, Historical quarter service-allocation gap (+36 more)
 
-### Community 3 - "Project-space task and material operations"
-Cohesion: 0.07
-Nodes (34): Coordinated task drafts, Deletion, retry and download, Journal schema and ordinary publication, Material updated-event revision, Irreversible deletion tombstone, Materials, Select the operation and scope, Shared material change confirmation (+26 more)
+### Community 1 - "Calculator and graph-query interfaces"
+Cohesion: 0.08
+Nodes (34): coverage(), Query only a current assessed graph, current_policy(), describe(), investigate(), list_summary(), main(), Resolved node location and bounded relations (+26 more)
 
-### Community 4 - "Issue definition and cycle handoff"
+### Community 2 - "Architectural design operations and preliminary calculations"
+Cohesion: 0.04
+Nodes (40): Brief, Inputs, Procedure, Program fit against actual rooms, routes and core, Concurrency and changeover for shared resources, Result, Concept, Inputs (+32 more)
+
+### Community 3 - "Project-space tasks, materials and publication"
+Cohesion: 0.05
+Nodes (39): Durable task-anchor and material draft recovery, Coordinated task drafts, Deletion, retry and download, Irreversible material tombstones and bounded cleanup, Material blob and journal publication order, Journal schema and ordinary publication, Material revision and affected links, Library and task-context material authority (+31 more)
+
+### Community 4 - "Issue definition, review and acceptance"
 Cohesion: 0.06
-Nodes (31): 1. Define the Issue, 2. Prepare execution, First unchecked major pass, Stage zero and stage one in the same dispatch, Definition, Assigned Б or А coordinator and roles at dispatch, Execution recommendation to the user, Multi-pass Issue (+23 more)
+Nodes (32): 1. Review the execution handoff, 2. Review outcome, 3. Accept the current execution unit, 4. Summarize and delete intermediate comments, 5. Complete the Issue, Acceptance, Verified consolidation of the accepted record, Previously granted acceptance for the same unit (+24 more)
 
-### Community 5 - "Word preset, content and visual verification"
+### Community 5 - "Editable Word reports and technical presets"
 Cohesion: 0.06
-Nodes (30): Adaptation, Composition, Dependencies, Parameters, Provenance, Purpose, Semantic roles, Canonical preset parameter table (+22 more)
+Nodes (32): Adaptation, Table, list and footer defaults, Composition, Dependencies, Technical geometry and font fallback parameters, Parameters, Preset fonts, rendering and parameter authority, Provenance (+24 more)
 
-### Community 6 - "Architecture coverage and test history"
+### Community 6 - "Coursework coverage ledger and evaluated design passes"
 Cohesion: 0.06
 Nodes (32): Architectural knowledge coverage and verification boundary, Canonical owners and concrete results, Canonical owners and demonstrations, Changed-input checks and routes, Checks, fresh inputs and navigation, Contents, Coursework follow-up baseline for Issue 13, Evaluation and locality (+24 more)
 
-### Community 7 - "Revit creation and MCP guidance"
+### Community 7 - "Revit session, modeling and recovery"
+Cohesion: 0.06
+Nodes (28): Creation, Inputs, Transaction and readback boundaries, Target-profile checks and unsimulated native evidence, Procedure, Result and completion, Verified API, runtime and input contracts, Batch sizing and recovery (+20 more)
+
+### Community 8 - "Housing section and air-path continuity"
 Cohesion: 0.07
-Nodes (28): Creation, Inputs, Bounded native verification case, Procedure, Result and completion, Revit implementation and verification evidence, Deterministic Revit creation plan, Batch sizing and recovery (+20 more)
+Nodes (27): Topological continuity and technical ventilation sufficiency, Architectural topology of natural exhaust, Broken transfer, cross-connection and changed floor count, Construct supply, transfer and extract chains, Contents, Shaft-space changes in the housing section ledger, Evidence and related decisions, Potential bidirectional interior air connections (+19 more)
 
-### Community 8 - "Housing transformations and exhaust continuity"
-Cohesion: 0.08
-Nodes (24): Architectural topology of natural exhaust, Broken transfer, cross-connection and changed floor count, Construct supply, transfer and extract chains, Contents, Evidence and related decisions, Supply, transfer and exhaust chain, Potential bidirectional interior connections, Reserve shafts, top-floor and roof interfaces (+16 more)
+### Community 9 - "Investigation and controlled migration"
+Cohesion: 0.07
+Nodes (24): Compare prior work, Design or evaluate a working method, Diagnose a discrepancy, Discriminating checks for competing explanations, Interpret existing evidence, Investigate, Method evaluation on valid and transfer cases, Scope of conclusions from existing evidence (+16 more)
 
-### Community 10 - "Repository inventory and adoption guide"
+### Community 10 - "Within-session subagent dispatch and collection"
+Cohesion: 0.10
+Nodes (20): Collect and verify the result, Verify the combined revision and dependencies, Follow the work, Resolve incomplete or conflicting work, Verify and integrate, Settlement before transferring a write area, Bounded, accessible task package, Bind the package to live controls (+12 more)
+
+### Community 12 - "Skill catalog, levels and adoption routes"
 Cohesion: 0.09
 Nodes (23): Adopting methodology, architecture, context, delegation, Level 0, Level 1, Level 2, Level 3 (+15 more)
 
-### Community 11 - "Mixed graph construction and maintenance"
-Cohesion: 0.15
-Nodes (14): Complete selected-source and range plan, Assemble and interpret the mixed result, Build and inspect the structural baseline, Build graph evidence, Source anchors for directed semantic relations, Fresh structural baseline and before/after source checks, Select and prepare the corpus, Semantic reading and reconciliation (+6 more)
+### Community 13 - "Source ownership and bounded graph reading"
+Cohesion: 0.11
+Nodes (16): A bounded source-directed question, Choose the method that answers the question, Directional path and reverse containment exception, Follow sources and answer, Read graph evidence, Select a verified input, Verify graph claims at their owner, 1. Locate the task and current scope (+8 more)
 
-### Community 12 - "Project reading and graph recovery"
-Cohesion: 0.15
-Nodes (12): Local sealing and source-backed relationship verification, Question with a source-level consequence, 1. Locate the task and current scope, 2. Form a useful project view, 3. Follow the authoritative route, 4. Resolve contradictions and derived evidence, 5. Stop at sufficient context and answer, An omitted source or relation calls for direct source search (+4 more)
+### Community 14 - "Exhibition planning, light and handling"
+Cohesion: 0.14
+Nodes (13): Choose an object-specific light and enclosure response, Construct viewing and sequence, Contents, Derive the exhibit and audience commitments, Evidence and related decisions, Exhibition: objects, viewers, light and replacement, Structural and enclosure effects of gallery changes, Outdoor exhibition land and access rights (+5 more)
 
-### Community 13 - "Exhibition layout and exposure"
-Cohesion: 0.15
-Nodes (12): Choose an object-specific light and enclosure response, Construct viewing and sequence, Contents, Derive the exhibit and audience commitments, Object-plane exposure across operating states, Evidence and related decisions, Exhibition: objects, viewers, light and replacement, Object sightlines from actual viewers (+4 more)
+### Community 15 - "Revit transaction receipts"
+Cohesion: 0.14
+Nodes (13): Adaptation and limits, Readback and matching native commit statuses, Contents, Contract, Implementation, Inputs and outputs, Native transaction with verification receipt, Offline transaction evidence and pending native validation (+5 more)
 
-### Community 14 - "Revit transaction receipt"
-Cohesion: 0.15
-Nodes (12): Adaptation and limits, Contents, Contract, Implementation, Inputs and outputs, Native transaction receipt verification, Native transaction with verification receipt, Preflight-only dry run (+4 more)
+### Community 16 - "Issue execution and handoff"
+Cohesion: 0.17
+Nodes (11): 1. Start or resume the dispatched cycle, 2. Execute only the current cycle, 3. Verify the result, 4. Record durable knowledge when required, 5. Handoff, 6. Correction cycles, Owner publishes the complete fixed review target, Start and resume the current dispatched cycle (+3 more)
 
-### Community 15 - "Methodology migration and context routing"
-Cohesion: 0.23
-Nodes (9): Task-specific relationship query with source follow-through, Candidate explanations, Discriminating check, Procedure transfer case, Cloud content materialization authority, Method investigation route, Agreed migration authority, Methodology replaces separate research and restructure entries (+1 more)
-
-### Community 16 - "Issue review and acceptance"
+### Community 17 - "Current graph recovery and refresh"
 Cohesion: 0.18
-Nodes (11): 1. Review the execution handoff, 2. Review outcome, 3. Accept the current execution unit, 4. Summarize and delete intermediate comments, 5. Complete the Issue, Acceptance, Accepted summary and body readback before deletion, Authorized execution-unit acceptance (+3 more)
+Nodes (10): Assess the previous generation, Sealed local validation and representative query, Maintain graph evidence, Publication tied to a current branch tip, Re-read and reconcile current evidence, Re-extraction after input membership change, Seal, publish and recover, Selective reuse of eligible original semantic payloads (+2 more)
 
-### Community 17 - "Codex dot coordination"
+### Community 18 - "Maintaining project maps and derived graphs"
+Cohesion: 0.18
+Nodes (10): 1. Establish the authorized change, 2. Initialize a meaningful map, 3. Refresh without erasing local knowledge, 4. Validate the proposed map and write it, 5. Validate the graph against the final inputs, Query the affected relationship after the change, Maintain project references, Retain local adaptations when changing the map (+2 more)
+
+### Community 19 - "Evidence for extraction and review"
 Cohesion: 0.20
-Nodes (9): Accompaniment ownership, Assign areas before editing, Choose the category for this assignment, Codex dot coordination, Continue and return the conclusion, Decide a category or session change, Dot area ownership, Keep roles and evidence through corrections (+1 more)
+Nodes (8): Complete semantic range plan, Active reading of every assigned range, Evidence anchors for semantic endpoints, Quiescent external structural baseline, Evidence-bound community interpretation, Representative questions chosen before reviewing the map, Current graph and source-backed comparison, Defects, impact and correction destination
 
-### Community 18 - "Graphify host qualification"
+### Community 20 - "Project context lookup in everyday work"
 Cohesion: 0.20
-Nodes (8): Assess Graphify compatibility, Conclude with current rights, Operation-specific compatibility verdict with current rights, Recorded semantic replay substantiates integration, Select checks for the requested guarantees, Task-owned interpreter and conditional preparation, Pinned Graphify package and source commit, Supported UTF-8 Python and Markdown inputs
+Nodes (9): Context, Verification after source edits, Project graph in everyday work, Project representation, Select the operation, Shared principles, Source-backed project relationship query, Reusable checked generation and question (+1 more)
 
-### Community 19 - "Territorial service design"
+### Community 21 - "Supported Graphify environment"
+Cohesion: 0.20
+Nodes (9): Contents, Graphify: technical profile, Explicit isolated interpreter and cache, Pinned Graphify distribution and upstream revision, Prepare and verify the structural environment, Source and supported profile, Source ledger, Technical references (+1 more)
+
+### Community 22 - "Eligible service capacity and parcel fit"
 Cohesion: 0.20
 Nodes (10): Allocate without double credit, Build actual route eligibility, Changed access, parcel or population, Contents, Define demand and capacity on the same basis, Derive a floor and site reservation for education, Fit the facility parcel and recount the quarter, Source boundary and related decisions (+2 more)
 
-### Community 20 - "Direct solar intervals in building groups"
-Cohesion: 0.20
-Nodes (10): Change height, position and resolution, Combine buildings and bound the result, Construct the shadow and test one ray, Contents, Define receivers, solids and time, Find complete intervals for a declared solar model, Multi-building shadows and direct-sun intervals, Propagate the architectural decision (+2 more)
-
-### Community 21 - "Skill selection and integration"
+### Community 23 - "Skill activation and project integration"
 Cohesion: 0.22
-Nodes (8): Integration, Every agent reads Level 1 contracts, Shared methods resolved at the selected revision, Skill composition, Skills, Target-owned map, graph and project instructions, Templates, Usage
+Nodes (8): Integration, Commit-pinned reading of shared instructions, Project-owned context and preserved local adaptations, Explicit assignment to coordinate working chats, Skill composition, Skills, Templates, Usage
 
-### Community 22 - "Readiness and decision authority"
+### Community 24 - "Completion, acceptance and upstream return"
+Cohesion: 0.22
+Nodes (8): Authority for a specific acceptance or publication, Check the combined result, Completion, Original requirements mapped to verified combined results, Identify authority and verify records, Ready or blocked, Combined contribution returned to its upstream arbiter, Verify affected documentation
+
+### Community 25 - "Ownership and review at inter-chat dispatch"
+Cohesion: 0.22
+Nodes (8): Check and send, Dispatch, Does this work need a separate working chat?, Bounded context and inherited scope, Reviewed inter-chat work order, Need for a continuing independent owner, Change of recipient or wording invalidates review, Prepare the context
+
+### Community 26 - "Adjudication and correction of findings"
 Cohesion: 0.25
-Nodes (8): Assess readiness, Check the combined result, Acceptance authority, Identify authority and verify records, Mandatory independent check, Combined-result readiness gate, Ready or blocked, Verify affected documentation
+Nodes (7): Adjudicate findings, Choose a disposition, Reviewed corrective order and non-author recheck, Correction, investigation, rejection, proposal and escalation, Establish the claim, Revision-specific finding with an observable closure condition, Route correction and verify closure
 
-### Community 23 - "Delegation and semantic readers"
-Cohesion: 0.22
-Nodes (8): Current agent reads and reasons over planned sources, Carry out the assignment, Choose how to call a subagent, Selectable skill configuration, Decide what to delegate, Delegation, Same-session delegation and integration, Input-matched reuse of returned evidence
-
-### Community 24 - "Reference ownership and final-state maintenance"
-Cohesion: 0.22
-Nodes (8): 1. Establish the authorized change, 2. Initialize a meaningful map, 3. Refresh without erasing local knowledge, 4. Validate the proposed map and write it, 5. Validate the graph against the final inputs, Maintain project references, Repeatable target-owned corpus selection policy, Promote the complete validated trio for the final inputs
-
-### Community 25 - "Graph currency and source-backed review"
-Cohesion: 0.28
-Nodes (7): Representative questions chosen before using the representation, Review of generation currency, coverage and source agreement, Review findings and separate correction authority, Post-edit verification against the final worktree, Reuse of a validated generation across task workers, Worktree, selection and profile freshness check, Graph query gated on a current validated snapshot
-
-### Community 26 - "Vehicle and parking geometry"
-Cohesion: 0.22
-Nodes (9): Carry the route through servicing and section, Changed vehicle and entry, Construct and verify a movement, Construct the parking module, Contents, Define the vehicle and the claim, Source boundary and related decisions, Vehicle routes and parking geometry (+1 more)
-
-### Community 27 - "File organization and migration"
+### Community 27 - "Fresh skill reads and assignment-review tools"
 Cohesion: 0.25
-Nodes (8): Design the structure, Execute an agreed migration, Inventory existing material, Source-to-target migration map, Actual migration result, Organize existing material, Post-migration usability review, Review an existing result
+Nodes (7): System or verified bundled reader and commit-bound bootstrap, Arbiter-owned semantic judgment and actual dispatch, Locate and read the skill, Offline read with source-specific known revision and verified bytes, Review a separate chat's work order, Goal, drift, authority and context assessments, Tool contracts
 
-### Community 28 - "Review finding adjudication"
-Cohesion: 0.29
-Nodes (7): Adjudicate findings, Choose a disposition, Correction package, Establish the claim, Finding disposition, Review finding, Route correction and verify closure
-
-### Community 29 - "Hermes specialist consultation"
-Cohesion: 0.29
-Nodes (7): Accept a direct assignment, Consult an adjacent owner, Source-checked consultation answer, Independently addressable Hermes specialist, Hermes specialist coordination, Authorized specialist consultation, Preserve accountability at the boundary
-
-### Community 30 - "Arbitration tooling"
-Cohesion: 0.29
-Nodes (7): Assignment review packet, Find the package in each host, Commit-addressed skill read, Read a skill, Ready assignment decision, Review an assignment, Running the arbitration tools
-
-### Community 31 - "Graph queries and source verification"
+### Community 28 - "Arbiter activation and chat relationships"
 Cohesion: 0.25
-Nodes (7): Choose the method that answers the question, Stored directional connection between disambiguated endpoints, Follow sources and answer, Read graph evidence, Select a verified input, Source-owner check of meaning and uncertainty, Source-backed spot check of the affected relationship
+Nodes (7): Arbitration, Choose an operation, Current-chat subagent boundary, Upstream minion and downstream arbiter in one working chat, Review of each work order to a separate chat, Start the turn, Turn-start read at the configured revision
 
-### Community 32 - "Graph publication and reuse interfaces"
+### Community 29 - "Graph presentation, export and namespaces"
+Cohesion: 0.25
+Nodes (7): Create a scoped cross-repository view, Export format and write-ownership limits, Inspect and export graph views, Inspect presentation against evidence, Pin and validate each repository before composing a view, Observed browser rendering against source data, Select the view and destination
+
+### Community 30 - "Graph maintenance and publication interfaces"
 Cohesion: 0.25
 Nodes (8): Assess a previous immutable generation, Contents, Graphify: maintenance and publication interfaces, Input identity and reuse assessment, Portable state and validation API, Publish a validated trio from an isolated clone, Sealing and publication model, Source ledger
 
-### Community 33 - "Arbiter assignment procedure"
-Cohesion: 0.29
-Nodes (7): Arbitration, Choose the owner, Make and receive a bounded assignment, Recover an interrupted assignment, Review each outgoing assignment, Select the route, Start an arbiter turn
+### Community 31 - "Building-volume geometry and boundaries"
+Cohesion: 0.25
+Nodes (8): Building volume: boundary, solids and reconciliation, Change the height or boundary, Construct mutually exclusive solids, Contents, Evidence and related decisions, Mixed roof, wing, basement and open court, Prism and clear-space counterexample, Select the requested volume
 
-### Community 34 - "Graph presentation and interchange"
+### Community 32 - "Portable graph provenance and atomic publication"
 Cohesion: 0.29
-Nodes (6): Create a scoped cross-repository view, Inspect and export graph views, Inspect presentation against evidence, Commit-bound, namespaced cross-repository graph inputs, Visual inspection of the exact HTML view, Select the view and destination
+Nodes (6): Final sibling digests and graph generation, Ordered source selection and configuration identity, Portable semantic provenance and dependencies, Lease-checked publication of the verified trio, Verify snapshot bytes against selected tracked inputs, Clean checkout at expected source commit
 
-### Community 35 - "Delegation collection and correction"
+### Community 33 - "Repository adoption and the arbitration migration"
 Cohesion: 0.29
-Nodes (6): Collect and verify the result, Checks of interfaces on the combined revision, Follow the work, Resolve incomplete or conflicting work, Verify and integrate, Writer handoff after outstanding writes settle
+Nodes (6): Arbitration path and protocol migration, Complete-directory adoption and execution check, Arbitration across independent working chats, Assignment and collection within the current session, Per-read skill revision and independent task pin, Project-owned context map and graph
 
-### Community 36 - "Delegation dispatch"
-Cohesion: 0.29
-Nodes (6): Bind the package to live controls, Dispatch an assignment, Raw evidence and fixed target for a non-author check, Per-item reconciliation of partial launches, Prepare an accessible task package, Return a contribution
-
-### Community 37 - "Graphify runtime setup"
+### Community 34 - "Arbitration category and area ownership"
 Cohesion: 0.33
-Nodes (6): Contents, Graphify: technical profile, Prepare and verify the structural environment, Source and supported profile, Source ledger, Technical references
+Nodes (5): Assign areas before work, В/Б/А organization of area ownership, Organize responsibility, Recorder's limited authority for navigation and records, One active writer and history-aware independent checking
 
-### Community 38 - "Reference review procedure"
+### Community 35 - "Compatibility with current host permissions"
+Cohesion: 0.33
+Nodes (5): Assess Graphify compatibility, Conclude with current rights, Operation-specific compatibility verdict under current rights, Recorded replay and end-to-end evidence, Select checks for the requested guarantees
+
+### Community 36 - "Progress control and uncertain writers"
+Cohesion: 0.40
+Nodes (4): Control, Evidence of progress at a fixed revision, Reassessment after two correction cycles or earlier on contrary evidence, Settlement of potentially resumable work before transfer
+
+### Community 37 - "Intake of instructions and inherited grants"
+Cohesion: 0.40
+Nodes (4): Inherited limits on onward work and upstream accountability, Intake, Original task and ordered user amendments, Status-only turn may finish with zero orders
+
+### Community 38 - "Graph build operations"
+Cohesion: 0.40
+Nodes (5): Assemble and interpret the mixed result, Build and inspect the structural baseline, Build graph evidence, Select and prepare the corpus, Semantic reading and reconciliation
+
+### Community 39 - "Review of project references"
 Cohesion: 0.40
 Nodes (5): 1. Set review scope and evidence, 2. Check usefulness and accuracy, 3. Review graph currency, coverage and a representative answer, 4. Return actionable findings, Review project references
 
-### Community 39 - "Context project representation"
-Cohesion: 0.40
-Nodes (5): Context, Project graph in everyday work, Project representation, Select the operation, Shared principles
-
-### Community 40 - "Method investigation procedure"
-Cohesion: 0.40
-Nodes (5): Compare prior work, Design or evaluate a working method, Diagnose a discrepancy, Interpret existing evidence, Investigate
-
-### Community 41 - "Arbitration assignment ownership"
-Cohesion: 0.67
-Nodes (3): Bounded arbitration assignment, Outgoing assignment review, Interrupted writer settlement
-
-### Community 42 - "Graph refresh procedure"
+### Community 40 - "Priority of retained arbitration context"
 Cohesion: 0.50
-Nodes (4): Assess the previous generation, Maintain graph evidence, Re-read and reconcile current evidence, Seal, publish and recover
-
-### Community 43 - "Methodology entry and authority"
-Cohesion: 0.67
-Nodes (3): Authority and access, Methodology, Optional forms
+Nodes (3): Separate grants and return routes on each chat relationship, P0–P4 handoff and recovery priorities, What the arbiter retains
 
 ## Knowledge Gaps
-- **426 isolated node(s):** `Choose a disposition`, `Establish the claim`, `Route correction and verify closure`, `Accept a direct assignment`, `Consult an adjacent owner` (+421 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 432 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **499 isolated node(s):** `Assemble and interpret the mixed result`, `Build and inspect the structural baseline`, `Select and prepare the corpus`, `Semantic reading and reconciliation`, `Conclude with current rights` (+494 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 505 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 ## Semantic scope, evidence and interpretation
 
-Input identity: `71966aad1d70267a565e0059dc1199a73d18faad3a17006575475d661fcc878e`. Unknown usage is not zero. Scores are annotations, not calibrated probabilities. Omitted/unsupported input inventory is the D-staging observation; this phase rechecks selected Python/Markdown sources and configuration, not every omitted-file change. Current policy, historical proposals, observations and unresolved claims retain their source roles.
+Input identity: `9af144ee4be5f43d1c026fa2b6db2fc97b8225870e123fafc4981335433e927a`. Unknown usage is not zero. Scores are annotations, not calibrated probabilities. Omitted/unsupported input inventory is the D-staging observation; this phase rechecks selected Python/Markdown sources and configuration, not every omitted-file change. Current policy, historical proposals, observations and unresolved claims retain their source roles.
 
 ```json
 {
@@ -272,36 +257,48 @@ Input identity: `71966aad1d70267a565e0059dc1199a73d18faad3a17006575475d661fcc878
     "scope": "Skills project contracts, selected context operations and graph interface, representative implementation and seven applied architecture methods. Read skill roots and declared operation families; selected supporting owners do not exhaust implementation, assets, runtime or domain coverage.",
     "sources": {
       "AGENTS.md": {
-        "sha256": "013e6666d7611c7093ba0b02d573af9fd14df72a8fee92db866d3d2afa2dc1ce",
+        "sha256": "ecae190069551c44f518d1ef297737e28e9ee9fbe40feec2ae2090940368f3c9",
         "line_count": 36
       },
       "README.md": {
-        "sha256": "2f54c5e8b9e6e4f6136676fe047ad412f7541455b03eb943ea10c04295f5cc9d",
-        "line_count": 232
+        "sha256": "1c46d615de6ae5ea5e3fabb9af7a070489d3ce87a10a62b01d62fbabce507184",
+        "line_count": 235
       },
       "level-0/arbitration/SKILL.md": {
-        "sha256": "772c906ed67f48fde87b4c147a9a949abcbf76a573d73105706fd6cfceabf4f6",
-        "line_count": 66
+        "sha256": "c04bd174ba0effe5a744f917c5df6086dedc0100fd9a9c9413a7f9d2c0eade4c",
+        "line_count": 30
       },
-      "level-0/arbitration/references/adjudicate.md": {
-        "sha256": "18d14485e3164dca6fbae4c716e0a447e9c0653c8b5935de4872078243538669",
+      "level-0/arbitration/operations/adjudicate.md": {
+        "sha256": "0eb8a493be78240733b6f163f1cf264ae990903e3b2031254c30c5b3854a1114",
         "line_count": 27
       },
-      "level-0/arbitration/references/assess-readiness.md": {
-        "sha256": "6fd1204732d319247d8757ddbd93bb26e4c5bd5185ccee6561431f0a88953499",
-        "line_count": 26
+      "level-0/arbitration/operations/completion.md": {
+        "sha256": "500bf385a29c292ad13a37c8672cbe628bf891491539af7a710a15631fceadfe",
+        "line_count": 28
       },
-      "level-0/arbitration/references/codex-dot.md": {
-        "sha256": "11e10b87e3a2bb81d21c7a01ee4572ac7753a238e001d6d562bd65aaf7bf3893",
-        "line_count": 54
+      "level-0/arbitration/operations/control.md": {
+        "sha256": "61289c973a0a03912878c97d7cdc8994166a0ed26316c59f18ea9764787d9b44",
+        "line_count": 11
       },
-      "level-0/arbitration/references/hermes.md": {
-        "sha256": "37001dc07c2a4935a209ee247a25e850a681962eec598bed42003eb424a0d13c",
-        "line_count": 23
+      "level-0/arbitration/operations/dispatch.md": {
+        "sha256": "4895b7a60c47482fbab72cb52da5bf3cb29a0475108a87dc48e30860cda32cc0",
+        "line_count": 21
+      },
+      "level-0/arbitration/operations/intake.md": {
+        "sha256": "f295d9440f0249be0d06f0b74abdcbf02f870bf523521a73912aecd8be53574b",
+        "line_count": 9
+      },
+      "level-0/arbitration/references/context.md": {
+        "sha256": "744d214e0297533cf46acdbd147ce42de686ab33f8f38514f4dd7f19a012d5df",
+        "line_count": 13
+      },
+      "level-0/arbitration/references/organization.md": {
+        "sha256": "6f0812dac5fe5809b9a2f70bd611fbf9fe2712b8903b75dd884e1771d72539b6",
+        "line_count": 24
       },
       "level-0/arbitration/references/tools.md": {
-        "sha256": "72888fd279e94935fc86f95a4096bc9fc90b6593eadb9f6bac73e7a16ad5e4a2",
-        "line_count": 41
+        "sha256": "1a888413a4a8cab4e26778b80e81edfe142221976c7c691cb9dcfe970d78d619",
+        "line_count": 48
       },
       "level-1/context/SKILL.md": {
         "sha256": "0bc584d24bb90018eef57d6fa0981f3b801cd871808876e8b1c8ab86e30f6ea8",
@@ -501,1054 +498,1141 @@ Input identity: `71966aad1d70267a565e0059dc1199a73d18faad3a17006575475d661fcc878
       }
     },
     "coverage": {
-      "file-01": [
+      "s01": [
         {
           "source_file": "AGENTS.md",
           "start": 1,
           "end": 36,
-          "sha256": "013e6666d7611c7093ba0b02d573af9fd14df72a8fee92db866d3d2afa2dc1ce",
+          "sha256": "ecae190069551c44f518d1ef297737e28e9ee9fbe40feec2ae2090940368f3c9",
+          "summary": "Explicit role assignment activates arbitration; skill selection, shared immutable reads, and local adoption preserve separate authority and provenance.",
           "outcome": "findings",
-          "summary": "Separates mandatory Level 1 entry reading, project-dependent skill selection and target-owned context from the revision-pinned shared method.",
-          "reason": "Activation and local ownership govern how a shared reader applies the contract."
+          "reason": "The usage rules name the relationship and each level's trigger. Integration checks the source before reading it and preserves project-owned context."
         }
       ],
-      "file-02": [
+      "s02": [
         {
           "source_file": "README.md",
           "start": 1,
-          "end": 232,
-          "sha256": "2f54c5e8b9e6e4f6136676fe047ad412f7541455b03eb943ea10c04295f5cc9d",
+          "end": 130,
+          "sha256": "efc04255d9f64c21a3b1bbcf04138989c2ffc00402bf000a7d62c66748758ac4",
+          "summary": "The shared catalog separates cross-chat ownership from internally managed work; host discovery and package completeness require different evidence.",
           "outcome": "findings",
-          "summary": "The four responsibility levels compose through evidence and assignments. The active methods include consolidated Revit and methodology, while other repositories retain ownership of their references.",
-          "reason": "The inventory and migration table identify current source owners and the historical operations they supersede."
+          "reason": "The catalog routes several skill families according to purpose and describes full installs including operational subdirectories. Other rows identify independent context, Issue and internal work responsibilities."
+        },
+        {
+          "source_file": "README.md",
+          "start": 131,
+          "end": 235,
+          "sha256": "ad1df46977221e8004b9b53f5b089d979ddb7643246f000dc5e32bae64fa2a44",
+          "summary": "Migration maps preserve historical pins while changing active paths, the reader configuration and review protocol. Shared methods and project-specific evidence have separate destinations.",
+          "outcome": "findings",
+          "reason": "The old-to-new entries identify replacements, and adoption records distinguish immutable task artifacts, an explicit skill pin and a fresh turn-start lookup."
         }
       ],
-      "file-03": [
+      "s03": [
         {
           "source_file": "level-0/arbitration/SKILL.md",
           "start": 1,
-          "end": 66,
-          "sha256": "772c906ed67f48fde87b4c147a9a949abcbf76a573d73105706fd6cfceabf4f6",
+          "end": 30,
+          "sha256": "c04bd174ba0effe5a744f917c5df6086dedc0100fd9a9c9413a7f9d2c0eade4c",
+          "summary": "Arbiter and minion are roles of agents relative to an assignment. A single chat can hold both roles. Intake and dispatch preserve the user's objective, while the local subagent boundary ends the skill's control.",
           "outcome": "findings",
-          "summary": "An arbiter keeps the original task and reserved decisions, selects an accountable executor, reviews outgoing assignments and establishes whether an interrupted writer could still affect its area.",
-          "reason": "The common contract distinguishes who owns an outcome from what an assignment permits, and specifies the independent check made before either kind of dispatch."
+          "reason": "The root defines the direction of each relationship, the scope of subordinate work, and two separate timing rules for skill reading and order checking."
         }
       ],
-      "file-04": [
+      "s04": [
         {
-          "source_file": "level-0/arbitration/references/adjudicate.md",
+          "source_file": "level-0/arbitration/operations/adjudicate.md",
           "start": 1,
           "end": 27,
-          "sha256": "18d14485e3164dca6fbae4c716e0a447e9c0653c8b5935de4872078243538669",
+          "sha256": "0eb8a493be78240733b6f163f1cf264ae990903e3b2031254c30c5b3854a1114",
+          "summary": "Disposition follows the evidence for a finding; a supported correction remains with its writer and is checked against a fixed target.",
           "outcome": "findings",
-          "summary": "Findings stay attributable and receive a grounded disposition. Confirm a correction on the fixed new revision with the designated non-author and recheck dependencies.",
-          "reason": "The procedure specifies the identification and evidence for a claim, possible dispositions, and the proof required for closure."
+          "reason": "The disposition table separates missing evidence, disagreement and extra scope. Corrective work issued to another chat takes the dispatch path and retains non-author checks."
         }
       ],
-      "file-05": [
+      "s05": [
         {
-          "source_file": "level-0/arbitration/references/assess-readiness.md",
+          "source_file": "level-0/arbitration/operations/completion.md",
           "start": 1,
-          "end": 26,
-          "sha256": "6fd1204732d319247d8757ddbd93bb26e4c5bd5185ccee6561431f0a88953499",
+          "end": 28,
+          "sha256": "500bf385a29c292ad13a37c8672cbe628bf891491539af7a710a15631fceadfe",
+          "summary": "Readiness covers the combined result, evidence, documentation and potentially outstanding writers, and is returned to the actual decision owner.",
           "outcome": "findings",
-          "summary": "A readiness decision evaluates the fixed combined result, material findings, unsettled writers and mandatory documentation. Acceptance and publication require their respective grants.",
-          "reason": "The checklist ties a missing mandatory check to an open gate and distinguishes a readiness judgment from authority to record acceptance."
+          "reason": "Completion recovers original requirements and grants, checks their evidence together and directs a minion's combined handoff upstream."
         }
       ],
-      "file-06": [
+      "s06": [
         {
-          "source_file": "level-0/arbitration/references/codex-dot.md",
+          "source_file": "level-0/arbitration/operations/control.md",
           "start": 1,
-          "end": 54,
-          "sha256": "11e10b87e3a2bb81d21c7a01ee4572ac7753a238e001d6d562bd65aaf7bf3893",
+          "end": 11,
+          "sha256": "61289c973a0a03912878c97d7cdc8994166a0ed26316c59f18ea9764787d9b44",
+          "summary": "Monitor changes in readiness and writer state; reassess failed corrections and avoid duplicate writes on recovery.",
           "outcome": "findings",
-          "summary": "Dot assigns area writers and non-author checkers under categories В, Б and А. Multi-pass Issues require Б or А. Writers retain correction responsibility through a stage.",
-          "reason": "The role matrix allocates subject work, accompanying material and navigation, while later text defines correction and session-change conditions."
+          "reason": "Control distinguishes collection from fresh orders. It conditions transfer on settlement and requires rechecking the effects of an interrupted action."
         }
       ],
-      "file-07": [
+      "s07": [
         {
-          "source_file": "level-0/arbitration/references/hermes.md",
+          "source_file": "level-0/arbitration/operations/dispatch.md",
           "start": 1,
-          "end": 23,
-          "sha256": "37001dc07c2a4935a209ee247a25e850a681962eec598bed42003eb424a0d13c",
+          "end": 21,
+          "sha256": "4895b7a60c47482fbab72cb52da5bf3cb29a0475108a87dc48e30860cda32cc0",
+          "summary": "A separate chat is warranted by the need for continuing ownership. A new order binds the original user source and amendments to an exact recipient and draft.",
           "outcome": "findings",
-          "summary": "An independently addressable Hermes specialist can own a direct contribution and consult an adjacent specialist within existing contact, data-sharing and task authority.",
-          "reason": "An independent intake and return route distinguishes the specialist from an internal child. Only a scoped factual contribution transfers on consultation."
+          "reason": "Dispatch ends at the local boundary for a self-contained contribution. It checks effects, scope and context immediately before a new inter-chat order, withholds drift and distinguishes dispatch from delivery."
         }
       ],
-      "file-08": [
+      "s08": [
+        {
+          "source_file": "level-0/arbitration/operations/intake.md",
+          "start": 1,
+          "end": 9,
+          "sha256": "f295d9440f0249be0d06f0b74abdcbf02f870bf523521a73912aecd8be53574b",
+          "summary": "Anchor intake in original wording, ordered amendments and the scope of the specific upstream assignment.",
+          "outcome": "findings",
+          "reason": "Intake keeps accessible evidence of authority and differentiates user changes from worker interpretations, including after recovery. An onward commission retains the upstream return obligation."
+        }
+      ],
+      "s09": [
+        {
+          "source_file": "level-0/arbitration/references/context.md",
+          "start": 1,
+          "end": 13,
+          "sha256": "744d214e0297533cf46acdbd147ce42de686ab33f8f38514f4dd7f19a012d5df",
+          "summary": "Retention priorities keep grants and user wording recoverable and leave detailed execution traces with the owner.",
+          "outcome": "findings",
+          "reason": "The five rows specify distinct retention evidence. The final rule distinguishes each upstream and downstream grant. Priority guides handoff and recovery rather than model capacity."
+        }
+      ],
+      "s10": [
+        {
+          "source_file": "level-0/arbitration/references/organization.md",
+          "start": 1,
+          "end": 24,
+          "sha256": "6f0812dac5fe5809b9a2f70bd611fbf9fe2712b8903b75dd884e1771d72539b6",
+          "summary": "Categories В, Б and А organize writers, independent checkers and records within the applicable authority.",
+          "outcome": "findings",
+          "reason": "The categories assign additional review and secretarial duties when justified, and area ownership stays stable through correction. A category cannot create a chat or grant acceptance."
+        }
+      ],
+      "s11": [
         {
           "source_file": "level-0/arbitration/references/tools.md",
           "start": 1,
-          "end": 41,
-          "sha256": "72888fd279e94935fc86f95a4096bc9fc90b6593eadb9f6bac73e7a16ad5e4a2",
+          "end": 48,
+          "sha256": "1a888413a4a8cab4e26778b80e81edfe142221976c7c691cb9dcfe970d78d619",
+          "summary": "Portable interfaces distinguish live ref resolution, immutable file selection and verified offline content. The review command captures four explicit judgments and leaves sending to the arbiter.",
           "outcome": "findings",
-          "summary": "Immutable skill reading emits source identity and digest. Assignment review binds the source, amendments, recipient and draft to a packet and checks the arbiter's decision before dispatch.",
-          "reason": "The tools expose different evidence for repeatable source retrieval and exact dispatch. A ready packet records a decision, while actual transmission remains separate."
+          "reason": "The tool reference specifies the complete-directory bootstrap, receipt-checking fallback, JSON fields for four assessments, and readiness semantics of send versus revise."
         }
       ],
-      "file-09": [
+      "s12": [
         {
           "source_file": "level-1/context/SKILL.md",
           "start": 1,
           "end": 59,
           "sha256": "0bc584d24bb90018eef57d6fa0981f3b801cd871808876e8b1c8ab86e30f6ea8",
+          "summary": "Use the target project’s own map and graph. Assess current source bytes, policy, authority and profile, ask a bounded relationship question, and return to the source; recheck the changed relationship after edits.",
           "outcome": "findings",
-          "summary": "Project intake resolves the local representation, validates source and policy currency, uses a bounded relationship for the task and verifies facts at their owners. Changed sources require reassessment under existing authorization.",
-          "reason": "The entry specifies when sources support an answer despite an incomplete graph obligation."
+          "reason": "The project map routes a question, while the source and the user’s write limits govern the answer and any refresh."
         }
       ],
-      "file-10": [
+      "s13": [
         {
           "source_file": "level-1/context/operations/graphify/build.md",
           "start": 1,
           "end": 50,
           "sha256": "c76d86f64f8beb4f503c9ec0fed3b6fbe199ef0d75f4e541149bd0bc319567d9",
+          "summary": "Freeze a complete structural baseline and plan every selected source, including negative ranges. Read the assigned bytes, preserve source-owned evidence, then interpret and validate the assembled mixed generation.",
           "outcome": "findings",
-          "summary": "Build fixes the native structural baseline, plans all selected ranges, obtains genuine reading, validates provenance and rechecks merged direction and evidence; model reading can be serial.",
-          "reason": "The method binds actual semantic claims to a stable structural input and actual evidence."
+          "reason": "Structural counts and fragment validation establish separate properties from understanding the sources and observing a rendered view."
         }
       ],
-      "file-11": [
+      "s14": [
         {
           "source_file": "level-1/context/operations/graphify/compatibility.md",
           "start": 1,
           "end": 32,
           "sha256": "ffcee32eec3a4e178bb185a1c0e5964de589c7fe846d2bb015027e613c806f50",
+          "summary": "Derive a compatibility verdict for the requested operations from tests under current rights. Report a fixture that cannot be created as a coverage gap. Replay, rendering and fresh end-to-end behavior support different claims.",
           "outcome": "findings",
-          "summary": "Compatibility verdicts are specific to the actual host, rights, input formats and guarantees; fixture failures and actual rendering have separate evidence needs.",
-          "reason": "Probes and outcomes identify the limit of a host capability conclusion."
+          "reason": "A successful narrower demonstration can support a limited verdict without making a claim about the untested guarantee."
         }
       ],
-      "file-12": [
+      "s15": [
         {
           "source_file": "level-1/context/operations/graphify/export.md",
           "start": 1,
           "end": 29,
           "sha256": "cfea219fbb85853915fa9e32a0803a84f762a335f317465dd3f29093b47c75cd",
+          "summary": "Select the distinct format and purpose, verify exact correspondence for the trio and actual drawing for a rendering claim. Compose separate repositories only after binding each input to its real immutable Git objects.",
           "outcome": "findings",
-          "summary": "Optional interchange and presentation require a checked generation and fresh output ownership; visual inspection and namespaced multi-repository views preserve different kinds of evidence.",
-          "reason": "Useful display metadata alone cannot establish source currentness, browser success or interoperation."
+          "reason": "Exports can lose information or overwrite generated destinations; combined views still retain per-project versions and evidence owners."
         }
       ],
-      "file-13": [
+      "s16": [
         {
           "source_file": "level-1/context/operations/graphify/maintain.md",
           "start": 1,
           "end": 48,
           "sha256": "e792e5e0b117299ea85d6d228b9112db97d32c3b71f93c76ce861842fa542a23",
+          "summary": "Assess one complete prior generation against the current scope, profile and input inventory. Full membership changes requeue semantic reading; permitted reuse keeps original provenance. Publish a sealed validated trio from an isolated checkout.",
           "outcome": "findings",
-          "summary": "Select current policy and source identity, investigate removals and re-read invalidated material. Keep immutable or sealed generations, preserve old evidence on failures and stop locally for local work.",
-          "reason": "These are the operational outcomes used for routine context work."
+          "reason": "Distinguishing current inputs from a last-good publication protects prior evidence during failures or competing updates."
         }
       ],
-      "file-14": [
+      "s17": [
         {
           "source_file": "level-1/context/operations/graphify/read.md",
           "start": 1,
           "end": 29,
           "sha256": "d8bbe313acaa0d305dda79056972c51ccb8fa083a5530f78daed82b128f30da8",
+          "summary": "Use one validated generation, resolve an exact entity or directed path, bound returned evidence, and follow the source that owns the conclusion. Missing matches may reflect graph coverage or the chosen traversal.",
           "outcome": "findings",
-          "summary": "Use a relevant bounded lookup, resolve its identity and direction, then verify at the owner. Incomplete/corrupt generations and insufficient graph coverage have distinct limits.",
-          "reason": "This method defines what actually counts as using a graph on a project task."
+          "reason": "Sidecar access, path direction and filtered impact affect the claim a query can actually support."
         }
       ],
-      "file-15": [
+      "s18": [
         {
           "source_file": "level-1/context/operations/maintain.md",
           "start": 1,
           "end": 65,
           "sha256": "4451aa3a06374f83e61c6a23b148b0402ec08788206dd249c8e714b2aab84ede",
+          "summary": "Maintain the target map in its own language and scope; resolve changed source owners, preserve local adaptations and refresh only eligible project evidence before querying a changed relation.",
           "outcome": "findings",
-          "summary": "Maintain project-specific map knowledge with minimal authorized changes, assess the graph at intake and after edits, apply graph scope and confirm a changed relation.",
-          "reason": "The maintenance operation owns the final-state graph recheck and controlled promotion."
+          "reason": "A source rename can preserve a responsibility or retire it; identifying which happened is necessary to select the right destination."
         }
       ],
-      "file-16": [
+      "s19": [
         {
           "source_file": "level-1/context/operations/read.md",
           "start": 1,
           "end": 55,
           "sha256": "5e7ceb65e7e87fe6fb15b413cdf1be86af2aba2793a34c58562d1b3644ca5a0a",
+          "summary": "Establish target and branch, then identify the owner, evidence and write destination for each claim. Verify actual project behavior directly and record graph gaps or unresolved conflicts within scope.",
           "outcome": "findings",
-          "summary": "Resolve scope and current owner, distinguish evidence and update destination, then check a relevant graph result; missing coverage or a graph gap allows direct investigation.",
-          "reason": "The read route distinguishes a current no-hit from disproved source behavior."
+          "reason": "A current graph may omit a source relationship; checking the selected source resolves its meaning and authority."
         }
       ],
-      "file-17": [
+      "s20": [
         {
           "source_file": "level-1/context/operations/review.md",
           "start": 1,
           "end": 46,
           "sha256": "a5dadc532e0dfa40aa3f17c153b990b51be04546f21e2aff2fbd4b4e071883a0",
+          "summary": "Choose representative questions and independent reference answers, check the map’s ownership and accuracy, then compare graph directions, coverage and evidence with the sources. Keep findings within the requested scope.",
           "outcome": "findings",
-          "summary": "Choose independent representative questions, assess ownership and routes, verify graph currency and compare its direction and locators with source answers; findings do not authorize repair.",
-          "reason": "Review samples evidence appropriate to the requested breadth and separates a graph defect from omissions."
+          "reason": "Passing a sample or finding three output files cannot certify completeness. A review finding can identify a correction without authorizing writes."
         }
       ],
-      "file-18": [
+      "s21": [
         {
           "source_file": "level-1/context/tools/context_graph.py",
           "start": 1,
           "end": 152,
           "sha256": "2913f107bef7335aa581687b2ffcc9030fb7d91e3e9286c0fd44b85ec360fc6c",
+          "summary": "The read-only CLI validates the exact trio, including staged handling for a tracked placeholder. It gates graph queries on current status, reports target path coverage and resolves graph neighbors with source locators.",
           "outcome": "findings",
-          "summary": "The command validates bounded trio files, snapshots the selected target inputs, distinguishes missing/invalid/stale/blocked states from coverage and runs a bounded native neighborhood lookup only on a current graph.",
-          "reason": "The implementation supplies observable direct execution paths and return statuses."
+          "reason": "A caller can distinguish membership and relation resolution, including ambiguous seeds and bounded output."
         }
       ],
-      "file-19": [
+      "s22": [
         {
           "source_file": "level-1/context/tools/graphify-maintenance.md",
           "start": 1,
-          "end": 257,
-          "sha256": "1d497d71cae569c8c297f8ea309ebc9b0eb5e918048c7afd2337351704e5e3d6",
+          "end": 172,
+          "sha256": "b50fc4274f42acfb9cf96f6cd4ebc7f86d7853b87a33835a80e554b488b0ef67",
+          "summary": "Portable state binds source selection, reader and fragment provenance and tool contracts. Assess semantic reuse against declared dependencies and actual removals. Seal all three outputs with generation and sibling hashes.",
           "outcome": "findings",
-          "summary": "Portable state binds original semantic payloads, coverage and dependencies to the current profile and corpus. The isolated publication recipe verifies tracked inputs, coherent siblings and the guarded remote ref.",
-          "reason": "This technical contract explains reuse validity and atomic reference publication."
+          "reason": "Rechecking the prior immutable buffers and current checkout distinguishes reusable work from a stale or unexplained disappearance."
+        },
+        {
+          "source_file": "level-1/context/tools/graphify-maintenance.md",
+          "start": 173,
+          "end": 257,
+          "sha256": "c4e3d59803fbab92e5fd77ae620a6c25007a3714da43f04d3caa8ef2171d24a0",
+          "summary": "The publisher verifies tracked data, observed branch tip and native locking, constructs an isolated tree containing exactly the three reviewed blobs, then uses an expected-ref lease and checks the resulting commit.",
+          "outcome": "findings",
+          "reason": "The checked source tree, uploaded graph bytes and observed remote outcome must agree, including when a previous push was uncertain."
         }
       ],
-      "file-20": [
+      "s23": [
         {
           "source_file": "level-1/context/tools/graphify.md",
           "start": 1,
           "end": 133,
           "sha256": "40a5aa8539efb42b8c23e7c69d8c2aab991b45f2b4e99e255d72e20d88e4a050",
+          "summary": "The tested profile pins the upstream distribution and Git revision, platform/interpreter and dependency versions. Python and Markdown builds use isolated cache and disabled provider; evidence differs by host.",
           "outcome": "findings",
-          "summary": "Pinned native Graphify has a defined Linux/Windows profile and UTF-8 Python/Markdown coverage. Conditional isolated preparation and explicit VCS provenance checks distinguish installation from mere access to instructions.",
-          "reason": "Runtime/build verification applies to the supported pinned profile only."
+          "reason": "A verified runtime pin and provenance are needed before claiming a graph was built with the selected extraction profile."
         }
       ],
-      "file-21": [
+      "s24": [
         {
           "source_file": "level-1/delegation/SKILL.md",
           "start": 1,
           "end": 33,
           "sha256": "3474108c4b170a485239eedbe74ffaf8a72eb88103f370a0650cbf857b3223e3",
+          "summary": "Subagent work stays within the current session. Pick the available allowed configuration and effort, delegate only a bounded outcome, and verify its contribution against current inputs.",
           "outcome": "findings",
-          "summary": "Decision, dispatch and return are limited to work managed from the current session. The parent integrates the result, keeps one writer per area and verifies transferred evidence against the actual inputs.",
-          "reason": "The root owns the same-session boundary, configuration choice and reuse of returned evidence."
+          "reason": "The caller remains responsible for integration and can reuse unchanged, adequately checked evidence."
         }
       ],
-      "file-22": [
+      "s25": [
         {
           "source_file": "level-1/delegation/operations/collect.md",
           "start": 1,
           "end": 27,
           "sha256": "bcd04d25c05fac54c22663ccf599dcba6d1f2ac3eb378ad71997217d1b98c36e",
+          "summary": "Recover owner and versions, settle write-capable descendants and automated retries before overlapping reassignment, and verify the exact combined result against constraints and independent checks.",
           "outcome": "findings",
-          "summary": "Recover the outstanding assignment and its effects, check inputs and versions, and verify the assembled result once overlapping work has settled. Incomplete or conflicting work goes back with an evidence check.",
-          "reason": "The collection operation defines when an area may transfer and when a contribution counts as verified."
+          "reason": "Completion reports may leave late writes or gaps. An interrupted executor can own usable partial evidence without having settled all effects."
         }
       ],
-      "file-23": [
+      "s26": [
         {
           "source_file": "level-1/delegation/operations/dispatch.md",
           "start": 1,
           "end": 26,
           "sha256": "d3b1f730d82c53f13ea57062af35a5b7930c713d9515bfc62eb0570ba505826b",
+          "summary": "Dispatch a result with dependencies, source versions, permissions, required methods, return criteria and evidence. Bind it to actual harness controls and reconcile each partially started item before retry.",
           "outcome": "findings",
-          "summary": "An assignment package carries its fixed inputs, role, allowed effects, methods and return criteria. Dispatch checks actual harness controls and the identity or outcome of every partial launch.",
-          "reason": "These are the dispatch owner's conditions for independent checking and recovery after a partial batch."
+          "reason": "A shared history does not establish shared source access; an incomplete batch acknowledgment does not imply that every task failed."
         }
       ],
-      "file-24": [
+      "s27": [
         {
           "source_file": "level-1/workflow/SKILL.md",
           "start": 1,
           "end": 71,
           "sha256": "1827f21db952026bfdeb038d96ae157e485edaa2e3696faa22609b73fa03201c",
+          "summary": "Specific Issue work uses a stable contract and working comments. Multi-pass work requires the assigned arbitration roles, while acceptance or closure depends on direct user authority.",
           "outcome": "findings",
-          "summary": "A specific Issue or direct creation request activates workflow. Stable contracts live in the Issue body, active work lives in comments, and a multi-pass Issue has explicit arbitration and separate acceptance authority.",
-          "reason": "The contract distinguishes scope, participant organization and acceptance authority."
+          "reason": "Issue progress labels, reviewer actions and role assignments do not confer acceptance authority."
         }
       ],
-      "file-25": [
+      "s28": [
         {
           "source_file": "level-1/workflow/references/acceptance.md",
           "start": 1,
           "end": 114,
           "sha256": "e99831ec7183fbdb6bce68b8d1a9a93dd9161ec7ab26f1fafa4941ad3faa2fb1",
+          "summary": "Review the fixed combined revision and non-author evidence per area. Apply existing acceptance authority only at its granted scope. Once accepted, verify the durable summary before replacing intermediate comments.",
           "outcome": "findings",
-          "summary": "Review verifies a fixed change against the Issue and its evidence. Authorized acceptance leads to a durable summary, verified carry-forward and selective comment consolidation; closure has separate prerequisites.",
-          "reason": "The operation makes a passed review insufficient to infer acceptance and protects dependent evidence during consolidation."
+          "reason": "A passing review and an authorized acceptance are distinct events. Cleanup preserves active or still-needed material and is verified against the live Issue."
         }
       ],
-      "file-26": [
+      "s29": [
         {
           "source_file": "level-1/workflow/references/definition.md",
           "start": 1,
           "end": 87,
           "sha256": "5a1b5989b3781d235d341bc9ab860c940ede88ce39091a0cf59b824c9c5e8fba",
+          "summary": "Define a simple or sequential multi-pass contract. Dispatch the first unaccepted unit with fixed scope, required methods and roles. Bundle already-authorized deferred cleanup ahead of substantive work in the same cycle.",
           "outcome": "findings",
-          "summary": "The Issue body defines the baseline, result boundary and execution shape. Multi-pass dispatch binds the first unaccepted pass, coordinator and independent checks; deferred cleanup can precede new work in a single cycle.",
-          "reason": "The definition owner establishes how to select the next unit and publish the scoped instruction."
+          "reason": "The Issue body holds the boundary, and execution comments carry each new instruction or correction."
         }
       ],
-      "file-27": [
+      "s30": [
         {
           "source_file": "level-1/workflow/references/execution.md",
           "start": 1,
           "end": 147,
           "sha256": "f5f55b8703b45f81efbc3317bfd8e4a11ec39f91aabe4ac7ee2c497410e76917",
+          "summary": "Resume the existing cycle at its actual state, preserve subject and documentation writers, run checks tied to acceptance, and publish a fixed combined handoff for review. Corrections retain the active unit.",
           "outcome": "findings",
-          "summary": "Execution starts from ready or resumes the active cycle, preserves baseline and unrelated work, chooses checks matching the result boundary, and collects all changes for a fixed-review handoff.",
-          "reason": "Execution assigns durable knowledge to its canonical owner and sends the combined handoff to review."
+          "reason": "Execution cannot silently broaden the result, claim an unperformed check or supply user acceptance."
         }
       ],
-      "file-28": [
+      "s31": [
         {
           "source_file": "level-2/architecture/SKILL.md",
           "start": 1,
           "end": 82,
           "sha256": "514f48f39f92ec216066f88f2a54307fcd9621c50ee7543657c24ea9176298bf",
+          "summary": "Select one of eight activities from the design request. Use a direct question-specific method, reconcile accepted decisions and engineering interfaces, and describe the evidence needed for the intended use.",
           "outcome": "findings",
-          "summary": "The requested design decision selects an operation and the affected subjects. A local change keeps the accepted baseline; quantity definitions and jurisdiction are explicit.",
-          "reason": "The root routes to eight selectable activities with distinct results; applicable evidence and the supplied format determine what the executor delivers."
+          "reason": "Separating geometric results, source-backed requirements and stage-specific judgment governs when design evidence can support conclusions."
         }
       ],
-      "file-29": [
+      "s32": [
         {
           "source_file": "level-2/architecture/maintenance/coverage-and-verification.md",
           "start": 1,
-          "end": 85,
-          "sha256": "c18b205b29b45f7b3df422abd2d08da11f5bc0a2f0885a9cc4b0637d8bd28282",
+          "end": 145,
+          "sha256": "600704b4fb5203f5946de2399374af55214c7ce544cc2f0ce5894275509dcf32",
+          "summary": "The maintenance history distinguishes successive accepted revisions, the original benchmark and the later F assessment. The integrated matrix describes bounded methods, exercised changes and missing domain or project evidence.",
           "outcome": "findings",
-          "summary": "The evidence owner distinguishes accepted reviews and scoped evaluations from a prior 35-row benchmark. Later transfer left a residual cycle/street-profile gap. Room fit, canopy and facade budgets are separate method increments.",
-          "reason": "The acceptance record places an explicit limit on what the subsequent reassessment established."
+          "reason": "The latest accepted assessment retains a specific street/cycle limitation. Historical issue decisions and structural test results cannot expand the demonstrated expertise."
         },
         {
           "source_file": "level-2/architecture/maintenance/coverage-and-verification.md",
-          "start": 86,
-          "end": 170,
-          "sha256": "99fc75730d28c5e94cdba5bc3d6cab89a6578ccbf99ecbd3356307c99cc13d2f",
+          "start": 146,
+          "end": 249,
+          "sha256": "00017cd46bf4f67243768bfa1c8f540522ada75fe6981b56698a54c0235f5302",
+          "summary": "The historical review used versioned coursework inputs with explicitly limited reading and examined pavilion, house, quarter and sectional-building tasks. It identifies historical deficits by task, including quarter service distribution and mutual building shadows.",
           "outcome": "findings",
-          "summary": "The matrix distinguishes preliminarily tested mechanisms from real compliance or predictions. Evaluation calls for causal answers on changed inputs. The primary coursework files were checked at a pinned revision with explicit graphic inspection limits.",
-          "reason": "The matrix gives separate technical owners and local verification boundaries."
+          "reason": "Preserves the specific evidence and review date behind historical statuses, including the limits of translated documents and abbreviated summaries."
         },
         {
           "source_file": "level-2/architecture/maintenance/coverage-and-verification.md",
-          "start": 171,
-          "end": 255,
-          "sha256": "691062c90e1c9c5580b0bb6c1405fadc6c8295048ee8db48ebe609c20f117b11",
+          "start": 250,
+          "end": 384,
+          "sha256": "6a2e76198143fa82afdcd19c2cfa444b4ebed8509fc38378a90e419f4ba2689b",
+          "summary": "The historical total was 26 sufficient and nine partial. Six route probes distinguish improved discoverability from substantiated architectural capability. The first bounded additions address vehicle sweeps and capacity allocation.",
           "outcome": "findings",
-          "summary": "Four coursework briefs and a supplied school-indicator document are evidence of the assignment. The historical P/D/K/M matrix describes partial gaps by task, including the exhibition-light test's dependence on its appendix.",
-          "reason": "The old benchmark is explicitly scoped to the report and differentiated from current authority."
+          "reason": "A user searching a method can recover the particular earlier gap and the check that later work introduced without treating a navigation probe as task acceptance."
         },
         {
           "source_file": "level-2/architecture/maintenance/coverage-and-verification.md",
-          "start": 256,
-          "end": 340,
-          "sha256": "755c053562eb10b5c8ac21aafdfe9261059043d1c2ba36b0ad34ce5c8a1952bd",
+          "start": 385,
+          "end": 621,
+          "sha256": "c820a695f32f4bb0ea5b04759a9ca53e21e2e466ca777b9963c262155d0243c8",
+          "summary": "Passes B, C and D record an accessible-capacity cut, fixed-declination solar transition and union checks, and combined housing/air topology checks. Changed coordinates, routes, wind or floor counts can reverse a worked result.",
           "outcome": "findings",
-          "summary": "The initial 26 sufficient and nine partial judgments were retained. Six navigation probes and a semantic-link audit improved routes while distinguishing access, verification, illustrated fit and legal authority.",
-          "reason": "The record identifies an explicit historical score boundary and a verified dependency from a delivery route to the room that receives it."
+          "reason": "Different checks support different claims. Coverage includes independent geometric constructions and counterexamples while reserving operating, engineering and regulatory conclusions."
         },
         {
           "source_file": "level-2/architecture/maintenance/coverage-and-verification.md",
-          "start": 341,
-          "end": 425,
-          "sha256": "87e2daf37bd9f1a7374edc99c5f0437db9984998784b74e0e855031de329998c",
-          "outcome": "findings",
-          "summary": "Pass B verifies vehicle turning and parking against actual envelope/obstacle geometry, and facility allocation against reachable entrances, subset capacity and once-only land use. Worked and changed inputs expose failures despite sufficient totals.",
-          "reason": "The evidence owner links distinct vehicle and service-allocation methods with named limits."
-        },
-        {
-          "source_file": "level-2/architecture/maintenance/coverage-and-verification.md",
-          "start": 426,
-          "end": 510,
-          "sha256": "f5c076c8407858b1089259e75cf06597570a4ff416998c99e387c1fb802aafa4",
-          "outcome": "findings",
-          "summary": "Pass C tested a complete event partition for bounded multi-building direct-sun intervals. Changed receivers, prisms and independent silhouettes check geometry and expose missed obstructions between clear samples.",
-          "reason": "The checked intervals belong to a supplied apparent-solar geometry and preserve modeling and approval limits."
-        },
-        {
-          "source_file": "level-2/architecture/maintenance/coverage-and-verification.md",
-          "start": 511,
-          "end": 595,
-          "sha256": "cbbb5d1a28fee00a095bbbdd3186efe247f1e27455d9b34ac95f55de38ffc7a9",
-          "outcome": "findings",
-          "summary": "Pass D compared regular, turning and end sections at fixed program, corrected a failed ground route, traced separate ventilation supply and exhaust paths, and exposed cases where topology cannot supply pressure or flow.",
-          "reason": "The record gives independent source owners and concrete falsifying changes for each mechanism."
-        },
-        {
-          "source_file": "level-2/architecture/maintenance/coverage-and-verification.md",
-          "start": 596,
-          "end": 680,
-          "sha256": "4b7c10bd97ba102df536830629eebffab1603262be0aa0218bd3160a9903df86",
-          "outcome": "findings",
-          "summary": "Pass D preserves source, pressure-loss, sizing and approval boundaries. Accepted Pass E adds an external volume method and an independent object/view/control exhibition method, tested on changed geometry, viewing and exposure.",
-          "reason": "The record names the scope of its two new owners and the evidence each produced."
-        },
-        {
-          "source_file": "level-2/architecture/maintenance/coverage-and-verification.md",
-          "start": 681,
+          "start": 622,
           "end": 725,
-          "sha256": "64e10fc458d6f893cab830792f29fb531ec5c93035898717f65243fd612b3084",
+          "sha256": "9c41d6b194a592d6e2c80e6d42eb6b9dbae758a841623c365075cb5ee1020f32",
+          "summary": "Pass E verified enclosing, clear and formal volume distinctions, changing slices and roof boundaries, independent gallery viewing, handling and lighting decisions. The log records exact test scope, evidence ownership and remaining approvals.",
           "outcome": "findings",
-          "summary": "Additional Pass E checks covered exposure limits and failed transit dimensions. Previous evidence and norms were preserved, applicability of formal quantity definitions stayed open, and the acceptance record distinguishes project approvals.",
-          "reason": "The evidence record identifies what transferred, what remained historical, and which formal authority was unresolved."
+          "reason": "The volume and collection methods have separate physical and procedural acceptance conditions. The local worked cases give no legal measurement basis or proof of conservation performance."
         }
       ],
-      "file-30": [
+      "s33": [
         {
           "source_file": "level-2/architecture/operations/brief.md",
           "start": 1,
           "end": 34,
           "sha256": "c36c077c4797a99bc4cd5068eaf1f275e9cc3b35bd77b74f8407e36edcea5b4d",
+          "summary": "Build the brief from actual simultaneous activities, demand, area basis, site evidence and rights. Test room/route/core fit and use conditional scenarios when data conflict.",
           "outcome": "findings",
-          "summary": "The brief turns activities and overlap into requirements and tests whether a room, circulation and support arrangement can meet them. Shared resources need an occupancy timeline.",
-          "reason": "A schedule of rooms can remain inconsistent with the geometry and with simultaneous staffing, setup or storage needs."
+          "reason": "An activity count or room schedule alone cannot establish a physically and operationally consistent brief."
         }
       ],
-      "file-31": [
+      "s34": [
         {
           "source_file": "level-2/architecture/operations/concept.md",
           "start": 1,
           "end": 39,
           "sha256": "2d48f72b92281b2e202d55bd21e32a81299118a647cd433c0866dd39ade5d32c",
+          "summary": "Size concept exploration to the immediate relationship or whole-building brief. Compare organizing arrangements under the same constraints and recommend a direction with explicit tradeoffs.",
           "outcome": "findings",
-          "summary": "Concepts vary the organizing relationships and test them against the same brief, keeping a fragment local. A larger proposal coordinates occupied section, enclosure, support and systems.",
-          "reason": "The procedure includes explicit same-brief comparison and only promotes a preferred option after checking consequences."
+          "reason": "Spatially meaningful alternatives test different relationships and retain fixed program and previously accepted constraints."
         }
       ],
-      "file-32": [
+      "s35": [
         {
           "source_file": "level-2/architecture/operations/development.md",
           "start": 1,
           "end": 49,
           "sha256": "163ec0034625c196bf30a7a15bdd6d50d93e3869fc83bd5c3577e8e923e41380",
+          "summary": "Recover the baseline and trace the physical consequences of a bounded revision. Select room, shared-use, fabric, section, style or operating-state methods by the affected interface and reconcile the changed outputs.",
           "outcome": "findings",
-          "summary": "Development refines an accepted baseline, traces affected interfaces and reconciles dimensional decisions across plans, sections and schedules.",
-          "reason": "A spatial correction needs to reach the affected physical connections, drawings and other outputs; engineering sizing has a separate evidence boundary."
+          "reason": "A local design adjustment can change other systems or drawings. Its actual consequences identify which owners and evidence are needed."
         }
       ],
-      "file-33": [
+      "s36": [
         {
           "source_file": "level-2/architecture/operations/review.md",
           "start": 1,
           "end": 35,
           "sha256": "c0305a342e473aa85f211260bb94164b0dbb5d0fa974c2127ac892e205334f20",
+          "summary": "Review actual design artifacts against the brief, hard constraints, operating modes, evidence and intended use. Support prioritized findings with their location, consequence and a physical correction.",
           "outcome": "findings",
-          "summary": "Design review reconstructs actual paths, occupied arrangements and closure conditions. Findings trace a particular failure to the evidence and to a concrete correction.",
-          "reason": "Hard constraints, open prerequisites and preferences demand different findings. Redesign requires a recheck when requested."
+          "reason": "Unknown inputs, failed hard constraints and preferences have distinct implications for design review and revisions."
         }
       ],
-      "file-34": [
+      "s37": [
         {
           "source_file": "level-2/architecture/references/calculators.md",
           "start": 1,
-          "end": 115,
-          "sha256": "ec7b214c46a983f28c924bd34a25dd96800b210899a442c0568fbfa66731288c",
+          "end": 104,
+          "sha256": "ed481a46dda43dd49337547d09292b4c282985be7b54708014a49b0945d296ec",
+          "summary": "The audit of 14 upstream scripts selects four bounded preliminary commands and documents the exclusions. Its command protocol specifies exact SI fields and identifies area, solar and window-geometry assumptions.",
           "outcome": "findings",
-          "summary": "Four revised calculators use a deliberately narrow JSON interface for preliminary area, solar geometry, window ratios and plane-layer conductance. The reference documents audited source adoption decisions, complete inputs, units and failure behavior.",
-          "reason": "This source owns the supported commands and what their geometric or thermal outputs mean."
+          "reason": "Explicit measurement boundaries, solar time and transparent geometric ratios determine when calculator results support the question."
+        },
+        {
+          "source_file": "level-2/architecture/references/calculators.md",
+          "start": 105,
+          "end": 115,
+          "sha256": "806dd7b73d62cf3d5a53dd289abf43746c953528ba5e59a59595b0d2ff08c245",
+          "summary": "For homogeneous layers, add the stated surface resistances and each thickness/conductivity contribution. The analytic and CLI regression suite verifies arithmetic and input rejection within the supported models.",
+          "outcome": "findings",
+          "reason": "The U-value excludes thermal bridges, framing, transient behavior and assembly certification."
         }
       ],
-      "file-35": [
+      "s38": [
         {
           "source_file": "level-2/architecture/references/context/urban/service-capacity-allocation.md",
           "start": 1,
-          "end": 280,
-          "sha256": "3f202842a2b21e843a2fc7a2cea675eacdd90a230644c608565259217bdd1722",
+          "end": 271,
+          "sha256": "eef0d8602738bd4cc404040970e6e2dd70ff3c63f5fdba4b939ff75e498b130d",
+          "summary": "Compute available seats by cohort, phase and existing commitments; allocate them only across verified routes. A constrained subset can fail despite aggregate supply. Refit the educational parcel and its land ledger after changing access or housing.",
           "outcome": "findings",
-          "summary": "Available places, eligible real routes, phase and shared capacity constrain service allocation. Land and operational conflicts feed back into the housing and facility program.",
-          "reason": "The worked case separates nominal seat surplus from a group-specific network deficit and a verified parcel."
+          "reason": "The capacity cut and the physical service parcel are independent necessary tests, and both can invalidate a proposal supported only by seat totals."
+        },
+        {
+          "source_file": "level-2/architecture/references/context/urban/service-capacity-allocation.md",
+          "start": 272,
+          "end": 280,
+          "sha256": "0d9009d2789e5ad062d01df56a330f1bb150637e6ff07495357cadd016afd548",
+          "summary": "The method identifies eligible journeys, activity ground, actual vehicle operations and shared timelines as evidence for a territorial allocation. A new service route or facility changes the once-only land balance.",
+          "outcome": "findings",
+          "reason": "The check for an admissible route or usable site is distinct from the arithmetic allocation."
         }
       ],
-      "file-36": [
+      "s39": [
         {
           "source_file": "level-2/architecture/references/context/urban/vehicle-and-parking-geometry.md",
           "start": 1,
           "end": 228,
           "sha256": "1fb37d536b82ab579b62378e88f70197e6d4ecbb2a2b8f863f87903ee5fd1a8e",
+          "summary": "Fit actual vehicles, stall geometry, standing and walking zones. Use axle and full body poses to check continuous maneuvers, then recount land, end bays, gates and capacity for changed vehicles.",
           "outcome": "findings",
-          "summary": "Construct the actual vehicle, entry, parking and service moves; check continuous body and clearance geometry, concurrent operations, ground and section. A counted stall can fail.",
-          "reason": "Vehicle envelope and service allocation affect each other through constrained ground and operating space."
+          "reason": "A finite set of collision-free poses does not establish continuous clearance unless their separation exceeds the movement and clearance bound."
         }
       ],
-      "file-37": [
+      "s40": [
         {
           "source_file": "level-2/architecture/references/performance/comfort/multi-building-sun.md",
           "start": 1,
-          "end": 270,
-          "sha256": "a2cdf1badcb72e3291da8fd408c65bf4d8cf92239754db95bbc7cd2b26fc4cc1",
+          "end": 261,
+          "sha256": "cb4a5bb3ccd2a35488692d97ca8e46b85f002103a8b4ad432e501d721999891e",
+          "summary": "For supplied sun positions, local fixed receivers and finite vertical prisms, construct ray intersections and all candidate events in a fixed-declination model. Union blocked intervals and carry time and geometry uncertainty to the result.",
           "outcome": "findings",
-          "summary": "Declared receiver, bounded obstruction solids and time basis define the ray test. Transition events partition time into cells; overlapping blocked intervals must be merged before subtracting from eligibility.",
-          "reason": "The two-building example has a shared blocked interval. Clear samples on either side can miss it entirely, and moving one prism changes its union and continuous spans."
+          "reason": "Event cells can reveal shading between two clear samples. Overlapping shadow intervals count once and uncertainty affects lower and upper exposure bounds."
+        },
+        {
+          "source_file": "level-2/architecture/references/performance/comfort/multi-building-sun.md",
+          "start": 262,
+          "end": 270,
+          "sha256": "f39d86522a6b6dd8677b49de2385fc66e56bcee38cad5f63ed7ed66433bf1a34",
+          "summary": "The evidence ledger distinguishes original interval construction, its geometric regression and upstream source records. Statutory exposure requires separate authority, while shifted obstructions reopen occupied opening and ground decisions.",
+          "outcome": "findings",
+          "reason": "The modeled receiver result does not establish a legal exposure time, occupied illuminance or a whole-site design decision."
         }
       ],
-      "file-38": [
+      "s41": [
         {
           "source_file": "level-2/architecture/references/performance/comfort/natural-exhaust-topology.md",
           "start": 1,
-          "end": 259,
-          "sha256": "f27e8012ecc396ba615330180bfaeef9c0871a7064469fdce1f66d95efe01fe2",
+          "end": 247,
+          "sha256": "39fe7dd192bc11d541bcc0aa1dad2c7eabc663b02952282f6a5825171ae3c988",
+          "summary": "Reserve each dwelling's actual supply, transfer, extract and roof chain, including closed doors. Check for interior reverse-flow connections across homes and compare the served floors, pressure inputs, shafts and maintenance access.",
           "outcome": "findings",
-          "summary": "Trace occupied rooms through actual inlets, transfers and separate ducts to terminals under each operating state. For the independent strategy, also test interior connections in both directions.",
-          "reason": "A proposed route may be disconnected behind a closed door, cross-connected between homes, or too weak under adverse wind despite topological continuity."
+          "reason": "Intended arrows and an apparently continuous shaft can hide unintended cross-connections or a broken inlet. Even a valid topology does not prove flow."
+        },
+        {
+          "source_file": "level-2/architecture/references/performance/comfort/natural-exhaust-topology.md",
+          "start": 248,
+          "end": 259,
+          "sha256": "42fff6c13740ef1cf95c6fcc88a73d581df9096b1b7622dcae4ffdd157d2a6be",
+          "summary": "Separate primary-source system evidence from the study coordinates and tests. Demand, air-mode, section and roof owners supply inputs or must reconsider interfaces after branches, shafts or terminals change.",
+          "outcome": "findings",
+          "reason": "Adding ducts or moving wet rooms can require changes to dwelling and core geometry as well as roof arrangements."
         }
       ],
-      "file-39": [
+      "s42": [
         {
           "source_file": "level-2/architecture/references/program/building-volume.md",
           "start": 1,
           "end": 142,
           "sha256": "974b776d7fbc473c844988f8f644ccf0ac967e8c6da1090f4d4b9f0ef7f06f02",
+          "summary": "Select the external, usable air or formally defined volume and its measurement faces. Decompose the actual body into nonoverlapping solids, account for slopes and cuts, and check by independent slices on the same datum.",
           "outcome": "findings",
-          "summary": "Choose a metric and measurement faces, partition the actual envelope into disjoint solids, then reconcile volume with an independent section or slice calculation.",
-          "reason": "The open court is deducted through the sloping roof while its basement stays. A different datum can reclassify the same total and changing a roof can change neighboring shadows."
+          "reason": "Removing a floor or changing the reporting plane need not change total enclosing volume; an external geometric result requires its own authority before being used as a formal quantity."
         }
       ],
-      "file-40": [
+      "s43": [
         {
           "source_file": "level-2/architecture/references/typologies/exhibition.md",
           "start": 1,
-          "end": 240,
-          "sha256": "17f0c0894f4bc6fa5837568c7abeadf8a55173adecf13e27c60de4bb7bbcebc6",
+          "end": 238,
+          "sha256": "ba6b1c5b72e62570264e14425d390eb2978cfc82e51d8690a7e392a349e75d0f",
+          "summary": "Begin with objects, lenders, views, operating conditions and staff. Fit visitor and complete handling envelopes in the appropriate states, preserve access during replacement, and test both cumulative dose and object-specific instantaneous light limits.",
           "outcome": "findings",
-          "summary": "Develop both visitor interpretation and complete handling routes. Test object-specific illuminance limits and cumulative dose for all occupied and closed states.",
-          "reason": "A change of exhibit can simultaneously fail the door, the service apron and the sightline. Shorter exposure can repair a dose overrun but cannot repair an instantaneous-limit breach."
+          "reason": "A gallery can fit a display yet fail replacement or exposure requirements. Handling periods, light spill and controlled closure materially change the result."
+        },
+        {
+          "source_file": "level-2/architecture/references/typologies/exhibition.md",
+          "start": 239,
+          "end": 240,
+          "sha256": "119aa13b5c617824dac1d7f32472cca5a49223f7f9f7f4c89495b8ffb4f7b9e7",
+          "summary": "An opaque room or higher portal changes the support and enclosure; service aprons, exterior displays and paths consume real ground and rights.",
+          "outcome": "findings",
+          "reason": "A physically feasible exhibit move or light change has building and site consequences beyond the gallery footprint."
         }
       ],
-      "file-41": [
+      "s44": [
         {
           "source_file": "level-2/architecture/references/typologies/housing/section-variants.md",
           "start": 1,
-          "end": 299,
-          "sha256": "9e3d8141c3d1fb3c61e3f047cb4c44fa6c4458d525100f5fc05774a021e561d8",
+          "end": 251,
+          "sha256": "0f2a7662f602fa825a4f5634bd167f79a4f94d22a6630187f89002e79d0c74f7",
+          "summary": "Recover dwelling boundaries, complete portals, activities, core and wet risers. Construct regular, turning and end variants and retest routes, daylight frontages, furnishing and area after turning the wing or thickening the end wall.",
           "outcome": "findings",
-          "summary": "Transform the whole dwelling grouping, reconnect complete portals, test real fronts, room fit and ground access, and carry changed shafts through roof and floor levels.",
-          "reason": "The failed rotation retains dwelling count and area but overlaps the core; the corrected variant consumes actual common land. A thicker end wall can interrupt furniture actions."
+          "reason": "An unchanged apartment area does not conserve the contact with the landing, frontage or continuous ground route. A successful turn costs additional common floor and ground."
+        },
+        {
+          "source_file": "level-2/architecture/references/typologies/housing/section-variants.md",
+          "start": 252,
+          "end": 299,
+          "sha256": "7454142f6e74572e086ed1578ec4d7d26608b5d8243fae65fe7be660cca89cb3",
+          "summary": "Refit a thickened end wall under fixed room minima, recalculate deductions, and trace transformed wet-room channels across all affected storeys. Actual area, ground routes and shaft or roof connections follow the transformed plan.",
+          "outcome": "findings",
+          "reason": "Neither original roof terminals nor standard floor-area yield can be inherited automatically when apartments, sections or interfaces move."
         }
       ],
-      "file-42": [
+      "s45": [
         {
           "source_file": "level-2/architecture/scripts/calculators.py",
           "start": 1,
           "end": 155,
           "sha256": "c1a2cd1eaa02592b9f6619637e606831d427685d06e885b5c09a65388494a35d",
+          "summary": "The standard-library calculator CLI rejects extra fields, nonfinite values and unsupported input. Its four bounded equations expose dimensionless area ratios, solar position and shadow, glazing geometry, and homogeneous U-value with named inputs.",
           "outcome": "findings",
-          "summary": "The implementation computes declared SI comparisons, checks allowable numeric and dimensional bounds and rejects duplicate JSON keys. The public dispatch maps four commands to functions; the CLI returns preliminary results or reports an error.",
-          "reason": "Explicit formulas and the dispatch table distinguish implemented behavior from a generic architectural simulation."
+          "reason": "The command's output includes actual inputs and an explicit preliminary flag. Undefined solar quantities and physically impossible geometry have specific results."
         }
       ],
-      "file-43": [
+      "s46": [
         {
           "source_file": "level-2/architecture/scripts/test_calculators.py",
           "start": 1,
           "end": 150,
           "sha256": "505ef0053dbfde5d894e74f40ade9756bb67d64887034d0f0d32d611e121ef79",
+          "summary": "Analytic tests cover area accounting, hemispheres and solar singularities, window fit and representational tolerance, homogeneous layers, and JSON/CLI rejection. Separate boundary and invalid cases check results or failure exits.",
           "outcome": "findings",
-          "summary": "Analytic and rejection cases test the four calculators, including hemispheres, zenith, aperture fit and resistance. Subprocess tests exercise decimal window fit and require malformed, duplicate and nonfinite CLI inputs to fail.",
-          "reason": "These are source-level checks of the numerical contract and the CLI; this reading does not rerun them."
+          "reason": "Undefined solar directions and nonfinite, duplicate or unsupported inputs are verified separately from nominal known answers."
         }
       ],
-      "file-44": [
+      "s47": [
         {
           "source_file": "level-2/methodology/SKILL.md",
           "start": 1,
           "end": 33,
           "sha256": "39c757d752f4f467d871bfb0d696043e7bd693d5b1b4b0a85ae5b22aedc1e5cb",
+          "summary": "Select investigation or organization by requested output and respect the project's authority and materialization boundaries.",
           "outcome": "findings",
-          "summary": "The methodology entry routes investigation, engineering model checks, and material organization by the result requested. An agreed map and existing authority permit migration.",
-          "reason": "The routing table separates analysis and design from execution and the access rules put additional conditions on materializing cloud contents."
+          "reason": "Keeps an analytical request from becoming an unapproved migration or cloud copy."
         }
       ],
-      "file-45": [
+      "s48": [
         {
           "source_file": "level-2/methodology/operations/investigate.md",
           "start": 1,
           "end": 34,
           "sha256": "4716168b692a38a6c53ffb3451c0d6d06b99c0af5f4668a35254b1b3372fbbc7",
+          "summary": "Use discriminating predictions to investigate discrepancies, verify transfer conditions in primary sources, and exercise a proposed procedure on valid and failure cases.",
           "outcome": "findings",
-          "summary": "Investigation compares plausible explanations using discriminating evidence, evaluates which prior results transfer and tests procedures against valid and transfer cases.",
-          "reason": "The method calls for an observable prediction that differs between candidate explanations and preserves what a completed run actually supports."
+          "reason": "Allows one to tell evidence about a mechanism from an implementation recommendation or an untested rewrite."
         }
       ],
-      "file-46": [
+      "s49": [
         {
           "source_file": "level-2/methodology/operations/organize.md",
           "start": 1,
           "end": 33,
           "sha256": "b29d9e5c8d20d1e787e26a2e9f056438a778b787a8ac6134c67ffab70b5a1890",
+          "summary": "Inventory provenance, map each planned move and its preservation checks, execute a verified map incrementally, then repeat the real retrieval task.",
           "outcome": "findings",
-          "summary": "A scoped inventory establishes evidence for material roles, a migration map assigns each intended action, and review checks preservation and repeats the original user task.",
-          "reason": "Mapping and migration have separate outputs. The executor must account for already applied moves and compare the actual result with the agreed map."
+          "reason": "Preserves ownership and evidence while distinguishing a relocation defect from an unsuitable design."
         }
       ],
-      "file-47": [
+      "s50": [
         {
           "source_file": "level-3/project-space/SKILL.md",
           "start": 1,
           "end": 53,
           "sha256": "69a3672de5a89053fd93da48ff75193d66830262dd66278881745df9b7a6b007",
+          "summary": "Route supported changes to immutable business events or mutable configuration with an authenticated Windows actor, actual deployed store and readback/replay.",
           "outcome": "findings",
-          "summary": "Project-space distinguishes mutable configuration from immutable business events. It resolves the real Windows actor, prepares exact creation bytes and reserves a shared task number before publication.",
-          "reason": "The entry assigns the permanent number to the shared registry and requires both exact final bytes and replay acceptance for a successful visible mutation."
+          "reason": "A published event, reserved number or local transport operation alone cannot establish the visible task result."
         }
       ],
-      "file-48": [
+      "s51": [
         {
           "source_file": "level-3/project-space/references/materials.md",
           "start": 1,
           "end": 123,
           "sha256": "2d28650f7ccb3a3c44bb63510ebfd7c15eda56321b790facec7efca0b8eb93ee",
+          "summary": "Model imported files and UNC references in one topic library, preserve origin and task links, confirm shared impacts and recover sealed journal operations.",
           "outcome": "findings",
-          "summary": "Materials live in a topic library and link to tasks. Shared replacement or deletion binds confirmed links and material revision. Tombstones preserve deletion, and compound draft retries resume the same sealed plan.",
-          "reason": "The reference specifies which actions advance the revision, how a changed revision invalidates an intent, and why deletion survives a competing sibling."
+          "reason": "Enables targeted links, replacement, and irreversible tombstone handling without losing origin or repeating a partial task draft."
         }
       ],
-      "file-49": [
+      "s52": [
         {
           "source_file": "level-3/project-space/references/publication.md",
           "start": 1,
           "end": 81,
           "sha256": "7f3b8f8c9c31bbdfa9d6b369822922218147a318f056c1efcf1b8d7aa93be347",
+          "summary": "Validate causal chains and accepted prefixes, seal event bytes, reserve permanent task numbers under the final lock and replay after immutable publication.",
           "outcome": "findings",
-          "summary": "Workflow and material publication requires causal validation, exact sealed bytes and final readback. New task numbers are durably reserved under the final access lock before publishing the same creation event.",
-          "reason": "The publication procedure distinguishes pending, physically published and replay-accepted states and gives explicit ordering and retry behavior for numbering."
+          "reason": "Distinguishes byte confirmation from application, and keeps uncertain outcomes recoverable without reallocation."
         }
       ],
-      "file-50": [
+      "s53": [
         {
           "source_file": "level-3/project-space/references/workflow.md",
           "start": 1,
           "end": 83,
           "sha256": "7b19fa6354c0075ab23661d50a0a7366e4958e689e5df1b5f20fad17d9662d50",
+          "summary": "Map project/topic actions and the complete task state machine to the actual creator, recipient or assignee; combine material drafts and report unique task projections.",
           "outcome": "findings",
-          "summary": "Task events carry the stable task identity and current causal references. Only the creator-executor can delegate an active self-task, and the unchanged task becomes a proposal to a different participant. Registers use an access-scoped snapshot and permanent numbers.",
-          "reason": "The transition table fixes the actor, state, content and destination of delegation, and the reporting rules describe how that single obligation moves between personal views."
+          "reason": "Keeps permanent identifiers, deadlines, membership and delegation behavior consistent across updates and views."
         }
       ],
-      "file-51": [
+      "s54": [
         {
           "source_file": "level-3/revit/SKILL.md",
           "start": 1,
           "end": 87,
           "sha256": "c69a48d04c1e15c168d66974c77d0821496ea16ad62033a715ffc3c08f17b8f7",
+          "summary": "Route five Revit operations through verified API/host and document scopes, and select reusable blocks with evidence qualified by profile.",
           "outcome": "findings",
-          "summary": "Revit work separates read-only planning from document writes, batches independent operations into host invocations and records native status and readback. Block verification distinguishes static, offline and native evidence.",
-          "reason": "The shared contract requires a declared transaction owner and host-specific proof of model behavior. Its evidence table defines which claims each test profile can support."
+          "reason": "Separates tested offline code and actual host commits while providing concrete native checks and provenance."
         }
       ],
-      "file-52": [
+      "s55": [
         {
           "source_file": "level-3/revit/assets/blocks/core/transaction-receipt.md",
           "start": 1,
           "end": 146,
           "sha256": "b6b1e27bd3414afa7cf4d7a1ee952295e38d3d6aaadcd9c9e16c6b8dc3947a7f",
+          "summary": "One reusable transaction wrapper performs preflight, native write, regeneration/readback, status-aware commit and conditional rollback, retaining uncertain native handles.",
           "outcome": "findings",
-          "summary": "The transaction wrapper performs preflight before writes, checks native commit and current status, and retains an unresolved native transaction when rollback is unconfirmed. Its documented validation is offline.",
-          "reason": "The implementation returns before writes in dry-run mode and compares both native statuses before recording a commit. Native failure processing, pending lifecycle and worksharing remain open checks."
+          "reason": "Defines precisely which receipt proves a commit and what still requires native validation."
         }
       ],
-      "file-53": [
+      "s56": [
         {
           "source_file": "level-3/revit/operations/creation.md",
           "start": 1,
           "end": 19,
           "sha256": "569fcf2068b1bc1a02f4ec1eeaf6120209eead2bd6c4f6beeba08551682e603e",
+          "summary": "Specify input/output, units, scope and graph ports; establish runtime, design the plan and implement bounded writes, then compare offline and native evidence.",
           "outcome": "findings",
-          "summary": "The creation procedure specifies the implementation contract, derives a deterministic plan, declares write ownership and requires exact readback for a bounded host case when native execution is unavailable.",
-          "reason": "The procedure distinguishes offline failure checks from target-profile behavior and defines the information required for an executable native verification case."
+          "reason": "Establishes the measurable outputs and environment required for a usable Revit automation."
         }
       ],
-      "file-54": [
+      "s57": [
         {
           "source_file": "level-3/revit/references/mcp-operations.md",
           "start": 1,
           "end": 65,
           "sha256": "b550f3807feaedfa635d334b8ac011c8eecb8051705b5d11fc5fae916dd10014",
+          "summary": "Bind MCP calls to a verified model, return after independent batches, keep coupled writes atomic and reconcile uncertain outcomes or family IDs against the live document.",
           "outcome": "findings",
-          "summary": "A live Revit edit pins the target, separates independent batches by host invocation, and rechecks actual model state after an ambiguous outcome. A documented family reload changed its family ID while preserving type and instance identities.",
-          "reason": "The source attributes the reload to a particular host/version and explicitly leaves the reason for persistence through a partial error unresolved."
+          "reason": "Prevents incorrect acceptance of a partially completed reload or overlapping retry."
         }
       ],
-      "file-55": [
+      "s58": [
         {
           "source_file": "level-3/word/SKILL.md",
           "start": 1,
           "end": 69,
           "sha256": "4d93a6ca85e6defc5af4782daacf2ebebd15d5508ee50b3e6050a4dda6c8c5f5",
+          "summary": "Route Word style capture, document adaptation and creation to the requested purpose, applying a single-source preset to editable semantic content and rendering every final page.",
           "outcome": "findings",
-          "summary": "Word style transfer separates fact and design authority, preserves editable structure and requires content, package and visual checks. The reusable Markdown preset owns parameters and composition.",
-          "reason": "The shared contract assigns roles to sources and requires every rendered page to be inspected at full resolution before reporting visual completion."
+          "reason": "Guards original content and native editable structure independently of styling or package validation."
         }
       ],
-      "file-56": [
+      "s59": [
         {
           "source_file": "level-3/word/assets/presets/technical.md",
           "start": 1,
           "end": 158,
           "sha256": "8d2a59ec8bd4d1f8056e1306f761e1d4f84fc6b09c8b1fa6743ff00b465617df",
+          "summary": "The technical engineering preset defines semantic paragraph roles, page geometry, fonts and fallbacks, colors, table, list and footer parameters, and adaptation/preview rules.",
           "outcome": "findings",
-          "summary": "The technical Word preset assigns semantic styles and an A4 layout with compact heading hierarchy, palette, table, list and footer settings. Its parameter table is authoritative and the preview illustrative.",
-          "reason": "This ready preset records exact measurements, font choices and fallback mappings, and states its authored provenance and dependencies."
+          "reason": "Allows reproducible use of the editable source with its actual dependencies and substitution limits."
         }
       ],
-      "file-57": [
+      "s60": [
         {
           "source_file": "level-3/word/operations/creation.md",
           "start": 1,
           "end": 23,
           "sha256": "f5e27d915d2c444d8a3de96778c001784ec54f94e3c9b4d00b8ca4c25fda44c5",
+          "summary": "Start with canonical content inventory and the selected preset, populate an editable foundation, refresh fields and cross-check the final document and page layout.",
           "outcome": "findings",
-          "summary": "Word creation inventories canonical content, reads the chosen preset and builds an editable document. The generated styled foundation must be populated and checked against the full inventory and page render.",
-          "reason": "The procedure identifies what the new-document command produces and ties delivery to content, field and visual verification."
+          "reason": "Distinguishes creation of a styled empty document from full delivery with verified reading order and editable content."
         }
       ]
     },
     "readers": {
-      "file-01": {
-        "surface": "ChatGPT Work, final worktree reread by operations reader",
+      "s01": {
+        "surface": "ChatGPT Work / root source reader",
         "model": null,
         "usage": null
       },
-      "file-02": {
-        "surface": "ChatGPT Work, final worktree reread by operations reader",
+      "s02": {
+        "surface": "ChatGPT Work / root source reader",
         "model": null,
         "usage": null
       },
-      "file-03": {
-        "surface": "ChatGPT Work, operations reader",
+      "s03": {
+        "surface": "ChatGPT Work / root source reader",
         "model": null,
         "usage": null
       },
-      "file-04": {
-        "surface": "ChatGPT Work, operations reader",
+      "s04": {
+        "surface": "ChatGPT Work / root source reader",
         "model": null,
         "usage": null
       },
-      "file-05": {
-        "surface": "ChatGPT Work, operations reader",
+      "s05": {
+        "surface": "ChatGPT Work / root source reader",
         "model": null,
         "usage": null
       },
-      "file-06": {
-        "surface": "ChatGPT Work, operations reader",
+      "s06": {
+        "surface": "ChatGPT Work / root source reader",
         "model": null,
         "usage": null
       },
-      "file-07": {
-        "surface": "ChatGPT Work, operations reader",
+      "s07": {
+        "surface": "ChatGPT Work / root source reader",
         "model": null,
         "usage": null
       },
-      "file-08": {
-        "surface": "ChatGPT Work, operations reader",
+      "s08": {
+        "surface": "ChatGPT Work / root source reader",
         "model": null,
         "usage": null
       },
-      "file-09": {
-        "surface": "ChatGPT Work, final worktree reread by parent project reader",
+      "s09": {
+        "surface": "ChatGPT Work / root source reader",
         "model": null,
         "usage": null
       },
-      "file-10": {
-        "surface": "ChatGPT Work, final worktree reread by parent project reader",
+      "s10": {
+        "surface": "ChatGPT Work / root source reader",
         "model": null,
         "usage": null
       },
-      "file-11": {
-        "surface": "ChatGPT Work, final worktree reread by parent project reader",
+      "s11": {
+        "surface": "ChatGPT Work / root source reader",
         "model": null,
         "usage": null
       },
-      "file-12": {
-        "surface": "ChatGPT Work, final worktree reread by parent project reader",
+      "s12": {
+        "surface": "ChatGPT Work / systems source reader",
         "model": null,
         "usage": null
       },
-      "file-13": {
-        "surface": "ChatGPT Work, final worktree reread by parent project reader",
+      "s13": {
+        "surface": "ChatGPT Work / systems source reader",
         "model": null,
         "usage": null
       },
-      "file-14": {
-        "surface": "ChatGPT Work, final worktree reread by parent project reader",
+      "s14": {
+        "surface": "ChatGPT Work / systems source reader",
         "model": null,
         "usage": null
       },
-      "file-15": {
-        "surface": "ChatGPT Work, final worktree reread by graph-generation reader",
+      "s15": {
+        "surface": "ChatGPT Work / systems source reader",
         "model": null,
         "usage": null
       },
-      "file-16": {
-        "surface": "ChatGPT Work, final worktree reread by graph-generation reader",
+      "s16": {
+        "surface": "ChatGPT Work / systems source reader",
         "model": null,
         "usage": null
       },
-      "file-17": {
-        "surface": "ChatGPT Work, final worktree reread by graph-generation reader",
+      "s17": {
+        "surface": "ChatGPT Work / systems source reader",
         "model": null,
         "usage": null
       },
-      "file-18": {
-        "surface": "ChatGPT Work, final worktree reread by graph-generation reader",
+      "s18": {
+        "surface": "ChatGPT Work / systems source reader",
         "model": null,
         "usage": null
       },
-      "file-19": {
-        "surface": "ChatGPT Work, final worktree reread by graph-generation reader",
+      "s19": {
+        "surface": "ChatGPT Work / systems source reader",
         "model": null,
         "usage": null
       },
-      "file-20": {
-        "surface": "ChatGPT Work, final worktree reread by graph-generation reader",
+      "s20": {
+        "surface": "ChatGPT Work / systems source reader",
         "model": null,
         "usage": null
       },
-      "file-21": {
-        "surface": "ChatGPT Work, tool and contract reader",
+      "s21": {
+        "surface": "ChatGPT Work / systems source reader",
         "model": null,
         "usage": null
       },
-      "file-22": {
-        "surface": "ChatGPT Work, tool and contract reader",
+      "s22": {
+        "surface": "ChatGPT Work / systems source reader",
         "model": null,
         "usage": null
       },
-      "file-23": {
-        "surface": "ChatGPT Work, tool and contract reader",
+      "s23": {
+        "surface": "ChatGPT Work / systems source reader",
         "model": null,
         "usage": null
       },
-      "file-24": {
-        "surface": "ChatGPT Work, tool and contract reader",
+      "s24": {
+        "surface": "ChatGPT Work / systems source reader",
         "model": null,
         "usage": null
       },
-      "file-25": {
-        "surface": "ChatGPT Work, tool and contract reader",
+      "s25": {
+        "surface": "ChatGPT Work / systems source reader",
         "model": null,
         "usage": null
       },
-      "file-26": {
-        "surface": "ChatGPT Work, tool and contract reader",
+      "s26": {
+        "surface": "ChatGPT Work / systems source reader",
         "model": null,
         "usage": null
       },
-      "file-27": {
-        "surface": "ChatGPT Work, tool and contract reader",
+      "s27": {
+        "surface": "ChatGPT Work / systems source reader",
         "model": null,
         "usage": null
       },
-      "file-28": {
-        "surface": "ChatGPT Work, parent project reader",
+      "s28": {
+        "surface": "ChatGPT Work / systems source reader",
         "model": null,
         "usage": null
       },
-      "file-29": {
-        "surface": "ChatGPT Work, final worktree reread by operations reader",
+      "s29": {
+        "surface": "ChatGPT Work / systems source reader",
         "model": null,
         "usage": null
       },
-      "file-30": {
-        "surface": "ChatGPT Work, parent project reader",
+      "s30": {
+        "surface": "ChatGPT Work / systems source reader",
         "model": null,
         "usage": null
       },
-      "file-31": {
-        "surface": "ChatGPT Work, parent project reader",
+      "s31": {
+        "surface": "ChatGPT Work / architecture source reader",
         "model": null,
         "usage": null
       },
-      "file-32": {
-        "surface": "ChatGPT Work, parent project reader",
+      "s32": {
+        "surface": "ChatGPT Work / architecture source reader",
         "model": null,
         "usage": null
       },
-      "file-33": {
-        "surface": "ChatGPT Work, parent project reader",
+      "s33": {
+        "surface": "ChatGPT Work / architecture source reader",
         "model": null,
         "usage": null
       },
-      "file-34": {
-        "surface": "ChatGPT Work, tool and contract reader",
+      "s34": {
+        "surface": "ChatGPT Work / architecture source reader",
         "model": null,
         "usage": null
       },
-      "file-35": {
-        "surface": "ChatGPT Work, graph-generation reader",
+      "s35": {
+        "surface": "ChatGPT Work / architecture source reader",
         "model": null,
         "usage": null
       },
-      "file-36": {
-        "surface": "ChatGPT Work, graph-generation reader",
+      "s36": {
+        "surface": "ChatGPT Work / architecture source reader",
         "model": null,
         "usage": null
       },
-      "file-37": {
-        "surface": "ChatGPT Work, parent project reader",
+      "s37": {
+        "surface": "ChatGPT Work / architecture source reader",
         "model": null,
         "usage": null
       },
-      "file-38": {
-        "surface": "ChatGPT Work, parent project reader",
+      "s38": {
+        "surface": "ChatGPT Work / architecture source reader",
         "model": null,
         "usage": null
       },
-      "file-39": {
-        "surface": "ChatGPT Work, parent project reader",
+      "s39": {
+        "surface": "ChatGPT Work / architecture source reader",
         "model": null,
         "usage": null
       },
-      "file-40": {
-        "surface": "ChatGPT Work, parent project reader",
+      "s40": {
+        "surface": "ChatGPT Work / architecture source reader",
         "model": null,
         "usage": null
       },
-      "file-41": {
-        "surface": "ChatGPT Work, parent project reader",
+      "s41": {
+        "surface": "ChatGPT Work / architecture source reader",
         "model": null,
         "usage": null
       },
-      "file-42": {
-        "surface": "ChatGPT Work, tool and contract reader",
+      "s42": {
+        "surface": "ChatGPT Work / architecture source reader",
         "model": null,
         "usage": null
       },
-      "file-43": {
-        "surface": "ChatGPT Work, tool and contract reader",
+      "s43": {
+        "surface": "ChatGPT Work / architecture source reader",
         "model": null,
         "usage": null
       },
-      "file-44": {
-        "surface": "ChatGPT Work, operations reader",
+      "s44": {
+        "surface": "ChatGPT Work / architecture source reader",
         "model": null,
         "usage": null
       },
-      "file-45": {
-        "surface": "ChatGPT Work, operations reader",
+      "s45": {
+        "surface": "ChatGPT Work / architecture source reader",
         "model": null,
         "usage": null
       },
-      "file-46": {
-        "surface": "ChatGPT Work, operations reader",
+      "s46": {
+        "surface": "ChatGPT Work / architecture source reader",
         "model": null,
         "usage": null
       },
-      "file-47": {
-        "surface": "ChatGPT Work, operations reader",
+      "s47": {
+        "surface": "ChatGPT Work / domains source reader",
         "model": null,
         "usage": null
       },
-      "file-48": {
-        "surface": "ChatGPT Work, operations reader",
+      "s48": {
+        "surface": "ChatGPT Work / domains source reader",
         "model": null,
         "usage": null
       },
-      "file-49": {
-        "surface": "ChatGPT Work, operations reader",
+      "s49": {
+        "surface": "ChatGPT Work / domains source reader",
         "model": null,
         "usage": null
       },
-      "file-50": {
-        "surface": "ChatGPT Work, operations reader",
+      "s50": {
+        "surface": "ChatGPT Work / domains source reader",
         "model": null,
         "usage": null
       },
-      "file-51": {
-        "surface": "ChatGPT Work, operations reader",
+      "s51": {
+        "surface": "ChatGPT Work / domains source reader",
         "model": null,
         "usage": null
       },
-      "file-52": {
-        "surface": "ChatGPT Work, final worktree reread by operations reader",
+      "s52": {
+        "surface": "ChatGPT Work / domains source reader",
         "model": null,
         "usage": null
       },
-      "file-53": {
-        "surface": "ChatGPT Work, operations reader",
+      "s53": {
+        "surface": "ChatGPT Work / domains source reader",
         "model": null,
         "usage": null
       },
-      "file-54": {
-        "surface": "ChatGPT Work, final worktree reread by operations reader",
+      "s54": {
+        "surface": "ChatGPT Work / domains source reader",
         "model": null,
         "usage": null
       },
-      "file-55": {
-        "surface": "ChatGPT Work, operations reader",
+      "s55": {
+        "surface": "ChatGPT Work / domains source reader",
         "model": null,
         "usage": null
       },
-      "file-56": {
-        "surface": "ChatGPT Work, operations reader",
+      "s56": {
+        "surface": "ChatGPT Work / domains source reader",
         "model": null,
         "usage": null
       },
-      "file-57": {
-        "surface": "ChatGPT Work, operations reader",
+      "s57": {
+        "surface": "ChatGPT Work / domains source reader",
+        "model": null,
+        "usage": null
+      },
+      "s58": {
+        "surface": "ChatGPT Work / domains source reader",
+        "model": null,
+        "usage": null
+      },
+      "s59": {
+        "surface": "ChatGPT Work / domains source reader",
+        "model": null,
+        "usage": null
+      },
+      "s60": {
+        "surface": "ChatGPT Work / domains source reader",
         "model": null,
         "usage": null
       }
     },
     "fragment_hashes": {
-      "file-01": "df39dcdfebdf0acbfbeae18a6fc84bbbcc21484ce9844fc5652cf99e77771310",
-      "file-02": "23a77903f3784c43700f059f9e959748105afc2b4771eba9195a7d33fe4b0d63",
-      "file-03": "58ccac436c90fc397240c5900c65ee8853fa319fd4e59ee0108429858ccc9356",
-      "file-04": "ba1bb9086bcfc29b0b004ceae4083c0dc8ad70596c0f3c61a0639be42a068581",
-      "file-05": "e1d1a56e093d0806042261546143d683c10085402c769dad6220379eaa7c16f3",
-      "file-06": "60f3a8fe457c81e6d7643c3ae739352f4b871bcfc81e8b9cfead3a284c1dc239",
-      "file-07": "bc128583da4a3989aa5459e7aa0acfb1eefef9572c329e6aac4910b70de4c98a",
-      "file-08": "25f0a652fd12a83150c296d85036ca1396479a1a1564565fa8d59a136e701f6d",
-      "file-09": "7d83ee3877092adcef80eac6a44d46c17bb8ccf5392f6a5fd7bf11ee0423507c",
-      "file-10": "cd876a5382dc9c5de3326b9e236afd01b6504ad40784ddde69d8adaa6af4f2f8",
-      "file-11": "010232b3a25d92f2bd8082c116739b07fa588d6b4a414beaa4f644956fb44e60",
-      "file-12": "04508d01f02a5be8194c5164ba76b44fd01a7047e6b517deead578174fe75764",
-      "file-13": "f6b57fad2e72d789687af67b56cbab929249a7f5a89b6b7195066d02605473db",
-      "file-14": "e11c299cd344fd8d7847f3126c8bba7be6e23f5f7dad1cf56bcd40bfa37ecf86",
-      "file-15": "7d2d158c0ac533bd1f666d4e149f9eed130ac60ad8084edd890332eb1fe340b8",
-      "file-16": "02fbcd02aed8c4fd661d069f4baf3d770547e14db6e74906a2118d08fd392391",
-      "file-17": "da91cc48b8bdf763519e5fc64781b4773030a3bd47d9ed56e1a3b20d094c4053",
-      "file-18": "b6772a5a7d0f88f4af6c589bf69a8743eefd3c5b61d862447d764787ef15fd13",
-      "file-19": "fcb245f8c1f82b7098cadfb114322b8dd9918752693610f63a2c943b95c97df0",
-      "file-20": "7bcc5eca8f7fb9b21a0c9c93c9abc7c8c3b56e41c770c74d4ca5ec2f6f40ba0f",
-      "file-21": "2b445a0ddb0b32dbf1710cfffeb5c290ffc297732c7800853b58c5ee29e76906",
-      "file-22": "060300b2bdaed6badb9b500b7bbbd1ce8bf12b28633385f2681a21e56f52626d",
-      "file-23": "a6a15f6d81e7538c4904af3e13c5efb708f91762a51ca58f0d4aa9936ad50446",
-      "file-24": "132f807bf04f65282f87b3d0a6b913c60c3dd2f221a77684cff98faa11f9b0d4",
-      "file-25": "574c47237e938d64c6b5af0e2783800e64d50f2d3fbc0ea7f8eca9350511924d",
-      "file-26": "902cec56080e7e7fa15f0838bb9b49580efaa09b8ef177a986c59a2abff88c22",
-      "file-27": "cc6bbf931ae37099690289d7ca223cf03738873c95894af53f45f1e7eb7c3389",
-      "file-28": "13c61a29723e401e2659bfc2ac50449e133a9e4da657cd21b60aeefd8a1eb04c",
-      "file-29": "074f92d0424067f33851c115502e971fc87aedfa8d5bb421e3ec880715e85ffd",
-      "file-30": "df391c4d703aa351130edf45b340aa746cf2c553d847584ce552f12faaf444ff",
-      "file-31": "c313bf14df137ba129736185884cc324fe3abfa247cb4d84558ab221f57b43ad",
-      "file-32": "eda838db935c8a2728212afdd999b007eaa4f291d4080631e67b3aa8a23e3a5f",
-      "file-33": "57d6c12680898140416f941ec92dd440e00760ce663af455ad353207a3844e3e",
-      "file-34": "62329a504d5b7e364e95bf09629f12f53db55561d62a93d37c621c70202c8251",
-      "file-35": "c23aaee6a721a651b21dc318b590dbc48bfffb4defc7ddcbef457ac6c1d6c9fa",
-      "file-36": "269a79d9d1837ed5a6315276edf78c57d0e71289a3e7f4255c4c9d3bbee397e9",
-      "file-37": "254dcd5f5ceb1b5925d583819cb55e8850311a5703ea7bfac64a76db6b820771",
-      "file-38": "e4a6e65e214899cba1d8ed957927917bb012613e157862afc1ba6998cd64d2f4",
-      "file-39": "2ce6c68c33a59b7e6978d42e5bc9dfee768b7933ef050625b85bff0e834176b8",
-      "file-40": "cb61c904e1cae9a660256313684d03f8bcf43670feeb93f9fa6512448c74edff",
-      "file-41": "67a2e776457519a5f7fdd58916ba1af06e0bf1cb62c9fd91497f41d488d895ff",
-      "file-42": "b5627416c17622fdd37d9952d8ba25fb07e643b09d4338b0716322adb59d82b7",
-      "file-43": "ccf2002fb8318686d8c5bf191c0407290cad9b9b374e35d7d1de5bbe955c35e1",
-      "file-44": "bc81df91e2c02bcd5740982a8c8cd5b47c65a1a51186051fc56d63110399dad6",
-      "file-45": "d49c9f98ad8d56dc46fe171c977b605fa209f2fccb85245846f18c1ab88e6d89",
-      "file-46": "04effa354ae1c27d9a2296c080c18d694836354f48211e8921480796e8db25d3",
-      "file-47": "fe4352e4cb6a4e898ae56a95562090fdc3868f8b597dc4d8ea28036b7088f837",
-      "file-48": "2d95c8c8df3d20232aec2e4b1e2b498b3ba60d135a57bfcdaa6a940eedce2d0c",
-      "file-49": "4776db717a56f0ab452b1b01199c6706a68ae111297d94ee5371c9653e530f8e",
-      "file-50": "19e6d65e7ae7f83fdec396d03d43c90d33dc7fc100fc82e38f8ededd62ff3ba7",
-      "file-51": "a4855c52f1a9b22f4555e727ac331637494ad1630e9dcce54f8cee5b368d3818",
-      "file-52": "1a3c6ce234b8d5b6db257a9d19880d366341464965fc01da16a5f97f06a3f187",
-      "file-53": "1994c2e019c20bd3a63aa2ed1274400c5170c8a72e28fffc958d03860654f7e0",
-      "file-54": "e64d7b805d646f795bfc8e5f6652431841c2373d2bb052faa48cd701d9150dbe",
-      "file-55": "8c130f12221c9e4687a2f7f17002a3401bf882c5acb90dd555f84821178d8ed5",
-      "file-56": "6ec609b9b6baf98f0f402c3b09423801b6131e245d0627fd9f95f3b247347f04",
-      "file-57": "de59679782698efaf5c72674421292f9442b4e44429558412ea56d0939a4b91e"
+      "s01": "81f9046ff2fba79b45f7f33b2ab2df403c98496c89b28f3f1007f6d2beedf042",
+      "s02": "49d4f91ad7658a2c3f52f958bd809fefa459f40ec4de38bd327cd1e635494abb",
+      "s03": "30ef80f40278dfdd187dc4483e6d3a97ad836bb9129a1fa49ba5a338d4debe1c",
+      "s04": "f758a3e343decf49c43bdb562b660bf116c30ea5edccc2226f1a9957ebe9faf1",
+      "s05": "fa452d7b84716b23208cccb8ba2ed28785d4e9d7b85ebe0ac9553b7ccf993ea9",
+      "s06": "8c1a065df28f0485f5df4994fa0b63528121f82a7cae25cfe4b59b0b9eaad4be",
+      "s07": "7cfa70b84d3c390a85b515e982058d74941bd4b02382d60247a740f34a1f72fe",
+      "s08": "fb4f0fdc0111a1fc59a7cb65c06fcbc70b8e170f94d359e0dd7d68656360ad54",
+      "s09": "cd3e224e65e00991aacd10392c6a9d61d297c87348fb3b68d7705a2fd86808d8",
+      "s10": "9f6ecc6625b515e82a11788e199adab6b4d02cdc7c74447877dae0547be86b7e",
+      "s11": "d4d8503a8c1e63527c1113ff4eda8c295eaf57c639e472146dc4a30910ec79c0",
+      "s12": "ec239f985842213b547a5304530867da19172a132f7afbf76c31be069b386673",
+      "s13": "8183097881ef061ab6817ba827877107b1de75891e56e0293844a345bc17fb61",
+      "s14": "90bfdeb290a5994b85f5d62b253673c4f0990c249c28caf38bf5e91f9dfb9330",
+      "s15": "70d8c805a56c2657b1f5a1d41ebc007c8d8679f7c4a3bbd38be651eb0cef3289",
+      "s16": "d9bd6086f7967fe76e1fab7c9f3c139ea0c62feba76c0ca9ace8f158bb92ed6c",
+      "s17": "e4e39549163f2082a47dc53e19dc442528b497db900dc9e485baf3a1820ef837",
+      "s18": "bda9aa514de667b1af14e21681cd2b51dfd0902b6af81885cdbe3a8eaba101bb",
+      "s19": "fac0d7b38b88230a8b8519c27315534fd401a722a5635ff302e6f76fe50ec114",
+      "s20": "0fcdeab258d3e1f98ad77fa3e4f6da76d0e1befef39151add2041d189195c6b9",
+      "s21": "c415d39e9b78dfba2240e21d1cce587a428204660f35254feb743da21cdafbf4",
+      "s22": "8cc3e557f72fd422dce6ea2699491add36495dbd2ab35a16eaaa28ea64a1d641",
+      "s23": "12fb4071c8892b4001bf7e559a07ec2ac419add9e618f09b75de4831fa7f47d2",
+      "s24": "94d94b00e63649ee4a73c8020e5d73f34701033fc182c44dc7252819606b0748",
+      "s25": "cf0ddaca4d3d674ab0aff2146e9caed303548bf54e4e95a0a4d6ff1a6ac130dc",
+      "s26": "fae01dca03a528d979b1a73edc0df910a678483d990b26d6a7bce214175f72dd",
+      "s27": "a9e2e4471feda075d913119f9a7036bef856fb7287efb1f3cf937749f445b8a6",
+      "s28": "3f668d02cd48b1aeb99c7831573f1d092ca4d3a966139b84de6c1a4b5e832c22",
+      "s29": "51f8efeca6be781a43be743cbab546f0ea4b9231256e7d36b7c6458a1a57e047",
+      "s30": "0cc4300426ee078f24bca8f48ab0b50cbc37ed549068ffa00a91e1842d9b7544",
+      "s31": "f2576c5c1f6c5d1d59191643c8ef2232c6cebf07559833af74622bb9cf970c39",
+      "s32": "8f91927f8d204d52822978354abaedd868174877e437a8342ead6fa7f474a497",
+      "s33": "47b97060c79aff0ccc70de46b72aca700b2eead87719ad34edd7709bbf43fc97",
+      "s34": "2a2a9a388d673707549c342486889321d08b2326f80bb19c3bfa0030f3aaae47",
+      "s35": "05c6a0f71c44b1a2678c9ebb478eae7ef307827a079f037c68a893f6e508d551",
+      "s36": "09f45a25966788a59e2fdc93b7b251617ff7f15c46d035191e120f4e3c062f7d",
+      "s37": "e8caedb015ca89cf12e93ae3bb5865a2452eff401010a394c64683d6e8077994",
+      "s38": "e9c870fb547aabacfd2818c887ec1da18633b6f3e767bd97bdbd2cddde1fa2ac",
+      "s39": "5b1cccb385cc0948f79827cd49b52bb8dd5fa6f04555ac43fea6339b342effd4",
+      "s40": "9645ede0c3596fbf345a4b75ec2e5bbf8d95caa770a0873868d85b1b5de07d8e",
+      "s41": "f4cba45f7379bc3b23710a7f3509972852a35219a3c5dd430aa1bfd087776066",
+      "s42": "111cc10bd1eaf773b03f7d20961c52cd8e7137bd22010ba60702a8a5bfd2e5e0",
+      "s43": "fe3bcfc744da65fbb94129dfb165a7e80b619fc412be7d20a6d0f255255c64d2",
+      "s44": "01a12cecd789f6c5edae6529b79b56bfdbcb6344b8edb42cabb37f8c2374f204",
+      "s45": "a0f181e7f05c61fa9993b884272692c442c96b2049f1209fbaadfeef39a7dfe6",
+      "s46": "55e6d91af59f62716305d0dd5c4e780e92937858b351951ae51d35a574fba4f7",
+      "s47": "14cd336b3a03d0a734645ee6cd37341cffe2fe7922724c2167db2ae59a513319",
+      "s48": "18f28e19f9a8fb29a60b616e5d8fe8fc5e9f5b815644f16eb87b0596d5038d3d",
+      "s49": "c01f47b79f235e7eb8778742264b200023b3c46c03d64ba7aee138c3e48ad08d",
+      "s50": "464a95ee837d526f49d46b41025f265b7e931dab9cda323231cbb95caffcc73d",
+      "s51": "6bea4ae4eb7c08451b9ce174318d61bbbf7383929896aaaba4058fb951144632",
+      "s52": "4e28323d1aa7eea5b184441dec58c76158e020e32cc35a9aa35184bc9c71244c",
+      "s53": "8025faed3ff070ec88fa3f203a0e6ba9da920f0195fc3ca7714ba8b1c1420293",
+      "s54": "2206845a25ee07c71e399973f90acc4602a150c9e80372153f61739f5f3f8947",
+      "s55": "cb4b8e542a02e6e04b91072fe55a7ab5bc4f7541609fe2310d41490de50911e7",
+      "s56": "421f4d4e7a86a64ebf4c50c1b8d7beb9e9c6b6401930621854ed9dbeb3b5bc0d",
+      "s57": "b6d24b3b3696971e5f21da89b51f2754dd18e986cde27d19ce2f73339e67bf1e",
+      "s58": "99592a00a8b99654830bbf7929ce31a0545c402da4ce89ebf6ce3cb9d87a89fa",
+      "s59": "fc24fb90c43318329be33acd0e11d70330a332f02b0d81840836c03eabaacd54",
+      "s60": "782d329e4c9a071980c92d0b28dd48b386637ecb8a1cc199cdb9349941b1e789"
     },
-    "plan_sha256": "e446ffb3a5af1bd0131086511bc4443821106da8cd1a5c6027942e02321c68ec",
-    "structural_sha256": "71e6fbb69f1e15076c72dc237e78bd905401fbe13d3061b08d14716848511575",
+    "plan_sha256": "fa93a4c7cdd6915ee4d94ef5f55bd8d8735cb1626fde6f90a6775c47ff7b5117",
+    "structural_sha256": "cf04bf5c140cf63b7e8d4694882f069daf8f0396d500aa5cc710292df0519019",
     "usage": null,
     "open_questions": [],
     "coverage_status": "complete for explicitly planned source ranges; model understanding requires source review"
@@ -1556,10 +1640,66 @@ Input identity: `71966aad1d70267a565e0059dc1199a73d18faad3a17006575475d661fcc878
   "community_interpretation": {
     "0": {
       "members": [
+        "level_2_architecture_maintenance_coverage_and_verification",
+        "level_2_architecture_maintenance_coverage_and_verification_bounded_coverage",
+        "level_2_architecture_maintenance_coverage_and_verification_changed_parking_input",
+        "level_2_architecture_maintenance_coverage_and_verification_collection_light_verification",
+        "level_2_architecture_maintenance_coverage_and_verification_complete_shadow_events",
+        "level_2_architecture_maintenance_coverage_and_verification_coursework_source_limits",
+        "level_2_architecture_maintenance_coverage_and_verification_ground_bypass_verification",
+        "level_2_architecture_maintenance_coverage_and_verification_historical_benchmark",
+        "level_2_architecture_maintenance_coverage_and_verification_historical_capacity_gap",
+        "level_2_architecture_maintenance_coverage_and_verification_independent_air_paths",
+        "level_2_architecture_maintenance_coverage_and_verification_pass_f_coverage",
+        "level_2_architecture_maintenance_coverage_and_verification_volume_reconciliation_evidence",
+        "level_2_architecture_references_context_urban_service_capacity_allocation",
+        "level_2_architecture_references_context_urban_service_capacity_allocation_available_places",
+        "level_2_architecture_references_context_urban_service_capacity_allocation_capacity_cut",
+        "level_2_architecture_references_context_urban_service_capacity_allocation_entrance_route_evidence",
+        "level_2_architecture_references_context_urban_service_capacity_allocation_once_only_ground_balance",
+        "level_2_architecture_references_context_urban_service_capacity_allocation_school_parcel",
+        "level_2_architecture_references_context_urban_vehicle_and_parking_geometry",
+        "level_2_architecture_references_context_urban_vehicle_and_parking_geometry_carry_the_route_through_servicing_and_section",
+        "level_2_architecture_references_context_urban_vehicle_and_parking_geometry_changed_vehicle_and_entry",
+        "level_2_architecture_references_context_urban_vehicle_and_parking_geometry_construct_and_verify_a_movement",
+        "level_2_architecture_references_context_urban_vehicle_and_parking_geometry_construct_the_parking_module",
+        "level_2_architecture_references_context_urban_vehicle_and_parking_geometry_contents",
+        "level_2_architecture_references_context_urban_vehicle_and_parking_geometry_continuous_clearance",
+        "level_2_architecture_references_context_urban_vehicle_and_parking_geometry_define_the_vehicle_and_the_claim",
+        "level_2_architecture_references_context_urban_vehicle_and_parking_geometry_operating_envelopes",
+        "level_2_architecture_references_context_urban_vehicle_and_parking_geometry_source_boundary_and_related_decisions",
+        "level_2_architecture_references_context_urban_vehicle_and_parking_geometry_turning_radius",
+        "level_2_architecture_references_context_urban_vehicle_and_parking_geometry_vehicle_routes_and_parking_geometry",
+        "level_2_architecture_references_context_urban_vehicle_and_parking_geometry_worked_parking_failure_and_correction",
+        "level_2_architecture_references_performance_comfort_multi_building_sun",
+        "level_2_architecture_references_performance_comfort_multi_building_sun_blocked_union",
+        "level_2_architecture_references_performance_comfort_multi_building_sun_change_height_position_and_resolution",
+        "level_2_architecture_references_performance_comfort_multi_building_sun_combine_buildings_and_bound_the_result",
+        "level_2_architecture_references_performance_comfort_multi_building_sun_construct_the_shadow_and_test_one_ray",
+        "level_2_architecture_references_performance_comfort_multi_building_sun_contents",
+        "level_2_architecture_references_performance_comfort_multi_building_sun_define_receivers_solids_and_time",
+        "level_2_architecture_references_performance_comfort_multi_building_sun_find_complete_intervals_for_a_declared_solar_model",
+        "level_2_architecture_references_performance_comfort_multi_building_sun_jurisdictional_solar_criteria",
+        "level_2_architecture_references_performance_comfort_multi_building_sun_multi_building_shadows_and_direct_sun_intervals",
+        "level_2_architecture_references_performance_comfort_multi_building_sun_occupied_light_controls",
+        "level_2_architecture_references_performance_comfort_multi_building_sun_propagate_the_architectural_decision",
+        "level_2_architecture_references_performance_comfort_multi_building_sun_solar_event_partition",
+        "level_2_architecture_references_performance_comfort_multi_building_sun_source_boundary_and_related_decisions",
+        "level_2_architecture_references_performance_comfort_multi_building_sun_worked_two_building_comparison",
+        "level_2_architecture_references_program_building_volume",
+        "level_2_architecture_references_program_building_volume_independent_slice_check",
+        "level_2_architecture_references_program_building_volume_volume_boundary"
+      ],
+      "label": "Architectural verification across changed inputs",
+      "rationale": "The coverage ledger connects direct-sun intervals, vehicle sweeps, service allocations and boundary-dependent volume checks with their worked design evidence."
+    },
+    "1": {
+      "members": [
         "argparse",
         "json",
         "level_1_context_tools_context_graph",
         "level_1_context_tools_context_graph_coverage",
+        "level_1_context_tools_context_graph_currency_gate",
         "level_1_context_tools_context_graph_current_policy",
         "level_1_context_tools_context_graph_describe",
         "level_1_context_tools_context_graph_investigate",
@@ -1584,21 +1724,19 @@ Input identity: `71966aad1d70267a565e0059dc1199a73d18faad3a17006575475d661fcc878
         "level_2_architecture_scripts_calculators",
         "level_2_architecture_scripts_calculators_area",
         "level_2_architecture_scripts_calculators_daylight",
-        "level_2_architecture_scripts_calculators_declared_command_set",
         "level_2_architecture_scripts_calculators_fields",
-        "level_2_architecture_scripts_calculators_floor_area_comparison",
+        "level_2_architecture_scripts_calculators_finite_output",
+        "level_2_architecture_scripts_calculators_input_traceability",
         "level_2_architecture_scripts_calculators_main",
         "level_2_architecture_scripts_calculators_number",
-        "level_2_architecture_scripts_calculators_planar_layer_resistance",
         "level_2_architecture_scripts_calculators_rationale_2",
         "level_2_architecture_scripts_calculators_solar",
         "level_2_architecture_scripts_calculators_unique_object",
         "level_2_architecture_scripts_calculators_uvalue",
         "level_2_architecture_scripts_test_calculators",
-        "level_2_architecture_scripts_test_calculators_area_known_answer",
-        "level_2_architecture_scripts_test_calculators_bounded_aperture_test",
-        "level_2_architecture_scripts_test_calculators_invalid_cli_status",
+        "level_2_architecture_scripts_test_calculators_invalid_json_cases",
         "level_2_architecture_scripts_test_calculators_rationale_1",
+        "level_2_architecture_scripts_test_calculators_undefined_solar_geometry",
         "math",
         "pathlib",
         "subprocess",
@@ -1606,164 +1744,125 @@ Input identity: `71966aad1d70267a565e0059dc1199a73d18faad3a17006575475d661fcc878
         "tempfile",
         "unittest"
       ],
-      "label": "Command-line tools and calculator implementations",
-      "rationale": "Graph inspection and architectural calculators share Python import nodes. Their public commands and effects remain distinct."
+      "label": "Calculator and graph-query interfaces",
+      "rationale": "The group contains command-line calculations, input checks, imports and the independent graph status/query functions. Their code membership does not establish a shared project workflow."
     },
-    "1": {
+    "2": {
       "members": [
         "level_2_architecture_operations_brief",
         "level_2_architecture_operations_brief_brief",
         "level_2_architecture_operations_brief_inputs",
         "level_2_architecture_operations_brief_procedure",
-        "level_2_architecture_operations_brief_program_demand",
         "level_2_architecture_operations_brief_program_fit",
-        "level_2_architecture_operations_brief_resource_timeline",
+        "level_2_architecture_operations_brief_resource_time",
         "level_2_architecture_operations_brief_result",
         "level_2_architecture_operations_concept",
         "level_2_architecture_operations_concept_concept",
-        "level_2_architecture_operations_concept_direction",
         "level_2_architecture_operations_concept_inputs",
-        "level_2_architecture_operations_concept_parti_comparison",
+        "level_2_architecture_operations_concept_preferred_direction",
         "level_2_architecture_operations_concept_procedure",
         "level_2_architecture_operations_concept_result",
+        "level_2_architecture_operations_concept_same_brief_comparison",
         "level_2_architecture_operations_concept_select_the_concept_scope",
-        "level_2_architecture_operations_concept_spatial_test",
         "level_2_architecture_operations_development",
-        "level_2_architecture_operations_development_change_boundary",
         "level_2_architecture_operations_development_development",
         "level_2_architecture_operations_development_inputs",
-        "level_2_architecture_operations_development_output_coordination",
         "level_2_architecture_operations_development_procedure",
+        "level_2_architecture_operations_development_representation_agreement",
         "level_2_architecture_operations_development_result",
+        "level_2_architecture_operations_development_revision_boundary",
         "level_2_architecture_operations_development_select_the_refinement",
-        "level_2_architecture_operations_development_system_reservations",
         "level_2_architecture_operations_review",
-        "level_2_architecture_operations_review_constraints",
-        "level_2_architecture_operations_review_correction",
-        "level_2_architecture_operations_review_flow_review",
+        "level_2_architecture_operations_review_actionable_correction",
+        "level_2_architecture_operations_review_decision_frame",
         "level_2_architecture_operations_review_inputs",
         "level_2_architecture_operations_review_procedure",
         "level_2_architecture_operations_review_result",
         "level_2_architecture_operations_review_review",
         "level_2_architecture_references_calculators",
-        "level_2_architecture_references_calculators_apparent_solar_time",
-        "level_2_architecture_references_calculators_daylight_geometry_scope",
-        "level_2_architecture_references_calculators_preliminary_calculator_interface",
+        "level_2_architecture_references_calculators_bounded_analytic_verification",
+        "level_2_architecture_references_calculators_four_command_interface",
+        "level_2_architecture_references_calculators_glazing_geometry_only",
+        "level_2_architecture_references_calculators_homogeneous_series_resistance",
         "level_2_architecture_skill",
         "level_2_architecture_skill_architecture",
-        "level_2_architecture_skill_bounded_revision",
         "level_2_architecture_skill_choose_the_operation",
         "level_2_architecture_skill_completion_and_integration",
         "level_2_architecture_skill_contents",
+        "level_2_architecture_skill_design_evidence",
         "level_2_architecture_skill_load_knowledge_by_question",
-        "level_2_architecture_skill_metric_basis",
-        "level_2_architecture_skill_operation_selection",
+        "level_2_architecture_skill_method_selection",
+        "level_2_architecture_skill_metric_definition",
         "level_2_architecture_skill_shared_design_contract",
         "level_2_architecture_skill_tools"
       ],
-      "label": "Architecture brief, concept and design review",
-      "rationale": "The architecture entry routes a design question to a brief, alternative, development step or review with scoped metrics."
-    },
-    "2": {
-      "members": [
-        "level_2_architecture_maintenance_coverage_and_verification",
-        "level_2_architecture_maintenance_coverage_and_verification_bounded_coverage_categories",
-        "level_2_architecture_maintenance_coverage_and_verification_calculator_readiness_boundary",
-        "level_2_architecture_maintenance_coverage_and_verification_constrained_service_deficit",
-        "level_2_architecture_maintenance_coverage_and_verification_coursework_benchmark",
-        "level_2_architecture_maintenance_coverage_and_verification_coursework_primary_inspection",
-        "level_2_architecture_maintenance_coverage_and_verification_exhaust_topology_observation",
-        "level_2_architecture_maintenance_coverage_and_verification_exhibition_controls_verification",
-        "level_2_architecture_maintenance_coverage_and_verification_exhibition_independence",
-        "level_2_architecture_maintenance_coverage_and_verification_exhibition_transfer",
-        "level_2_architecture_maintenance_coverage_and_verification_ground_route_obstruction",
-        "level_2_architecture_maintenance_coverage_and_verification_historical_partial_rows",
-        "level_2_architecture_maintenance_coverage_and_verification_land_capacity_check",
-        "level_2_architecture_maintenance_coverage_and_verification_normative_source_selection",
-        "level_2_architecture_maintenance_coverage_and_verification_pass_e_review_boundary",
-        "level_2_architecture_maintenance_coverage_and_verification_quantity_authority",
-        "level_2_architecture_maintenance_coverage_and_verification_remaining_street_profile_breadth",
-        "level_2_architecture_maintenance_coverage_and_verification_route_falsification",
-        "level_2_architecture_maintenance_coverage_and_verification_section_transformation_observation",
-        "level_2_architecture_maintenance_coverage_and_verification_sun_interval_uncertainty",
-        "level_2_architecture_maintenance_coverage_and_verification_sun_sampling_failure",
-        "level_2_architecture_maintenance_coverage_and_verification_territorial_service_verification",
-        "level_2_architecture_maintenance_coverage_and_verification_vehicle_envelope_verification",
-        "level_2_architecture_maintenance_coverage_and_verification_volume_verification",
-        "level_2_architecture_references_context_urban_service_capacity_allocation",
-        "level_2_architecture_references_context_urban_service_capacity_allocation_eligible_service_route",
-        "level_2_architecture_references_context_urban_service_capacity_allocation_facility_capacity_cut",
-        "level_2_architecture_references_context_urban_service_capacity_allocation_facility_parcel_fit",
-        "level_2_architecture_references_context_urban_vehicle_and_parking_geometry",
-        "level_2_architecture_references_context_urban_vehicle_and_parking_geometry_body_sweep",
-        "level_2_architecture_references_context_urban_vehicle_and_parking_geometry_parcel_operating_conflict",
-        "level_2_architecture_references_context_urban_vehicle_and_parking_geometry_sample_margin",
-        "level_2_architecture_references_performance_comfort_multi_building_sun",
-        "level_2_architecture_references_performance_comfort_multi_building_sun_direct_intervals",
-        "level_2_architecture_references_performance_comfort_multi_building_sun_events",
-        "level_2_architecture_references_performance_comfort_multi_building_sun_receivers",
-        "level_2_architecture_references_program_building_volume",
-        "level_2_architecture_references_program_building_volume_building_volume_boundary_solids_and_reconciliation",
-        "level_2_architecture_references_program_building_volume_change_the_height_or_boundary",
-        "level_2_architecture_references_program_building_volume_construct_mutually_exclusive_solids",
-        "level_2_architecture_references_program_building_volume_contents",
-        "level_2_architecture_references_program_building_volume_evidence_and_related_decisions",
-        "level_2_architecture_references_program_building_volume_mixed_roof_wing_basement_and_open_court",
-        "level_2_architecture_references_program_building_volume_prism_and_clear_space_counterexample",
-        "level_2_architecture_references_program_building_volume_select_the_requested_volume",
-        "level_2_architecture_references_program_building_volume_slice_check",
-        "level_2_architecture_references_program_building_volume_solid_partition",
-        "level_2_architecture_references_program_building_volume_volume_boundary"
-      ],
-      "label": "Evidence from applied architecture methods",
-      "rationale": "The coverage owner records bounded verification and applies it to territorial allocation, vehicle fit, volume and direct solar access."
+      "label": "Architectural design operations and preliminary calculations",
+      "rationale": "The design methods progress from brief and concept through refinement and review, with bounded calculations that inform specific decisions."
     },
     "3": {
       "members": [
         "level_3_project_space_references_materials",
+        "level_3_project_space_references_materials_coordinated_draft",
         "level_3_project_space_references_materials_coordinated_task_drafts",
         "level_3_project_space_references_materials_deletion_retry_and_download",
+        "level_3_project_space_references_materials_deletion_tombstone",
+        "level_3_project_space_references_materials_journal_publication",
         "level_3_project_space_references_materials_journal_schema_and_ordinary_publication",
         "level_3_project_space_references_materials_material_revision",
-        "level_3_project_space_references_materials_material_tombstone",
+        "level_3_project_space_references_materials_material_rights",
         "level_3_project_space_references_materials_materials",
         "level_3_project_space_references_materials_select_the_operation_and_scope",
-        "level_3_project_space_references_materials_shared_material_confirmation",
         "level_3_project_space_references_materials_validate_inputs_and_deduplicate",
         "level_3_project_space_references_publication",
         "level_3_project_space_references_publication_causal_replay",
-        "level_3_project_space_references_publication_final_access_gate",
+        "level_3_project_space_references_publication_immutable_publish",
+        "level_3_project_space_references_publication_number_authority",
         "level_3_project_space_references_publication_prepare_one_workflow_event",
         "level_3_project_space_references_publication_publication_and_replay",
         "level_3_project_space_references_publication_publish_immutable_bytes",
-        "level_3_project_space_references_publication_sealed_creation_reservation",
         "level_3_project_space_references_publication_source_routes_and_accepted_state",
         "level_3_project_space_references_publication_task_number_authority_and_creation",
+        "level_3_project_space_references_publication_uncertain_retry",
         "level_3_project_space_references_workflow",
         "level_3_project_space_references_workflow_combined_task_and_material_operations",
-        "level_3_project_space_references_workflow_personal_task_registers",
+        "level_3_project_space_references_workflow_draft_sealing",
         "level_3_project_space_references_workflow_project_and_topic_actions",
         "level_3_project_space_references_workflow_projects_topics_and_task_workflow",
-        "level_3_project_space_references_workflow_proposed_task",
-        "level_3_project_space_references_workflow_self_task_delegation",
+        "level_3_project_space_references_workflow_self_delegation",
         "level_3_project_space_references_workflow_task_action_mapping",
         "level_3_project_space_references_workflow_task_content_and_deadlines",
+        "level_3_project_space_references_workflow_task_registers",
+        "level_3_project_space_references_workflow_task_transitions",
         "level_3_project_space_references_workflow_workspace_reporting",
         "level_3_project_space_skill",
         "level_3_project_space_skill_establish_the_working_context",
         "level_3_project_space_skill_execute_the_user_s_operation",
         "level_3_project_space_skill_project_space",
-        "level_3_project_space_skill_project_space_actor",
+        "level_3_project_space_skill_registry_events",
+        "level_3_project_space_skill_replay_verification",
         "level_3_project_space_skill_route_by_the_requested_result",
-        "level_3_project_space_skill_sealed_task_creation",
-        "level_3_project_space_skill_shared_number_reservation",
+        "level_3_project_space_skill_sealed_create",
+        "level_3_project_space_skill_store_activation",
         "level_3_project_space_skill_verify_and_report"
       ],
-      "label": "Project-space task and material operations",
-      "rationale": "Creation, revisions and deletion use the product-specific access, identity, sealed-event and causal-replay contracts."
+      "label": "Project-space tasks, materials and publication",
+      "rationale": "Task authority, journal/blob ordering and event replay connect task creation, attachment changes, recovery and verified publication."
     },
     "4": {
       "members": [
+        "level_1_workflow_references_acceptance",
+        "level_1_workflow_references_acceptance_1_review_the_execution_handoff",
+        "level_1_workflow_references_acceptance_2_review_outcome",
+        "level_1_workflow_references_acceptance_3_accept_the_current_execution_unit",
+        "level_1_workflow_references_acceptance_4_summarize_and_delete_intermediate_comments",
+        "level_1_workflow_references_acceptance_5_complete_the_issue",
+        "level_1_workflow_references_acceptance_acceptance",
+        "level_1_workflow_references_acceptance_accepted_summary_readback",
+        "level_1_workflow_references_acceptance_explicit_acceptance",
+        "level_1_workflow_references_acceptance_multi_pass_issue",
+        "level_1_workflow_references_acceptance_passing_review",
+        "level_1_workflow_references_acceptance_pending_cleanup",
+        "level_1_workflow_references_acceptance_simple_issue",
         "level_1_workflow_references_definition",
         "level_1_workflow_references_definition_1_define_the_issue",
         "level_1_workflow_references_definition_2_prepare_execution",
@@ -1774,72 +1873,62 @@ Input identity: `71966aad1d70267a565e0059dc1199a73d18faad3a17006575475d661fcc878
         "level_1_workflow_references_definition_execution_recommendation_to_the_user",
         "level_1_workflow_references_definition_multi_pass_issue",
         "level_1_workflow_references_definition_simple_issue",
-        "level_1_workflow_references_execution",
-        "level_1_workflow_references_execution_1_start_or_resume_the_dispatched_cycle",
-        "level_1_workflow_references_execution_2_execute_only_the_current_cycle",
-        "level_1_workflow_references_execution_3_verify_the_result",
-        "level_1_workflow_references_execution_4_record_durable_knowledge_when_required",
-        "level_1_workflow_references_execution_5_handoff",
-        "level_1_workflow_references_execution_6_correction_cycles",
-        "level_1_workflow_references_execution_combined_handoff",
-        "level_1_workflow_references_execution_dispatched_execution_cycle",
-        "level_1_workflow_references_execution_durable_knowledge_writer",
-        "level_1_workflow_references_execution_execution",
-        "level_1_workflow_references_execution_stage_0_deferred_comment_cleanup",
         "level_1_workflow_skill",
         "level_1_workflow_skill_applicability_and_authority",
         "level_1_workflow_skill_artifact_roles",
         "level_1_workflow_skill_continuation",
+        "level_1_workflow_skill_cycle_owner",
         "level_1_workflow_skill_issue_acceptance_authority",
         "level_1_workflow_skill_issue_applicability",
         "level_1_workflow_skill_language",
         "level_1_workflow_skill_multi_pass_roles",
         "level_1_workflow_skill_operations",
         "level_1_workflow_skill_task_contract",
-        "level_1_workflow_skill_workflow",
-        "readme_issue_lifecycle_scope"
+        "level_1_workflow_skill_workflow"
       ],
-      "label": "Issue definition and cycle handoff",
-      "rationale": "Issue applicability leads to staged definition, dispatched execution and the combined review handoff."
+      "label": "Issue definition, review and acceptance",
+      "rationale": "These sources assign the current unit and roles, then distinguish passing review, explicit acceptance and verified comment consolidation."
     },
     "5": {
       "members": [
         "level_3_word_assets_presets_technical",
         "level_3_word_assets_presets_technical_adaptation",
+        "level_3_word_assets_presets_technical_component_parameters",
         "level_3_word_assets_presets_technical_composition",
         "level_3_word_assets_presets_technical_dependencies",
+        "level_3_word_assets_presets_technical_page_type",
         "level_3_word_assets_presets_technical_parameters",
+        "level_3_word_assets_presets_technical_preset_dependencies",
         "level_3_word_assets_presets_technical_provenance",
         "level_3_word_assets_presets_technical_purpose",
         "level_3_word_assets_presets_technical_semantic_roles",
-        "level_3_word_assets_presets_technical_technical_parameter_table",
-        "level_3_word_assets_presets_technical_technical_semantic_styles",
+        "level_3_word_assets_presets_technical_technical_roles",
         "level_3_word_assets_presets_technical_technical_style_preset",
-        "level_3_word_assets_presets_technical_technical_word_preset",
         "level_3_word_operations_creation",
         "level_3_word_operations_creation_author",
         "level_3_word_operations_creation_creation",
+        "level_3_word_operations_creation_editable_foundation",
+        "level_3_word_operations_creation_source_inventory",
         "level_3_word_operations_creation_structure_and_select",
-        "level_3_word_operations_creation_styled_docx_foundation",
         "level_3_word_operations_creation_verify_and_deliver",
-        "level_3_word_operations_creation_word_creation_inventory",
-        "level_3_word_operations_creation_word_creation_verification",
+        "level_3_word_operations_creation_verify_delivery",
         "level_3_word_skill",
         "level_3_word_skill_common_principles",
         "level_3_word_skill_content_and_authority",
+        "level_3_word_skill_editable_content",
         "level_3_word_skill_editable_structure",
+        "level_3_word_skill_preset_authority",
         "level_3_word_skill_reusable_formatting",
         "level_3_word_skill_route_and_load",
         "level_3_word_skill_style_transfer",
         "level_3_word_skill_tools_and_focused_references",
         "level_3_word_skill_typography_and_composition",
         "level_3_word_skill_verification_and_delivery",
-        "level_3_word_skill_word_content_authority",
-        "level_3_word_skill_word_page_inspection",
-        "level_3_word_skill_word_preset_authority"
+        "level_3_word_skill_visual_qa",
+        "level_3_word_skill_word_routes"
       ],
-      "label": "Word preset, content and visual verification",
-      "rationale": "The technical preset and Word authoring contract distinguish reusable styles, canonical user content and rendered-page checks."
+      "label": "Editable Word reports and technical presets",
+      "rationale": "The preset supplies semantic roles and rendering parameters for a populated document whose package and rendered pages require checks."
     },
     "6": {
       "members": [
@@ -1876,79 +1965,144 @@ Input identity: `71966aad1d70267a565e0059dc1199a73d18faad3a17006575475d661fcc878
         "level_2_architecture_maintenance_coverage_and_verification_worked_and_changed_input_checks",
         "level_2_architecture_maintenance_coverage_and_verification_worked_and_changed_input_verification"
       ],
-      "label": "Architecture coverage and test history",
-      "rationale": "The section inventory tracks historical benchmark judgments, later mechanism-specific tests and remaining breadth."
+      "label": "Coursework coverage ledger and evaluated design passes",
+      "rationale": "The section members organize the historical residential and pavilion evidence, expanded cases and contemporary scope limits."
     },
     "7": {
       "members": [
         "level_3_revit_operations_creation",
         "level_3_revit_operations_creation_creation",
         "level_3_revit_operations_creation_inputs",
-        "level_3_revit_operations_creation_native_verification_case",
+        "level_3_revit_operations_creation_mutation_scope",
+        "level_3_revit_operations_creation_native_case",
         "level_3_revit_operations_creation_procedure",
         "level_3_revit_operations_creation_result_and_completion",
-        "level_3_revit_operations_creation_revit_creation_deliverable",
-        "level_3_revit_operations_creation_revit_creation_plan",
+        "level_3_revit_operations_creation_revit_interfaces",
         "level_3_revit_references_mcp_operations",
         "level_3_revit_references_mcp_operations_batch_sizing_and_recovery",
+        "level_3_revit_references_mcp_operations_bound_model",
+        "level_3_revit_references_mcp_operations_bounded_calls",
         "level_3_revit_references_mcp_operations_family_reload",
-        "level_3_revit_references_mcp_operations_family_reload_identity",
+        "level_3_revit_references_mcp_operations_in_flight",
         "level_3_revit_references_mcp_operations_in_flight_operations",
         "level_3_revit_references_mcp_operations_invocation_boundaries",
         "level_3_revit_references_mcp_operations_mcp_session_operations",
-        "level_3_revit_references_mcp_operations_observed_reload_id_change",
         "level_3_revit_references_mcp_operations_operation_types",
+        "level_3_revit_references_mcp_operations_post_reload_identity",
         "level_3_revit_references_mcp_operations_target_document_and_execution",
-        "level_3_revit_references_mcp_operations_unresolved_reload_persistence",
         "level_3_revit_skill",
+        "level_3_revit_skill_block_evidence",
         "level_3_revit_skill_delivery_and_local_adaptation",
         "level_3_revit_skill_load_technical_detail_by_need",
         "level_3_revit_skill_local_tools_and_examples",
-        "level_3_revit_skill_native_transaction_owner",
+        "level_3_revit_skill_native_transaction",
         "level_3_revit_skill_operations",
         "level_3_revit_skill_reuse_the_block_library",
         "level_3_revit_skill_revit",
-        "level_3_revit_skill_revit_document_write",
-        "level_3_revit_skill_runtime_block_verification",
-        "level_3_revit_skill_shared_contract",
-        "readme_revit_mcp_consolidation"
+        "level_3_revit_skill_revit_routes",
+        "level_3_revit_skill_shared_contract"
       ],
-      "label": "Revit creation and MCP guidance",
-      "rationale": "Transaction ownership, bounded verification and live MCP session recovery are anchored to the Revit entry and its operating profile."
+      "label": "Revit session, modeling and recovery",
+      "rationale": "The Revit methods bind calls to a known document, group coupled transactions, check post-reload identities and distinguish offline from native evidence."
     },
     "8": {
       "members": [
         "level_2_architecture_references_performance_comfort_natural_exhaust_topology",
+        "level_2_architecture_references_performance_comfort_natural_exhaust_topology_air_continuity",
         "level_2_architecture_references_performance_comfort_natural_exhaust_topology_architectural_topology_of_natural_exhaust",
         "level_2_architecture_references_performance_comfort_natural_exhaust_topology_broken_transfer_cross_connection_and_changed_floor_count",
         "level_2_architecture_references_performance_comfort_natural_exhaust_topology_construct_supply_transfer_and_extract_chains",
         "level_2_architecture_references_performance_comfort_natural_exhaust_topology_contents",
+        "level_2_architecture_references_performance_comfort_natural_exhaust_topology_dwelling_geometry_feedback",
         "level_2_architecture_references_performance_comfort_natural_exhaust_topology_evidence_and_related_decisions",
-        "level_2_architecture_references_performance_comfort_natural_exhaust_topology_flow_chain",
-        "level_2_architecture_references_performance_comfort_natural_exhaust_topology_interior_isolation",
+        "level_2_architecture_references_performance_comfort_natural_exhaust_topology_potential_interior_connections",
         "level_2_architecture_references_performance_comfort_natural_exhaust_topology_reserve_shafts_top_floor_and_roof_interfaces",
+        "level_2_architecture_references_performance_comfort_natural_exhaust_topology_roof_outlet_interfaces",
         "level_2_architecture_references_performance_comfort_natural_exhaust_topology_select_the_strategy_and_its_boundaries",
         "level_2_architecture_references_performance_comfort_natural_exhaust_topology_separate_paths_and_test_possible_reversals",
-        "level_2_architecture_references_performance_comfort_natural_exhaust_topology_technical_sufficiency",
         "level_2_architecture_references_performance_comfort_natural_exhaust_topology_worked_two_floor_housing_chain",
         "level_2_architecture_references_typologies_housing_section_variants",
+        "level_2_architecture_references_typologies_housing_section_variants_actual_section_yield",
         "level_2_architecture_references_typologies_housing_section_variants_carry_wet_rooms_shafts_and_ground_through_levels",
         "level_2_architecture_references_typologies_housing_section_variants_common_fitted_unit_and_regular_section",
         "level_2_architecture_references_typologies_housing_section_variants_contents",
         "level_2_architecture_references_typologies_housing_section_variants_end_variant_and_changed_wall",
         "level_2_architecture_references_typologies_housing_section_variants_evidence_and_related_decisions",
+        "level_2_architecture_references_typologies_housing_section_variants_failed_rigid_turn",
         "level_2_architecture_references_typologies_housing_section_variants_failed_rotation_and_corrected_turning_section",
-        "level_2_architecture_references_typologies_housing_section_variants_group_transform",
-        "level_2_architecture_references_typologies_housing_section_variants_portal_continuity",
+        "level_2_architecture_references_typologies_housing_section_variants_ground_bypass",
+        "level_2_architecture_references_typologies_housing_section_variants_portal_reconnection",
         "level_2_architecture_references_typologies_housing_section_variants_recover_the_baseline_and_its_interfaces",
         "level_2_architecture_references_typologies_housing_section_variants_regular_turning_and_end_residential_sections",
-        "level_2_architecture_references_typologies_housing_section_variants_shaft_overlay",
-        "level_2_architecture_references_typologies_housing_section_variants_transform_reconnect_and_test"
+        "level_2_architecture_references_typologies_housing_section_variants_transform_reconnect_and_test",
+        "level_2_architecture_references_typologies_housing_section_variants_transformed_channel_path"
       ],
-      "label": "Housing transformations and exhaust continuity",
-      "rationale": "Transformed dwelling shafts and connections require checking the resulting supply, transfer and exhaust chain."
+      "label": "Housing section and air-path continuity",
+      "rationale": "Apartment transformations, shared circulation and shaft reservations are checked together with transfer and exhaust chains on each level."
     },
     "9": {
+      "members": [
+        "level_2_methodology_operations_investigate",
+        "level_2_methodology_operations_investigate_compare_prior_work",
+        "level_2_methodology_operations_investigate_design_or_evaluate_a_working_method",
+        "level_2_methodology_operations_investigate_diagnose_a_discrepancy",
+        "level_2_methodology_operations_investigate_discriminating_check",
+        "level_2_methodology_operations_investigate_interpret_existing_evidence",
+        "level_2_methodology_operations_investigate_investigate",
+        "level_2_methodology_operations_investigate_method_validation",
+        "level_2_methodology_operations_investigate_tested_scope",
+        "level_2_methodology_operations_investigate_transfer_conditions",
+        "level_2_methodology_operations_organize",
+        "level_2_methodology_operations_organize_design_the_structure",
+        "level_2_methodology_operations_organize_execute_an_agreed_migration",
+        "level_2_methodology_operations_organize_inventory_existing_material",
+        "level_2_methodology_operations_organize_inventory_roles",
+        "level_2_methodology_operations_organize_migration_map",
+        "level_2_methodology_operations_organize_migration_review",
+        "level_2_methodology_operations_organize_organize_existing_material",
+        "level_2_methodology_operations_organize_partial_migration",
+        "level_2_methodology_operations_organize_review_an_existing_result",
+        "level_2_methodology_skill",
+        "level_2_methodology_skill_authority_and_access",
+        "level_2_methodology_skill_cloud_inventory",
+        "level_2_methodology_skill_method_selection",
+        "level_2_methodology_skill_methodology",
+        "level_2_methodology_skill_migration_authority",
+        "level_2_methodology_skill_optional_forms"
+      ],
+      "label": "Investigation and controlled migration",
+      "rationale": "Evidence interpretation and comparison establish what transfers. Inventory, mapping and post-migration checks govern authorized organization work."
+    },
+    "10": {
+      "members": [
+        "level_1_delegation_operations_collect",
+        "level_1_delegation_operations_collect_collect_and_verify_the_result",
+        "level_1_delegation_operations_collect_combined_revision_checks",
+        "level_1_delegation_operations_collect_follow_the_work",
+        "level_1_delegation_operations_collect_resolve_incomplete_or_conflicting_work",
+        "level_1_delegation_operations_collect_verify_and_integrate",
+        "level_1_delegation_operations_collect_write_area_transfer",
+        "level_1_delegation_operations_dispatch",
+        "level_1_delegation_operations_dispatch_accessible_package",
+        "level_1_delegation_operations_dispatch_bind_the_package_to_live_controls",
+        "level_1_delegation_operations_dispatch_dispatch_an_assignment",
+        "level_1_delegation_operations_dispatch_independent_check_brief",
+        "level_1_delegation_operations_dispatch_partial_launch_reconciliation",
+        "level_1_delegation_operations_dispatch_prepare_an_accessible_task_package",
+        "level_1_delegation_operations_dispatch_return_a_contribution",
+        "level_1_delegation_skill",
+        "level_1_delegation_skill_carry_out_the_assignment",
+        "level_1_delegation_skill_choose_how_to_call_a_subagent",
+        "level_1_delegation_skill_configured_subagent_route",
+        "level_1_delegation_skill_decide_what_to_delegate",
+        "level_1_delegation_skill_delegation",
+        "level_1_delegation_skill_delegation_scope",
+        "level_1_delegation_skill_returned_evidence_reuse"
+      ],
+      "label": "Within-session subagent dispatch and collection",
+      "rationale": "The current session selects an available route, briefs a bounded contribution, reconciles partial launches and verifies the combined revision."
+    },
+    "11": {
       "members": [
         "level_2_architecture_scripts_calculators_calculate",
         "level_2_architecture_scripts_test_calculators_calculatortests",
@@ -1974,10 +2128,10 @@ Input identity: `71966aad1d70267a565e0059dc1199a73d18faad3a17006575475d661fcc878
         "level_2_architecture_scripts_test_calculators_calculatortests_test_window_fit",
         "level_2_architecture_scripts_test_calculators_calculatortests_test_zenith_horizon_and_polar_night"
       ],
-      "label": "Architectural calculator test cases",
-      "rationale": "The test class exercises quantitative boundary conditions and invalid inputs for the four calculator commands."
+      "label": "Architectural calculator regression cases",
+      "rationale": "The dispatched calculation function is exercised by analytic, CLI, boundary and invalid-input tests across all four calculation methods."
     },
-    "10": {
+    "12": {
       "members": [
         "readme_adopting_methodology",
         "readme_architecture",
@@ -2003,36 +2157,19 @@ Input identity: `71966aad1d70267a565e0059dc1199a73d18faad3a17006575475d661fcc878
         "readme_word",
         "readme_workflow"
       ],
-      "label": "Repository inventory and adoption guide",
-      "rationale": "README sections locate the active skills, project-local adaptation route and known migrations."
+      "label": "Skill catalog, levels and adoption routes",
+      "rationale": "README headings organize repository methods, project adaptations and migration; they are navigation points into the owning instructions."
     },
-    "11": {
+    "13": {
       "members": [
-        "level_1_context_operations_graphify_build",
-        "level_1_context_operations_graphify_build_all_ranges",
-        "level_1_context_operations_graphify_build_assemble_and_interpret_the_mixed_result",
-        "level_1_context_operations_graphify_build_build_and_inspect_the_structural_baseline",
-        "level_1_context_operations_graphify_build_build_graph_evidence",
-        "level_1_context_operations_graphify_build_evidence_endpoints",
-        "level_1_context_operations_graphify_build_fresh_structural_stage",
-        "level_1_context_operations_graphify_build_select_and_prepare_the_corpus",
-        "level_1_context_operations_graphify_build_semantic_reading_and_reconciliation",
-        "level_1_context_operations_graphify_maintain",
-        "level_1_context_operations_graphify_maintain_renew_membership",
-        "level_1_context_operations_graphify_maintain_semantic_reuse",
-        "level_1_context_operations_graphify_maintain_unchanged_generation",
-        "level_1_context_tools_graphify_maintenance",
-        "level_1_context_tools_graphify_maintenance_output_seal",
-        "level_1_context_tools_graphify_maintenance_portable_state",
-        "level_1_context_tools_graphify_maintenance_publication_cas"
-      ],
-      "label": "Mixed graph construction and maintenance",
-      "rationale": "Complete source ranges, new structural evidence and portable state determine whether existing semantic evidence can be reused."
-    },
-    "12": {
-      "members": [
-        "level_1_context_operations_graphify_maintain_local_finish",
+        "level_1_context_operations_graphify_read",
         "level_1_context_operations_graphify_read_bounded_graph_question",
+        "level_1_context_operations_graphify_read_choose_the_method_that_answers_the_question",
+        "level_1_context_operations_graphify_read_directed_path",
+        "level_1_context_operations_graphify_read_follow_sources_and_answer",
+        "level_1_context_operations_graphify_read_read_graph_evidence",
+        "level_1_context_operations_graphify_read_select_a_verified_input",
+        "level_1_context_operations_graphify_read_source_verification",
         "level_1_context_operations_read",
         "level_1_context_operations_read_1_locate_the_task_and_current_scope",
         "level_1_context_operations_read_2_form_a_useful_project_view",
@@ -2042,119 +2179,152 @@ Input identity: `71966aad1d70267a565e0059dc1199a73d18faad3a17006575475d661fcc878
         "level_1_context_operations_read_coverage_gap",
         "level_1_context_operations_read_direct_read_gap",
         "level_1_context_operations_read_ownership_roles",
-        "level_1_context_operations_read_read_project_context",
-        "level_1_context_skill_local_graph_recovery"
+        "level_1_context_operations_read_read_project_context"
       ],
-      "label": "Project reading and graph recovery",
-      "rationale": "Sources determine project claims when a checked lookup is unavailable or points outside the selected coverage."
+      "label": "Source ownership and bounded graph reading",
+      "rationale": "Methods choose a question, locate supporting owners, interpret direction and fall back to current sources when graph coverage is insufficient."
     },
-    "13": {
+    "14": {
       "members": [
         "level_2_architecture_references_typologies_exhibition",
         "level_2_architecture_references_typologies_exhibition_choose_an_object_specific_light_and_enclosure_response",
         "level_2_architecture_references_typologies_exhibition_construct_viewing_and_sequence",
         "level_2_architecture_references_typologies_exhibition_contents",
         "level_2_architecture_references_typologies_exhibition_derive_the_exhibit_and_audience_commitments",
-        "level_2_architecture_references_typologies_exhibition_dose",
         "level_2_architecture_references_typologies_exhibition_evidence_and_related_decisions",
         "level_2_architecture_references_typologies_exhibition_exhibition_objects_viewers_light_and_replacement",
-        "level_2_architecture_references_typologies_exhibition_eye_positions",
+        "level_2_architecture_references_typologies_exhibition_gallery_enclosure_interface",
+        "level_2_architecture_references_typologies_exhibition_gallery_land_balance",
+        "level_2_architecture_references_typologies_exhibition_object_plane_exposure",
         "level_2_architecture_references_typologies_exhibition_original_brief_and_spatial_response",
-        "level_2_architecture_references_typologies_exhibition_replacement",
+        "level_2_architecture_references_typologies_exhibition_replacement_closure",
         "level_2_architecture_references_typologies_exhibition_test_light_exposure_and_a_changed_exhibit",
         "level_2_architecture_references_typologies_exhibition_test_the_large_object_and_its_complete_replacement"
       ],
-      "label": "Exhibition layout and exposure",
-      "rationale": "The exhibition method connects the object-handling path, viewing positions and operating-state light dose."
+      "label": "Exhibition planning, light and handling",
+      "rationale": "Object-specific light exposure, access and replacement geometry connect the gallery plan to operational and enclosure decisions."
     },
-    "14": {
+    "15": {
       "members": [
         "level_3_revit_assets_blocks_core_transaction_receipt",
         "level_3_revit_assets_blocks_core_transaction_receipt_adaptation_and_limits",
+        "level_3_revit_assets_blocks_core_transaction_receipt_commit_verification",
         "level_3_revit_assets_blocks_core_transaction_receipt_contents",
         "level_3_revit_assets_blocks_core_transaction_receipt_contract",
         "level_3_revit_assets_blocks_core_transaction_receipt_implementation",
         "level_3_revit_assets_blocks_core_transaction_receipt_inputs_and_outputs",
-        "level_3_revit_assets_blocks_core_transaction_receipt_native_receipt_verification",
         "level_3_revit_assets_blocks_core_transaction_receipt_native_transaction_with_verification_receipt",
-        "level_3_revit_assets_blocks_core_transaction_receipt_preflight_only_dry_run",
+        "level_3_revit_assets_blocks_core_transaction_receipt_offline_profile",
+        "level_3_revit_assets_blocks_core_transaction_receipt_pending_retention",
+        "level_3_revit_assets_blocks_core_transaction_receipt_preflight",
         "level_3_revit_assets_blocks_core_transaction_receipt_provenance",
         "level_3_revit_assets_blocks_core_transaction_receipt_purpose",
-        "level_3_revit_assets_blocks_core_transaction_receipt_verification",
-        "level_3_revit_assets_blocks_core_transaction_receipt_verified_transaction_receipt"
+        "level_3_revit_assets_blocks_core_transaction_receipt_verification"
       ],
-      "label": "Revit transaction receipt",
-      "rationale": "The block distinguishes dry preflight from a verified transaction outcome with host-specific native evidence."
-    },
-    "15": {
-      "members": [
-        "level_1_context_skill_task_relationship",
-        "level_2_methodology_operations_investigate",
-        "level_2_methodology_operations_investigate_candidate_explanations",
-        "level_2_methodology_operations_investigate_discriminating_check",
-        "level_2_methodology_operations_investigate_procedure_transfer_case",
-        "level_2_methodology_skill",
-        "level_2_methodology_skill_cloud_content_authorization",
-        "level_2_methodology_skill_investigation_route",
-        "level_2_methodology_skill_migration_authority",
-        "readme",
-        "readme_methodology_succession",
-        "readme_task_graph_route"
-      ],
-      "label": "Methodology migration and context routing",
-      "rationale": "Repository navigation connects current evidence lookup and the methodology investigation route with their owners."
+      "label": "Revit transaction receipts",
+      "rationale": "Preflight, native status, rollback and readback define the evidence needed for a reliable transaction result."
     },
     "16": {
       "members": [
-        "level_1_workflow_references_acceptance",
-        "level_1_workflow_references_acceptance_1_review_the_execution_handoff",
-        "level_1_workflow_references_acceptance_2_review_outcome",
-        "level_1_workflow_references_acceptance_3_accept_the_current_execution_unit",
-        "level_1_workflow_references_acceptance_4_summarize_and_delete_intermediate_comments",
-        "level_1_workflow_references_acceptance_5_complete_the_issue",
-        "level_1_workflow_references_acceptance_acceptance",
-        "level_1_workflow_references_acceptance_accepted_summary_readback",
-        "level_1_workflow_references_acceptance_explicit_acceptance",
-        "level_1_workflow_references_acceptance_multi_pass_issue",
-        "level_1_workflow_references_acceptance_passing_review",
-        "level_1_workflow_references_acceptance_simple_issue"
+        "level_1_workflow_references_execution",
+        "level_1_workflow_references_execution_1_start_or_resume_the_dispatched_cycle",
+        "level_1_workflow_references_execution_2_execute_only_the_current_cycle",
+        "level_1_workflow_references_execution_3_verify_the_result",
+        "level_1_workflow_references_execution_4_record_durable_knowledge_when_required",
+        "level_1_workflow_references_execution_5_handoff",
+        "level_1_workflow_references_execution_6_correction_cycles",
+        "level_1_workflow_references_execution_combined_handoff",
+        "level_1_workflow_references_execution_dispatched_execution_cycle",
+        "level_1_workflow_references_execution_durable_knowledge_writer",
+        "level_1_workflow_references_execution_execution",
+        "level_1_workflow_references_execution_stage_0_deferred_comment_cleanup"
       ],
-      "label": "Issue review and acceptance",
-      "rationale": "Acceptance has an authority boundary; reviewed results and summaries require verified record updates."
+      "label": "Issue execution and handoff",
+      "rationale": "The dispatched cycle preserves its boundary, verifies its result and gathers area work into one review target with pending checks visible."
     },
     "17": {
       "members": [
-        "level_0_arbitration_references_codex_dot",
-        "level_0_arbitration_references_codex_dot_accompaniment_ownership",
-        "level_0_arbitration_references_codex_dot_assign_areas_before_editing",
-        "level_0_arbitration_references_codex_dot_choose_the_category_for_this_assignment",
-        "level_0_arbitration_references_codex_dot_codex_dot_coordination",
-        "level_0_arbitration_references_codex_dot_continue_and_return_the_conclusion",
-        "level_0_arbitration_references_codex_dot_decide_a_category_or_session_change",
-        "level_0_arbitration_references_codex_dot_dot_area_ownership",
-        "level_0_arbitration_references_codex_dot_keep_roles_and_evidence_through_corrections",
-        "level_0_arbitration_references_codex_dot_multipass_issue_arrangement"
+        "level_1_context_operations_graphify_maintain",
+        "level_1_context_operations_graphify_maintain_assess_the_previous_generation",
+        "level_1_context_operations_graphify_maintain_local_finish",
+        "level_1_context_operations_graphify_maintain_maintain_graph_evidence",
+        "level_1_context_operations_graphify_maintain_publication_lease",
+        "level_1_context_operations_graphify_maintain_re_read_and_reconcile_current_evidence",
+        "level_1_context_operations_graphify_maintain_renew_membership",
+        "level_1_context_operations_graphify_maintain_seal_publish_and_recover",
+        "level_1_context_operations_graphify_maintain_semantic_reuse",
+        "level_1_context_operations_graphify_maintain_unchanged_generation",
+        "level_1_context_skill_local_graph_recovery"
       ],
-      "label": "Codex dot coordination",
-      "rationale": "The Codex arrangement assigns area owners, reviewers and participants alongside its multistep Issue category."
+      "label": "Current graph recovery and refresh",
+      "rationale": "The prior generation, membership and profile determine preservation or re-extraction; local validation and publication remain separate checkpoints."
     },
     "18": {
       "members": [
-        "level_1_context_operations_graphify_compatibility",
-        "level_1_context_operations_graphify_compatibility_assess_graphify_compatibility",
-        "level_1_context_operations_graphify_compatibility_conclude_with_current_rights",
-        "level_1_context_operations_graphify_compatibility_host_verdict",
-        "level_1_context_operations_graphify_compatibility_replay_boundary",
-        "level_1_context_operations_graphify_compatibility_select_checks_for_the_requested_guarantees",
-        "level_1_context_tools_graphify",
-        "level_1_context_tools_graphify_isolated_environment",
-        "level_1_context_tools_graphify_native_pin",
-        "level_1_context_tools_graphify_tested_source_formats"
+        "level_1_context_operations_maintain",
+        "level_1_context_operations_maintain_1_establish_the_authorized_change",
+        "level_1_context_operations_maintain_2_initialize_a_meaningful_map",
+        "level_1_context_operations_maintain_3_refresh_without_erasing_local_knowledge",
+        "level_1_context_operations_maintain_4_validate_the_proposed_map_and_write_it",
+        "level_1_context_operations_maintain_5_validate_the_graph_against_the_final_inputs",
+        "level_1_context_operations_maintain_affected_relation",
+        "level_1_context_operations_maintain_maintain_project_references",
+        "level_1_context_operations_maintain_preserve_map",
+        "level_1_context_operations_maintain_project_policy",
+        "level_1_context_operations_maintain_sealed_local_trio"
       ],
-      "label": "Graphify host qualification",
-      "rationale": "Pinned runtime evidence and operation-specific probes delimit the guarantees available with current rights."
+      "label": "Maintaining project maps and derived graphs",
+      "rationale": "Reference maintenance preserves local knowledge, verifies map changes and queries affected relationships after graph refresh."
     },
     "19": {
+      "members": [
+        "level_1_context_operations_graphify_build",
+        "level_1_context_operations_graphify_build_all_ranges",
+        "level_1_context_operations_graphify_build_current_semantic_reading",
+        "level_1_context_operations_graphify_build_evidence_endpoints",
+        "level_1_context_operations_graphify_build_fresh_structural_stage",
+        "level_1_context_operations_graphify_build_membership_interpretation",
+        "level_1_context_operations_review",
+        "level_1_context_operations_review_independent_questions",
+        "level_1_context_operations_review_review_currency",
+        "level_1_context_operations_review_review_scope"
+      ],
+      "label": "Evidence for extraction and review",
+      "rationale": "Range-level reading, source anchors and community interpretation support comparison to independently selected questions and primary sources."
+    },
+    "20": {
+      "members": [
+        "level_1_context_skill",
+        "level_1_context_skill_context",
+        "level_1_context_skill_postchange_verification",
+        "level_1_context_skill_project_graph_in_everyday_work",
+        "level_1_context_skill_project_representation",
+        "level_1_context_skill_select_the_operation",
+        "level_1_context_skill_shared_principles",
+        "level_1_context_skill_task_relationship",
+        "level_1_context_skill_worker_generation",
+        "level_1_context_skill_worktree_currency"
+      ],
+      "label": "Project context lookup in everyday work",
+      "rationale": "The context entry connects scope, worktree currency, bounded queries, shared checked evidence and post-edit verification."
+    },
+    "21": {
+      "members": [
+        "level_1_context_tools_graphify",
+        "level_1_context_tools_graphify_contents",
+        "level_1_context_tools_graphify_graphify_technical_profile",
+        "level_1_context_tools_graphify_isolated_environment",
+        "level_1_context_tools_graphify_native_pin",
+        "level_1_context_tools_graphify_prepare_and_verify_the_structural_environment",
+        "level_1_context_tools_graphify_source_and_supported_profile",
+        "level_1_context_tools_graphify_source_ledger",
+        "level_1_context_tools_graphify_technical_references",
+        "level_1_context_tools_graphify_tested_source_formats"
+      ],
+      "label": "Supported Graphify environment",
+      "rationale": "A pinned distribution, interpreter, dependency set and input formats define the verified runtime scope."
+    },
+    "22": {
       "members": [
         "level_2_architecture_references_context_urban_service_capacity_allocation_allocate_without_double_credit",
         "level_2_architecture_references_context_urban_service_capacity_allocation_build_actual_route_eligibility",
@@ -2167,187 +2337,111 @@ Input identity: `71966aad1d70267a565e0059dc1199a73d18faad3a17006575475d661fcc878
         "level_2_architecture_references_context_urban_service_capacity_allocation_territorial_service_capacity_and_residential_groups",
         "level_2_architecture_references_context_urban_service_capacity_allocation_worked_seat_surplus_with_an_unserved_group"
       ],
-      "label": "Territorial service design",
-      "rationale": "Route eligibility and finite available seats constrain allocation; the selected parcel has to fit actual operations."
-    },
-    "20": {
-      "members": [
-        "level_2_architecture_references_performance_comfort_multi_building_sun_change_height_position_and_resolution",
-        "level_2_architecture_references_performance_comfort_multi_building_sun_combine_buildings_and_bound_the_result",
-        "level_2_architecture_references_performance_comfort_multi_building_sun_construct_the_shadow_and_test_one_ray",
-        "level_2_architecture_references_performance_comfort_multi_building_sun_contents",
-        "level_2_architecture_references_performance_comfort_multi_building_sun_define_receivers_solids_and_time",
-        "level_2_architecture_references_performance_comfort_multi_building_sun_find_complete_intervals_for_a_declared_solar_model",
-        "level_2_architecture_references_performance_comfort_multi_building_sun_multi_building_shadows_and_direct_sun_intervals",
-        "level_2_architecture_references_performance_comfort_multi_building_sun_propagate_the_architectural_decision",
-        "level_2_architecture_references_performance_comfort_multi_building_sun_source_boundary_and_related_decisions",
-        "level_2_architecture_references_performance_comfort_multi_building_sun_worked_two_building_comparison"
-      ],
-      "label": "Direct solar intervals in building groups",
-      "rationale": "The procedure compares receiver-specific occlusion intervals across solids and checks changed height, geometry and resolution."
-    },
-    "21": {
-      "members": [
-        "agents",
-        "agents_integration",
-        "agents_level_one_entry",
-        "agents_pinned_shared_resources",
-        "agents_skill_composition",
-        "agents_skills",
-        "agents_target_owned_references",
-        "agents_templates",
-        "agents_usage"
-      ],
-      "label": "Skill selection and integration",
-      "rationale": "The shared entry policy distinguishes source-pinned methods from project-owned maps, graphs and configurations."
-    },
-    "22": {
-      "members": [
-        "level_0_arbitration_references_assess_readiness",
-        "level_0_arbitration_references_assess_readiness_assess_readiness",
-        "level_0_arbitration_references_assess_readiness_check_the_combined_result",
-        "level_0_arbitration_references_assess_readiness_decision_authority",
-        "level_0_arbitration_references_assess_readiness_identify_authority_and_verify_records",
-        "level_0_arbitration_references_assess_readiness_mandatory_check",
-        "level_0_arbitration_references_assess_readiness_readiness_gate",
-        "level_0_arbitration_references_assess_readiness_ready_or_blocked",
-        "level_0_arbitration_references_assess_readiness_verify_affected_documentation"
-      ],
-      "label": "Readiness and decision authority",
-      "rationale": "The arbiter closes evidence gaps and checks combined outputs while respecting the requested decision authority."
+      "label": "Eligible service capacity and parcel fit",
+      "rationale": "Heading-level steps follow demand through eligibility and capacity allocation to floor, land and changed-access consequences."
     },
     "23": {
       "members": [
-        "level_1_context_operations_graphify_build_current_semantic_reading",
-        "level_1_delegation_skill",
-        "level_1_delegation_skill_carry_out_the_assignment",
-        "level_1_delegation_skill_choose_how_to_call_a_subagent",
-        "level_1_delegation_skill_configured_subagent_route",
-        "level_1_delegation_skill_decide_what_to_delegate",
-        "level_1_delegation_skill_delegation",
-        "level_1_delegation_skill_delegation_scope",
-        "level_1_delegation_skill_returned_evidence_reuse"
+        "agents",
+        "agents_integration",
+        "agents_pinned_integration",
+        "agents_project_adaptation",
+        "agents_role_activation",
+        "agents_skill_composition",
+        "agents_skills",
+        "agents_templates",
+        "agents_usage"
       ],
-      "label": "Delegation and semantic readers",
-      "rationale": "Bounded internal assignments may support live semantic reading, with execution evidence returned to the responsible owner."
+      "label": "Skill activation and project integration",
+      "rationale": "The repository instructions define assigned inter-chat coordination, selected shared reads and preservation of target-owned adaptations."
     },
     "24": {
       "members": [
-        "level_1_context_operations_maintain",
-        "level_1_context_operations_maintain_1_establish_the_authorized_change",
-        "level_1_context_operations_maintain_2_initialize_a_meaningful_map",
-        "level_1_context_operations_maintain_3_refresh_without_erasing_local_knowledge",
-        "level_1_context_operations_maintain_4_validate_the_proposed_map_and_write_it",
-        "level_1_context_operations_maintain_5_validate_the_graph_against_the_final_inputs",
-        "level_1_context_operations_maintain_maintain_project_references",
-        "level_1_context_operations_maintain_project_policy",
-        "level_1_context_operations_maintain_sealed_local_trio"
+        "level_0_arbitration_operations_completion",
+        "level_0_arbitration_operations_completion_acceptance_grant",
+        "level_0_arbitration_operations_completion_check_the_combined_result",
+        "level_0_arbitration_operations_completion_completion",
+        "level_0_arbitration_operations_completion_coverage",
+        "level_0_arbitration_operations_completion_identify_authority_and_verify_records",
+        "level_0_arbitration_operations_completion_ready_or_blocked",
+        "level_0_arbitration_operations_completion_upstream_return",
+        "level_0_arbitration_operations_completion_verify_affected_documentation"
       ],
-      "label": "Reference ownership and final-state maintenance",
-      "rationale": "The project map and graph have authorized destinations and are checked after changes to their selected inputs."
+      "label": "Completion, acceptance and upstream return",
+      "rationale": "The completion operation checks original criteria on the combined result, verifies affected evidence and returns to the owner under its grant."
     },
     "25": {
       "members": [
-        "level_1_context_operations_review",
-        "level_1_context_operations_review_independent_questions",
-        "level_1_context_operations_review_review_currency",
-        "level_1_context_operations_review_review_scope",
-        "level_1_context_skill",
-        "level_1_context_skill_postchange_verification",
-        "level_1_context_skill_worker_generation",
-        "level_1_context_skill_worktree_currency",
-        "level_1_context_tools_context_graph_currency_gate"
+        "level_0_arbitration_operations_dispatch",
+        "level_0_arbitration_operations_dispatch_check_and_send",
+        "level_0_arbitration_operations_dispatch_dispatch",
+        "level_0_arbitration_operations_dispatch_does_this_work_need_a_separate_working_chat",
+        "level_0_arbitration_operations_dispatch_handoff",
+        "level_0_arbitration_operations_dispatch_outgoing_order",
+        "level_0_arbitration_operations_dispatch_ownership_boundary",
+        "level_0_arbitration_operations_dispatch_packet_change",
+        "level_0_arbitration_operations_dispatch_prepare_the_context"
       ],
-      "label": "Graph currency and source-backed review",
-      "rationale": "Context binds a generation to a worktree, checks source owners and distinguishes what a worker may reuse."
+      "label": "Ownership and review at inter-chat dispatch",
+      "rationale": "The dispatch operation decides whether responsibility needs a separate chat, passes bounded context and validates each exact work order."
     },
     "26": {
       "members": [
-        "level_2_architecture_references_context_urban_vehicle_and_parking_geometry_carry_the_route_through_servicing_and_section",
-        "level_2_architecture_references_context_urban_vehicle_and_parking_geometry_changed_vehicle_and_entry",
-        "level_2_architecture_references_context_urban_vehicle_and_parking_geometry_construct_and_verify_a_movement",
-        "level_2_architecture_references_context_urban_vehicle_and_parking_geometry_construct_the_parking_module",
-        "level_2_architecture_references_context_urban_vehicle_and_parking_geometry_contents",
-        "level_2_architecture_references_context_urban_vehicle_and_parking_geometry_define_the_vehicle_and_the_claim",
-        "level_2_architecture_references_context_urban_vehicle_and_parking_geometry_source_boundary_and_related_decisions",
-        "level_2_architecture_references_context_urban_vehicle_and_parking_geometry_vehicle_routes_and_parking_geometry",
-        "level_2_architecture_references_context_urban_vehicle_and_parking_geometry_worked_parking_failure_and_correction"
+        "level_0_arbitration_operations_adjudicate",
+        "level_0_arbitration_operations_adjudicate_adjudicate_findings",
+        "level_0_arbitration_operations_adjudicate_choose_a_disposition",
+        "level_0_arbitration_operations_adjudicate_correction_route",
+        "level_0_arbitration_operations_adjudicate_dispositions",
+        "level_0_arbitration_operations_adjudicate_establish_the_claim",
+        "level_0_arbitration_operations_adjudicate_finding_record",
+        "level_0_arbitration_operations_adjudicate_route_correction_and_verify_closure"
       ],
-      "label": "Vehicle and parking geometry",
-      "rationale": "The procedure tests swept envelopes, parking modules and later servicing or pedestrian conflicts before crediting a place."
+      "label": "Adjudication and correction of findings",
+      "rationale": "Revision-based evidence, authorized dispositions and independent rechecks determine how contested findings are resolved."
     },
     "27": {
       "members": [
-        "level_2_methodology_operations_organize",
-        "level_2_methodology_operations_organize_design_the_structure",
-        "level_2_methodology_operations_organize_execute_an_agreed_migration",
-        "level_2_methodology_operations_organize_inventory_existing_material",
-        "level_2_methodology_operations_organize_migration_map",
-        "level_2_methodology_operations_organize_migration_result",
-        "level_2_methodology_operations_organize_organize_existing_material",
-        "level_2_methodology_operations_organize_reorganization_review",
-        "level_2_methodology_operations_organize_review_an_existing_result"
+        "level_0_arbitration_references_tools",
+        "level_0_arbitration_references_tools_bootstrap",
+        "level_0_arbitration_references_tools_dispatch_authority",
+        "level_0_arbitration_references_tools_locate_and_read_the_skill",
+        "level_0_arbitration_references_tools_offline_receipt",
+        "level_0_arbitration_references_tools_review_a_separate_chat_s_work_order",
+        "level_0_arbitration_references_tools_review_fields",
+        "level_0_arbitration_references_tools_tool_contracts"
       ],
-      "label": "File organization and migration",
-      "rationale": "An authorized migration is reviewed against its scoped source-to-target map and actual postchange usability."
+      "label": "Fresh skill reads and assignment-review tools",
+      "rationale": "The contract defines verified live and offline reading alongside a separate four-assessment procedure for outgoing work."
     },
     "28": {
       "members": [
-        "level_0_arbitration_references_adjudicate",
-        "level_0_arbitration_references_adjudicate_adjudicate_findings",
-        "level_0_arbitration_references_adjudicate_choose_a_disposition",
-        "level_0_arbitration_references_adjudicate_correction_package",
-        "level_0_arbitration_references_adjudicate_establish_the_claim",
-        "level_0_arbitration_references_adjudicate_finding_disposition",
-        "level_0_arbitration_references_adjudicate_review_finding",
-        "level_0_arbitration_references_adjudicate_route_correction_and_verify_closure"
+        "level_0_arbitration_skill",
+        "level_0_arbitration_skill_arbitration",
+        "level_0_arbitration_skill_choose_an_operation",
+        "level_0_arbitration_skill_local_boundary",
+        "level_0_arbitration_skill_mixed_roles",
+        "level_0_arbitration_skill_order_gate",
+        "level_0_arbitration_skill_start_the_turn",
+        "level_0_arbitration_skill_turn_read"
       ],
-      "label": "Review finding adjudication",
-      "rationale": "The reviewer records a finding and routes its disposition, correction and verification to the appropriate owner."
+      "label": "Arbiter activation and chat relationships",
+      "rationale": "The skill entry defines concurrent upstream and downstream roles, a fresh turn-start read and which work orders trigger review."
     },
     "29": {
       "members": [
-        "level_0_arbitration_references_hermes",
-        "level_0_arbitration_references_hermes_accept_a_direct_assignment",
-        "level_0_arbitration_references_hermes_consult_an_adjacent_owner",
-        "level_0_arbitration_references_hermes_consultation_return",
-        "level_0_arbitration_references_hermes_hermes_specialist",
-        "level_0_arbitration_references_hermes_hermes_specialist_coordination",
-        "level_0_arbitration_references_hermes_peer_consultation",
-        "level_0_arbitration_references_hermes_preserve_accountability_at_the_boundary"
+        "level_1_context_operations_graphify_export",
+        "level_1_context_operations_graphify_export_create_a_scoped_cross_repository_view",
+        "level_1_context_operations_graphify_export_format_loss",
+        "level_1_context_operations_graphify_export_inspect_and_export_graph_views",
+        "level_1_context_operations_graphify_export_inspect_presentation_against_evidence",
+        "level_1_context_operations_graphify_export_namespace_binding",
+        "level_1_context_operations_graphify_export_render_verification",
+        "level_1_context_operations_graphify_export_select_the_view_and_destination"
       ],
-      "label": "Hermes specialist consultation",
-      "rationale": "A directly addressable specialist receives an authorized consultation and returns a bounded source-backed answer."
+      "label": "Graph presentation, export and namespaces",
+      "rationale": "The export methods check format losses, actual rendering and immutable identity of each input to a combined view."
     },
     "30": {
-      "members": [
-        "level_0_arbitration_references_tools",
-        "level_0_arbitration_references_tools_assignment_packet",
-        "level_0_arbitration_references_tools_find_the_package_in_each_host",
-        "level_0_arbitration_references_tools_immutable_skill_read",
-        "level_0_arbitration_references_tools_read_a_skill",
-        "level_0_arbitration_references_tools_ready_decision",
-        "level_0_arbitration_references_tools_review_an_assignment",
-        "level_0_arbitration_references_tools_running_the_arbitration_tools"
-      ],
-      "label": "Arbitration tooling",
-      "rationale": "The skill reader binds a revision and the dispatch check binds an exact outgoing assignment to its review."
-    },
-    "31": {
-      "members": [
-        "level_1_context_operations_graphify_read",
-        "level_1_context_operations_graphify_read_choose_the_method_that_answers_the_question",
-        "level_1_context_operations_graphify_read_directed_path",
-        "level_1_context_operations_graphify_read_follow_sources_and_answer",
-        "level_1_context_operations_graphify_read_read_graph_evidence",
-        "level_1_context_operations_graphify_read_select_a_verified_input",
-        "level_1_context_operations_graphify_read_source_verification",
-        "level_1_context_operations_maintain_affected_relation"
-      ],
-      "label": "Graph queries and source verification",
-      "rationale": "Stored direction, neighbors and impacted source locators are checked against the authoritative source."
-    },
-    "32": {
       "members": [
         "level_1_context_tools_graphify_maintenance_assess_a_previous_immutable_generation",
         "level_1_context_tools_graphify_maintenance_contents",
@@ -2358,74 +2452,107 @@ Input identity: `71966aad1d70267a565e0059dc1199a73d18faad3a17006575475d661fcc878
         "level_1_context_tools_graphify_maintenance_sealing_and_publication_model",
         "level_1_context_tools_graphify_maintenance_source_ledger"
       ],
-      "label": "Graph publication and reuse interfaces",
-      "rationale": "The technical reference defines portable state, sibling sealing, input identity and the conditional publication recipe."
+      "label": "Graph maintenance and publication interfaces",
+      "rationale": "Technical-reference sections locate portable state, exact input assessment, sealing and isolated Git publication."
+    },
+    "31": {
+      "members": [
+        "level_2_architecture_references_program_building_volume_building_volume_boundary_solids_and_reconciliation",
+        "level_2_architecture_references_program_building_volume_change_the_height_or_boundary",
+        "level_2_architecture_references_program_building_volume_construct_mutually_exclusive_solids",
+        "level_2_architecture_references_program_building_volume_contents",
+        "level_2_architecture_references_program_building_volume_evidence_and_related_decisions",
+        "level_2_architecture_references_program_building_volume_mixed_roof_wing_basement_and_open_court",
+        "level_2_architecture_references_program_building_volume_prism_and_clear_space_counterexample",
+        "level_2_architecture_references_program_building_volume_select_the_requested_volume"
+      ],
+      "label": "Building-volume geometry and boundaries",
+      "rationale": "The method selects the requested volume definition and constructs disjoint solids before reconciling changes in section or envelope."
+    },
+    "32": {
+      "members": [
+        "level_1_context_tools_graphify_maintenance",
+        "level_1_context_tools_graphify_maintenance_output_seal",
+        "level_1_context_tools_graphify_maintenance_policy_order",
+        "level_1_context_tools_graphify_maintenance_portable_state",
+        "level_1_context_tools_graphify_maintenance_publication_cas",
+        "level_1_context_tools_graphify_maintenance_source_commit_bytes",
+        "level_1_context_tools_graphify_maintenance_tracked_source_prerequisite"
+      ],
+      "label": "Portable graph provenance and atomic publication",
+      "rationale": "Semantic state, source selection, sibling hashes, verified committed inputs and the branch lease tie the published trio to its evidence."
     },
     "33": {
       "members": [
-        "level_0_arbitration_skill_arbitration",
-        "level_0_arbitration_skill_choose_the_owner",
-        "level_0_arbitration_skill_make_and_receive_a_bounded_assignment",
-        "level_0_arbitration_skill_recover_an_interrupted_assignment",
-        "level_0_arbitration_skill_review_each_outgoing_assignment",
-        "level_0_arbitration_skill_select_the_route",
-        "level_0_arbitration_skill_start_an_arbiter_turn"
+        "readme",
+        "readme_arbitration_migration",
+        "readme_complete_package",
+        "readme_cross_chat_ownership",
+        "readme_internal_contribution",
+        "readme_source_pin",
+        "readme_target_map"
       ],
-      "label": "Arbiter assignment procedure",
-      "rationale": "The arbitration contract identifies the owner, controls outgoing work and recovers interrupted assignments."
+      "label": "Repository adoption and the arbitration migration",
+      "rationale": "The README explains the package layout and source pins and assigns workflows inside a session and between separate working chats."
     },
     "34": {
       "members": [
-        "level_1_context_operations_graphify_export",
-        "level_1_context_operations_graphify_export_create_a_scoped_cross_repository_view",
-        "level_1_context_operations_graphify_export_inspect_and_export_graph_views",
-        "level_1_context_operations_graphify_export_inspect_presentation_against_evidence",
-        "level_1_context_operations_graphify_export_namespace_binding",
-        "level_1_context_operations_graphify_export_render_verification",
-        "level_1_context_operations_graphify_export_select_the_view_and_destination"
+        "level_0_arbitration_references_organization",
+        "level_0_arbitration_references_organization_assign_areas_before_work",
+        "level_0_arbitration_references_organization_categories",
+        "level_0_arbitration_references_organization_organize_responsibility",
+        "level_0_arbitration_references_organization_record_scope",
+        "level_0_arbitration_references_organization_writer_custody"
       ],
-      "label": "Graph presentation and interchange",
-      "rationale": "Optional exports and namespaced views have distinct rendering checks, ownership and provenance requirements."
+      "label": "Arbitration category and area ownership",
+      "rationale": "The organization reference assigns writers, independent checks and recording roles under categories В, Б and А."
     },
     "35": {
       "members": [
-        "level_1_delegation_operations_collect",
-        "level_1_delegation_operations_collect_collect_and_verify_the_result",
-        "level_1_delegation_operations_collect_combined_revision_checks",
-        "level_1_delegation_operations_collect_follow_the_work",
-        "level_1_delegation_operations_collect_resolve_incomplete_or_conflicting_work",
-        "level_1_delegation_operations_collect_verify_and_integrate",
-        "level_1_delegation_operations_collect_write_area_transfer"
+        "level_1_context_operations_graphify_compatibility",
+        "level_1_context_operations_graphify_compatibility_assess_graphify_compatibility",
+        "level_1_context_operations_graphify_compatibility_conclude_with_current_rights",
+        "level_1_context_operations_graphify_compatibility_host_verdict",
+        "level_1_context_operations_graphify_compatibility_replay_boundary",
+        "level_1_context_operations_graphify_compatibility_select_checks_for_the_requested_guarantees"
       ],
-      "label": "Delegation collection and correction",
-      "rationale": "The parent reconciles partial returns and verifies interfaces on a single combined revision."
+      "label": "Compatibility with current host permissions",
+      "rationale": "Verdicts require demonstrations of the requested operations under actual rights and distinguish recorded replay from an end-to-end test."
     },
     "36": {
       "members": [
-        "level_1_delegation_operations_dispatch",
-        "level_1_delegation_operations_dispatch_bind_the_package_to_live_controls",
-        "level_1_delegation_operations_dispatch_dispatch_an_assignment",
-        "level_1_delegation_operations_dispatch_independent_check_brief",
-        "level_1_delegation_operations_dispatch_partial_launch_reconciliation",
-        "level_1_delegation_operations_dispatch_prepare_an_accessible_task_package",
-        "level_1_delegation_operations_dispatch_return_a_contribution"
+        "level_0_arbitration_operations_control",
+        "level_0_arbitration_operations_control_control",
+        "level_0_arbitration_operations_control_progress_checkpoint",
+        "level_0_arbitration_operations_control_reassessment",
+        "level_0_arbitration_operations_control_uncertain_writer"
       ],
-      "label": "Delegation dispatch",
-      "rationale": "A reviewable package identifies the permitted assignment and supports recovery when a partial launch is ambiguous."
+      "label": "Progress control and uncertain writers",
+      "rationale": "The control operation uses fixed checkpoints and correction-cycle evidence and settles outstanding writers before an overlapping handoff."
     },
     "37": {
       "members": [
-        "level_1_context_tools_graphify_contents",
-        "level_1_context_tools_graphify_graphify_technical_profile",
-        "level_1_context_tools_graphify_prepare_and_verify_the_structural_environment",
-        "level_1_context_tools_graphify_source_and_supported_profile",
-        "level_1_context_tools_graphify_source_ledger",
-        "level_1_context_tools_graphify_technical_references"
+        "level_0_arbitration_operations_intake",
+        "level_0_arbitration_operations_intake_downstream_scope",
+        "level_0_arbitration_operations_intake_intake",
+        "level_0_arbitration_operations_intake_task_source",
+        "level_0_arbitration_operations_intake_zero_orders"
       ],
-      "label": "Graphify runtime setup",
-      "rationale": "The technical profile fixes package, platform requirements, preparation and source provenance."
+      "label": "Intake of instructions and inherited grants",
+      "rationale": "Intake preserves the source and amendments and records upstream limits; a status-only turn can end without dispatch."
     },
     "38": {
+      "members": [
+        "level_1_context_operations_graphify_build_assemble_and_interpret_the_mixed_result",
+        "level_1_context_operations_graphify_build_build_and_inspect_the_structural_baseline",
+        "level_1_context_operations_graphify_build_build_graph_evidence",
+        "level_1_context_operations_graphify_build_select_and_prepare_the_corpus",
+        "level_1_context_operations_graphify_build_semantic_reading_and_reconciliation"
+      ],
+      "label": "Graph build operations",
+      "rationale": "Build sections route corpus selection, structural staging, semantic reading and mixed assembly in order."
+    },
+    "39": {
       "members": [
         "level_1_context_operations_review_1_set_review_scope_and_evidence",
         "level_1_context_operations_review_2_check_usefulness_and_accuracy",
@@ -2433,59 +2560,18 @@ Input identity: `71966aad1d70267a565e0059dc1199a73d18faad3a17006575475d661fcc878
         "level_1_context_operations_review_4_return_actionable_findings",
         "level_1_context_operations_review_review_project_references"
       ],
-      "label": "Reference review procedure",
-      "rationale": "The read-only review chooses representative questions and reports source-backed coverage and currency findings."
-    },
-    "39": {
-      "members": [
-        "level_1_context_skill_context",
-        "level_1_context_skill_project_graph_in_everyday_work",
-        "level_1_context_skill_project_representation",
-        "level_1_context_skill_select_the_operation",
-        "level_1_context_skill_shared_principles"
-      ],
-      "label": "Context project representation",
-      "rationale": "The entry specifies the project representation, authority rules, operation selection and everyday graph cycle."
+      "label": "Review of project references",
+      "rationale": "The review sections set independent questions, check representative source-backed answers and return actionable defects."
     },
     "40": {
       "members": [
-        "level_2_methodology_operations_investigate_compare_prior_work",
-        "level_2_methodology_operations_investigate_design_or_evaluate_a_working_method",
-        "level_2_methodology_operations_investigate_diagnose_a_discrepancy",
-        "level_2_methodology_operations_investigate_interpret_existing_evidence",
-        "level_2_methodology_operations_investigate_investigate"
+        "level_0_arbitration_references_context",
+        "level_0_arbitration_references_context_edge_grants",
+        "level_0_arbitration_references_context_retention",
+        "level_0_arbitration_references_context_what_the_arbiter_retains"
       ],
-      "label": "Method investigation procedure",
-      "rationale": "The method entry covers discrepancy diagnosis, prior work, procedure design and interpretation of evidence."
-    },
-    "41": {
-      "members": [
-        "level_0_arbitration_skill",
-        "level_0_arbitration_skill_arbitration_assignment",
-        "level_0_arbitration_skill_outgoing_assignment_review",
-        "level_0_arbitration_skill_writer_settlement"
-      ],
-      "label": "Arbitration assignment ownership",
-      "rationale": "Bounded assignments, external review and interrupted writers are checked at their responsible owners."
-    },
-    "42": {
-      "members": [
-        "level_1_context_operations_graphify_maintain_assess_the_previous_generation",
-        "level_1_context_operations_graphify_maintain_maintain_graph_evidence",
-        "level_1_context_operations_graphify_maintain_re_read_and_reconcile_current_evidence",
-        "level_1_context_operations_graphify_maintain_seal_publish_and_recover"
-      ],
-      "label": "Graph refresh procedure",
-      "rationale": "The maintenance method assesses prior state, re-reads invalidated evidence and verifies a complete local or published generation."
-    },
-    "43": {
-      "members": [
-        "level_2_methodology_skill_authority_and_access",
-        "level_2_methodology_skill_methodology",
-        "level_2_methodology_skill_optional_forms"
-      ],
-      "label": "Methodology entry and authority",
-      "rationale": "The shared methodology entry routes investigation or organization while retaining project ownership and access conditions."
+      "label": "Priority of retained arbitration context",
+      "rationale": "The context reference preserves relationship-specific grants and organizes retained evidence for handoff and recovery."
     }
   },
   "structural_omissions_observed_at_D_staging": {
@@ -2495,8 +2581,6 @@ Input identity: `71966aad1d70267a565e0059dc1199a73d18faad3a17006575475d661fcc878
     ],
     "sensitive_or_unsafe": [],
     "ignored": [
-      "level-0/arbitration/operations/adjudicate.md",
-      "level-0/arbitration/operations/assess-readiness.md",
       "level-0/arbitration/scripts/read_skill.py",
       "level-0/arbitration/scripts/review_assignment.py",
       "level-0/arbitration/tests/codex-dot.md",
@@ -2505,6 +2589,7 @@ Input identity: `71966aad1d70267a565e0059dc1199a73d18faad3a17006575475d661fcc878
       "level-0/arbitration/tests/inputs/codex-dot.md",
       "level-0/arbitration/tests/inputs/common.md",
       "level-0/arbitration/tests/inputs/hermes.md",
+      "level-0/arbitration/tests/test_installation.py",
       "level-0/arbitration/tests/test_read_skill.py",
       "level-0/arbitration/tests/test_review_assignment.py",
       "level-1/context/references/graph-policy.json",
@@ -2764,4 +2849,4 @@ Input identity: `71966aad1d70267a565e0059dc1199a73d18faad3a17006575475d661fcc878
 
 HTML needs JavaScript and its pinned CDN; rendering was not verified by data export. This is a staged result. Portable reuse requires the documented profile/dependency checks; publication requires the separate authorized commit step.
 
-<!-- context-generation:2ed4ce182fe0a1f4ffa9a299e5e5f1fe7b508266e08f87b372a43141f7165f6f -->
+<!-- context-generation:adfc63f89ec045ed22b916093390d1f565c44c3231f7ee279d1765b89e8fb7ac -->
