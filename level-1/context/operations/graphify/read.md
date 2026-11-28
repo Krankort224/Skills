@@ -1,10 +1,12 @@
 # Read graph evidence
 
-Use when a project question deliberately selects graph assistance. Begin with the question, project/branch scope and authoritative fact owner. Direct sources remain available when the graph is missing, stale, incompatible, corrupt, oversized or unhelpful; this operation does not authorize a rebuild or optional view creation.
+Use for every substantive project task. Select one question with a useful source-level consequence and resolve the project's worktree, generation and fact owner. On a missing, stale or invalid graph follow the [root recovery and permissions rule](../../SKILL.md#project-graph-in-everyday-work).
 
 ## Select a verified input
 
 For a published mixed generation, resolve one immutable artifact commit and obtain its complete trio in a new task-owned view. Follow the [read reference](../../tools/graphify-read.md) and its complete-trio checks; inspect current source/profile compatibility before calling claims current. Integrity checks do not establish source truth. Use the separate bounded staged query only for its known sidecar-free structural/mixed-stage conditions.
+
+A verified private stage can serve an unpublished worktree. Bind it to its validated bytes and current sources just as for a published generation. With a connector-only view and no validated currentness evidence, identify the gap and continue at the owners.
 
 Select the verified native-library route. CLI query/path/explain can attempt file writes, and other loaders can consume optional derived sidecars. Follow the reference's process prerequisites and exact validated-dict recipe rather than assuming an apparently read-oriented command is inert. Consider whole-graph load/resource suitability separately from bounded agent-facing output.
 

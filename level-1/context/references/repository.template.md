@@ -53,7 +53,7 @@ Include only stable recurring questions/tasks. For each, state the entry point, 
 
 ## Reference evidence and material gaps
 
-`<When useful, state available derived references and actual coverage/freshness limits, missing owners/knowledge and unresolved conflicts. A missing graph need not be listed as a defect. If graph artifacts exist under graphify/, they provide derived evidence only; sources remain authoritative. The shared .gitkeep is not an extraction. Do not create dummy artifacts or claim unperformed tool/model/browser/host checks.>`
+`<Locate the project-owned graph directory and the current policy defining scope, authorities, eligible sources and exclusions. The policy may be in this map or a project-owned file beside it. Name significant unsupported areas, the source for those areas and one representative question the graph should answer. Record an unavailable generation as an open maintenance item. Keep dynamic counts, receipts and input hashes in the generation itself.>`
 
 ## Sufficient context
 

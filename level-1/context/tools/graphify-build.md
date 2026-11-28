@@ -66,7 +66,8 @@ module = Path(os.environ["CONTEXT_TOOLS"]) / "validate_context_fragments.py"
 spec = importlib.util.spec_from_file_location("context_structural_policy", module)
 validator = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(validator)
-excludes = validator.exclusion_policy(root, json.loads(os.environ["CONTEXT_EXCLUDES"]))
+derived = {"derived_paths": json.loads(os.environ["CONTEXT_DERIVED_PATHS"])} if "CONTEXT_DERIVED_PATHS" in os.environ else {}
+excludes = validator.exclusion_policy(root, json.loads(os.environ["CONTEXT_EXCLUDES"]), **derived)
 from graphify.detect import detect, ignored_predicate, _is_noise_dir
 from graphify.extract import extract, _get_extractor
 from graphify.cache import load_cached
@@ -352,7 +353,8 @@ plan_data = validator.strict_json(plan)
 current_profile = validator.profile(module.parent)
 if plan_data.get("expected_profile") is not None:
     assert plan_data["expected_profile"] == current_profile, "Planned extraction profile changed; reassess/reprocess"
-current_snapshot = validator.snapshot(root, structural["graph"]["context"]["excludes"], plan_data.get("authority_sources", []), scope=ledger["scope"])
+derived = {"derived_paths": json.loads(os.environ["CONTEXT_DERIVED_PATHS"])} if "CONTEXT_DERIVED_PATHS" in os.environ else {}
+current_snapshot = validator.snapshot(root, structural["graph"]["context"]["excludes"], plan_data.get("authority_sources", []), scope=ledger["scope"], **derived)
 originals = {}
 for path in fragments:
     payload, consumed = validator.strict_json(path, with_identity=True)

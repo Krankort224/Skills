@@ -6,7 +6,7 @@ Assess whether the references give an accurate, useful and appropriately bounded
 
 Identify the target repository/root, branch/worktree/platform and requested breadth: whole-project overview, selected scope, changed references or a specific uncertainty. Locate the installed map and its fact-owning sources. Shared templates supply criteria, not project facts.
 
-Choose representative questions before following the map's proposed routes. For an overview, cover purpose, major components, an important interaction, a material constraint, current state and its owner. For a targeted review, choose the task's relevant subset. Include a conflict/history/derived-evidence case when present. Use direct sources to establish the answers; checking only that links exist is insufficient.
+Choose representative questions before following the map or graph; then apply the [project graph checks](../SKILL.md#project-graph-in-everyday-work). For an overview, cover purpose, major components, an important interaction, a material constraint, current state and its owner. For a targeted review, choose the task's relevant subset. Include a conflict/history/derived-evidence case when present. Use direct sources to establish the answers; checking only that links exist is insufficient.
 
 If no map exists, assess the available direct-source route and state whether the missing overview materially impedes the task. Do not initialize a map or install Graphify during review.
 
@@ -25,9 +25,9 @@ If no map exists, assess the available direct-source route and state whether the
 
 For each material claim sampled, inspect its cited owner and enough surrounding context to establish correctness. Broaden a sample only when findings or the requested scope justify it. Record what was actually checked: a targeted sample cannot certify every source or every project scope.
 
-## 3. Review derived graph material only as warranted
+## 3. Review graph currency, coverage and a representative answer
 
-A graph's absence is not automatically a defect in a map-based project. If graph-backed claims are part of the review, check available artifact identity, source/coverage status, direction, confidence/origin and correspondence to canonical sources. Missing, stale, incompatible, partial or corrupt artifacts reduce the relevant claim's support; they do not block direct-source review.
+Check the full generation against the current scope and working sources. Query a relationship relevant to the review, then compare the returned direction, locator and claim to the independent source answer. Report an absent, invalid or stale generation as a maintenance finding. Report an intact graph with insufficient coverage as a separate limitation. Continue the review from authoritative sources and preserve read-only boundaries.
 
 For mixed evidence, use the [build method](graphify/build.md#semantic-reading-and-reconciliation) as the reading/evidence criterion: sample semantic claims, authority/confidence, complete expected coverage, zero findings and uncertainty against actual source ranges. Receipts, checksums and successful validation do not establish understanding. Distinguish fresh agent reading from replay and preserve unknown usage.
 

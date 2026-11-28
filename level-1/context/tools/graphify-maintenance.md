@@ -42,7 +42,7 @@ Native tier replacement derives ownership from nodes. Updating a previous mixed 
 
 ## Assess a previous immutable generation
 
-`CONTEXT_PREVIOUS_TRIO` names a new task-owned view containing three blobs from ONE resolved immutable commit. `CONTEXT_REFRESH_POLICY` names a task-local JSON object with `scope`, `exclusions`, `authority_sources`, and optional `confirmed_removals`. Root and tools are explicit. The recipe prints bounded assessment summaries rather than every portable fragment.
+`CONTEXT_PREVIOUS_TRIO` names a new task-owned view containing three blobs from ONE resolved immutable commit. `CONTEXT_REFRESH_POLICY` names a task-local JSON object with `scope`, `exclusions`, `authority_sources`, and optional `derived_paths` and `confirmed_removals`. Choose the current project policy at its owner. When adopting custom derived directories, include them in the source exclusions for structural staging as well as in assessment. The [status command](graphify-read.md#check-and-query-a-project-graph) checks these inputs without publishing. Root and tools are explicit. The recipe prints bounded assessment summaries rather than every portable fragment.
 
 ```python
 # context-assess-refresh
@@ -57,7 +57,7 @@ spec.loader.exec_module(validator)
 previous = validator.validate_trio(Path(os.environ["CONTEXT_PREVIOUS_TRIO"]))
 state = previous["graph"]["graph"]["context"]["maintenance"]
 policy = validator.strict_json(os.environ["CONTEXT_REFRESH_POLICY"])
-current = validator.snapshot(Path(os.environ["CONTEXT_ROOT"]), policy["exclusions"], policy["authority_sources"], previous_sources=state["snapshot"]["sources"], scope=policy["scope"])
+current = validator.snapshot(Path(os.environ["CONTEXT_ROOT"]), policy["exclusions"], policy["authority_sources"], previous_sources=state["snapshot"]["sources"], scope=policy["scope"], derived_paths=policy.get("derived_paths", state["snapshot"]["derived_paths"]))
 assessment = validator.assess_reuse(state, current, validator.profile(module.parent), confirmed_removals=policy.get("confirmed_removals", {}))
 if assessment["status"] == "noop":
     validator.validate_trio(Path(os.environ["CONTEXT_PREVIOUS_TRIO"]), root=Path(os.environ["CONTEXT_ROOT"]), require_current=True)

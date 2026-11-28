@@ -1,6 +1,6 @@
 # Maintain project references
 
-Use when the task explicitly requests initialization, refresh, reconciliation or fixes to project context references. The supported slice maintains the meaningful project map and, when explicitly requested, prepares a bounded structural graph in fresh staging. Explicit semantic construction adds current-agent source reading and native mixed staging. The tested Linux Python/Markdown lane also supports conservative semantic-shard reuse and coherent Git-commit trio publication when authorized.
+Use when initializing or maintaining references, and for the graph portion of an authorized project change that affects its inputs. Resolve scope and check the current generation at intake. Reassess after edits, including uncommitted inputs. Follow the [root contract](../SKILL.md#project-graph-in-everyday-work) for explicit file limits and publication authority.
 
 ## 1. Establish the authorized change
 
@@ -24,7 +24,7 @@ A useful opening tells a new agent what the project is and how it works. A tree/
 
 ## 3. Refresh without erasing local knowledge
 
-Updating reusable skill resources does not authorize replacing the destination's map or graph with source-project artifacts. Preserve those files and assess any requested refresh against destination sources and the current profile.
+Preserve each destination's own map and graph on skill updates. Assess currency against destination sources and the selected shared profile.
 
 For an existing map, compare task-relevant claims and routes with current owners and actual paths. Preserve project-specific sections, language, valid annotations and local adaptations. Patch obsolete material at the smallest coherent scope; do not regenerate the whole map from a generic template.
 
@@ -36,7 +36,7 @@ Account for:
 - **new components/interactions:** add enough role/relationship explanation and a route to the authoritative detail, not one row per file;
 - **branch/platform/experiment differences:** qualify the claim where it applies; do not promote a prototype or another branch's behavior into current scope;
 - **conflicts/history:** remove a superseded claim from current overview while retaining a justified history route; preserve genuine unresolved alternatives and their evidence;
-- **derived material:** record useful graph/report availability and known coverage limits without treating artifacts as owners or rewriting them in this map-only operation.
+- **derived material:** record selection-policy ownership and meaningful coverage limits. Editing a map can change an input if the target indexes it.
 
 Separate intended design, actual behavior and source uncertainty when they differ. A canonical defect found during reference work is a finding/destination for the owning task; do not silently change implementation to make the map true. Do not restate whole policies, source documents or historical conversations in the map.
 
@@ -56,18 +56,10 @@ Prepare the complete intended edit before writing, preserve the last good map if
 
 Use ordinary existing publication/versioning instructions when publication is part of the task. The context operation does not add its own branch/PR/acceptance lifecycle or authorize unrelated writes.
 
-## 5. Keep graph evidence honest
+## 5. Validate the graph against the final inputs
 
-The shared `references/graphify/.gitkeep` is an empty location reservation, not a generated graph or a maintenance result. Never replace it with dummy JSON/HTML/report data. Reviewed real graph artifacts belong together in this directory after authorized construction and coherent publication; tools/procedures remain outside it.
+Locate the project-owned scope policy, including authoritative inputs, selection and exclusions. Make it repeatable for future readers. On adoption, derive the policy from the target and keep it outside the three generated artifacts. Include new eligible files according to that policy. If the user restricted writes to the map, record any remaining graph maintenance.
 
-For map-only work, keep existing graph artifacts untouched. Disclose known stale graph claims where useful; a map refresh does not update the graph, and a missing graph does not prevent a useful map.
+Use [maintenance](graphify/maintain.md) for an existing graph and [build](graphify/build.md) for first construction. Keep exact bytes on a verified no-op. Changed membership, policy or profile can require complete re-extraction. For other changes apply the validator's reuse decision and regenerate the full structural baseline before assembling mixed evidence. Use one isolated stage and one writer. Only promote the complete validated trio for the final input state. Preserve prior artifacts through failed validation or interruption.
 
-Select only the authorized graph method:
-
-- [Build](graphify/build.md) prepares initial structural or active-agent mixed evidence in fresh staging, with complete selected-source reading and source-backed interpretation.
-- [Maintain](graphify/maintain.md) assesses a prior immutable trio, chooses no-op/reuse/re-extraction, reconciles current evidence and handles authorized coherent publication/recovery.
-- [Export](graphify/export.md) inspects presentation or creates selected separate interchange/cross-repository views with explicit output ownership.
-
-Each method links its technical recipes and supported boundaries. Preserve last-good references on failure, keep unknown/unsupported coverage explicit and use the project's existing authorization and workflow for publication. Staged artifacts and optional views are distinct from a published current trio.
-
-Report what reference material changed, why, which source evidence and representative checks support it, and what remains unresolved or out of scope. Distinguish a completed map update from graph construction/semantic extraction/tool preparation that did not run.
+Run a bounded query for a representative relationship affected by the edit, verify its current owner and check for superseded evidence when applicable. Record actual coverage and separate local validation from any authorized publication. Unsupported formats or missing input access remain specific gaps. Separate presentation and cross-project exports use [export](graphify/export.md).

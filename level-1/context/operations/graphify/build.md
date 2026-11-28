@@ -1,6 +1,6 @@
 # Build graph evidence
 
-Use when the task explicitly requests initial structural or semantic graph construction. This operation prepares fresh staged evidence from the selected sources. Publication follows the project's existing authorized workflow. A missing graph does not require construction for ordinary project understanding.
+Use for first construction, recovery from unusable state or a full refresh. Build against the selected project sources in a fresh stage. For an existing graph start with the [reuse assessment](maintain.md). Respect explicit read-only and publication limits in the [root contract](../../SKILL.md#project-graph-in-everyday-work).
 
 ## Select and prepare the corpus
 

@@ -1,6 +1,6 @@
 # Read project context
 
-Use for ordinary context gathering and project questions. This operation reads and interprets; it does not repair references, install tools, rebuild graphs or change task/Git/GitHub state.
+Use for ordinary context gathering and project questions. Use the target’s map, the graph checks in the [root contract](../SKILL.md#project-graph-in-everyday-work) and verified owners. Keep project files unchanged for read-only work.
 
 ## 1. Locate the task and current scope
 
@@ -8,7 +8,7 @@ Identify the project root, requested outcome and the branch/worktree/component/p
 
 Use the target project's `references/repository.md` or its explicitly configured project-owned map when available. Check its declared project/root and path convention against the actual target before relying on it. If using a shared skill against another project, locate that project's map; neither the source project's completed map nor the shared template describes the target. If the adjacent map belongs to another root, use the target's direct sources rather than silently switching scope. Do not assume map paths are relative to the shell's working directory.
 
-With no map, inspect project instructions, the stated entry point/README and a bounded inventory of relevant sources. Infer only a provisional reading route, verify it at those sources, and disclose any material missing overview/owner. Do not create a map during a read task. A missing template or CLI is irrelevant to this fallback.
+With no map, inspect project instructions, the stated entry point/README and a bounded inventory of relevant sources. Infer only a provisional reading route, verify it at those sources, and disclose any material missing overview/owner. Do not create a map during a read task. Record the separate graph check even when the map is absent.
 
 ## 2. Form a useful project view
 
@@ -38,9 +38,9 @@ If the owner/destination is missing or ambiguous, inspect authoritative project 
 
 When claims disagree, identify each claim's source, scope, role and validity boundary; apply the project's authority rule for that subject. Distinguish a superseded/historical statement, a map error, a design/implementation mismatch and a genuinely unresolved conflict. Check history only if it helps establish those roles.
 
-An existing graph/report can suggest related sources when useful. Select only relevant nodes/edges/excerpts and inspect source file/location, direction, confidence, extraction origin and available corpus/coverage identity. A missing edge is not evidence of no relationship; file presence is not proof of full semantic reading. A stale or unverified claim must be checked directly at its owner before use. Do not place a whole graph into agent context for a narrow question or impose graph-first reading. Native loaders may read the full JSON in their process before returning bounded results; check size/resource suitability separately.
+Use the [graph reading method](graphify/read.md) for a question relevant to this task. Check currentness against the worktree and whether the question's source is covered. Resolve a bounded result to a file and location, then check ownership, direction and meaning there. A fresh graph can omit a component or a relation. Narrow an ambiguous search or inspect sources directly; an empty result cannot establish absence.
 
-No graph/CLI is needed for this operation. If Graphify assistance is deliberately selected, follow [graph reading](graphify/read.md): choose a verified input and inert read route, select the method by the question and follow material results to their source owners. It supplies bounded investigation and source/currentness controls without rebuilding or changing project references. Missing coverage and native traversal limits remain explicit; optional views require a separately selected [export operation](graphify/export.md).
+When direct reading is the only available route, finish the supported answer and identify the graph condition and its effect. Follow the root contract for private staging, reuse and write boundaries. Export and presentation have a [separate operation](graphify/export.md).
 
 ## 5. Stop at sufficient context and answer
 

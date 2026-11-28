@@ -1,6 +1,6 @@
 # Graphify: technical profile
 
-This reference owns the pinned package and runtime preparation for project graph operations. Select the operation from [context](../SKILL.md#graph-evidence-and-technical-references).
+This reference owns the pinned package and runtime preparation for project graph operations. Select the operation from [context](../SKILL.md#project-graph-in-everyday-work).
 
 ## Contents
 

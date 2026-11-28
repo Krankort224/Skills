@@ -1,10 +1,12 @@
 # Maintain graph evidence
 
-Use for a requested graph refresh, reconciliation, recovery or authorized publication. Establish the target root, branch/worktree, scope, authoritative inputs, exclusions and update destination. Existing authorization applies; this method adds no Issue, branch or acceptance lifecycle.
+Use when the required currency check finds changed inputs, profile or coverage, when recovering unavailable artifacts, or for an authorized publication. Establish the target root, branch/worktree, scope, authoritative inputs, exclusions and update destination. Existing authorization applies; this method adds no Issue, branch or acceptance lifecycle.
 
 ## Assess the previous generation
 
 Obtain all three prior artifacts from one resolved immutable Git commit into a fresh task-owned view. Use the [maintenance reference](../../tools/graphify-maintenance.md) to validate complete exact bytes, generation, sibling correspondence, portable state and source/profile identity. Corrupt, incomplete or legacy state cannot justify reuse. Recover a verified last-good generation or perform full extraction; do not repair hashes to bless unexplained output.
+
+For a locally validated candidate, use the exact sealed stage as the prior view and record its generation. Assess the actual working tree, including uncommitted edits. For a published claim resolve the immutable artifact commit.
 
 Choose current scope, authorities and exclusions from project owners. Prior policy is an inspected starting point, not authority. Include material common rule owners, actual derived/output/cache directories and unselected submodules. Inspect current sources and profile with the reference's assessment recipe before planning new work.
 
@@ -34,6 +36,8 @@ Plan complete current source/range coverage against that baseline before new ext
 Validate the complete retained/new semantic set against that same baseline and use the build method's mixed assembly/interpretation steps. Do not mutate an old mixed graph as an invalidation shortcut: edge-only and zero-findings replacements must clear stale semantic claims. Reconsider community labels when evidence changes, even if members match.
 
 ## Seal, publish and recover
+
+For local-only work, stop after sealing, validating against final sources and checking a representative relationship. Keep the generated files together in a private stage or the authorized local destination. A status of current describes that input state; publication is a separate event.
 
 Use the maintenance reference's generation/sealing rules and complete-trio validation. Recheck current source/profile/configuration/inventory and known source answers before publication. Quiescent checks do not create an atomic filesystem snapshot or detect every change-and-revert race.
 

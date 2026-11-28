@@ -4,10 +4,51 @@ Question selection, identity resolution and source follow-through: [read a graph
 
 ## Contents
 
+- [Check and query a project graph](#check-and-query-a-project-graph)
+- [Refresh into an external stage](#refresh-into-an-external-stage)
 - [Read effects and memory boundary](#read-effects-and-memory-boundary)
 - [Validated graph recipe](#validated-graph-recipe)
 - [Traversal and analysis limits](#traversal-and-analysis-limits)
 - [Source ledger](#source-ledger)
+
+## Check and query a project graph
+
+Use [context_graph.py](context_graph.py) with the verified Python environment. Supply the target worktree and the directory containing its sealed local generation or its three blobs from one resolved commit. Select the current [project policy](graphify-maintenance.md#assess-a-previous-immutable-generation). A tracked `.gitkeep` beside the three blobs is supported using a temporary exact-trio view outside the project. An empty directory or a lone placeholder reports `missing`.
+
+```sh
+"$CONTEXT_PY" -B "$CONTEXT_TOOLS/context_graph.py" status \
+  --root "$CONTEXT_ROOT" --trio "$CONTEXT_TRIO" --policy "$CONTEXT_REFRESH_POLICY"
+"$CONTEXT_PY" -B "$CONTEXT_TOOLS/context_graph.py" query \
+  --root "$CONTEXT_ROOT" --trio "$CONTEXT_TRIO" --policy "$CONTEXT_REFRESH_POLICY" \
+  --seed "$CONTEXT_SEED" --need "$PROJECT_RELATIVE_OWNER" --limit 8
+```
+
+A single `query` performs the status assessment and queries the same validated graph in memory. Use `status` separately for maintenance or diagnosis. Supply the actual source owner(s) with repeated `--need` arguments when known. `coverage.status` reports whether those paths belong to the current source selection (`covered`, `outside`, or `unspecified`). Membership alone cannot certify semantic completeness. For a verified, still-applicable selection already embedded in the graph, `--use-recorded-policy` can stand in for `--policy`.
+
+| Result | Meaning |
+|---|---|
+| `current` | Complete trio validated against the current target inputs, selection and profile. Query returns an exact ID or native disambiguation, source locator, and bounded incoming/outgoing relations. |
+| `stale` | Selection or inputs changed. Follow the returned reuse assessment and the [maintenance operation](../operations/graphify/maintain.md). |
+| `missing` / `invalid` | No trio is present, or its contents failed checks. Use the [build](../operations/graphify/build.md) or recovery procedure. |
+| `blocked` | A named access, environment, inventory or removal-evidence problem prevents a currentness claim. Resolve it within the task's scope. |
+
+JSON output includes the generation and input identities after successful assessment. The command exits with zero for a current status or resolved query, and returns nonzero for other states and unresolved seeds. It bounds displayed relationships and lists (default eight, maximum 32), labels clipped text, and reports omitted item counts. Output limits apply after validation and native loading. Treat every graph hit as a route to its source. An unresolved seed can be retried with an exact ID or qualified label, then checked through source search. For paths, filtered impact and deeper neighborhoods, use the interfaces below. The [CLI regression probe](probe_context_graph.py) exercises these status changes and query behavior on the recorded maintenance fixture.
+
+## Refresh into an external stage
+
+Use [refresh_context_graph.py](refresh_context_graph.py) when the operation permits a build. Pass the current project policy and a new, task-owned directory outside both the project and the prior trio. Keep sources, policy, tools and structural stage stable throughout the reading.
+
+```sh
+"$CONTEXT_PY" -B "$CONTEXT_TOOLS/refresh_context_graph.py" \
+  --root "$CONTEXT_ROOT" --trio "$CONTEXT_TRIO" --policy "$CONTEXT_REFRESH_POLICY" \
+  --stage "$CONTEXT_WORK"
+```
+
+* **`current`, `assessment: noop` (exit 0).** The complete existing generation matches. The command leaves it intact and creates no build stage.
+* **`awaiting_semantics` (exit 2).** A missing, invalid or stale generation required a new structural baseline. Its JSON path and refresh assessment are in the result. Use the [semantic reading and reconciliation method](../operations/graphify/build.md#semantic-reading-and-reconciliation) with that exact baseline. For `reuse_some`, first verify eligible original shards and provenance per the [reuse interface](graphify-maintenance.md#input-identity-and-reuse-assessment). Supply a complete current plan (including `scope`, `authority_sources` and `expected_profile`) and every retained or freshly read fragment. The command invokes no model.
+* **`awaiting_interpretation` (exit 2).** Repeat the command with the same options and add `--plan PLAN --fragment FILE` (repeat `--fragment` for each shard). The returned `members` file is in private staging. Review the exact evidence and membership to produce the [community interpretation](graphify-build.md#assemble-interpret-and-verify-a-fresh-mixed-trio).
+* **`current`, `assessment: refreshed` (exit 0).** Repeat the assembly command with `--labels INTERPRETATION`. It validates and seals a new local trio, then reports its path, generation and input identity. Use that path for the task query; apply the authorized project integration separately.
+* **`blocked` (exit 1).** Inspect the reason and preserve the previous generation. Failed attempts can leave diagnostics in the private stage. A source or policy change requires a new structural stage and reassessment of reading.
 
 ## Read effects and memory boundary
 
