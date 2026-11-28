@@ -24,8 +24,10 @@ Apply a model map only when the task or project explicitly selects it. Its allow
 
 ## Carry out the assignment
 
-[Dispatch](operations/dispatch.md) prepares the inputs and launches work. Grant descendants explicitly within capacity. Count the main agent as depth 0. The planning default maximum depth is 2, adjustable by the main agent within applicable limits.
+Launch a ready assignment as soon as its route and scope are clear. Give the executor the result and check, source and revision, required methods to read and apply, permissions and return channel. Use [Dispatch](operations/dispatch.md) for an incomplete brief, uncertain controls or a partial launch. Grant descendants explicitly within capacity. Count the main agent as depth 0. The planning default maximum depth is 2, adjustable within applicable limits.
 
-[Collect](operations/collect.md) tracks attempts, recovers useful work and checks the combined result. Account for remaining writers, queued work and required reviews before delivery.
+Before starting work that may overlap a pending assignment, identify what is already known to be disjoint. Work on that part now. Wait for the handoff before processing the rest, even when a newer version is available.
 
-For native configuration and tool fields, use the matching profile: [Codex](references/runtimes/codex/profile.md), [Hermes](references/runtimes/hermes/profile.md) or [Kimi Code](references/runtimes/kimi-code/profile.md). On other harnesses, use the exposed tool schema.
+Match the returned evidence to the current inputs at the smallest scope you can verify. Reuse unchanged results, process gaps and changes, then verify the combined result. Recheck covered work when evidence conflicts or an independent check requires it. Account for remaining writers, queued work and required reviews before delivery. Use [Collect](operations/collect.md) for incomplete, conflicting or interrupted returns.
+
+When the live schema leaves configuration, precedence or lifecycle unclear, consult the matching profile: [Codex](references/runtimes/codex/profile.md), [Hermes](references/runtimes/hermes/profile.md) or [Kimi Code](references/runtimes/kimi-code/profile.md). On other harnesses, use the exposed tool schema.
