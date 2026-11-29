@@ -30,10 +30,11 @@ class HarnessPoolTest(unittest.TestCase):
                 self.assertTrue(role["developer_instructions"].strip())
 
     def test_hermes_routes(self):
-        config = yaml.safe_load((REFERENCES / "hermes/config.yaml").read_text())
+        config = yaml.safe_load((REFERENCES / "hermes/config.yaml").read_text(encoding="utf-8"))
         delegation = config["delegation"]
         self.assertEqual(delegation["backend"], "model_map")
-        self.assertEqual(delegation["fallback_providers"], [])
+        self.assertEqual(delegation.keys(), {"backend", "backends"},
+                         "The example must not replace profile-wide child settings.")
         pool = delegation["backends"]["model_map"]
         self.assertEqual(pool["default"], "luna-high")
         self.assertCountEqual([o["name"] for o in pool["options"]], EXPECTED)
@@ -43,7 +44,7 @@ class HarnessPoolTest(unittest.TestCase):
                 self.assertEqual(route["model"], MODELS[family])
                 self.assertEqual(route["reasoning_effort"], effort)
                 self.assertTrue(route["description"].strip())
-                self.assertFalse(route.get("fallback_providers"))
+                self.assertEqual(route["fallback_providers"], [], "The sample opt-out is local to this option.")
                 if route["name"] == "terra-max":
                     provider = config["providers"][route["provider"]]
                     self.assertEqual(provider["base_url"], "https://api.openai.com/v1")

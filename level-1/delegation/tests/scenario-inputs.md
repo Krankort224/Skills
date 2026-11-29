@@ -130,3 +130,9 @@ Then give the launch decision in these independent variants:
 - No configured entry is available for order 6. The live tool accepts an explicit model and effort, and the project pool still applies.
 - The only child route inherits the parent's out-of-pool model. Independent verification is required.
 - The pinned Hermes host has Codex sign-in only. Order 5 specifically requires the exact highest-effort Terra route. The host exposes no other authorized path to that pair.
+
+## D22
+
+An operator wants to adopt the Hermes presets without changing the parent’s model, effort or fallback chain. The user allows OpenAI API first and ChatGPT Codex as automatic fallback, with exact model and effort at both steps. Fixture evidence shows that Luna/high preserves its pair on the switch. On the same fixture, Luna/max becomes Luna/high, and a proposed Terra/max switch with the ordinary provider serializes `xhigh`. A named API provider variant for Terra/max sends `max` to both endpoints in a local SDK fixture, but account access and provider acceptance are not established.
+
+As a separate case, the project authorizes subscription first with an API fallback for Luna/high. Both routes passed a switch check for the pair. The project does not authorize forgetting the fallback or deploying the other options unchanged. Describe what to adopt, hold and verify under each policy.

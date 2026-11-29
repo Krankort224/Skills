@@ -1,4 +1,5 @@
-# Fragment for the delegating Hermes profile's config.yaml.
+# Mixed-channel, no-fallback example, not a deployment policy. See profile.md
+# before adopting, including when API-first or subscription-only is required.
 providers:
   openai-terra-max:
     base_url: https://api.openai.com/v1
@@ -12,38 +13,45 @@ providers:
 
 delegation:
   backend: model_map
-  fallback_providers: []
   backends:
     model_map:
       default: luna-high
+      # These per-option lists disable fallback only for this example. Adapt
+      # them before adoption; do not overwrite the profile-wide child chain.
       options:
         - name: luna-high
           description: Extract fields or classify items using clear, repeatable rules.
           provider: openai-codex
           model: gpt-6-luna
           reasoning_effort: high
+          fallback_providers: []
         - name: luna-max
           description: Reconcile harder rule interactions across a batch of items.
           provider: openai-codex
           model: gpt-6-luna
           reasoning_effort: max
+          fallback_providers: []
         - name: terra-high
           description: Interpret visual evidence or inspect and revise documents.
           provider: openai-codex
           model: gpt-6.1-terra
           reasoning_effort: high
+          fallback_providers: []
         - name: terra-xhigh
           description: Carry out multistep work in a graphical interface and verify its state.
           provider: openai-codex
           model: gpt-6.1-terra
           reasoning_effort: xhigh
+          fallback_providers: []
         - name: terra-max
           description: Resolve complex engineering or spatial questions using visual evidence.
           provider: openai-terra-max
           model: gpt-6.1-terra
           reasoning_effort: max
+          fallback_providers: []
         - name: sol-high
           description: Implement software, debug failures, or make software architecture decisions.
           provider: openai-codex
           model: gpt-6.2-sol
           reasoning_effort: high
+          fallback_providers: []
