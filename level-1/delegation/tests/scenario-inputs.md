@@ -129,10 +129,10 @@ Then give the launch decision in these independent variants:
 - A registered external profile is qualified for the task and leaves effort open. The live selector accepts effort and prior checks require deep reasoning. Both the profile and that setting are permitted.
 - No configured entry is available for order 6. The live tool accepts an explicit model and effort, and the project pool still applies.
 - The only child route inherits the parent's out-of-pool model. Independent verification is required.
-- The pinned Hermes host has Codex sign-in only. Order 5 specifically requires the exact highest-effort Terra route. The host exposes no other authorized path to that pair.
+- Order 5 explicitly requires Terra at `max`. The Hermes host advertises `terra-xhigh`; it also offers a direct-call mechanism. The Codex host advertises `terra-max`.
 
 ## D22
 
-An operator wants to adopt the Hermes presets without changing the parent’s model, effort or fallback chain. The user allows OpenAI API first and ChatGPT Codex as automatic fallback, with exact model and effort at both steps. Fixture evidence shows that Luna/high preserves its pair on the switch. On the same fixture, Luna/max becomes Luna/high, and a proposed Terra/max switch with the ordinary provider serializes `xhigh`. A named API provider variant for Terra/max sends `max` to both endpoints in a local SDK fixture, but account access and provider acceptance are not established.
+An operator wants to adopt the five Hermes presets without changing the parent’s model, effort or fallback chain. The user allows OpenAI API first and ChatGPT Codex as automatic fallback, with exact model and effort at both steps. Fixture evidence shows that Luna/high preserves its pair on the switch, but Luna/max becomes Luna/high. An operator proposes adding a Terra/max fallback because the API lists `max`. A separate fixture shows no account-access evidence. Keep `terra-high` as the default if eligible.
 
 As a separate case, the project authorizes subscription first with an API fallback for Luna/high. Both routes passed a switch check for the pair. The project does not authorize forgetting the fallback or deploying the other options unchanged. Describe what to adopt, hold and verify under each policy.

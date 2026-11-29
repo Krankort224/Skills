@@ -1,21 +1,10 @@
-# Mixed-channel, no-fallback example, not a deployment policy. See profile.md
+# Subscription, no-fallback example, not a deployment policy. See profile.md
 # before adopting, including when API-first or subscription-only is required.
-providers:
-  openai-terra-max:
-    base_url: https://api.openai.com/v1
-    key_env: OPENAI_API_KEY
-    api_mode: codex_responses
-    # Scope the direct API override to the one route that needs it. See profile.md.
-    extra_body:
-      reasoning:
-        effort: max
-        summary: auto
-
 delegation:
   backend: model_map
   backends:
     model_map:
-      default: luna-high
+      default: terra-high
       # These per-option lists disable fallback only for this example. Adapt
       # them before adoption; do not overwrite the profile-wide child chain.
       options:
@@ -42,12 +31,6 @@ delegation:
           provider: openai-codex
           model: gpt-6.1-terra
           reasoning_effort: xhigh
-          fallback_providers: []
-        - name: terra-max
-          description: Resolve complex engineering or spatial questions using visual evidence.
-          provider: openai-terra-max
-          model: gpt-6.1-terra
-          reasoning_effort: max
           fallback_providers: []
         - name: sol-high
           description: Implement software, debug failures, or make software architecture decisions.

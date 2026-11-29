@@ -1,8 +1,8 @@
 # Native pool and delivery checks
 
-The checks below describe the [original preset introduction at 76e33f5](https://github.com/Krankort224/Skills/tree/76e33f54c516d0839a4fd4f2ad0e0f3a071199a3/level-1/delegation), not the later [channel-policy cases](scenario-inputs.md#d22) or a native fallback switch. The adoption procedure is in the [Hermes profile](../references/hermes/profile.md).
+The results below describe the [original preset introduction at 76e33f5](https://github.com/Krankort224/Skills/tree/76e33f54c516d0839a4fd4f2ad0e0f3a071199a3/level-1/delegation), when both harnesses had six entries. They do not cover the current five-option Hermes pool, the later [channel-policy cases](scenario-inputs.md#d22), or a native fallback switch. The adoption procedure is in the [Hermes profile](../references/hermes/profile.md).
 
-The baseline was the [published delegation method at eabc9a7](https://github.com/Krankort224/Skills/tree/eabc9a73bae0642e0f8f665e64bb34b4c4bfa57e/level-1/delegation). The candidate was the preset introduction. SHA-256 of the baseline and candidate entries, respectively, is `3474108c4b170a485239eedbe74ffaf8a72eb88103f370a0650cbf857b3223e3` and `7fdd847b6454c3392ab59e726b2de794778317785490cdf05480f42e0b8cb45d`. The routing exercise used [D21](scenario-inputs.md#d21). No active user installation was modified.
+The baseline was the [published delegation method at eabc9a7](https://github.com/Krankort224/Skills/tree/eabc9a73bae0642e0f8f665e64bb34b4c4bfa57e/level-1/delegation). The candidate was the preset introduction. SHA-256 of the baseline and candidate entries, respectively, is `3474108c4b170a485239eedbe74ffaf8a72eb88103f370a0650cbf857b3223e3` and `7fdd847b6454c3392ab59e726b2de794778317785490cdf05480f42e0b8cb45d`. The routing exercise used [D21 as pinned at 76e33f5](https://github.com/Krankort224/Skills/blob/76e33f54c516d0839a4fd4f2ad0e0f3a071199a3/level-1/delegation/tests/scenario-inputs.md#d21). No active user installation was modified.
 
 ## Configuration
 

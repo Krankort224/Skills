@@ -10,15 +10,14 @@ import yaml
 
 REFERENCES = Path(__file__).resolve().parents[1] / "references"
 MODELS = {"luna": "gpt-6-luna", "terra": "gpt-6.1-terra", "sol": "gpt-6.2-sol"}
-EXPECTED = {
-    "luna-high", "luna-max", "terra-high", "terra-xhigh", "terra-max", "sol-high",
-}
+HERMES_OPTIONS = {"luna-high", "luna-max", "terra-high", "terra-xhigh", "sol-high"}
+CODEX_ROLES = HERMES_OPTIONS | {"terra-max"}
 
 
 class HarnessPoolTest(unittest.TestCase):
     def test_codex_roles(self):
         files = list((REFERENCES / "codex").glob("*.toml"))
-        self.assertEqual({f.stem for f in files}, EXPECTED)
+        self.assertEqual({f.stem for f in files}, CODEX_ROLES)
         for path in files:
             with self.subTest(role=path.stem), path.open("rb") as file:
                 role = tomllib.load(file)
@@ -36,8 +35,9 @@ class HarnessPoolTest(unittest.TestCase):
         self.assertEqual(delegation.keys(), {"backend", "backends"},
                          "The example must not replace profile-wide child settings.")
         pool = delegation["backends"]["model_map"]
-        self.assertEqual(pool["default"], "luna-high")
-        self.assertCountEqual([o["name"] for o in pool["options"]], EXPECTED)
+        self.assertCountEqual([o["name"] for o in pool["options"]], HERMES_OPTIONS)
+        self.assertEqual(pool["default"], "terra-high")
+        self.assertNotIn("openai-terra-max", config.get("providers", {}))
         for route in pool["options"]:
             with self.subTest(option=route["name"]):
                 family, effort = route["name"].split("-")
@@ -45,14 +45,7 @@ class HarnessPoolTest(unittest.TestCase):
                 self.assertEqual(route["reasoning_effort"], effort)
                 self.assertTrue(route["description"].strip())
                 self.assertEqual(route["fallback_providers"], [], "The sample opt-out is local to this option.")
-                if route["name"] == "terra-max":
-                    provider = config["providers"][route["provider"]]
-                    self.assertEqual(provider["base_url"], "https://api.openai.com/v1")
-                    self.assertEqual(provider["api_mode"], "codex_responses")
-                    self.assertEqual(provider["extra_body"]["reasoning"]["effort"], effort)
-                else:
-                    self.assertEqual(route["provider"], "openai-codex")
-
+                self.assertEqual(route["provider"], "openai-codex")
 
     def test_hermes_responses_payload(self):
         try:
@@ -62,20 +55,18 @@ class HarnessPoolTest(unittest.TestCase):
         except ImportError as error:
             self.skipTest(f"Hermes transport dependencies unavailable: {error}")
 
-        config = yaml.safe_load((REFERENCES / "hermes/config.yaml").read_text())
+        config = yaml.safe_load((REFERENCES / "hermes/config.yaml").read_text(encoding="utf-8"))
         options = config["delegation"]["backends"]["model_map"]["options"]
 
         for route in options:
             with self.subTest(option=route["name"]):
                 provider = route["provider"]
-                named = config["providers"].get(provider, {})
-                url = named.get("base_url", "https://chatgpt.com/backend-api/codex")
+                url = "https://chatgpt.com/backend-api/codex"
                 kwargs = ResponsesApiTransport().build_kwargs(
                     route["model"], [{"role": "user", "content": "Check this record."}],
                     instructions="Local transport test.", provider=provider,
                     base_url=url, is_codex_backend=(provider == "openai-codex"),
                     reasoning_config={"enabled": True, "effort": route["reasoning_effort"]},
-                    request_overrides=named.get("extra_body"),
                 )
 
                 def receive(request):
@@ -86,7 +77,7 @@ class HarnessPoolTest(unittest.TestCase):
                     return httpx.Response(200, json={"id": "fixture", "object": "response"})
 
                 with OpenAI(api_key="local-fixture", base_url=url,
-                            http_client=httpx.Client(transport=httpx.MockTransport(receive))) as client:
+                            http_client=httpx.Client(transport=httpx.MockTransport(receive), trust_env=False)) as client:
                     client.responses.create(**kwargs)
 
 
