@@ -14,6 +14,22 @@ OPERATIONS = {"intake", "dispatch", "control", "adjudicate", "completion"}
 
 
 class InstallationTests(unittest.TestCase):
+    def test_independent_harness_modules(self):
+        entry = (SOURCE / "SKILL.md").read_text(encoding="utf-8")
+        modules = {"codex", "hermes"}
+        linked = set(re.findall(r"\]\(references/([\w-]+)/profile\.md\)", entry))
+        self.assertEqual(linked, modules)
+        for harness in modules:
+            path = SOURCE / "references" / harness / "profile.md"
+            for link in re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf-8")):
+                target = link.split("#", 1)[0]
+                if not target or "://" in target:
+                    continue
+                resolved = (path.parent / target).resolve()
+                self.assertTrue(resolved.is_file())
+                for other in modules - {harness}:
+                    self.assertFalse(resolved.is_relative_to(SOURCE / "references" / other))
+
     def test_relocated_runtime_package(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

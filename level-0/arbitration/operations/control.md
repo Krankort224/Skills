@@ -1,6 +1,6 @@
 # Control
 
-For each active contribution keep its owner, allowed area, last fixed result, outstanding dependencies, acceptance evidence and next checkpoint. Ask for a compact delta when a dependency or decision needs it. Collect what changed, what was checked, what failed and what can still run. Read underlying evidence only as far as needed to decide. Keep the subject history with its owner.
+For each active minion keep the assignment linked to its stable chat address, return route, granted area, last fixed result, dependencies and next checkpoint. Resume that same owner for follow-up work. A new goal or acceptance criterion must come from the competent decision owner; a minion can propose a change for adjudication. Ask for a compact delta when a dependency or decision needs it. Collect what changed, what was checked, what failed and what can still run. Read underlying evidence only as far as needed to decide. Keep the subject history with its owner.
 
 1. Compare the returned result with the requested outcome and current amendments. Distinguish activity from an observable advance. Check which exact revision and inputs the evidence covers. Preserve complete independent findings. A missing required method or check leaves its specific gate open.
 2. Settle conflicting claims against their sources. When a correction is needed, return a bounded order to the area's writer through dispatch. Retain the current cycle, earlier checks and non-author boundaries. Give an independent checker access to the new revision and affected dependencies.

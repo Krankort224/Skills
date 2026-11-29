@@ -12,6 +12,7 @@
     "!level-1/context/tools/context_graph.py",
     "!level-0/arbitration/operations/*.md",
     "!level-0/arbitration/references/*.md",
+    "!level-0/arbitration/references/*/profile.md",
     "!level-1/delegation/operations/*.md",
     "!level-1/workflow/references/*.md",
     "!level-2/methodology/operations/*.md",

@@ -2,7 +2,7 @@
 
 ## Usage
 
-- Apply `level-0/arbitration/` to an explicitly assigned coordination relationship between working chats. A standing user instruction can assign an arbiter at the start of each turn. The same chat may report upstream as a minion. An ordinary root has no automatic arbitration mandate.
+- Apply `level-0/arbitration/` to the agent assigned to coordinate an objective, including choosing, creating and managing its working-chat owners. A standing user instruction can assign an arbiter at the start of each turn. The same chat may report upstream as a minion. An ordinary root has no automatic arbitration mandate.
 - Every agent, including root and workers, reads and follows the `SKILL.md` contracts in `level-1/`. Load their operation references progressively; always-applicable contracts do not automatically start an Issue lifecycle, spawn agents, or execute unrelated procedures.
 - Select general and domain skills in `level-2/` when the requested task is semantically identifiable with their expertise. The user need not name the skill. Incidental vocabulary alone is not sufficient evidence of applicability.
 - Select software-specific skills in `level-3/` when the program/format context and requested operation are established by the task or authoritative project sources. Mere presence of a program in a project does not make every task a software operation.

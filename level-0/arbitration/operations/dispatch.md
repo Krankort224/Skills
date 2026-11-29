@@ -2,11 +2,16 @@
 
 ## Does this work need a separate working chat?
 
-Keep the contribution in the current chat when it can return one checkable result using available inputs and access, and a compact return will settle it without a continuing independent owner. This decision ends arbitration's routing for that contribution. The arbiter remains responsible for coordination and leaves the subject work to an executor.
+Keep one bounded contribution in the current chat when the needed inputs and access are available there and a compact return settles it. Give the subject work to a local executor. A large table can yield a single verified list. Arbitration's decision for this case is complete.
 
-Use an independently addressable minion or adjacent specialist when later intake, dependent stages, corrections, restricted source access or resumption need a continuing owner. Reuse the existing authorized owner when possible. A large comparison can stay local when one verified list settles it. A one-line correction belongs with the agent who owns the ongoing revision. Count of files, elapsed minutes and response length cannot establish ownership.
+Choose a minion when work needs a separately accountable owner: it must receive later input, keep technical history across checkpoints, own a series of corrections or resume after interruption. Even a one-line fix belongs with the minion that owns the ongoing revision. A series of temporary helpers cannot replace an independently addressable owner when later coordination depends on reaching that same chat.
 
-Before opening a new chat, verify the need, actual contact and return route, cost where relevant, and the existing grant covering its creation. If the needed route is unavailable, keep the affected contribution pending. Direct factual consultation between existing authorized peers is possible within the inherited grant.
+## Acquire the owner
+
+1. Identify the contribution, the authority to commission it and its return destination. Reuse the existing minion when it owns this scope. If a different specialist already owns a needed source or decision, consult that owner directly within the sharing grant; record precisely which result they owe.
+2. When independent ownership is needed and no suitable owner exists, **create a working chat for a minion** through the active harness, within the user's grant. Identify the chat's task, scope, workspace or profile, and the arbiter it reports to. A named executor, an internal child handle, or a permission to contact an existing chat alone cannot establish an independently reachable new chat.
+3. Capture the actual address and how to resume or reach the same owner and receive evidence. If creation and the first order are separate actions, open the authorized chat and review the order to that address before sending. If one native action creates and commissions it, review the exact order and its uniquely specified new destination before that action; bind the returned ID to the designation and use it for subsequent contact. An uncertain create/send calls for checking what landed before retrying.
+4. When a required creation, contact or return capability is unavailable, expose the precise gap. Continue any separable authorized coordination. Keep the work open if the available route would lose its owner, its required scope or its continuity.
 
 ## Prepare the context
 

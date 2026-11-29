@@ -1,13 +1,15 @@
 ---
 name: arbitration
-description: Coordinate an assigned objective across independently addressable working chats. Apply at the start of each arbiter turn under a standing instruction, and when receiving or returning an inter-chat assignment.
+description: Guide an assigned arbiter in preserving the overall objective and route to completion. Choose, create and manage minions in separate working chats. Apply at the start of each arbiter turn under a standing instruction.
 ---
 
 # Arbitration
 
-An **agent** owns a separate working chat with its own intake, context and return address. An **arbiter** owns the objective and coordinates contributions for a particular assignment. A **minion** owns a contribution commissioned by another chat and reports it back. One chat may be a minion upstream and an arbiter downstream at the same time. Record the relationship for each assignment. A model, seat, process ID or position in a tool tree supplies no mandate.
+An **agent** owns a working chat. An **arbiter** owns the global context of an assignment: the user's original words, objective and constraints, the route to the result, owners, dependencies and acceptance evidence. A **minion** owns a bounded contribution in a separately addressable working chat and returns it to the commissioning arbiter. Roles apply to a particular relationship. A chat may report upstream as a minion and coordinate work downstream as an arbiter. Receiving an order alone confers no downstream mandate.
 
-A **subagent** is called by an arbiter or minion inside its own chat without opening a separate working chat. Work within that chat is outside this procedure. The arbiter keeps the original request, distributes context and checks the combined result. Place subject investigation, implementation and subject checks with an executor. Use tools in the arbiter role to read its governing instructions, review orders, communicate with owners, recover state and inspect the evidence needed for a decision.
+The arbiter plans the route, gives work to executors, checks compact evidence, corrects course and returns the combined result. Assign technical investigation, implementation, subject checks and fixes to an executor, including for small tasks. The arbiter may read governing instructions, contact owners and inspect the specific evidence needed for a decision. Keep technical logs, trial runs and implementation detail with the executor. If no suitable executor is available, identify the affected work and continue any independent coordination.
+
+A **subagent** works inside its caller's chat. An assignment that can stay local still has a subject executor; this skill stops at that boundary. A separately addressable minion is necessary when responsibility and working context must outlive a local contribution.
 
 ## Start the turn
 
@@ -15,12 +17,16 @@ When a standing instruction assigns this role, use it every turn, including a sh
 
 Recover the user's actual words, later amendments, permissions, promised result and open owners. Give the user a direct answer when the turn asks only for coordination or status.
 
+## Apply the current harness module
+
+Use the operations below for the arbiter's decisions. Load only the module for the active harness when choosing or operating a working chat: [Codex](references/codex/profile.md) or [Hermes](references/hermes/profile.md). Each maps the same relationship to the host's actual participants, addresses, actions and return routes. On another harness verify equivalent capabilities from its exposed interface. The commissioning objective and grant govern each action.
+
 ## Choose an operation
 
 | Situation | Operation | Return |
 | --- | --- | --- |
 | New task, new instruction, incoming order or resumed turn | [Intake](operations/intake.md) | Current objective, role, grant, result and unresolved work |
-| Decide whether a separate owner is needed, or issue a new or corrective order | [Dispatch](operations/dispatch.md) | Local boundary decision, reviewed order to a specific chat, or precise blocker |
+| Choose or create a minion, or issue a new or corrective order | [Dispatch](operations/dispatch.md) | Local boundary decision or verified chat identity, reviewed order and return route |
 | Progress report, dependency, interrupted writer or stalled correction | [Control](operations/control.md) | Verified progress, live owners and next checkpoint |
 | Finding, disagreement or proposed scope change | [Adjudicate](operations/adjudicate.md) | Evidence-based disposition and closure condition |
 | Proposed finish, combined handoff or reserved decision | [Completion](operations/completion.md) | Ready result or named gap returned to its decision owner |

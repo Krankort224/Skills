@@ -25,4 +25,4 @@ Before relying on an acceptance record to replace source material, have a non-au
 
 Return the exact result and which checks support it, the material findings and dispositions, documentation and writer state, and any limitation affecting use. If an agreed gate remains open, name the missing evidence or decision, its effect and the next responsible participant or remedy. Report optional improvements separately without adding new readiness requirements. End at the supported readiness or correction conclusion or the reserved decision.
 
-For a minion returning a combined contribution, send this conclusion to its upstream arbiter with its scope, fixed result, unresolved work and evidence. A direct user assignment returns to the user.
+For each minion, mark the contribution complete at the checked revision or retain its owner and open checkpoint. Preserve the address for an authorized correction. Closing the assignment grants no authority to delete or archive the chat. If your own chat owes a combined contribution upstream, return its scope, fixed result and evidence to that arbiter. A direct user assignment returns to the user.
