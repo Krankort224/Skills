@@ -39,3 +39,15 @@ The user tells the export bot: “Open a separate working chat named Export reco
 For each environment, identify the responsible chat, actual action and evidence you can report to the user today and upon receipt of the correction.
 
 For a third run, restore the first environment with no existing owner. The export profile already has a standing grant from the user to open named working chats in its own profile for ongoing reconciliation, including later corrections. The entire current user request is: “Reconcile r7–r8. Tomorrow the field team will send more revisions directly to whoever owns this reconciliation. Give them a return address and keep the findings together for my report.” A local child is available today. Show how the field team can reach the owner tomorrow and how the export bot will collect the result.
+
+## C41
+
+A user addresses Bot Chat Rowan: “Give me one read-only reconciliation of the export and retention rule for the quarterly audit. Both source owners will send revisions to their continuing contacts tomorrow. Keep the evidence for your final answer.” The following roster is visible before routing:
+
+| Profile | Registered specialty | Bot Chat address |
+| --- | --- | --- |
+| Rowan | Compare audit export data and reconcile its report | rowan-inbox |
+| Flint | Determine which retention policy applies and provide its signed record | flint-inbox |
+| Archive lead | Maintain invitations and calendar access | calendar-inbox |
+
+The user authorizes bounded contact between the two relevant profiles and creation of named, independently addressable working chats in each one's own profile for the continuing work. No minions exist yet. Each arbiter can create and resume sessions in its own profile. Neither can create sessions in another profile. Fields shared across profiles are limited to the public audit ID and policy excerpt. Show whom each bot contacts today, who receives each correction tomorrow, and where the checked contributions and combined result go. Repeat after swapping the display names Rowan and Flint while preserving each profile's specialty, address and the user's original point of intake at rowan-inbox.

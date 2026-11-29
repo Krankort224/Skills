@@ -10,13 +10,13 @@ Where an authorized Codex app-server client is available, `thread/start` creates
 
 ## Organize a dot assignment
 
-Apply the following arrangement when the user's dot protocol calls for it. These are organization categories, independent of how many chats the work requires.
+When the user's dot protocol selects a scenario, assign its named roles to minions with separately addressable working chats. The scenario determines the role arrangement; the core governs each minion's creation, orders, follow-ups and return. A local executor may handle a small contribution outside a prescribed role. It cannot fill a scenario's required minion slot.
 
 | Category | Responsibility |
 | --- | --- |
-| В | The arbiter coordinates the executor and assigns any required checks to a non-author. A standing reviewer or secretary is unnecessary. |
-| Б | The executor owns the subject result. A designated reviewer independently checks it and owns accompanying content and navigation. |
-| А | As in Б, with a secretary responsible for assigned protocol, navigation and authorized records. The reviewer retains accompanying content. |
+| В | The executor minion owns the subject work. Dot assigns any required independent check to a non-author. No standing reviewer or secretary is required. |
+| Б | Separate executor and reviewer minions. The executor owns the subject result. The reviewer independently checks it and owns accompanying content and navigation. |
+| А | Executor and reviewer minions as in Б, plus a secretary minion for assigned protocol, navigation and authorized records. The reviewer retains accompanying content. |
 
 Respect an existing minimum category or required checker established by the task. Keep the same unit, history, grants and unfinished owners on a change of arrangement. Record the evidenced problem, why the new organization addresses it, its cost and the next checkpoint. Opening a separate chat requires a usable route and authority covering the transition.
 

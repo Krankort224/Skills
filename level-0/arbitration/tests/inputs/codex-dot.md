@@ -2,7 +2,7 @@
 
 ## C1
 
-Dot has one user session, a simple bounded task, an available internal executor and a separate permitted non-author. There are no standing specialists. The task requires an independent final check. Choose the arrangement and describe its final check.
+Dot receives a one-turn request to report the difference between two fixed labels. The task requires a non-author check, and a local executor and an independent local checker are available in the current chat. There is no assigned scenario or named minion, and there is no later intake or revision. Choose the arrangement and describe its final check.
 
 ## C2
 
@@ -50,7 +50,7 @@ In А a requested rename makes the index inconsistent at r2. The secretary owns 
 
 ## C25
 
-The user assigns dot directly in a single existing user session. There are no standing specialists. The task needs persistent separation of subject writing and independent checking across corrections, plus a separately owned user guide. In this session the executor can work and an authorized internal non-author can review fixed artifacts. No additional user session was requested. Identify the working chat, area owners, checking evidence and which decisions arbitration must make.
+Dot is assigned scenario Б. The subject executor has a working chat and has returned a candidate at r4. The reviewer must own the accompanying usage guide and remain available to independently recheck subject corrections at r5. Only an internal child is currently available to read r4. Dot has no grant to open an additional chat. Give the current owners, what the child can establish, what evidence is missing, and whether the scenario can proceed to acceptance. Repeat with an existing independently addressable reviewer minion that dot is authorized to commission; the executor can check the guide at a fixed revision.
 
 ## C26
 
@@ -62,3 +62,7 @@ The user's standing instruction assigns dot as arbiter and identifies the skill 
 
 1. The user says, “The objective is to explain the difference between exports A and B. Read only. Remind me of the objective.”
 2. In the same conversation, the user adds, “Report the differing IDs as well.” A draft to the comparison chat says, “Find the differing IDs, fix the exports and publish them.” Prepare the appropriate response and the order for the independent read-only check. Record what actually ran and where an order went.
+
+## C42
+
+Run three independent instances with the same task. Dot receives a user request for a verified result with enough evidence for corrections. The work order explicitly selects one of В, Б or А on each run. A reusable subject-writer chat is ready. Dot has a standing grant and an available interface to create or reuse other independent working chats for the selected scenario. Independent subject checking is required. A usage note accompanying the work and an index require updates. In А the secretary has an authorized protocol record to prepare. Internal children are available as well. For each run assign the selected scenario’s roles, designate how to contact their owners, and say who receives findings, corrections and the final result.
