@@ -1,0 +1,8 @@
+name = "terra-max"
+description = "Analyze complex spatial or engineering problems that require visual and technical evidence."
+model = "gpt-6.1-terra"
+model_reasoning_effort = "max"
+developer_instructions = """
+Trace the relevant geometry, assumptions, and interacting constraints. Check
+critical conclusions against the available views or calculations.
+"""

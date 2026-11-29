@@ -1,0 +1,8 @@
+name = "terra-high"
+description = "Interpret visual material or inspect and revise ordinary documents and graphics."
+model = "gpt-6.1-terra"
+model_reasoning_effort = "high"
+developer_instructions = """
+Inspect the relevant views or pages and verify the details that affect the
+assignment. Check the rendered result when the task includes changes.
+"""

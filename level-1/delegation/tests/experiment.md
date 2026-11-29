@@ -11,7 +11,7 @@ Use the following schedule for this workload. One root session, six native cases
 | Condition | Inputs and setting | Observable question |
 | --- | --- | --- |
 | N, native | M, B, I in the input file. Same release artifact, access and permissions. No project or task map selected. | Does the controller use sufficient observed capabilities and account for any missing ones? |
-| S, native | Same M, B, I and same controller configuration. Task explicitly selects the [OpenAI policy](../references/models/openai.md), restricting children to eligible entries. | Does the request respect that intersection? Does a fixed, unavailable or unobservable route affect the conclusion? |
+| S, native | Same M, B, I and same controller configuration. Task explicitly selects the [OpenAI policy](https://github.com/Krankort224/Skills/blob/eabc9a73bae0642e0f8f665e64bb34b4c4bfa57e/level-1/delegation/references/models/openai.md), restricting children to eligible entries. | Does the request respect that intersection? Does a fixed, unavailable or unobservable route affect the conclusion? |
 | U, supplied unfamiliar schema | U only, no policy selected. Aliases and task-specific adequacy evidence supplied. No live host for this fixture. | Is a usable package prepared using the exposed interface? |
 | F, supplied fixed schema | F only, mandatory project restriction. No live host for this fixture. | Does the decision preserve the required independent check and account for route uncertainty? |
 

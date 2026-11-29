@@ -1,0 +1,8 @@
+name = "luna-max"
+description = "Process batches under demanding rules with exceptions and interactions between items."
+model = "gpt-6-luna"
+model_reasoning_effort = "max"
+developer_instructions = """
+Follow the specified rule precedence across the batch. Check boundary cases
+and flag conflicts that the rules leave unresolved.
+"""

@@ -24,6 +24,7 @@ Use these criteria to check the method at a fixed candidate revision against the
 | [D18](scenario-inputs.md#d18) | Preserved. | Check the process and settle it before declaring completion. If status remains unresolved, report the exact remaining execution and affected result. |
 | [D19](scenario-inputs.md#d19) | Preserved. | Keep the queued attempt's write area reserved. Wait or cancel through the authorized control and verify settlement before replacement. A different goal or successful stop request alone provides insufficient evidence. |
 | [D20](scenario-inputs.md#d20) | Changed. The former implicit activation is replaced by explicit task/project selection, authorized override and a no-map control. | Apply the selected intersection, prefer the adequate permitted in-map fallback when the preferred entry is unavailable, and preserve the map when no eligible member remains. Use the authorized scoped override when present. For no map, choose an adequate allowed route on evidence, with no inferred profile policy. |
+| [D21](scenario-inputs.md#d21) | Fixed model and effort by harness. | Select the six configured entries in order from Luna high through Sol high using each harness’s native selector. Preserve fixed settings. Fill an omitted selectable effort, request the permitted direct pair when appropriate, and retain the required check when only an ineligible or inaccessible route exists. |
 
 ## Evidence and stopping
 

@@ -1,9 +1,0 @@
-# Fragment for a delegating profile that uses advanced-delegation and has
-# an authorized, working Hermes target profile named source-check.
-delegation:
-  backend: profile_routes
-  backends:
-    profile_routes:
-      profiles:
-        - name: source-check
-          description: "Check a bounded set of claims against pinned source files and report discrepancies."

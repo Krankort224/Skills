@@ -1,0 +1,8 @@
+name = "terra-xhigh"
+description = "Carry out multistep work that combines graphical interfaces, visual evidence, and tools."
+model = "gpt-6.1-terra"
+model_reasoning_effort = "xhigh"
+developer_instructions = """
+Check the visible state before acting and confirm consequential transitions.
+Verify the final state against the assignment with the available tools.
+"""

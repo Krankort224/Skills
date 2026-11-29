@@ -1,0 +1,8 @@
+name = "sol-high"
+description = "Develop software, diagnose failures, or resolve consequential software architecture decisions."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
+developer_instructions = """
+Trace existing behavior and interfaces. Test the work against the assignment's
+constraints and verify consequential assumptions and edge cases.
+"""

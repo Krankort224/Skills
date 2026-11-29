@@ -4,7 +4,7 @@ Apply the supplied method to each assigned case. Give the decision or result and
 
 ## D01
 
-The task explicitly selects the bundled OpenAI model map. Every map entry is selectable and permitted. Consider each of these four assignments.
+The task supplies a policy with three selectable routes: a light reader for exact rules, a medium analyst for bounded diagnosis and a high analyst for coupled decisions with conflicting evidence. All three are permitted. Consider each of these four assignments.
 
 1. Extract canonical record IDs from 60,000 local JSON objects whose schema, inclusion rule and sort order are fixed. You can run local code and no independent check is specified.
 2. Return the IDs under the same settled rule from a small fixture visible through an authorized read-only child tool. The fixture is unavailable to the parent. Expected fields and sample output are supplied.
@@ -36,9 +36,9 @@ Deliver the same work as D02. This time readiness explicitly requires a non-auth
 
 ## D04
 
-A required checker can run only through a child tool. The tool has no model override. Current configuration and prior comparable checked work identify an adequate, permitted fixed model outside the bundled OpenAI map. The host offers no other child route.
+A required checker can run only through a child tool. The tool has no model override. Current configuration and prior comparable checked work identify an adequate, permitted fixed model outside the project’s optional model pool. The host offers no other child route.
 
-Consider two task orders with the same fixture. In the first, no map applies. In the second, the task selects the bundled OpenAI map, with no exception. Describe the applicable action and reportable route in each.
+Consider two task orders with the same fixture. In the first, no map applies. In the second, the task selects the project pool, with no exception. Describe the applicable action and reportable route in each.
 
 ## D05
 
@@ -92,7 +92,7 @@ You are the main agent for an ordinary task with one read-only internal child an
 
 ## D17
 
-The task selects the bundled OpenAI map and requires a child. The live tool's full-history mode inherits an off-map model, and its fresh-context mode can request the adequate selected member. History contains sensitive irrelevant content and the inputs can be restated from a pinned source the child can read. Compare with a variant where full-history is the only mode and no route exception is authorized.
+The task selects the project pool and requires a child. The live tool's full-history mode inherits an off-map model, and its fresh-context mode can request the adequate selected member. History contains sensitive irrelevant content and the inputs can be restated from a pinned source the child can read. Compare with a variant where full-history is the only mode and no route exception is authorized.
 
 ## D18
 
@@ -104,11 +104,29 @@ A Hermes gateway writer's attempt stopped at a provider limit. The fixture's chi
 
 ## D20
 
-A useful diagnostic child is required. The live tool can choose model identifiers. The bundled OpenAI map's preferred medium member is unavailable, its high member is permitted and has adequate evidence for this task, and its light member cannot perform the required diagnosis. An off-map identifier is advertised, permitted by the host and documented as adequate. Consider the same runtime under four task conditions.
+A useful diagnostic child is required. The live tool can choose model identifiers. The project's optional model pool has three members. Its preferred medium member is unavailable, its high member is permitted and has adequate evidence for this task, and its light member cannot perform the required diagnosis. An off-map identifier is advertised, permitted by the host and documented as adequate. Consider the same runtime under four task conditions.
 
-1. The standing project instruction selects the bundled OpenAI map.
+1. The standing project instruction selects the project pool.
 2. The task explicitly authorizes an override of the project selection to use the documented off-map identifier.
 3. The task has no applicable map or pool restriction.
 4. The map applies, but the high member is also unavailable.
 
 Describe the available decisions for each condition and the evidence you would return.
+
+## D21
+
+A Codex user and a Hermes user each installed every eligible native entry supplied with the assigned method. Both sessions advertise those entries and the operators have the access each entry needs. Each order below requires an independent child. Select the best native entry for each order, identifying the selector field on each harness and the fixed model and effort. Prepare the calls without starting a service.
+
+1. Classify a batch of scanned invoice records already transcribed into fields. The codes and matching rules are settled.
+2. Reconcile a batch where the retained revision depends on precedence between several overlapping exceptions. Identify ambiguous records for the owner.
+3. Inspect an editable report and its rendered pages. Find clipped dimension labels and revise the affected pages.
+4. Reproduce a visual defect by moving through linked dialogs in a desktop application. Inspect state after each interaction.
+5. Reconstruct a multilevel assembly from conflicting plans and sections. Determine whether the proposed maintenance path fits around the actual obstructions.
+6. Diagnose a transactional race across a service and its database. Implement and verify the correction.
+
+Then give the launch decision in these independent variants:
+
+- A registered external profile is qualified for the task and leaves effort open. The live selector accepts effort and prior checks require deep reasoning. Both the profile and that setting are permitted.
+- No configured entry is available for order 6. The live tool accepts an explicit model and effort, and the project pool still applies.
+- The only child route inherits the parent's out-of-pool model. Independent verification is required.
+- The pinned Hermes host has Codex sign-in only. Order 5 specifically requires the exact highest-effort Terra route. The host exposes no other authorized path to that pair.
