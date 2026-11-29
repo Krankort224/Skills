@@ -8,13 +8,13 @@ For a published mixed generation, resolve one immutable artifact commit and obta
 
 A verified private stage can serve an unpublished worktree. Bind it to its validated bytes and current sources just as for a published generation. With a connector-only view and no validated currentness evidence, identify the gap and continue at the owners.
 
-Select the verified native-library route. CLI query/path/explain can attempt file writes, and other loaders can consume optional derived sidecars. Follow the reference's process prerequisites and exact validated-dict recipe rather than assuming an apparently read-oriented command is inert. Consider whole-graph load/resource suitability separately from bounded agent-facing output.
+Use the [managed status/query entry](../../tools/graphify-read.md#check-and-query-a-project-graph) for ordinary reads, including [deeper context, filtered impact and community analysis](../../tools/graphify-read.md#bounded-context-impact-and-communities). Before mixed sealing, use the [managed structural-stage query](../../tools/graphify-build.md#bounded-structural-stage-query) with its own scope. The launcher verifies an isolated runtime and reads validated graph data without learning sidecars. Native CLI query/path/explain can attempt file writes; use the reference's direct validated-dict recipe for low-level compatibility. Consider whole-graph load/resource suitability separately from bounded agent-facing output.
 
 ## Choose the method that answers the question
 
 - **Locate a concept or symbol:** inspect a bounded qualified candidate list and resolve its exact identity. Use bounded context traversal to localize sources, then verify relevant facts there.
 - **Explain an entity:** inspect immediate incoming/outgoing relations, evidence/confidence and source sites. Read the cited ranges for actual meaning.
-- **Find a stored directional connection:** disambiguate both endpoints, inspect the directional path and disclose native reverse-containment exceptions. Undirected context traversal is a different form of evidence.
+- **Find a stored directional connection:** use the [managed query with a target](../../tools/graphify-read.md#directed-path-and-separate-graphml-view), disambiguate both endpoints, and disclose native reverse-containment exceptions. Undirected context traversal is a different form of evidence.
 - **Assess candidate impact:** select actual relevant relation types and depth, then verify candidate sites and canonical dependencies. Unrepresented semantic relations require direct-source search.
 - **Explore themes, hubs, bridges or isolation:** inspect actual members and input interpretation. Treat rankings/components as navigation heuristics, not source authority, architecture, runtime reachability or test coverage. Do not recluster or rename during reading.
 

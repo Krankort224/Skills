@@ -8,6 +8,8 @@ Keep input commit/hash/generation and limits in existing view metadata or the ta
 
 GraphML serves interchange with its documented attribute conversions/loss. SVG serves a static illustration and requires its separate reviewed plotting environment and visual inspection. Wiki and Obsidian own generated files and may overwrite/prune content; use dedicated generated destinations and preserve human prose elsewhere. Optional output is not published implicitly.
 
+Use [managed export](../../tools/graphify-export.md#managed-separate-views) for GraphML, wiki, Obsidian, or a standalone HTML view with an explicit aggregation threshold. It verifies the current generation and writes only the selected new external view. The reference retains direct format recipes and the separate prerequisites for rendering or SVG.
+
 ## Inspect presentation against evidence
 
 Check embedded HTML nodes/edges/counts and report input/coverage against the exact JSON. Follow detailed rationale, origin and evidence in JSON and sources; a node panel or report summary is not the full semantic record. Keep unknown usage and coverage qualifications visible.
@@ -22,7 +24,7 @@ Apply legend annotation only during an authorized fresh export before sealing. D
 
 Select explicit stable repository tags and pin every checked input to its immutable artifact/source commits, exact graph and generation/profile identities. Verify current source compatibility when claiming currentness; retain historical labels otherwise. Missing or unresolved provenance requires separate-source investigation rather than invented version identity.
 
-Follow the reference's ordered prerequisites: materialize and validate inputs through the read method, bind those exact views to real Git objects, then compose only the checked bound records using the native namespace recipe. Preserve directed/parallel arcs, evidence ownership and explicit input manifests. Refuse collisions, conflicting external attributes and unsupported external-only arcs instead of dropping evidence. Shared external IDs provide navigation joins, not proof of matching dependency versions or interoperability.
+Use [managed compose](../../tools/graphify-export.md#compose-from-immutable-local-git-inputs) to validate and bind the selected inputs directly from local Git objects, then compose into a new external directory. For direct developer execution, retain the reference's ordered materialize/validate/bind/compose recipes. Preserve directed/parallel arcs, evidence ownership and explicit input manifests. Refuse collisions, conflicting external attributes and unsupported external-only arcs instead of dropping evidence. Shared external IDs provide navigation joins, not proof of matching dependency versions or interoperability.
 
 Write and reload a new separate view; check full IDs, directed arcs/keys, hyperedge membership and input manifests, then recheck input fingerprints. Resolve every source by its input repository and commit. Do not infer cross-project relationships from similar labels or treat the combined view as one repository's maintenance state or a global writable graph. Follow native namespace limitations for nested references rather than assuming complete rewriting.
 

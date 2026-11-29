@@ -82,6 +82,16 @@ Native `_rebuild_lock(out_dir: Path, *, blocking: bool=False)` is advisory among
 
 Environment: `CONTEXT_ROOT` = isolated clone; `CONTEXT_STAGE` = fresh external stage; `CONTEXT_TOOLS` = reviewed helpers; `CONTEXT_EXPECTED` = full source commit; `CONTEXT_REMOTE` = explicit remote URL; `CONTEXT_REMOTE_REF` = existing `refs/heads/...` ref. `CONTEXT_GRAPH_TARGET` = required normalized repository-relative POSIX directory, verified from the destination project context (for example, `skills/context/references/graphify`, `level-1/context/references/graphify` or a custom project-owned directory). No default is inferred from the helper location. A user's checkout is not the task-owned clone.
 
+### Prepare exact inputs for publication
+
+When checkout bytes differ from committed bytes, use a separate task-owned source view. Obtain the complete resolved source commit tree from local Git objects as regular names, modes and exact blob bytes (no checkout filters, archive transforms, or source rewrites). The verifier refuses incomplete trees, extra paths, links/gitlinks, unsafe names, tracked sensitive files and oversized files. Do not build from a previous graph's claimed file list. Keep the view quiescent and exclude the chosen artifact directory from the committed extraction policy.
+
+Before opening the publication lock, the recipe proves directory exclusion using the checked snapshot's derived paths or effective Graphify ignore rules. For ignore rules it evaluates real prospective directories in temporary scratch with the committed `.graphifyignore` ancestry; Git ignore status alone is not evidence. It refuses configuration paths and targets beneath content-sensitive native scan directories (for example, `out/` or `env/`): creating even an excluded directory there may break policy loading or change whether sibling sources are consumed. Choose a destination whose exclusion can be established without changing the checked policy.
+
+For the explicit-environment [structural and assembly recipes](graphify-build.md#build-and-inspect-structural-evidence), set `CONTEXT_ROOT` to that view, `CONTEXT_GIT_ROOT` to the canonical isolated repository, `CONTEXT_EXPECTED` to its full expected commit, and `CONTEXT_SOURCE_POLICY` to the committed project policy path relative to the source root. Pass that policy's exclusions and, when present, derived paths as the usual recipe inputs. Use tools from the verified view, or declare the independent local tool repository, full commit and repository-relative skill directory with `CONTEXT_TOOL_GIT_ROOT`, `CONTEXT_TOOL_COMMIT`, `CONTEXT_TOOL_PATH`. The helpers and profile inputs must match those exact tool blobs. Both recipes verify the source and profile before using them; ordinary managed worktree operations do not use these inputs.
+
+For the publisher below, keep `CONTEXT_ROOT` as the isolated Git transaction clone and add `CONTEXT_SOURCE_VIEW` with the source view, retaining the same policy and tools. Optional `CONTEXT_SOURCE_COMMIT` names an earlier verified source for a graph-only descendant/no-op: it must be an ancestor with no tree changes outside the designated artifact target. The trio must retain the proven source attribution. Omit `CONTEXT_SOURCE_VIEW` when using the legacy one-root route with exact matching checkout/blob bytes.
+
 ```python
 # context-publish-trio
 import contextlib
@@ -96,6 +106,7 @@ import sys
 import tempfile
 from urllib.parse import urlsplit
 from urllib.request import url2pathname
+from graphify.detect import _is_ignored, _load_dir_own_ignore, _parse_gitignore_line
 from graphify.watch import _rebuild_lock
 
 assert __debug__
@@ -107,10 +118,12 @@ if sys.platform == "win32":
     import msvcrt  # Fail closed if the actual host has no native locking API.
 else:
     import fcntl
-assert not any(os.environ.get(k) for k in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR", "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_REPLACE_REF_BASE"))
+assert not any(os.environ.get(k) for k in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR", "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_REPLACE_REF_BASE", "GIT_NAMESPACE"))
 os.environ["GIT_NO_REPLACE_OBJECTS"] = "1"
 os.environ["GIT_OPTIONAL_LOCKS"] = "0"
 root = Path(os.environ["CONTEXT_ROOT"]).resolve(strict=True)
+separate = "CONTEXT_SOURCE_VIEW" in os.environ
+source_root = Path(os.environ["CONTEXT_SOURCE_VIEW"]) if separate else root
 stage = Path(os.environ["CONTEXT_STAGE"]).resolve(strict=True)
 expected, remote, ref = (os.environ[k] for k in ("CONTEXT_EXPECTED", "CONTEXT_REMOTE", "CONTEXT_REMOTE_REF"))
 target = os.environ["CONTEXT_GRAPH_TARGET"]
@@ -120,18 +133,22 @@ assert all(part not in ("", ".", "..") and part.casefold() != ".git" and part ==
 assert not any(ord(ch) < 32 or ord(ch) == 127 or ch in '\\:<>"|?*[]' for ch in target), "Invalid CONTEXT_GRAPH_TARGET"
 names = ("graph.json", "graph.html", "GRAPH_REPORT.md")
 assert root.is_dir() and stage.is_dir() and not stage.is_relative_to(root) and not root.is_relative_to(stage)
+assert not stage.is_relative_to(source_root.resolve()) and not source_root.resolve().is_relative_to(stage)
 assert remote and not remote.startswith("-") and ref.startswith("refs/heads/")
 
 def git(*args, data=None, env=None, check=True):
-    return subprocess.run(["git", "-C", str(root), *args], input=data, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env, check=check, timeout=60)
+    return subprocess.run(["git", "--literal-pathspecs", "--no-lazy-fetch", "-C", str(root), *args], input=data, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env, check=check, timeout=60)
 
 def text(*args):
     return git(*args).stdout.decode().strip()
 
 git("check-ref-format", ref)
 assert Path(text("rev-parse", "--show-toplevel")).resolve(strict=True) == root
-assert expected == text("rev-parse", "--verify", expected + "^{commit}") == text("rev-parse", "HEAD")
-assert not git("status", "--porcelain=v1", "--untracked-files=all").stdout, "Task clone is not clean"
+def check_checkout():
+    assert expected == text("rev-parse", "--verify", expected + "^{commit}") == text("rev-parse", "HEAD"), "Transaction HEAD differs from expected commit"
+    assert not git("status", "--porcelain=v1", "--untracked-files=all").stdout, "Task clone is not clean"
+
+check_checkout()
 assert not Path(remote).drive or Path(remote).is_absolute(), "Drive-relative local remote is unsupported"
 parts = urlsplit(remote)
 if Path(remote).is_absolute() or (not parts.scheme and ":" not in remote):
@@ -152,12 +169,26 @@ module = Path(os.environ["CONTEXT_TOOLS"]) / "validate_context_fragments.py"
 spec = importlib.util.spec_from_file_location("context_publication_validator", module)
 validator = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(validator)
+if separate:
+    sys.path.insert(0, str(module.parent))
+    from context_source_view import verify_inputs
+    from context_namespace import commit_id
+    source = commit_id(os.environ.get("CONTEXT_SOURCE_COMMIT", expected))
+    git("merge-base", "--is-ancestor", source, expected)
+    changes = git("diff-tree", "--no-commit-id", "--name-only", "-r", "-z", source, expected).stdout.split(b"\0")
+    allowed = {target + "/" + n for n in (*names, ".gitkeep")}
+    assert all(not p or p.decode("utf-8") in allowed for p in changes), "Expected commit changes sources outside the artifact target"
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 def validate():
-    result = validator.validate_trio(stage, root=root, require_current=True)
+    check_checkout()
+    result = validator.validate_trio(stage, root=source_root, require_current=True)
+    if separate:
+        snapshot, profile = verify_inputs(source_root, module.parent, root, source, os.environ["CONTEXT_SOURCE_POLICY"], validator)
+        assert (result["snapshot"], result["profile"]) == (snapshot, profile), "Trio differs from the committed policy or verified profile"
+        assert result["graph"]["graph"]["context"]["source_commit"] == source, "Trio lacks verified source attribution"
     assert result["generation_identity"] and result["input_identity"] and result["profile"]
     assert set(result["blobs"]) == set(result["digests"]) == set(names)
     assert all(sha(result["blobs"][n]) == result["digests"][n] for n in names)
@@ -182,6 +213,49 @@ def verify_sources(result):
             assert item is not None and item[0] in (b"100644", b"100755") and item[1] == b"blob"
             assert sha(git("cat-file", "blob", item[2]).stdout) == digest, ("Source/config differs from commit", path)
 
+def check_inventory_target(snapshot):
+    # A configuration filename cannot become a directory: e.g. .gitmodules
+    # is read before the snapshot walker applies even a hard derived rule.
+    assert not {part.casefold() for part in target_parts} & {".graphifyignore", ".graphifyrc", ".gitmodules", ".gitignore", ".gitattributes"}, "Publication target overlaps graph or Git configuration"
+    # Pinned detect._is_noise_dir can reclassify a proper ancestor based on
+    # its contents (e.g. a new out/production directory hides out's sources).
+    # Excluding the target itself would not prove unchanged inventory there.
+    assert not any(p.casefold() in {"coverage", "out", "obj", "bin", "env", ".env", "snapshots"}
+                   or p.casefold().endswith("_env") for p in target_parts[:-1]), "Publication target has a content-sensitive scan ancestor"
+    if any(target == p or target.startswith(p + "/") for p in snapshot["derived_paths"]):
+        return  # The snapshot owner clamps these paths lexically, even when absent.
+
+    # Match the explicit-rule lane of snapshot()'s native predicate: root rules,
+    # then effective snapshot exclusions, then ancestor rules from outer to inner.
+    # Real scratch directories make directory-only matches meaningful. No source
+    # files, Git metadata or new policy are materialized.
+    scope_root = source_root.resolve(strict=True)
+    scratch = Path(tempfile.gettempdir()).resolve(strict=True)
+    assert not any(scratch.is_relative_to(p) for p in (root, scope_root, stage)), "Publication policy probe needs external scratch"
+    with tempfile.TemporaryDirectory(prefix="context-target-", dir=scratch) as temp:
+        mirror = Path(temp)
+        destination = mirror.joinpath(*target_parts)
+        destination.mkdir(parents=True)
+        patterns = []
+        for i in range(len(target_parts)):
+            parts = target_parts[:i]
+            path = "/".join([*parts, ".graphifyignore"])
+            item = tree_entry(path)
+            config = source_root / path
+            anchor = mirror.joinpath(*parts)
+            if item is None:
+                assert not config.exists() and not config.is_symlink(), ("Untracked publication ignore configuration", path)
+            else:
+                assert item[0] in (b"100644", b"100755") and item[1] == b"blob" and not config.is_symlink(), ("Unsafe publication ignore configuration", path)
+                assert config.resolve(strict=True).is_relative_to(scope_root), ("Publication ignore configuration escaped source view", path)
+                raw = validator.read_bounded(config)
+                assert raw == git("cat-file", "blob", item[2]).stdout, ("Publication ignore configuration differs from commit", path)
+                (anchor / ".graphifyignore").write_bytes(raw)
+            patterns.extend(_load_dir_own_ignore(anchor, gitignore=False))
+            if i == 0:
+                patterns.extend((mirror, line) for rule in snapshot["exclusions"] if (line := _parse_gitignore_line(rule)))
+        assert _is_ignored(destination, mirror, patterns), "Publication target is not excluded from graph inventory: " + target
+
 def remote_tip():
     found = git("ls-remote", "--exit-code", "--refs", remote, ref).stdout.splitlines()
     assert len(found) == 1
@@ -195,9 +269,12 @@ for i in range(1, len(target_parts) + 1):
     ancestor = root.joinpath(*target_parts[:i])
     assert not ancestor.is_symlink() and (not ancestor.exists() or ancestor.is_dir()), ("Unsafe target ancestor", prefix)
     assert not ancestor.exists() or not getattr(ancestor.lstat(), "st_file_attributes", 0) & 0x400, ("Unsafe target ancestor", prefix)
+    assert not ancestor.exists() or ancestor.resolve(strict=True).name == target_parts[i - 1], ("Target ancestor spelling differs", prefix)
     item = tree_entry(prefix)
     assert item is None or item[:2] == (b"040000", b"tree"), ("Unsafe target ancestor", prefix)
 
+preflight_snapshot = validator.validate_trio(stage)["snapshot"]
+check_inventory_target(preflight_snapshot)
 with contextlib.ExitStack() as locks:
     # Native Windows locking can deliberately continue unlocked on unsupported
     # filesystems. Refuse its diagnostic before any publication work instead.
@@ -205,6 +282,7 @@ with contextlib.ExitStack() as locks:
         acquired = locks.enter_context(_rebuild_lock(lock, blocking=True))
     assert acquired and not lock_messages.getvalue(), "Publication lock unavailable: " + lock_messages.getvalue()
     first = validate()
+    assert first["snapshot"] == preflight_snapshot, "Inputs changed after publication target check"
     verify_sources(first)
     assert remote_tip() == expected, "Remote moved; rebuild/review against new tip"
     blobs = first["blobs"]
@@ -246,7 +324,11 @@ with contextlib.ExitStack() as locks:
             published = remote_tip()
             assert published == commit, "Published remote tip differs; inspect before retry"
             for name in names:
-                assert git("show", f"{published}:{target}/{name}").stdout == blobs[name]
+                locator = f"{published}:{target}/{name}"
+                raw = git("cat-file", "blob", locator).stdout if local is None else subprocess.run(
+                    ["git", "--no-replace-objects", "--no-lazy-fetch", "-C", str(local), "cat-file", "blob", locator],
+                    capture_output=True, check=True, timeout=60).stdout
+                assert raw == blobs[name]
             print(json.dumps({"status": "published", "commit": published, "parent": expected}))
 ```
 

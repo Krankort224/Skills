@@ -15,13 +15,14 @@ import context_graph
 TOOLS = Path(__file__).resolve().parent
 
 
-def native(name, env, source="graphify-build.md"):
+def native(name, env, source="graphify-build.md", *, executable=None, cwd=None):
     guide = (TOOLS / source).read_text(encoding="utf-8")
     blocks = re.findall(r"^```python\n(# context-" + name + r"\n.*?)\n```$", guide, re.M | re.S)
     if len(blocks) != 1:
         raise ValueError("Expected one reviewed native recipe: " + name)
-    result = subprocess.run([sys.executable, "-I", "-B", "-X", "utf8", "-c", blocks[0]],
-                            env=env, capture_output=True, text=True, encoding="utf-8")
+    result = subprocess.run([str(executable or sys.executable), "-I", "-B", "-X", "utf8", "-c", blocks[0]],
+                            env=env, cwd=cwd, capture_output=True, text=True, encoding="utf-8",
+                            timeout=60 if name == "profile-check" else None)
     if result.returncode:
         lines = result.stderr.strip().splitlines()
         raise ValueError(name + " failed: " + "\n".join(lines[-3:])[:1000])
@@ -68,11 +69,15 @@ def refresh(args):
         native("structural-build", env)
     elif baseline.resolve() != baseline or not (structural / "native-cache").resolve().is_relative_to(work):
         raise ValueError("Expected the original private structural stage")
-    captured = validator.strict_json(baseline)["graph"]["context"]
+    baseline_data = validator.read_bounded(baseline)
+    captured = validator.strict_json_bytes(baseline_data)["graph"]["context"]
     if any(captured[k] != snapshot[v] for k, v in (("sources", "sources"), ("excludes", "exclusions"),
                                                     ("configuration_hashes", "configuration"))):
         raise ValueError("Structural baseline differs from current project sources or policy")
     if args.plan is None:
+        binding = context_graph.structural_binding(root, snapshot, profile, baseline_data, validator)
+        with (work / "structural-read.json").open("x", encoding="utf-8") as record:
+            json.dump(binding, record, ensure_ascii=False)
         return {"status": "awaiting_semantics", "previous": prior["status"],
                 "assessment": prior.get("assessment", "reextract_all"),
                 "selected_sources": len(snapshot["sources"]), "structural": str(baseline)}
@@ -101,7 +106,7 @@ def refresh(args):
             "input": checked["input_identity"], "generation": checked["generation_identity"]}
 
 
-def main():
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", required=True, type=Path, help="current project worktree")
     parser.add_argument("--trio", required=True, type=Path, help="previous sealed view or missing target")
@@ -111,9 +116,14 @@ def main():
     parser.add_argument("--fragment", type=Path, action="append", help="one completed semantic shard (repeatable)")
     parser.add_argument("--labels", type=Path, help="interpretation bound to the returned membership and evidence")
     parser.set_defaults(command="status", use_recorded_policy=False, need=[], limit=8)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if bool(args.plan) != bool(args.fragment) or args.labels and not args.plan:
         parser.error("Supply --plan and all --fragment paths together before --labels")
+    return args
+
+
+def main():
+    args = parse_args()
     try:
         result = refresh(args)
     except (ImportError, OSError, ValueError, TypeError, KeyError, RecursionError, RuntimeError) as error:

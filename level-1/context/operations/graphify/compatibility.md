@@ -1,6 +1,6 @@
 # Assess Graphify compatibility
 
-Use this operation to determine which Graphify functions work in a specified environment. Define the requested operations, inputs, required guarantees, actual runtime and filesystem, and current rights. Use the pinned [technical profile](../../tools/graphify.md) to prepare the candidate and the selected project operation to exercise its normal entry point.
+Use this operation to determine which Graphify functions work in a specified environment. Define the requested operations, inputs, required guarantees, actual runtime and filesystem, and current rights. Exercise the [managed entry point](../../tools/graphify.md#managed-entry-point) through the selected project operation; use the low-level profile and probes for additional checks. Inherited runtime evidence does not qualify the managed launcher on a host where it has not run.
 
 A check is required when its result or equivalent evidence is needed to justify the conclusion about an operation or guarantee in scope. Select checks by that criterion. Exercise the applicable steps with current rights and continue independent checks when a step is blocked.
 

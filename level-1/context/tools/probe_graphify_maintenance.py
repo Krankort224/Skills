@@ -541,6 +541,12 @@ subprocess.run = _guard
             for bad in invalid:
                 publish(root, stage, remote, target=bad, before=mutation_guard,
                         success=False, reason='Invalid CONTEXT_GRAPH_TARGET')
+            uncovered = 'unexcluded/output'
+            lock_dir = root / '.git/context-publish-locks'
+            assert not (root / uncovered).exists() and not lock_dir.exists()
+            publish(root, stage, remote, target=uncovered, before=mutation_guard, success=False,
+                    reason='Publication target is not excluded from graph inventory')
+            assert not (root / uncovered).exists() and not lock_dir.exists()
             assert before == (d.snapshot(root), d.snapshot(remote))
         original = {k: val for k, val in d.snapshot(root).items() if not k.startswith('.git/')}
         original_index = (root / '.git/index').read_bytes()
@@ -606,6 +612,7 @@ subprocess.run = _guard
                         reason='Unexpected target content' if kind == 'extra-file' else 'Nonempty placeholder')
                 assert before_objects == (d.snapshot(unsafe / '.git/objects'), d.snapshot(unsafe_remote))
     return {'targets': results, 'missing_and_invalid_targets_refused_before_git_mutation': True,
+            'absent_unexcluded_target_refused_before_lock_and_git_mutation': True,
             'legacy_query_target_alone_refused_before_git_mutation': True,
             'unsafe_file_symlink_dangling_symlink_gitlink_refused_before_git_mutation': True,
             'strict_target_content_allowlist_preserved': True}

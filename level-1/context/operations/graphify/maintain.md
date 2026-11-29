@@ -8,7 +8,7 @@ Obtain all three prior artifacts from one resolved immutable Git commit into a f
 
 For a locally validated candidate, use the exact sealed stage as the prior view and record its generation. Assess the actual working tree, including uncommitted edits. For a published claim resolve the immutable artifact commit.
 
-Choose current scope, authorities and exclusions from project owners. Prior policy is an inspected starting point, not authority. Include material common rule owners, actual derived/output/cache directories and unselected submodules. Inspect current sources and profile with the reference's assessment recipe before planning new work.
+Choose current scope, authorities and exclusions from project owners. Prior policy is an inspected starting point, not authority. Include material common rule owners, actual derived/output/cache directories and unselected submodules. Inspect current sources and profile with [managed `status`](../../tools/graphify-read.md#check-and-query-a-project-graph) before planning new work. Use the reference's lower-level assessment for specialist diagnostics.
 
 The profile fingerprints both the operational semantic method and the instrumental semantic contract in fixed order. Their separation changes the profile intentionally: old reuse state must be reassessed and safely re-extracted on mismatch. Schema and prompt-version fields remain unchanged; do not bypass a profile mismatch by copying old fingerprints.
 
@@ -29,7 +29,7 @@ Review dependency ownership rather than trusting declarations. Default dependenc
 
 Changed bytes invalidate ownership/dependencies for the whole source, even if another range changed. Follow referenced semantic-owner invalidation through to completion. Added, removed, excluded or renamed inputs and changed scope/configuration/tool/schema/prompt conservatively require full semantic reconsideration under the technical assessment. Rename is deletion plus addition with source-based identities re-read and re-keyed.
 
-Prepare one fresh structural-only baseline using the [build method](build.md#build-and-inspect-the-structural-baseline) before planning or dispatching semantic reading. Keep its exact artifact bytes fixed through planning, validation and mixed assembly.
+Prepare one fresh structural-only baseline with [managed `refresh`](../../tools/graphify-read.md#refresh-into-an-external-stage) and the [build method](build.md#build-and-inspect-the-structural-baseline) before planning or dispatching semantic reading. Keep its exact artifact bytes fixed through planning, validation and mixed assembly.
 
 Plan complete current source/range coverage against that baseline before new extraction. Use the [build operation's semantic method](build.md#semantic-reading-and-reconciliation) for every new or invalidated range, through EOF for changed long sources. Preserve retained readers, receipts and original provenance as actual prior reading; do not fabricate a new read. Keep original payload identity distinct from newly serialized fragment bytes and record the verified prior commit/input/generation.
 
@@ -42,6 +42,8 @@ For local-only work, stop after sealing, validating against final sources and ch
 Use the maintenance reference's generation/sealing rules and complete-trio validation. Recheck current source/profile/configuration/inventory and known source answers before publication. Quiescent checks do not create an atomic filesystem snapshot or detect every change-and-revert race.
 
 Publish only when the task authorizes it, through the reference's isolated-clone commit recipe and the project's existing workflow. Resolve its explicit destination, branch ref and expected source commit first; satisfy tracked-input, clean-clone and host/locking prerequisites. Publish the reviewed trio coherently from exact validated bytes. Neither file existence nor staged/worktree output certifies a published generation.
+
+When checkout bytes differ from committed inputs, use [verified source-view preparation](../../tools/graphify-maintenance.md#prepare-exact-inputs-for-publication). Build and interpret against that exact commit view; leave the canonical Git transaction root separate. This does not substitute a Git view for ordinary worktree checks or change target Git settings.
 
 Readers resolve one immutable artifact commit and validate its three blobs together. An uncertain or failed push requires remote inspection before retry; refusing a stale candidate is not rollback. A rollback is a separately authorized new fast-forward commit with a previously validated trio only when current sources/profile still match. Never hard-reset history or overwrite later work.
 

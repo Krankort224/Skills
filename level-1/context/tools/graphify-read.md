@@ -6,6 +6,8 @@ Question selection, identity resolution and source follow-through: [read a graph
 
 - [Check and query a project graph](#check-and-query-a-project-graph)
 - [Refresh into an external stage](#refresh-into-an-external-stage)
+- [Directed path and separate GraphML view](#directed-path-and-separate-graphml-view)
+- [Bounded context, impact and communities](#bounded-context-impact-and-communities)
 - [Read effects and memory boundary](#read-effects-and-memory-boundary)
 - [Validated graph recipe](#validated-graph-recipe)
 - [Traversal and analysis limits](#traversal-and-analysis-limits)
@@ -13,12 +15,12 @@ Question selection, identity resolution and source follow-through: [read a graph
 
 ## Check and query a project graph
 
-Use [context_graph.py](context_graph.py) with the verified Python environment. Supply the target worktree and the directory containing its sealed local generation or its three blobs from one resolved commit. Select the current [project policy](graphify-maintenance.md#assess-a-previous-immutable-generation). A tracked `.gitkeep` beside the three blobs is supported using a temporary exact-trio view outside the project. An empty directory or a lone placeholder reports `missing`.
+Use the [managed launcher](graphify.md#managed-entry-point) with the target worktree and the directory containing its sealed local generation or its three blobs from one resolved commit. Select the current [project policy](graphify-maintenance.md#assess-a-previous-immutable-generation). A tracked `.gitkeep` beside the three blobs is supported using a temporary exact-trio view outside the project. An empty directory or a lone placeholder reports `missing` once the runtime is ready.
 
 ```sh
-"$CONTEXT_PY" -B "$CONTEXT_TOOLS/context_graph.py" status \
+python /absolute/context/tools/graphify_run.py status \
   --root "$CONTEXT_ROOT" --trio "$CONTEXT_TRIO" --policy "$CONTEXT_REFRESH_POLICY"
-"$CONTEXT_PY" -B "$CONTEXT_TOOLS/context_graph.py" query \
+python /absolute/context/tools/graphify_run.py query \
   --root "$CONTEXT_ROOT" --trio "$CONTEXT_TRIO" --policy "$CONTEXT_REFRESH_POLICY" \
   --seed "$CONTEXT_SEED" --need "$PROJECT_RELATIVE_OWNER" --limit 8
 ```
@@ -32,14 +34,16 @@ A single `query` performs the status assessment and queries the same validated g
 | `missing` / `invalid` | No trio is present, or its contents failed checks. Use the [build](../operations/graphify/build.md) or recovery procedure. |
 | `blocked` | A named access, environment, inventory or removal-evidence problem prevents a currentness claim. Resolve it within the task's scope. |
 
+`blocked` with `phase: runtime` means preparation or startup failed; no graph assessment ran. Direct-source fallback is not a graph query.
+
 JSON output includes the generation and input identities after successful assessment. The command exits with zero for a current status or resolved query, and returns nonzero for other states and unresolved seeds. It bounds displayed relationships and lists (default eight, maximum 32), labels clipped text, and reports omitted item counts. Output limits apply after validation and native loading. Treat every graph hit as a route to its source. An unresolved seed can be retried with an exact ID or qualified label, then checked through source search. For paths, filtered impact and deeper neighborhoods, use the interfaces below. The [CLI regression probe](probe_context_graph.py) exercises these status changes and query behavior on the recorded maintenance fixture.
 
 ## Refresh into an external stage
 
-Use [refresh_context_graph.py](refresh_context_graph.py) when the operation permits a build. Pass the current project policy and a new, task-owned directory outside both the project and the prior trio. Keep sources, policy, tools and structural stage stable throughout the reading.
+Select managed `refresh` only when the operation permits a build. Pass the current project policy and a new, task-owned directory outside both the project and the prior trio. Keep sources, policy, tools and structural stage stable throughout the reading.
 
 ```sh
-"$CONTEXT_PY" -B "$CONTEXT_TOOLS/refresh_context_graph.py" \
+python /absolute/context/tools/graphify_run.py refresh \
   --root "$CONTEXT_ROOT" --trio "$CONTEXT_TRIO" --policy "$CONTEXT_REFRESH_POLICY" \
   --stage "$CONTEXT_WORK"
 ```
@@ -49,6 +53,27 @@ Use [refresh_context_graph.py](refresh_context_graph.py) when the operation perm
 * **`awaiting_interpretation` (exit 2).** Repeat the command with the same options and add `--plan PLAN --fragment FILE` (repeat `--fragment` for each shard). The returned `members` file is in private staging. Review the exact evidence and membership to produce the [community interpretation](graphify-build.md#assemble-interpret-and-verify-a-fresh-mixed-trio).
 * **`current`, `assessment: refreshed` (exit 0).** Repeat the assembly command with `--labels INTERPRETATION`. It validates and seals a new local trio, then reports its path, generation and input identity. Use that path for the task query; apply the authorized project integration separately.
 * **`blocked` (exit 1).** Inspect the reason and preserve the previous generation. Failed attempts can leave diagnostics in the private stage. A source or policy change requires a new structural stage and reassessment of reading.
+
+Developer compatibility: [context_graph.py](context_graph.py) retains direct `status`/`query` and accepts the new operations below; [refresh_context_graph.py](refresh_context_graph.py) takes the same refresh options without the `refresh` word. Use a separately verified interpreter and the [low-level environment](graphify.md#prepare-and-verify-the-structural-environment) for direct invocations. Neither route publishes a trio.
+
+## Directed path and separate GraphML view
+
+Use the same root, trio and policy arguments. `query --seed SOURCE --target TARGET` adds a bounded native directed path after resolving both endpoints. An unresolved endpoint or unavailable path exits nonzero; neither proves a dependency is absent from the source. It retains the native reverse-containment exception and eight-hop display limit described below. Follow the returned source/relationship sites rather than treating text arrows as runtime evidence.
+
+Select `export --format graphml --output-dir DIR` only when authorized to create a new external view. An intact, current trio is required. `DIR` must not exist and its parent must exist; it must be separate from project, trio, policy, tools and the managed cache. The command writes `DIR/graph.graphml`, never replaces the canonical trio, and carries the [native format losses](graphify-export.md#optional-exporters). See [HTML, wiki, Obsidian and namespace views](graphify-export.md#managed-separate-views).
+
+## Bounded context, impact and communities
+
+Use the same managed `query` with the current mixed trio, root and policy. Choose the options that answer the question:
+
+| Request | Query options | Evidence and bounds |
+|---|---|---|
+| Deeper source investigation | `--seed ID --question "What uses this?" [--walk MODE] [--depth N]` | Undirected context (BFS or DFS; default BFS, depth 2, 1–8 allowed), not a dependency path. Native token budget is approximate; the command clips text at 6000 characters and reports `context_clipped` if needed. |
+| Filtered candidate impact | `--seed ID --impact RELATION [--impact OTHER] [--depth N]` | Native reverse impact with member handling, matched relation, depth and source site. Choose actual relation names; an empty filtered result does not establish absence. |
+| Hubs, bridges, communities and isolation | `--overview [--limit N]` | Ranks heuristic hubs and surprising connections; lists stored communities, samples weakly connected components and shows degree-zero nodes. No re-clustering, inference or runtime reachability claim. |
+| One stored community | `--overview --community ID [--limit N]` | Bounded member identities and source locators. Unknown IDs are refused. |
+
+Follow each material site to its owning source. Querying an unsealed structural baseline uses the [separate structural input](graphify-build.md#bounded-structural-stage-query), not `--trio`.
 
 ## Read effects and memory boundary
 

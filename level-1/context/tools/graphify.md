@@ -5,7 +5,8 @@ This reference owns the pinned package and runtime preparation for project graph
 ## Contents
 
 - [Source and supported profile](#source-and-supported-profile)
-- [Technical references](#technical-references)
+- [Managed entry point](#managed-entry-point)
+- [Operation coverage and direct interfaces](#technical-references)
 - [Prepare and verify the structural environment](#prepare-and-verify-the-structural-environment)
 - [Source ledger](#source-ledger)
 
@@ -19,22 +20,34 @@ This reference owns the pinned package and runtime preparation for project graph
 
 The project build recipes cover UTF-8 Python and Markdown sources without NUL bytes. Recorded Linux CPython 3.12.14 evidence includes structural and mixed staging, semantic reuse, cold-checkout recovery, Git publication, investigation and selected exports. Windows CPython 3.13.7 evidence includes the runtime probe and a scoped Markdown project rebuild. The portable profile records the actual OS and interpreter patch version for reuse decisions.
 
-The source is pinned by commit and runtime dependencies by versions. Upstream build isolation still selects `setuptools>=83.0.0`; this is not a hash-locked wheel supply chain or a cross-host binary guarantee. Version/provenance checks do not detect local package tampering.
+The source is pinned by commit and runtime dependencies by versions. Upstream build isolation still selects `setuptools>=83.0.0`; this is not a hash-locked wheel supply chain or a cross-host binary guarantee. Managed integrity checks detect installed files that disagree with their wheel records, not a hostile cache owner who can change both the files and their records.
+
+## Managed entry point
+
+Run `python <context-tools>/graphify_run.py status|query|refresh|export|compose ...`, choosing one operation and supplying its [project arguments](graphify-read.md) or [immutable namespace manifest](graphify-export.md#compose-from-immutable-local-git-inputs). Quote the launcher path if needed. On Windows use `py` instead of `python` if that is the installed launcher; on Linux use `python3` if that is the available command. The bootstrap can run in a different Python (3.10 or newer) than the one it selects for Graphify. It checks the installed base interpreter, the Windows `py -0p` inventory or versioned interpreters on `PATH`. It never installs Python. Linux CPython 3.12 support for this launcher is intended and statically reviewed only; the earlier Linux evidence above is for the native recipes, not this launcher.
+
+For shared-source use, locate `tools` under the selected Skills `level-1/context/`; for a local copy, use the copy's own `context/tools/` with its matching sibling resources. In both cases select the actual project and evidence (`--root`, `--policy`, and `--trio` or `--structural` as applicable), or explicit `--inputs` for composition. The shared source's map/graph is never a default target. The same command works cold and warm, without the runtime environment variables below.
+
+- **First use:** needs a compatible installed CPython with `venv`/`ensurepip`, Git on `PATH`, GitHub and PyPI access (including build dependencies) and a writable local user cache. The launcher creates a virtual environment, installs the exact runtime requirements using pip and checks dependency consistency. It does not use user pip install settings, ambient package indexes, Python user-site packages or a global Graphify command. Normal transport proxy and certificate settings still apply.
+- **Cache:** Windows `%LOCALAPPDATA%\Skills\graphify`; Linux `$XDG_CACHE_HOME/Skills/graphify` or `~/.cache/Skills/graphify`. Keep it local, user-controlled and outside all project inputs, graph/stage paths, skill sources and Python environments. A lock coordinates preparation for each interpreter/requirements identity. A ready record selects one fully verified environment at its original path. This managed slot is the warm reuse path: each call rechecks identity, isolation, package origin/commit, pins and installed file integrity without GitHub/PyPI access. Base interpreter discovery does not search for or adopt arbitrary virtual environments. A failed import or verification describes the selected environment, not whether Graphify is installed elsewhere on the machine.
+- **Failure/recovery:** setup diagnostics go to stderr; stdout preserves the graph result or reports JSON `blocked` with `phase: runtime` (exit 1, no graph assessment). Correct the named prerequisite and retry the same operation. An empty or unverified cache cannot be provisioned offline. An interrupted candidate is never used; if a ready candidate no longer verifies, the launcher tries a new candidate without deleting the prior directory. Changed requirement bytes or base identity get separate slots. Remove obsolete or failed `env-*` directories manually only when no operation is active and they are not selected by a `ready.json`; the launcher does not evict them. Contact the cache owner if the directory or lock can't be opened. Do not manually edit a ready record to bypass verification.
+- **Authority:** preparation writes only to the runtime cache, which must not overlap the effective Hermes home (including a custom `HERMES_HOME`). `status` and `query` preserve graph, stage and source bytes. An explicitly authorized `refresh` stages externally; `export` and `compose` write separate views only to fresh external directories. They do not replace or publish the previous trio. Retained runtime directories and the last-good graph generation are independent. Use direct-source fallback if appropriate, and report separately that the graph operation did not succeed.
 
 ## Technical references
 
-| Interface | Reference |
-|---|---|
-| Native detection/extraction, plan and fragment schemas, structural and mixed assembly | [Build recipes and contracts](graphify-build.md) |
-| Portable state, profile/snapshot/reuse API, trio sealing and Git publication | [Maintenance interfaces](graphify-maintenance.md) |
-| Strict-read loaders, query/path/neighborhood/impact and analysis | [Read interfaces](graphify-read.md) |
-| HTML/report, GraphML/SVG/wiki/Obsidian and repository namespaces | [Export interfaces](graphify-export.md) |
+| Inherited operation | Managed entry | Retained direct interface and boundary |
+|---|---|---|
+| Read or review evidence | `status` checks currentness; `query` supports entity relations, `--target` paths, `--question` context, `--impact` by relation, `--overview` and selected `--community`. Query a fresh external structural baseline explicitly with `--structural` and `--question`. | [Direct status/query and validated native analysis](graphify-read.md) and the [direct structural read](graphify-build.md#bounded-structural-stage-query) remain available. A structural answer is not a mixed generation; none of these reads updates sources, graph or learning sidecars. |
+| Build, recover or maintain evidence | `refresh` checks the previous trio, builds a fresh external structural stage when needed, and uses explicit plan/fragments and labels to assemble and seal there. | [Direct refresh](graphify-read.md#refresh-into-an-external-stage), [build and assembly recipes](graphify-build.md), and [portable-state assessment](graphify-maintenance.md#assess-a-previous-immutable-generation) remain available. Semantic reading and interpretation are separate, source-grounded work; no provider or in-place graph replacement is implied. |
+| Inspect, export or compose a separate view | `export --format graphml`, `wiki`, `obsidian` or `html --node-limit N` requires a current trio; `compose --inputs MANIFEST --output-dir DIR` binds versioned inputs to local Git objects and composes a separate view. | [Native formats, inspection and ordered bind/compose recipes](graphify-export.md) remain available. Browser inspection needs its own access; SVG needs separate plotting dependencies. Neither is an implicit step of base-runtime export. |
+| Assess compatibility | Exercise the selected managed operation on the host under review. | The [explicit environment check below](#prepare-and-verify-the-structural-environment) and native probes still isolate prerequisite and operation-specific problems. An inherited low-level result does not qualify the launcher or another host. |
+| Publish or recover a published generation | No managed command publishes, promotes, or rolls back the previous trio. | Follow the [maintenance and publication interfaces](graphify-maintenance.md#sealing-and-publication-model) only under separate authorization, with the exact validated stage, Git target, and lease checks. |
 
 Executable recipes remain direct calls to the pinned package; the `probe_*.py` files extract their marked blocks for regression checks. [validate_context_fragments.py](validate_context_fragments.py) supplies the demonstrated source/range/evidence and portable-state validation gap. [view_legend.py](view_legend.py) annotates native views. Neither helper is an extraction engine, provider client or workflow dispatcher.
 
 ## Prepare and verify the structural environment
 
-Use an explicit task-owned interpreter outside the source tree. Check an existing candidate first; installation is needed only for an absent/incompatible candidate and an authorized preparation task. Offline reuse can use a verified installation; offline creation needs compatible cached artifacts. Installation requires Python/uv/Git, source/package retrieval, write access and suitable wheels/build tools. The package is not installed by merely reading this reference.
+This is the direct developer/troubleshooting route for standalone native recipes and probes, not a prerequisite to `graphify_run.py`. Supply the absolute interpreter path for a verified, isolated environment outside the source tree. It may be a separately prepared task-owned environment or a verified managed interpreter selected explicitly; direct calls do not require the managed ready record. Check that environment before using it. Install only if the candidate is absent or incompatible and preparation is authorized. Offline reuse can use a verified installation; offline creation needs compatible cached artifacts. Installation requires Python/uv/Git, source/package retrieval, write access and suitable wheels/build tools.
 
 The following setup supplies the environment for [structural staging](graphify-build.md#build-and-inspect-structural-evidence). Replace placeholders with actual absolute paths. `GRAPHIFY_OUT` is read at import time and overrides cache-root placement; use a fresh process for another corpus/output. Native cache state assumes one corpus per process.
 
@@ -73,6 +86,8 @@ To prepare a new authorized Windows environment, run `py -3.13 -m venv $ContextV
 
 Save the profile block as a UTF-8 Python file in the task directory. Run it with the selected interpreter, for example `& $ContextPython 'C:\path\to\task\profile-check.py'` in PowerShell. The VCS provenance check distinguishes the pinned source from another distribution carrying the same version.
 
+On POSIX the launcher must name the selected venv interpreter in a direct shebang or the exact pip/distlib shell trampoline used for paths with spaces or a long shebang. The check rejects unrelated executables and additional shell syntax; it does not turn an arbitrary wrapper into a trusted launcher.
+
 ```python
 # context-profile-check
 if not __debug__:
@@ -83,6 +98,23 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+
+def posix_launcher_matches(script, python):
+    if any(byte in python for byte in (0, 9, 10, 13)):
+        return False
+    if b" " not in python and script.startswith(b"#!" + python + bytes((10,))):
+        return True
+    # Accept only the fixed pip/distlib trampoline, not arbitrary shell code before the interpreter.
+    if any(byte in python for byte in b'"$`\\'):
+        return False
+    if b" " in python:
+        executable = b'"' + python + b'"'
+    elif any(byte in python for byte in b"';&|<>()*?[]~"):
+        return False
+    else:
+        executable = python
+    first = b"'''exec' " + executable + b' "$0" "$@"'
+    return script.startswith(bytes((10,)).join((b"#!/bin/sh", first, b"' '''", b"")))
 
 assert sys.implementation.name == "cpython", "Expected CPython"
 runtime = (sys.platform, sys.version_info[:2])
@@ -106,7 +138,7 @@ assert cli.resolve().is_relative_to(Path(sys.prefix).resolve()), "CLI escaped ca
 if sys.platform == "win32":
     assert cli.read_bytes().startswith(b"MZ"), "Expected a Windows console launcher"
 else:
-    assert cli.read_text(encoding="utf-8").splitlines()[0] == "#!" + sys.executable, "Verify a nonstandard CLI launcher separately"
+    assert posix_launcher_matches(cli.read_bytes(), os.fsencode(sys.executable)), "CLI does not target the selected interpreter"
 assert any(e.name == "graphify" and e.value == "graphify.__main__:main" for e in metadata.distribution("graphifyy").entry_points), "Unexpected CLI entry point"
 version = subprocess.run([str(cli), "--version"], check=True, capture_output=True, text=True, timeout=30)
 assert version.stdout.strip() == "graphify 0.9.103", version.stdout

@@ -340,7 +340,12 @@ def check_investigation(root, stage):
 
 def check_guide_cross(checked_inputs, expected_edges):
     namespace={'checked_inputs':checked_inputs}
-    exec(compile(block('cross-repository-view'),'documented-cross-view','exec'),namespace)
+    old_path=sys.path[:]
+    sys.path.insert(0,str(TOOLS))
+    try:
+        exec(compile(block('cross-repository-view'),'documented-cross-view','exec'),namespace)
+    finally:
+        sys.path[:]=old_path
     result=namespace['merged']
     assert result.is_directed() and result.is_multigraph() and result.number_of_edges()==expected_edges
     assert len(result.graph['cross_repository_view']['inputs'])==len(checked_inputs)
@@ -352,6 +357,21 @@ def check_cross_guards():
     def checked(g):
         return {'graph':graph_data(g),'input_identity':'synthetic','generation_identity':'synthetic',
                 'digests':{'graph.json':'a'*64}}
+    def pair(a, b):
+        return [('a','a'*40,checked(a)),('b','b'*40,checked(b))]
+    a=collision_graph();b=collision_graph(True)
+    view=check_guide_cross(pair(a,b),8)
+    assert view.graph['hyperedges']==[
+        dict(g.graph['hyperedges'][0],id=tag+'::same-hyperedge',nodes=[tag+'::same',tag+'::second','ext::typing'])
+        for tag,g in [('a',a),('b',b)]]
+    bad=a.graph['hyperedges'][0].copy()
+    del bad['id']
+    for records,reason in [([bad],'Unsupported namespace hyperedge ID'),
+                           (a.graph['hyperedges']*2,'Namespace hyperedge ID collision')]:
+        g=a.copy();g.graph['hyperedges']=records
+        try: check_guide_cross(pair(g,b),8)
+        except ValueError as error: assert reason in str(error)
+        else: raise AssertionError('Unsupported namespace hyperedge records accepted')
     # Exact native composition refuses conflicting shared external attributes.
     a=collision_graph();b=collision_graph(True)
     b.nodes['ext::typing']['label']='different identity'
@@ -369,7 +389,7 @@ def check_cross_guards():
     # A local prefix must not merge into an external ID already in that input.
     a=collision_graph();a.add_node('a::same',label='external collision',external=True)
     try: check_guide_cross([('a','a'*40,checked(a)),('b','b'*40,checked(collision_graph(True)))],8)
-    except AssertionError as error: assert 'prefix/external ID collision' in str(error)
+    except ValueError as error: assert 'prefix/external ID collision' in str(error)
     else: raise AssertionError('Local/external node collision accepted')
     # Distinct external-only edge keys also refuse rather than losing owner provenance.
     a=collision_graph();b=collision_graph(True)
@@ -379,7 +399,8 @@ def check_cross_guards():
     try: check_guide_cross([('a','a'*40,checked(a)),('b','b'*40,checked(b))],10)
     except AssertionError as error: assert 'External-only arcs' in str(error)
     else: raise AssertionError('External-only ownerless arc accepted')
-    return {'external_identity_conflict_refused':True,'external_only_same_and_distinct_keys_refused':True,'prefix_collision_refused':True}
+    return {'external_identity_conflict_refused':True,'external_only_same_and_distinct_keys_refused':True,
+            'prefix_collision_refused':True,'native_hyperedges_preserved_or_refused':True}
 
 def check_presentation(stage):
     from graphify.exporters.html import to_html

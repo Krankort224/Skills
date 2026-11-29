@@ -8,17 +8,19 @@ Resolve the canonical source root, branch/worktree, scope, authoritative sources
 
 Choose explicit exclusions for generated references/graphs, native memory output, staging/cache, secrets and unselected third-party/submodule inputs. Adapt actual paths to the project. Account for unsupported, sensitive, unreadable, ignored and pruned material without claiming an exhaustive descendant inventory for excluded trees. Do not initialize submodules, convert unselected inputs or follow symlinks implicitly.
 
-Use the technical profile's [environment preparation and check](../../tools/graphify.md#prepare-and-verify-the-structural-environment) before the [structural recipe](../../tools/graphify-build.md#build-and-inspect-structural-evidence). Reuse a verified isolated environment; prepare a task-owned one only when needed and authorized. An unavailable interpreter, dependency, network or write capability is a specific preparation gap; direct-source investigation remains available.
+Start with the [managed `refresh` operation](../../tools/graphify-read.md#refresh-into-an-external-stage). It reuses or prepares the pinned runtime and, for an absent or incompatible generation, runs the structural recipe in the explicit external stage. For direct developer execution of the [structural recipe](../../tools/graphify-build.md#build-and-inspect-structural-evidence), use the [low-level environment check](../../tools/graphify.md#prepare-and-verify-the-structural-environment). An unavailable interpreter, dependency, network or write capability is a specific preparation gap; direct-source investigation remains available.
 
 ## Build and inspect the structural baseline
 
-Run the structural recipe with the verified interpreter, its required process environment and fresh staging/cache outside the source tree. Keep source inputs quiescent. Check selected inventory, bytes and consumed configuration before and after extraction/export. These checks detect observed changes rather than creating an atomic source snapshot.
+Keep the source inputs quiescent and use the structural baseline returned by managed `refresh`; do not run a second extraction or prepare a runtime manually. The build checks inventory, bytes and consumed configuration before and after extraction/export. These checks detect observed changes rather than creating an atomic source snapshot. The direct structural recipe remains a developer alternative.
 
 Inspect known caller-to-callee and document-reference endpoints, source locations, extraction origin, confidence annotations, unresolved links and folded evidence against actual sources. File presence, nonzero counts and page nodes do not prove complete Markdown or semantic coverage. Report raw/built count differences and omissions honestly. Structural-only output records that no model/semantic pass was performed; its zero model counters do not measure the agent's other reading.
 
-Stop here for structural-only construction. The recipe's bounded staged query can help inspect a known symbol; follow its returned locations to sources and do not interpret undirected context as a directional dependency path.
+Stop here for structural-only construction. Use the [bounded managed staged query](../../tools/graphify-build.md#bounded-structural-stage-query) to inspect a known symbol in the external work directory returned by managed refresh. Follow returned locations to sources and do not interpret undirected context as a directional dependency path.
 
 ## Semantic reading and reconciliation
+
+For the ordinary route, “mixed assembly recipe” below means continuing the same [managed `refresh`](../../tools/graphify-read.md#refresh-into-an-external-stage) with `--plan` and every `--fragment`, then repeating it with `--labels` after interpreting the returned members. Keep the same root, policy, prior trio and external stage. Only the explicit-environment developer route runs the marked Python recipe directly.
 
 <!-- context-semantic-contract:start -->
 

@@ -48,6 +48,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 
 root = Path(os.environ["CONTEXT_ROOT"]).resolve(strict=True)
 work = Path(os.environ["CONTEXT_STAGE"]).resolve()
@@ -68,6 +69,12 @@ validator = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(validator)
 derived = {"derived_paths": json.loads(os.environ["CONTEXT_DERIVED_PATHS"])} if "CONTEXT_DERIVED_PATHS" in os.environ else {}
 excludes = validator.exclusion_policy(root, json.loads(os.environ["CONTEXT_EXCLUDES"]), **derived)
+bound = None
+if "CONTEXT_GIT_ROOT" in os.environ:
+    sys.path.insert(0, str(module.parent))
+    from context_source_view import verify_build
+    bound = verify_build(root, module.parent, validator)
+    assert bound and excludes == bound[1]["exclusions"], "Structural exclusions must match the committed policy"
 from graphify.detect import detect, ignored_predicate, _is_noise_dir
 from graphify.extract import extract, _get_extractor
 from graphify.cache import load_cached
@@ -160,7 +167,11 @@ communities = cluster(G)
 labels = label_communities_by_hub(G, communities)
 assert sorted(n for members in communities.values() for n in members) == sorted(G.nodes)
 commit = ""
-if shutil.which("git"):
+if bound:
+    commit, selected, _ = bound
+    assert (inputs, config_hashes) == (selected["sources"], selected["configuration"]), "Structural inventory differs from the verified source view"
+    assert verify_build(root, module.parent, validator) == bound, "Immutable inputs changed during structural extraction"
+elif shutil.which("git"):
     observed = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True, timeout=30)
     if observed.returncode == 0:
         commit = observed.stdout.strip()
@@ -234,6 +245,17 @@ print(json.dumps({"stage": str(stage), "selected_files": len(paths), "nodes": G.
 Output: a fresh structural trio under `CONTEXT_STAGE/artifacts`, source/exclusion/omission evidence and explicit origin/direction. Zero native model-token counters describe this structural recipe, not any agent reading elsewhere. File/node presence does not establish complete source or semantic coverage. The recipe checks serialization, endpoint/evidence and direction retention, counts and input identities. Inspect known caller/document relationships at their sources through the [build method](../operations/graphify/build.md#build-and-inspect-the-structural-baseline); corpus-specific oracles belong to that inspection and the fixture probes. Browser rendering remains separate.
 
 ## Bounded structural-stage query
+
+After managed `refresh` reports `awaiting_semantics`, pass the same project root and current policy, and pass the outer work directory previously given as `--stage`:
+
+```sh
+python /absolute/context/tools/graphify_run.py query --root ROOT --policy POLICY \
+  --structural WORK --seed NODE_ID --question 'Which source owns this relationship?'
+```
+
+The command rechecks the structural JSON against its managed stage binding, current source/policy snapshot and pinned profile. A missing or changed binding, artifact or input blocks the read. It reports `status: structural`, not `current` or a mixed generation; it neither loads a learning overlay nor writes source or stage files. Default BFS depth is one. Follow the returned source locations.
+
+### Direct structural recipe
 
 This narrower recipe is only for the known fresh structural stage without a learning sidecar. `CONTEXT_SEED` is a verified unique node ID; `CONTEXT_QUESTION` is the actual bounded question. The native loader reads the entire JSON into its process. Published mixed generations use the [validated-dict read interface](graphify-read.md), which avoids optional sidecar loading.
 
@@ -316,6 +338,7 @@ import json
 import os
 from pathlib import Path
 import re
+import sys
 from graphify.build import build_merge
 from graphify.cluster import cluster, score_all
 from graphify.analyze import god_nodes, surprising_connections
@@ -333,6 +356,11 @@ validator = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(validator)
 plan, baseline = Path(os.environ["CONTEXT_PLAN"]), Path(os.environ["CONTEXT_STRUCTURAL"])
 fragments = [Path(p) for p in json.loads(os.environ["CONTEXT_FRAGMENTS"])]
+bound = None
+if "CONTEXT_GIT_ROOT" in os.environ:
+    sys.path.insert(0, str(module.parent))
+    from context_source_view import verify_build
+    bound = verify_build(root, module.parent, validator)
 validated = validator.validate(root, plan, baseline, fragments)
 structural = validator.strict_json(baseline)
 G = build_merge([copy.deepcopy({k: validated[k] for k in ("nodes", "edges", "hyperedges")})], graph_path=baseline, root=root, directed=True, dedup=False)
@@ -355,6 +383,11 @@ if plan_data.get("expected_profile") is not None:
     assert plan_data["expected_profile"] == current_profile, "Planned extraction profile changed; reassess/reprocess"
 derived = {"derived_paths": json.loads(os.environ["CONTEXT_DERIVED_PATHS"])} if "CONTEXT_DERIVED_PATHS" in os.environ else {}
 current_snapshot = validator.snapshot(root, structural["graph"]["context"]["excludes"], plan_data.get("authority_sources", []), scope=ledger["scope"], **derived)
+if bound:
+    source, selected, expected_profile = bound
+    assert structural["graph"]["context"]["source_commit"] == source, "Structural provenance differs from the verified source commit"
+    assert plan_data.get("expected_profile") == current_profile == expected_profile, "Immutable assembly requires the verified profile"
+    assert {k: v for k, v in current_snapshot.items() if k != "previous_status"} == selected, "Assembly differs from the committed policy or inventory"
 originals = {}
 for path in fragments:
     payload, consumed = validator.strict_json(path, with_identity=True)
@@ -413,6 +446,8 @@ assert {n["id"] for n in embedded("RAW_NODES")} == set(G)
 assert sorted((e["from"], e["to"], e["label"], e["confidence"]) for e in embedded("RAW_EDGES")) == sorted((e["source"], e["target"], e["relation"], e["confidence"]) for e in expected_edges)
 assert f'{G.number_of_nodes()} nodes · {G.number_of_edges()} edges' in report and "- Token cost:" not in report
 assert validator.validate(root, plan, baseline, fragments) == validated, "Inputs changed while assembling; discard this stage"
+if bound:
+    assert verify_build(root, module.parent, validator) == bound, "Immutable inputs changed during mixed assembly; discard this stage"
 assert {p.name for p in stage.iterdir()} == {"graph.json", "graph.html", "GRAPH_REPORT.md"}
 for path in stage.iterdir():
     body = path.read_text(encoding="utf-8")

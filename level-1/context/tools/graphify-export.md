@@ -6,6 +6,8 @@ View selection, interpretation and verification: [export a graph view](../operat
 
 - [HTML and report](#html-and-report)
 - [Visual encoding and annotation](#visual-encoding-and-annotation)
+- [Managed separate views](#managed-separate-views)
+- [Compose from immutable local Git inputs](#compose-from-immutable-local-git-inputs)
 - [Optional exporters](#optional-exporters)
 - [Bind cross-repository inputs to commits](#bind-cross-repository-inputs-to-commits)
 - [Compose a scoped namespace view](#compose-a-scoped-namespace-view)
@@ -26,6 +28,27 @@ The native default limit is 5000 nodes. Without an override, oversized input rai
 [view_legend.py](view_legend.py) adds a static HTML sidebar key before generation markers/sibling hashes. Native node size is normalized stored degree (in+out for directed graphs), or member count in an aggregate; color is community. Edge base width is category styling (2 for EXTRACTED, 1 otherwise), and vis-network selection adds 3. Solid/dashed style and opacity distinguish categories; zoom/selection change apparent size. These encodings are not relationship counts, measured strengths or calibrated probabilities. See the pinned export source and [vis-network edge semantics](https://visjs.github.io/vis-network/docs/network/edges.html).
 
 `view_key.svg_key(native_svg_text)` adds a footer after native SVG export into fresh output. It describes relative node area 300–1500 by stored degree, community color, fixed 0.8 pt edge stroke, solid/dashed categories and 0.6/0.3 opacity. Native SVG has no direction arrows/relation labels or hyperedge encoding. The annotation preserves native data/geometry above the added footer; it is not a renderer. Import the same helper with `importlib` as in the build recipe. Existing sealed siblings cannot be patched without fresh export/sealing.
+
+## Managed separate views
+
+Select a permitted base-runtime format and pass the current project root, policy and intact mixed trio. `DIR` must be new, with an existing parent, separate from the project, trio, policy, tools and runtime cache.
+
+```sh
+python /absolute/context/tools/graphify_run.py export --root ROOT --trio TRIO --policy POLICY \
+  --format wiki --output-dir DIR
+```
+
+Use `graphml` for a directed interchange file, `wiki` for a generated catalog and articles, or `obsidian` for a generated vault. To create a standalone HTML view, use `--format html --node-limit N` with an explicit aggregation threshold from 1 to 5000. This writes only `DIR/graph.html` using the pinned exporter, without using any input sidecar. A graph larger than the threshold is shown as a lossy community summary; the threshold is not a bound on the number of communities. HTML is not a trio, even without aggregation. False or missing output is a refusal. Verify the returned file(s) against the requested view; a partial failed export is not an authorized replacement. SVG and real browser/Obsidian presentation checks retain their separate prerequisites.
+
+## Compose from immutable local Git inputs
+
+```sh
+python /absolute/context/tools/graphify_run.py compose --inputs MANIFEST.json --output-dir DIR
+```
+
+`MANIFEST.json` is a UTF-8 JSON array of two to four records. Each record has exactly `tag` (distinct explicit label without `::`), `repository` (absolute local Git working root), `artifact_commit` (full lowercase 40-hex commit ID), and `artifact_target` (canonical repo-relative POSIX trio directory). Select the intended immutable commits and authorized fresh external destination yourself. The runtime reads the trio and every selected source/configuration from their actual commit objects with no lazy fetch, replacements, index updates or checkout. It refuses an unproven source ancestry, bad trio/digest, masked repository overrides and namespace collisions. It uses Git with support for `--no-lazy-fetch`; a missing object or unsupported Git is a refusal, not permission to fetch or install Git.
+
+`DIR/namespace.json` is a reloaded directed multigraph with input commit and evidence identities, at most 5000 nodes and 10000 arcs. It does not assess current working roots. To claim currentness, separately check each target root with [status](graphify-read.md#check-and-query-a-project-graph). Follow sources at their recorded input tag and immutable source commit. This view cannot be used as a repository trio. The native direct recipes below remain available when an explicit-runtime developer check needs materialized views.
 
 ## Optional exporters
 
@@ -90,15 +113,20 @@ for item in cross_records:
 
 ## Compose a scoped namespace view
 
-`checked_inputs` must be the `(stable_tag, verified_artifact_commit, checked_view)` records produced above; manually pairing a commit and a JSON view does not establish provenance.
+`checked_inputs` must be the `(stable_tag, verified_artifact_commit, checked_view)` records produced above; manually pairing a commit and a JSON view does not establish provenance. Use the reviewed helper directory on the Python module path (or set `CONTEXT_TOOLS` to that absolute directory as in the direct setup).
 
 ```python
 # context-cross-repository-view
 import copy
+import os
+from pathlib import Path
+import sys
 import networkx as nx
-from graphify.build import prefix_graph_for_global
-from graphify.export import attach_hyperedges
 from graphify.paths import load_node_link_graph
+
+if "CONTEXT_TOOLS" in os.environ:
+    sys.path.insert(0, str(Path(os.environ["CONTEXT_TOOLS"]).resolve(strict=True)))
+from context_namespace import attach_checked_hyperedges, prefix_checked_graph
 
 assert 1 < len(checked_inputs) <= 4
 assert len({tag for tag, _, _ in checked_inputs}) == len(checked_inputs)
@@ -115,7 +143,7 @@ for tag, artifact_commit, checked in checked_inputs:
         if attrs.get("external"):
             assert node not in external_attributes or external_attributes[node] == dict(attrs), "Conflicting external identity"
             external_attributes[node] = copy.deepcopy(dict(attrs))
-    H = prefix_graph_for_global(G, tag, community_offset=offset)
+    H = prefix_checked_graph(checked["graph"], G, tag, offset)
     assert len(H) == len(G), "Local prefix/external ID collision"
     assert all(merged.nodes[n].get("external") and H.nodes[n].get("external") for n in set(merged) & set(H))
     assert not (set(merged.edges(keys=True)) & set(H.edges(keys=True))), "Shared external edge-key collision"
@@ -127,11 +155,11 @@ for tag, artifact_commit, checked in checked_inputs:
     assert isinstance(artifact_commit, str) and len(artifact_commit) == 40 and all(ch in "0123456789abcdef" for ch in artifact_commit)
     inputs.append({"repo": tag, "artifact_commit": artifact_commit, "source_commit": c["source_commit"], "graph_sha256": checked["digests"]["graph.json"], "input_identity": checked["input_identity"], "generation_identity": checked["generation_identity"], "graphify_revision": c["graphify_revision"]})
 merged.graph.clear()  # The final input's context cannot identify the whole view.
-attach_hyperedges(merged, hyperedges)
+attach_checked_hyperedges(merged, hyperedges)
 merged.graph["cross_repository_view"] = {"inputs": inputs, "limits": ["separate versioned navigation view; no inferred cross-repository links; shared external IDs do not prove compatible versions"]}
 ```
 
-External-only arcs are refused because neither endpoint carries a repository owner. The view preserves inputs separately unless another explicit provenance-preserving method is selected; it does not silently drop those arcs.
+External-only arcs are refused because neither endpoint carries a repository owner. Both routes compare accepted arc records and hyperedges with the native transform before writing; legacy id-less hyperedges, unknown members and colliding hyperedge IDs or directed arc keys are refused rather than dropped or assigned new identities. Fall back to the separate checked input views for unsupported records.
 
 Serialize `nx.node_link_data(merged, edges="links")` to NEW separate output and reload with `load_node_link_graph`. Verify node IDs, complete directed arc rows/keys, hyperedge membership and input manifests, then recheck input fingerprints. A combined view cannot be used as one repository's maintenance trio.
 
