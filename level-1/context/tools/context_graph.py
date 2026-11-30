@@ -113,7 +113,7 @@ def directed_path(graph, source, target):
     return {**result, "status": "resolved", "detail": describe(detail, 1800)}
 
 
-def investigate(checked, seed, limit, target=None, *, args: argparse.Namespace | None = None):
+def investigate(checked, seed, limit, target=None, *, args=None):
     from graphify.paths import load_node_link_graph
     from graphify.serve import _neighbor_lines, _resolve_single_node
 

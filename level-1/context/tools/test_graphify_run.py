@@ -91,6 +91,25 @@ class NamespaceTests(unittest.TestCase):
 
 @unittest.skipUnless(importlib.util.find_spec("graphify"), "run with the verified Graphify runtime")
 class NativePathTests(unittest.TestCase):
+    def test_query_source_extraction_has_no_unbound_namespace(self):
+        from graphify.build import build_from_json
+        from graphify.extract import extract
+
+        lines = ENTRY.with_name("context_graph.py").read_bytes().splitlines(keepends=True)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            source = root / "context_graph.py"
+            for eol in (b"\n", b"\r\n"):
+                with self.subTest(eol=eol):
+                    source.write_bytes(b"".join(line.rstrip(b"\r\n") + eol for line in lines))
+                    extracted = extract([source], root=root, cache_root=root / "cache", parallel=False)
+                    self.assertFalse(extracted["failed_sources"] or extracted["skipped_sources"])
+                    graph = build_from_json(extracted, root=root, directed=True, dedup=False)
+                    self.assertTrue(any(data.get("label") == "investigate()" for _, data in graph.nodes(data=True)))
+                    stub = graph.nodes["namespace"] if "namespace" in graph else None
+                    self.assertFalse(stub is not None and not stub.get("source_file") and not stub.get("external"),
+                                     f"Unowned native Namespace node: {stub}")
+
     def test_exact_ids_win_over_labels_and_source_paths(self):
         from networkx import DiGraph, node_link_data
         from context_graph import investigate
@@ -102,7 +121,7 @@ class NativePathTests(unittest.TestCase):
         graph.add_node("path-rival", label="dest.md", source_file="docs/dest.md", source_location="L1")
         graph.add_edge("sender", "docs/dest.md", relation="calls", confidence="INFERRED", confidence_score=0.75)
         checked = {"graph": node_link_data(graph, edges="links")}
-        _, path = investigate(checked, "sender", 2, "docs/dest.md")
+        _, path = investigate(checked, "sender", 2, target="docs/dest.md", args=SimpleNamespace())
         assert isinstance(path, dict)
         self.assertEqual(path["status"], "resolved", path)
         self.assertEqual((path["source"], path["target"]), ("sender", "docs/dest.md"))
