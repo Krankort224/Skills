@@ -155,6 +155,9 @@ def main():
             assert any(r["outcome"] == "zero-findings" and r["source_file"] == "docs/unrelated.md" for rs in ledger["coverage"].values() for r in rs)
             report = (output / "GRAPH_REPORT.md").read_text(encoding="utf-8")
             assert report.count("Subscription-agent token usage: unknown") == 1 and "- Token cost:" not in report and "0 input" not in report
+            thin, = (line for line in report.splitlines() if line.startswith("- **") and "thin communities (<" in line)
+            assert 'graphify_run.py" query --root "ROOT" --policy "POLICY" --trio "TRIO" --overview --community ID' in thin, thin
+            assert "— run `graphify query`" not in thin and "developer-only" in thin, thin
             # The exact call+semantic relation sites remain queryable without CLI stamps.
             query_code = 'from graphify.serve import _read_graph, _query_graph_text\nG=_read_graph(' + repr(str(output / "graph.json")) + ')\nG.graph["_learning_overlay"]={}\nprint(_query_graph_text(G,"Which rule does usable implement?",seeds=["src_gate_usable"],seed_root=Path(os.environ["CONTEXT_ROOT"]),depth=1,token_budget=1600))'
             before = probe.snapshot(base)
