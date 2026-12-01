@@ -1,0 +1,92 @@
+name: Stage the Skills graph on Windows
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/context-graph.yml
+      - .github/scripts/context_graph_assemble.py
+  workflow_dispatch:
+    inputs:
+      phase:
+        description: Native community membership or sealed mixed trio
+        type: choice
+        options: [members, seal]
+        required: true
+      baseline_run:
+        description: Workflow run ID at the current main commit
+        type: string
+        required: true
+      baseline_artifact:
+        description: Exact baseline artifact name
+        type: string
+        default: context-graph-baseline
+        required: true
+      payload:
+        description: Base64 of gzip-compressed JSON, first segment (up to 30000 characters)
+        type: string
+        required: true
+      payload_extra:
+        description: Optional continuation of the same base64 string (up to 30000 characters)
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-2025
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check the requested baseline identity
+        if: github.event_name == 'workflow_dispatch'
+        shell: pwsh
+        env:
+          BASELINE_RUN: ${{ inputs.baseline_run }}
+          BASELINE_ARTIFACT: ${{ inputs.baseline_artifact }}
+        run: |
+          if ($env:BASELINE_RUN -notmatch '^[1-9][0-9]*$' -or
+              $env:BASELINE_ARTIFACT -notmatch '^[A-Za-z0-9][A-Za-z0-9._-]*$') {
+            throw 'Provide an exact baseline run ID and artifact name.'
+          }
+      - name: Download the exact source baseline
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.baseline_run }}
+          name: ${{ inputs.baseline_artifact }}
+          path: ${{ runner.temp }}/context-graph-input
+          digest-mismatch: error
+      - name: Prepare pinned Graphify and run the selected staging step
+        shell: pwsh
+        env:
+          GRAPH_PHASE: ${{ github.event_name == 'push' && 'baseline' || inputs.phase }}
+          GRAPH_PAYLOAD: ${{ inputs.payload }}
+          GRAPH_PAYLOAD_EXTRA: ${{ inputs.payload_extra }}
+          BASELINE_RUN: ${{ inputs.baseline_run }}
+          BASELINE_ARTIFACT: ${{ inputs.baseline_artifact }}
+        run: |
+          $toolcache = Join-Path $env:RUNNER_TOOL_CACHE 'Python'
+          $base = Get-ChildItem -LiteralPath $toolcache -Directory |
+            Where-Object { $_.Name -match '^3\.13\.\d+$' -and (Test-Path (Join-Path $_.FullName 'x64/python.exe')) } |
+            Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
+          if (-not $base) {
+            throw 'The runner must already contain CPython 3.13.'
+          }
+          $python = Join-Path $base.FullName 'x64/python.exe'
+          & $python -I -B -X utf8 .github/scripts/context_graph_assemble.py
+          exit $LASTEXITCODE
+      - name: Upload staged evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: context-graph-${{ github.event_name == 'push' && 'baseline' || inputs.phase }}${{ github.run_attempt != 1 && format('-{0}', github.run_attempt) || '' }}
+          path: ${{ runner.temp }}/context-graph-evidence
+          if-no-files-found: warn

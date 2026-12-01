@@ -8,6 +8,7 @@ on:
       - .github/workflows/context-windows.yml
       - .github/scripts/context_graph_evidence.py
       - level-1/context/**
+      - '!level-1/context/references/graphify/**'
 
 permissions:
   contents: read
