@@ -19,6 +19,8 @@ A read-only plan uses no setters, deletion or creation. A rollback probe really 
 
 Preflight identity, document/host, bindings, constraints and effects. Track requested/changed/unchanged/skipped/failed separately. Where changes cascade, compare actual effects with allowed scope before completing the transaction.
 
+In a workshared document, a successful group rollback can restore model values while the elements remain borrowed. For a probe, record the prior values needed for comparison. Report changes to the worksharing owner (`Edited by`) separately from geometry, physical connections and project parameters. Leave synchronization and relinquishment to their own authorized operations.
+
 ## Readback and statuses
 
 Reacquire changed elements and verify values/geometry/connectivity against explicit tolerances. Setter success is insufficient. Regenerate at declared boundaries needed for readback/subsequent geometry; avoid unconditional per-item regeneration. A regeneration failure invalidates further model inspection in that attempt and requires the owner's failure path.
