@@ -204,6 +204,13 @@ report_detection = dict(detection, total_files=len(paths), warning="STRUCTURAL O
 report = generate(G, communities, score_all(G, communities), labels, god_nodes(G), surprising_connections(G, communities), report_detection, {"input": 0, "output": 0}, root.name)
 report = report.replace("- None detected - all connections are within the same source files.", "- No top-ranked surprising connection reported; this does not establish absence of cross-file relationships.")
 report = report.replace("- Token cost: 0 input · 0 output", "- Model/API tokens used by this structural build: 0 (no model/semantic step)")
+report = report.replace(
+    "nodes) omitted from report** — run `graphify query` to explore isolated nodes.",
+    'nodes) omitted from report** — for a managed stage, run `python "/absolute/context/tools/graphify_run.py" '
+    'query --root "ROOT" --policy "POLICY" --structural "WORK" --seed "NODE_ID" --question "QUESTION"`. '
+    "Use the same project root and policy, the outer work directory passed to `refresh --stage`, and a node ID from the structural JSON. "
+    "For a stage built directly, follow the Direct structural recipe in the Graphify build reference.",
+)
 report += "\n## Structural scope and provenance\n\nInput identity: `" + identity + "`. Source commit (provenance only): `" + (commit or "unversioned") + "`.\n\n"
 report += "Selected source hashes and omissions (paths relative to the source root; pruned subtrees are not exhaustive file listings):\n\n```json\n" + json.dumps({"sources": inputs, "omissions": omissions, "raw_nodes": len(extraction["nodes"]), "raw_edges": len(extraction["edges"]), "dangling_raw_edges": diagnostics["dangling_endpoint_edges"]}, ensure_ascii=False, indent=2) + "\n```\n"
 report += "\nMarkdown fragments are not validated; ordinary code hyperlinks may be skipped, ambiguous bare mentions may be omitted, unused reference definitions may create edges and native wikilink collisions are not semantic disambiguation. JSON retains source locations/confidence; HTML is a view, not all evidence fields. Rendering needs JavaScript and the vis-network CDN. No browser rendering, semantic extraction, portable update or publication transaction is claimed.\n"

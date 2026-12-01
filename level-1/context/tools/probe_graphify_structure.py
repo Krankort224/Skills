@@ -135,6 +135,10 @@ def main():
         assert "STRUCTURAL ONLY" in report and "semantic extraction was not performed" in report
         assert "compare to check if the graph is stale" not in report
         assert "all connections are within the same source files" not in report
+        assert "run `graphify query`" not in report
+        assert ('nodes) omitted from report** — for a managed stage, run `python "/absolute/context/tools/graphify_run.py" '
+                'query --root "ROOT" --policy "POLICY" --structural "WORK" --seed "NODE_ID" --question "QUESTION"`.' in report)
+        assert "For a stage built directly, follow the Direct structural recipe" in report
         assert f'{len(nodes)} nodes · {len(links)} edges' in report
         assert f'{len(nodes)} nodes &middot; {len(links)} edges' in html
         assert "vis-network@9.1.6" in html

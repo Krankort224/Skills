@@ -1,0 +1,59 @@
+name: Context Graphify on Windows
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/context-windows.yml
+      - .github/scripts/context_graph_evidence.py
+      - level-1/context/**
+
+permissions:
+  contents: read
+
+jobs:
+  graphify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Exercise managed isolation and native Graphify
+        shell: pwsh
+        run: |
+          $evidence = Join-Path $env:RUNNER_TEMP 'context-windows-evidence'
+          New-Item -ItemType Directory -Path $evidence | Out-Null
+          $inventory = Join-Path $evidence 'runner.txt'
+          "revision=$env:GITHUB_SHA image=$env:ImageOS release=$env:ImageVersion" | Set-Content $inventory
+          $toolcache = Join-Path $env:RUNNER_TOOL_CACHE 'Python'
+          $versions = Get-ChildItem -LiteralPath $toolcache -Directory |
+            Where-Object { $_.Name -match '^\d+\.\d+\.\d+$' -and (Test-Path (Join-Path $_.FullName 'x64/python.exe')) } |
+            Sort-Object { [version]$_.Name } -Descending
+          $versions.FullName | Add-Content $inventory
+          $base = $versions | Where-Object { $_.Name -match '^3\.13\.' } | Select-Object -First 1
+          $other = $versions | Where-Object { $_.Name -match '^3\.(1[0124-9]|[2-9][0-9])\.' } | Select-Object -First 1
+          if (-not $base -or -not $other) {
+            throw 'The image must already contain CPython 3.13 and another compatible bootstrap Python.'
+          }
+          $basePython = Join-Path $base.FullName 'x64/python.exe'
+          $otherPython = Join-Path $other.FullName 'x64/python.exe'
+          & $basePython -I -B -X utf8 level-1/context/tools/check_graphify_windows.py $basePython $otherPython $evidence
+          exit $LASTEXITCODE
+      - name: Build the Skills structural baseline from exact Git objects
+        shell: pwsh
+        run: |
+          $evidence = Join-Path $env:RUNNER_TEMP 'context-windows-evidence'
+          $runtime = Get-Content -Raw (Join-Path $evidence 'runtime.json') | ConvertFrom-Json
+          $python = $runtime.verified.interpreter.executable
+          & $python -I -B -X utf8 .github/scripts/context_graph_evidence.py $evidence
+          exit $LASTEXITCODE
+      - name: Upload commands, raw logs and hashes
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: context-windows-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/context-windows-evidence
+          if-no-files-found: error

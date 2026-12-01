@@ -24,7 +24,7 @@ The source is pinned by commit and runtime dependencies by versions. Upstream bu
 
 ## Managed entry point
 
-Run `python <context-tools>/graphify_run.py status|query|refresh|export|compose ...`, choosing one operation and supplying its [project arguments](graphify-read.md) or [immutable namespace manifest](graphify-export.md#compose-from-immutable-local-git-inputs). Quote the launcher path if needed. On Windows use `py` instead of `python` if that is the installed launcher; on Linux use `python3` if that is the available command. The bootstrap can run in a different Python (3.10 or newer) than the one it selects for Graphify. It checks the installed base interpreter, the Windows `py -0p` inventory or versioned interpreters on `PATH`. It never installs Python. Linux CPython 3.12 support for this launcher is intended and statically reviewed only; the earlier Linux evidence above is for the native recipes, not this launcher.
+Run `python <context-tools>/graphify_run.py status|query|refresh|export|compose ...`, choosing one operation and supplying its [project arguments](graphify-read.md) or [immutable namespace manifest](graphify-export.md#compose-from-immutable-local-git-inputs). Quote the launcher path if needed. On Windows use `py` instead of `python` if that is the installed launcher; on Linux use `python3` if that is the available command. The bootstrap can run in a different Python (3.10 or newer) than the one it selects for Graphify. It checks the installed base interpreter, the Windows `py -0p` inventory (including the Python Install Manager's `py` alias) or versioned interpreters on `PATH`. It never installs Python. Linux CPython 3.12 support for this launcher is intended and statically reviewed only; the earlier Linux evidence above is for the native recipes, not this launcher.
 
 For shared-source use, locate `tools` under the selected Skills `level-1/context/`; for a local copy, use the copy's own `context/tools/` with its matching sibling resources. In both cases select the actual project and evidence (`--root`, `--policy`, and `--trio` or `--structural` as applicable), or explicit `--inputs` for composition. The shared source's map/graph is never a default target. The same command works cold and warm, without the runtime environment variables below.
 
@@ -84,7 +84,7 @@ $env:PYTHONIOENCODING = 'utf-8'
 
 To prepare a new authorized Windows environment, run `py -3.13 -m venv $ContextVenv` and install the pins with `& $ContextPython -m pip install -r (Join-Path $env:CONTEXT_TOOLS 'graphify-requirements.txt')`.
 
-Save the profile block as a UTF-8 Python file in the task directory. Run it with the selected interpreter, for example `& $ContextPython 'C:\path\to\task\profile-check.py'` in PowerShell. The VCS provenance check distinguishes the pinned source from another distribution carrying the same version.
+Save the profile block as a UTF-8 Python file in the task directory. Run it with the selected interpreter, for example `& $ContextPython -I -B -X utf8 'C:\path\to\task\profile-check.py'` in PowerShell. The VCS provenance check distinguishes the pinned source from another distribution carrying the same version.
 
 On POSIX the launcher must name the selected venv interpreter in a direct shebang or the exact pip/distlib shell trampoline used for paths with spaces or a long shebang. The check rejects unrelated executables and additional shell syntax; it does not turn an arbitrary wrapper into a trusted launcher.
 
@@ -140,7 +140,11 @@ if sys.platform == "win32":
 else:
     assert posix_launcher_matches(cli.read_bytes(), os.fsencode(sys.executable)), "CLI does not target the selected interpreter"
 assert any(e.name == "graphify" and e.value == "graphify.__main__:main" for e in metadata.distribution("graphifyy").entry_points), "Unexpected CLI entry point"
-version = subprocess.run([str(cli), "--version"], check=True, capture_output=True, text=True, timeout=30)
+# The entry point starts a new Python process, independent of this process's isolated startup flags.
+cli_env = {name: value for name, value in os.environ.items() if not name.upper().startswith("PYTHON")}
+cli_env.update(PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1")
+version = subprocess.run([str(cli), "--version"], env=cli_env, check=True, capture_output=True,
+                         encoding="utf-8", timeout=30)
 assert version.stdout.strip() == "graphify 0.9.103", version.stdout
 print(json.dumps({"platform": sys.platform, "python": sys.version.split()[0], "graphify": metadata.version("graphifyy"), "commit": origin["vcs_info"]["commit_id"]}))
 ```

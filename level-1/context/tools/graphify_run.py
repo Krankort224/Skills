@@ -73,10 +73,12 @@ def operation(argv):
     return Path(selected.__file__), options, selected.parse_args(options)
 
 
-def path_programs(name):
+def path_programs(name, *, allow_windowsapps=False):
     for directory in os.get_exec_path():
         path = Path(directory) / name
-        if path.is_absolute() and not any(part.casefold() == "windowsapps" for part in path.parts) and path.is_file():
+        if (path.is_absolute()
+                and (allow_windowsapps or not any(part.casefold() == "windowsapps" for part in path.parts))
+                and path.is_file()):
             yield path
 
 
@@ -91,8 +93,8 @@ def base_python():
     name = f"python{version[0]}.{version[1]}"
     candidates = [Path(getattr(sys, "_base_executable", sys.executable))]
     if sys.platform == "win32":
-        launcher = next(path_programs("py.exe"), None)
-        if launcher:
+        # The Install Manager exposes py through WindowsApps. Only use its inventory command there.
+        for launcher in dict.fromkeys(path_programs("py.exe", allow_windowsapps=True)):
             try:
                 # Inventory only: requesting a tag directly can trigger automatic Python installation.
                 listing = subprocess.run([str(launcher), "-0p"], check=True, capture_output=True,

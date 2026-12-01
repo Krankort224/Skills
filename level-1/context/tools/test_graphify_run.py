@@ -14,6 +14,66 @@ from unittest.mock import patch
 ENTRY = Path(__file__).with_name("graphify_run.py")
 
 
+@unittest.skipUnless(sys.platform == "win32", "Windows interpreter discovery")
+class WindowsDiscoveryTests(unittest.TestCase):
+    def test_windowsapps_launcher_is_used_for_inventory_only(self):
+        import graphify_run as runner
+
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            initial = work / "bootstrap" / "python.exe"
+            installed = work / "Python313" / "python.exe"
+            legacy = work / "legacy" / "py.exe"
+            aliases = work / "Microsoft" / "WindowsApps"
+            manager = aliases / "py.exe"
+            for path in (initial, installed, legacy, manager, aliases / "python.exe", aliases / "python3.13.exe"):
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.touch()
+
+            def inventory(command, **kwargs):
+                launcher, option = command
+                self.assertEqual(option, "-0p")
+                paths = {str(legacy): initial, str(manager): installed}
+                self.assertIn(launcher, paths)
+                tag = "3.14" if launcher == str(legacy) else "3.13"
+                return SimpleNamespace(stdout=f" -V:{tag} * {paths[launcher]}\n")
+
+            def identity(path):
+                self.assertIn(path, (initial, installed))
+                return {"implementation": "cpython", "platform": "win32", "executable": str(path),
+                        "version": [3, 13 if path == installed else 14, 0, "final", 0],
+                        "prefix": str(path.parent), "base": str(path.parent)}
+
+            with patch.dict(os.environ, PATH=os.pathsep.join(map(str, (legacy.parent, aliases)))), \
+                    patch.object(sys, "_base_executable", str(initial)), \
+                    patch.object(runner.subprocess, "run", side_effect=inventory) as run, \
+                    patch.object(runner, "inspect_python", side_effect=identity):
+                self.assertEqual(runner.base_python(), identity(installed))
+                self.assertEqual(run.call_count, 2)
+                self.assertEqual(list(runner.path_programs("python.exe")), [])
+                self.assertEqual(list(runner.path_programs("python3.13.exe")), [])
+
+
+@unittest.skipUnless(sys.platform == "win32" and sys.version_info[:2] == (3, 13)
+                     and importlib.util.find_spec("graphify"), "run with the verified Windows Graphify runtime")
+class NativeProfileTests(unittest.TestCase):
+    def test_native_launcher_ignores_ambient_python_home_and_path(self):
+        from refresh_context_graph import native
+
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            package = work / "ambient" / "graphify"
+            package.mkdir(parents=True)
+            (package / "__init__.py").write_text('raise RuntimeError("Import from ambient PYTHONPATH")\n',
+                                                  encoding="utf-8")
+            env = dict(os.environ, CONTEXT_TOOLS=str(ENTRY.parent), GRAPHIFY_OUT=str(work / "native-cache"),
+                       GRAPHIFY_BACKEND="none", GRAPHIFY_QUERY_LOG_DISABLE="1")
+            for name, value in (("PYTHONHOME", work / "missing-python-home"), ("PYTHONPATH", package.parent)):
+                with self.subTest(variable=name):
+                    profile = native("profile-check", dict(env, **{name: str(value)}), "graphify.md", cwd=work)
+                    self.assertEqual(profile["graphify"], "0.9.103")
+
+
 class EntryPointTests(unittest.TestCase):
     @unittest.skipUnless(os.environ.get("ISSUE24_FIXTURE"), "optional Windows integration fixture not selected")
     def test_managed_specialist_operations(self):
