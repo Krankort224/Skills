@@ -80,7 +80,8 @@ def refresh(args):
             json.dump(binding, record, ensure_ascii=False)
         return {"status": "awaiting_semantics", "previous": prior["status"],
                 "assessment": prior.get("assessment", "reextract_all"),
-                "selected_sources": len(snapshot["sources"]), "structural": str(baseline)}
+                "selected_sources": len(snapshot["sources"]), "structural": str(baseline),
+                "expected_profile": profile}
     plan = validator.strict_json(args.plan)
     if (plan.get("scope") != snapshot["scope"]
             or sorted(plan.get("authority_sources", [])) != snapshot["authority_sources"]

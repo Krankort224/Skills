@@ -42,6 +42,8 @@ JSON output includes the generation and input identities after successful assess
 
 Select managed `refresh` only when the operation permits a build. Pass the current project policy and a new, task-owned directory outside both the project and the prior trio. Keep sources, policy, tools and structural stage stable throughout the reading.
 
+For local or cloud Linux, the [complete setup route](graphify-linux.md) covers a separate shared tool checkout, another GitHub target, first-use preparation and the semantic handoffs below.
+
 ```sh
 python /absolute/context/tools/graphify_run.py refresh \
   --root "$CONTEXT_ROOT" --trio "$CONTEXT_TRIO" --policy "$CONTEXT_REFRESH_POLICY" \
@@ -49,7 +51,7 @@ python /absolute/context/tools/graphify_run.py refresh \
 ```
 
 * **`current`, `assessment: noop` (exit 0).** The complete existing generation matches. The command leaves it intact and creates no build stage.
-* **`awaiting_semantics` (exit 2).** A missing, invalid or stale generation required a new structural baseline. Its JSON path and refresh assessment are in the result. Use the [semantic reading and reconciliation method](../operations/graphify/build.md#semantic-reading-and-reconciliation) with that exact baseline. For `reuse_some`, first verify eligible original shards and provenance per the [reuse interface](graphify-maintenance.md#input-identity-and-reuse-assessment). Supply a complete current plan (including `scope`, `authority_sources` and `expected_profile`) and every retained or freshly read fragment. The command invokes no model.
+* **`awaiting_semantics` (exit 2).** A missing, invalid or stale generation required a new structural baseline. Its JSON path, refresh assessment and exact `expected_profile` object are in the result. Use the [semantic reading and reconciliation method](../operations/graphify/build.md#semantic-reading-and-reconciliation) with that exact baseline. For `reuse_some`, first verify eligible original shards and provenance per the [reuse interface](graphify-maintenance.md#input-identity-and-reuse-assessment). Supply a complete current plan with the policy's `scope` and `authority_sources`, the returned `expected_profile`, and every retained or freshly read fragment. The command invokes no model.
 * **`awaiting_interpretation` (exit 2).** Repeat the command with the same options and add `--plan PLAN --fragment FILE` (repeat `--fragment` for each shard). The returned `members` file is in private staging. Review the exact evidence and membership to produce the [community interpretation](graphify-build.md#assemble-interpret-and-verify-a-fresh-mixed-trio).
 * **`current`, `assessment: refreshed` (exit 0).** Repeat the assembly command with `--labels INTERPRETATION`. It validates and seals a new local trio, then reports its path, generation and input identity. Use that path for the task query; apply the authorized project integration separately.
 * **`blocked` (exit 1).** Inspect the reason and preserve the previous generation. Failed attempts can leave diagnostics in the private stage. A source or policy change requires a new structural stage and reassessment of reading.

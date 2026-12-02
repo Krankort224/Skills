@@ -6,6 +6,7 @@ This reference owns the pinned package and runtime preparation for project graph
 
 - [Source and supported profile](#source-and-supported-profile)
 - [Managed entry point](#managed-entry-point)
+- [Linux and cloud project setup](graphify-linux.md)
 - [Operation coverage and direct interfaces](#technical-references)
 - [Prepare and verify the structural environment](#prepare-and-verify-the-structural-environment)
 - [Source ledger](#source-ledger)
@@ -20,11 +21,13 @@ This reference owns the pinned package and runtime preparation for project graph
 
 The project build recipes cover UTF-8 Python and Markdown sources without NUL bytes. Recorded Linux CPython 3.12.14 evidence includes structural and mixed staging, semantic reuse, cold-checkout recovery, Git publication, investigation and selected exports. Windows CPython 3.13.7 evidence includes the runtime probe and a scoped Markdown project rebuild. The portable profile records the actual OS and interpreter patch version for reuse decisions.
 
+The managed route is also exercised on cloud Linux Debian 13 x86_64 with CPython 3.12.16: cold preparation, structural and mixed refresh, directed queries, warm reuse/no-op and source/trio preservation. The [Linux smoke probe](check_graphify_linux.py) replays the recorded semantic fixture; a separate active-agent trial read the README, sample function and test from [pypa/sampleproject at 621e4974](https://github.com/pypa/sampleproject/tree/621e4974ca25ce531773def586ba3ed8e736b3fc), assembled a current mixed graph and checked the test-to-function evidence using shared tools outside that target. This qualifies the stated Python/Markdown route, not arbitrary formats or every Linux image.
+
 The source is pinned by commit and runtime dependencies by versions. Upstream build isolation still selects `setuptools>=83.0.0`; this is not a hash-locked wheel supply chain or a cross-host binary guarantee. Managed integrity checks detect installed files that disagree with their wheel records, not a hostile cache owner who can change both the files and their records.
 
 ## Managed entry point
 
-Run `python <context-tools>/graphify_run.py status|query|refresh|export|compose ...`, choosing one operation and supplying its [project arguments](graphify-read.md) or [immutable namespace manifest](graphify-export.md#compose-from-immutable-local-git-inputs). Quote the launcher path if needed. On Windows use `py` instead of `python` if that is the installed launcher; on Linux use `python3` if that is the available command. The bootstrap can run in a different Python (3.10 or newer) than the one it selects for Graphify. It checks the installed base interpreter, the Windows `py -0p` inventory (including the Python Install Manager's `py` alias) or versioned interpreters on `PATH`. It never installs Python. Linux CPython 3.12 support for this launcher is intended and statically reviewed only; the earlier Linux evidence above is for the native recipes, not this launcher.
+Run `python <context-tools>/graphify_run.py status|query|refresh|export|compose ...`, choosing one operation and supplying its [project arguments](graphify-read.md) or [immutable namespace manifest](graphify-export.md#compose-from-immutable-local-git-inputs). Quote the launcher path if needed. On Windows use `py` instead of `python` if that is the installed launcher; on Linux use `python3` if that is the available command. The bootstrap can run in a different Python (3.10 or newer) than the one it selects for Graphify. It checks the installed base interpreter, the Windows `py -0p` inventory (including the Python Install Manager's `py` alias) or versioned interpreters on `PATH`. It never installs Python. The [Linux and cloud route](graphify-linux.md) uses this same entry point with an independently selected target repository.
 
 For shared-source use, locate `tools` under the selected Skills `level-1/context/`; for a local copy, use the copy's own `context/tools/` with its matching sibling resources. In both cases select the actual project and evidence (`--root`, `--policy`, and `--trio` or `--structural` as applicable), or explicit `--inputs` for composition. The shared source's map/graph is never a default target. The same command works cold and warm, without the runtime environment variables below.
 

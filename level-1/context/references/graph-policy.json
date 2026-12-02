@@ -8,6 +8,7 @@
     "!level-1/context/operations/*.md",
     "!level-1/context/operations/graphify/*.md",
     "!level-1/context/tools/graphify.md",
+    "!level-1/context/tools/graphify-linux.md",
     "!level-1/context/tools/graphify-maintenance.md",
     "!level-1/context/tools/context_graph.py",
     "!level-1/context/tools/graphify_run.py",

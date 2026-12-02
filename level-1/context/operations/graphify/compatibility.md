@@ -20,6 +20,7 @@ Before requesting additional rights, give an evidence-backed verdict with curren
 
 | Resource | Evidence |
 |---|---|
+| [check_graphify_linux.py](../../tools/check_graphify_linux.py) | Cold managed Linux preparation, explicit semantic-plan handoff, recorded-fixture mixed assembly, directed query, warm no-op and source/cache/trio preservation. Run with a normal bootstrap Python and one new external work-directory argument; first use needs GitHub/PyPI. |
 | [Runtime probe](../../tools/probe_graphify.py) | Pinned package, native Python/Markdown extraction, directions and source locations, fragment ingestion, exports and queries on bounded fixtures. |
 | [probe_graphify_structure.py](../../tools/probe_graphify_structure.py) and [structural cases](../../tools/graphify-structural-cases.json) | Execute the profile and structural recipes on bounded raw fixtures, including negative input/exclusion controls. |
 | [probe_graphify_semantic.py](../../tools/probe_graphify_semantic.py) and [semantic cases](../../tools/graphify-semantic-cases.json) | Replay recorded genuine model output through expected-shard/range/EOF validation and native assembly; serial/parallel accounting, negative/uncertain/historical roles, unknown usage, tier and failure controls. |
