@@ -12,6 +12,8 @@
     "!level-1/context/tools/graphify-maintenance.md",
     "!level-1/context/tools/context_graph.py",
     "!level-1/context/tools/graphify_run.py",
+    "!level-1/context/references/repository.md",
+    "!level-0/arbitration/scripts/read_skill.py",
     "!level-0/arbitration/operations/*.md",
     "!level-0/arbitration/references/*.md",
     "!level-0/arbitration/references/*/profile.md",

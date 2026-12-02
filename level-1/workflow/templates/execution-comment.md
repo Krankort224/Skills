@@ -10,7 +10,7 @@
 
 Read and apply the following skills for this assignment; load supporting resources as the selected operations require.
 
-- <skill> — <source/path>@<revision>; <selected operation/resources and assignment-specific requirements>.
+- <skill> — <source/path on current Skills main>; <selected operation/resources and assignment-specific requirements>.
 
 ### Boundary
 

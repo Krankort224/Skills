@@ -24,7 +24,7 @@ Apply the selected harness pool and any task or project restrictions to every ch
 
 ## Carry out the assignment
 
-Launch a ready assignment as soon as its route and scope are clear. Give the executor the result and check, source and revision, required methods to read and apply, permissions and return channel. Use [Dispatch](operations/dispatch.md) for an incomplete brief, uncertain controls or a partial launch. Grant descendants explicitly within capacity. Count the main agent as depth 0. The planning default maximum depth is 2, adjustable within applicable limits.
+Launch a ready assignment as soon as its route and scope are clear. Give the executor the result and check, task-source revisions, required shared methods on current `main`, permissions and return channel. Use [Dispatch](operations/dispatch.md) for an incomplete brief, uncertain controls or a partial launch. Grant descendants explicitly within capacity. Count the main agent as depth 0. The planning default maximum depth is 2, adjustable within applicable limits.
 
 Before starting work that may overlap a pending assignment, identify what is already known to be disjoint. Work on that part now. Wait for the handoff before processing the rest, even when a newer version is available.
 

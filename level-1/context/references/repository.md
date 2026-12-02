@@ -26,7 +26,7 @@ A typical task uses context to establish relevant owners and facts, domain/softw
 | Level 3: Project-space | Acts on an explicitly identified external shared store through validated file operations. The bundled transport supports publication primitives; application contracts own business semantics and permissions. | [Project-space](../../../level-3/project-space/SKILL.md) |
 | External toolset: Ponytail | Connected separately as a plugin; it is not a maintained subtree or Git submodule. Cloning Skills does not install or activate it. | [connection and coverage](../../../README.md#third-party-skills) |
 
-Each skill's root routes to progressively loaded resources. A reference, example or test supports its owning component; directory proximity does not establish a runtime dependency. Shared use reads these resources from Skills and keeps project-owned references in the destination. If a local-copy installation is explicitly chosen, source levels are flattened while each adopted skill retains its internal reusable resources and provenance.
+Each skill's root routes to progressively loaded resources. A reference, example or test supports its owning component; directory proximity does not establish a runtime dependency. Shared use reads entries and resources directly from current Skills `main`, while project-owned references remain in the destination. Adoption hashes record history and do not choose the current method. The [integration owner](../../../AGENTS.md#integration) defines freshness and unavailable-source handling. If a local-copy installation is explicitly chosen, source levels are flattened while each adopted skill retains its internal reusable resources and provenance.
 
 ## Knowledge ownership and material boundaries
 

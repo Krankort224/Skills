@@ -16,7 +16,7 @@ Read:
 - the stable Issue body;
 - the current execution unit;
 - the latest execution or correction instruction relevant to it;
-- the explicit required-skill assignment, including source revisions and selected operations;
+- the explicit required-skill assignment, including current-`main` source paths and selected operations;
 - repository context required for the task.
 
 Read and apply the assigned skills under delegation's assignment contract, loading their supporting resources as required for the current work. Preserve these instructions and material constraints when passing work to another participant.
@@ -123,7 +123,7 @@ Report:
 - what changed;
 - commits;
 - tests/checks performed and results;
-- required skills and their source revisions/operations for continuation, with actual application/check evidence or gaps;
+- required skills on current `main` and selected operations for continuation, with observed revisions kept only as application/check evidence or gaps;
 - material constraints, decisions, category, assigned stage/area roles and operation owners that must survive the handoff when applicable;
 - limitations or unverified parts;
 - blockers or risks relevant to review.

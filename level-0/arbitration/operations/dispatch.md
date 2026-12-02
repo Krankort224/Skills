@@ -15,7 +15,7 @@ Choose a minion when work needs a separately accountable owner: it must receive 
 
 ## Prepare the context
 
-Give one recipient the contribution, necessary initial context and accessible sources at fixed revisions, criteria and evidence to return. Identify the requester, the owner of integration, relevant decisions, allowed reads/writes/publication, dependencies and return point. Preserve required methods and pins when forwarding. Include the relevant verified original wording or an accessible authorized locator when the recipient must coordinate onward. Withhold unrelated/private context. For independent review give the checker the raw artifacts, criteria and observations and preserve their initial judgment from the author's expected diagnosis.
+Give one recipient the contribution, necessary initial context, accessible task artifacts at fixed revisions, criteria and evidence to return. Identify the requester, the owner of integration, relevant decisions, allowed reads/writes/publication, dependencies and return point. Forward required shared methods as current-`main` sources; preserve artifact pins and any historical skill version expressly required by the user. Include the relevant verified original wording or an accessible authorized locator when the recipient must coordinate onward. Withhold unrelated/private context. For independent review give the checker the raw artifacts, criteria and observations and preserve their initial judgment from the author's expected diagnosis.
 
 ## Check and send
 

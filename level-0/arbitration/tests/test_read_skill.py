@@ -9,6 +9,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -63,7 +64,7 @@ class GitReadTests(unittest.TestCase):
         data, receipt = self.read("--repo", str(self.file.parent))
         self.assertEqual(data, "новая версия".encode())
         self.assertEqual((receipt["observed_revision"], receipt["revision"]), (second, second))
-        self.assertEqual((receipt["ref_source"], receipt["source"]), ("git-ls-remote", "git-object"))
+        self.assertEqual((receipt["ref_source"], receipt["source"]), ("git-ls-remote", "git-ref"))
         self.assertEqual(receipt["sha256"], hashlib.sha256(data).hexdigest())
         old, receipt = self.read("--revision", self.first, "--repo", str(self.repo))
         self.assertEqual(old, first)
@@ -78,7 +79,7 @@ class GitReadTests(unittest.TestCase):
             with self.subTest(ref=ref):
                 data, receipt = self.read(ref=ref)
                 self.assertEqual(data, expected)
-                self.assertEqual((receipt["revision"], receipt["source"]), (sha, "git-fetch"))
+                self.assertEqual((receipt["revision"], receipt["source"]), (sha, "git-fetch-ref"))
 
     def test_offline_installed_read_requires_exact_identity_and_bytes(self):
         data, prior = self.read()
@@ -126,16 +127,68 @@ class GitReadTests(unittest.TestCase):
             with self.subTest(kwargs=kwargs):
                 self.assertEqual(self.invoke(check=False, **kwargs).returncode, 2)
 
-    def test_connector_observation_is_distinct_and_binds_bytes_to_pin(self):
+    def test_connector_observation_cannot_pin_or_replace_live_access(self):
         self.file.write_bytes(b"stale install")
-        data, receipt = self.read("--connector-head", self.first, "--repo", str(self.repo),
-                                  source="https://example.invalid/another/repo.git")
+        data, receipt = self.read("--connector-head", self.first, "--repo", str(self.repo))
         self.assertEqual(data, b"original\r\n")
-        self.assertEqual((receipt["freshness"], receipt["ref_source"]), ("connector-reported", "caller-connector"))
+        self.assertEqual((receipt["freshness"], receipt["ref_source"]), ("live", "git-ls-remote"))
         self.assertEqual(receipt["observed_revision"], self.first)
+        self.commit(b"new branch content")
+        rejected = self.invoke("--connector-head", self.first, "--repo", str(self.repo), check=False)
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertEqual(rejected.stdout, b"")
+        self.assertIn(b"does not match the live branch", rejected.stderr)
+
+    def test_stale_local_branch_does_not_override_current_source(self):
+        clone = self.root / "old-checkout"
+        subprocess.run(("git", "clone", "-q", str(self.repo), str(clone)), check=True)
+        second = self.commit(b"live model configuration")
+        data, receipt = self.read("--repo", str(clone))
+        self.assertEqual((data, receipt["revision"]), (b"live model configuration", second))
+        self.assertEqual(receipt["source"], "git-fetch-ref")
+
+    def test_main_is_the_default_branch(self):
+        self.git("branch", "main")
+        result = subprocess.run((sys.executable, "-B", str(SCRIPT), "--source", self.repo.as_uri(), ENTRY),
+                                capture_output=True, check=True)
+        self.assertEqual(json.loads(result.stderr)["ref"], "refs/heads/main")
+        self.assertEqual(result.stdout, b"original\r\n")
 
 
 class ApiReadTests(unittest.TestCase):
+    def arguments(self):
+        return SimpleNamespace(source="https://github.com/example/elsewhere.git", ref="refs/heads/main",
+                               path=ENTRY, repo=None, revision=None, offline_known=None,
+                               connector_head=None, cached_file=None, receipt=None)
+
+    def test_current_read_uses_branch_file_request(self):
+        document = b"current config\n"
+        digest = hashlib.sha1(f"blob {len(document)}\0".encode() + document).hexdigest()
+        item = {"path": ENTRY, "type": "file", "sha": digest, "encoding": "base64",
+                "content": base64.b64encode(document).decode()}
+        with patch.object(reader, "live_ref", return_value=(SHA, "test-branch")), \
+             patch.object(reader, "github", return_value=(json.dumps(item), "github-test")) as request:
+            data, receipt = reader.read(self.arguments())
+        self.assertEqual(data, document)
+        self.assertEqual(receipt["selection"], "ref")
+        self.assertEqual(request.call_args.args[0],
+                         "repos/example/elsewhere/contents/" + reader.quote(ENTRY) + "?ref=refs%2Fheads%2Fmain")
+
+    def test_branch_change_retries_before_returning_bytes(self):
+        later = "b" * 40
+        with patch.object(reader, "live_ref", side_effect=[(SHA, "test"), (later, "test"), (later, "test")]), \
+             patch.object(reader, "content_from_ref", side_effect=[(b"old", "test", SHA),
+                                                                   (b"new", "test", later)]) as reads:
+            data, receipt = reader.read(self.arguments())
+        self.assertEqual((data, receipt["revision"]), (b"new", later))
+        self.assertEqual(reads.call_count, 2)
+
+    def test_unstable_branch_returns_no_document(self):
+        with patch.object(reader, "live_ref", side_effect=[(c * 40, "test") for c in "abcd"]), \
+             patch.object(reader, "content_from_ref", return_value=(b"unsettled", "test", None)), \
+             self.assertRaisesRegex(ValueError, "kept changing"):
+            reader.read(self.arguments())
+
     def test_github_https_without_git_resolves_configured_tag_and_reads_commit(self):
         source = "https://github.com/example/elsewhere.git"
         document = "точный текст\n".encode()

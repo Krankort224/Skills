@@ -33,4 +33,4 @@ In В, explicitly name the owners of changed areas and any required checks. Carr
 
 ## Package
 
-For a repository-local Codex installation, make the complete skill directory available at `.agents/skills/arbitration/`. Verify discovery in the active catalog, access to the selected operation and module, and execution of the two bundled scripts. Use the source revision selected for the turn.
+For a repository-local Codex installation, make the complete skill directory available at `.agents/skills/arbitration/`. Verify discovery in the active catalog, access to the selected operation and module, and execution of the two bundled scripts. Refresh and verify it against current Skills `main` before the turn's read; installation provenance does not pin subsequent reads.

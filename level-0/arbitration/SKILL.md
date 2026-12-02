@@ -13,7 +13,7 @@ A **subagent** works inside its caller's chat. An assignment that can stay local
 
 ## Start the turn
 
-When a standing instruction assigns this role, use it every turn, including a short status reply. Immediately before reading the entry, resolve the configured skill source and ref, then open the entry at the observed commit or at an expressly required pin. Read supporting files for this application at that same revision. Use the equivalent system reader when available, otherwise the verified [bundled reader](scripts/read_skill.py). On first use, the standing instruction or installation must locate the source and entry. An authorized ref lookup followed by reading the exact commit bootstraps the package. Record the revision used; identify offline evidence as such. See [tool contracts](references/tools.md).
+When a standing instruction assigns this role, use it every turn, including a short status reply. Immediately before reading the entry, read it from the configured source's current `main` branch. Read supporting files from `main` as needed and reload affected material if the branch changes. Use the equivalent system reader when available, otherwise the verified [bundled reader](scripts/read_skill.py). On first use, the standing instruction or installation must locate the source and entry; an authorized branch-file read can bootstrap the package. Observed commits identify reading evidence, not future read targets. Historical versions require the user's explicit task instruction; unavailable current access remains a gap. See [tool contracts](references/tools.md).
 
 Recover the user's actual words, later amendments, permissions, promised result and open owners. Give the user a direct answer when the turn asks only for coordination or status.
 

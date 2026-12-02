@@ -12,7 +12,7 @@
 
 - <Correction or accepted task decision>
 - <Retained decision / constraint — canonical source for project-wide knowledge>
-- <Required-skill/read-use instructions and source revisions that still apply to continuing work; preserve material constraints before deleting intermediate comments>
+- <Required-skill/read-use instructions on current Skills main for continuing work; observed revisions remain historical evidence; preserve material constraints before deleting intermediate comments>
 
 ### Rejected approaches
 

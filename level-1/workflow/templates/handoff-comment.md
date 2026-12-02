@@ -12,7 +12,7 @@
 
 Required on continuation — read and apply:
 
-- <skill> — <source/path>@<revision>; <selected operation/resources and assignment-specific requirements>.
+- <skill> — <source/path on current Skills main>; <selected operation/resources and assignment-specific requirements>.
 
 Actually used:
 

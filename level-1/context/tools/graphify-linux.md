@@ -13,7 +13,7 @@ Use this route when the agent has a Linux shell and the target sources can be re
 
 The base profile needs an installed **CPython 3.12** with `venv`/`ensurepip`, Git, a writable local cache, and first-use access to the pinned Graphify Git source and PyPI. The bootstrap itself can run in Python 3.10 or newer and discovers `python3.12` on `PATH`. It does not install Python or Git. Runtime reuse is keyed by the selected base interpreter identity and pinned requirements within the same cache root.
 
-Read the shared Skills instructions and tools from one resolved revision. Keep that checkout separate from the target unless Skills itself is the target. Select the target's own map, scope policy and artifact location; the Skills map, policy and graph describe Skills only. Existing project instructions and task permissions govern both reading and publication.
+Read shared Skills instructions and tools from current `main`, following its freshness rules. Keep that verified checkout separate from the target unless Skills itself is the target. Observed Skills commits record reading evidence; they do not select future method reads. Select the target's own map, scope policy and artifact location; the Skills map, policy and graph describe Skills only. Existing project instructions and task permissions govern both reading and publication.
 
 For an existing accessible checkout, use its actual root and requested worktree state. For a different GitHub repository, clone it into task-owned space and resolve the requested ref before building. For example, in Bash, after assigning actual values to `TARGET_URL`, `TARGET_REF` and a new absolute `TARGET_ROOT`:
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Resolve a configured Git ref immediately before reading a UTF-8 file by commit."""
+"""Read a UTF-8 file from the current Git branch; record commits as evidence."""
 
 import argparse
 import base64
@@ -155,7 +155,7 @@ def git_file(repo, sha, path):
 
 def github_file(repository, sha, path):
     prefix = f"repos/{repository}"
-    body, route = github(f"{prefix}/contents/{quote(path)}?ref={sha}",
+    body, route = github(f"{prefix}/contents/{quote(path)}?ref={quote(sha, safe='')}",
                          "application/vnd.github.object+json")
     file = json.loads(body)
     if (not isinstance(file, dict) or file.get("type") != "file" or file.get("path") != path
@@ -192,6 +192,34 @@ def content_at(source, repo, sha, path, online):
         return git_file(tmp, sha, path), "git-fetch"
 
 
+def content_from_ref(source, repo, ref, path, observed):
+    """Select the live ref itself, never the commit observed by an earlier lookup."""
+    if repo is not None:
+        try:
+            local = command("git", "-C", str(repo), "rev-parse", "--verify",
+                            ref + "^{commit}").decode().strip()
+            if local == observed:
+                data = git_file(repo, ref + "^{commit}", path)
+                after = command("git", "-C", str(repo), "rev-parse", "--verify",
+                                ref + "^{commit}").decode().strip()
+                return data, "git-ref", after
+        except (OSError, subprocess.SubprocessError):
+            pass
+    repository = github_repo(source)
+    if repository:
+        try:
+            data, origin = github_file(repository, ref, path)
+            return data, origin, None
+        except (OSError, HTTPException):
+            pass
+    with tempfile.TemporaryDirectory() as tmp:
+        object_format = "sha256" if len(observed) == 64 else "sha1"
+        command("git", "init", "--bare", "-q", f"--object-format={object_format}", tmp)
+        command("git", "-C", tmp, "fetch", "-q", "--no-tags", "--depth=1", "--", source, ref)
+        fetched = command("git", "-C", tmp, "rev-parse", "FETCH_HEAD^{commit}").decode().strip()
+        return git_file(tmp, "FETCH_HEAD^{commit}", path), "git-fetch-ref", fetched
+
+
 def cached_content(file, receipt_file, identity):
     receipt = json.loads(receipt_file.read_bytes())
     if not isinstance(receipt, dict) or any(receipt.get(k) != v for k, v in identity.items()):
@@ -203,25 +231,36 @@ def cached_content(file, receipt_file, identity):
 
 
 def read(args):
-    current, route = args.connector_head, "caller-connector"
-    if current is None:
-        try:
-            current, route = live_ref(args.source, args.ref)
-        except (OSError, HTTPException) as exc:
-            if not (args.revision or args.offline_known):
-                raise ValueError("cannot resolve the configured ref; supply a fresh connector "
-                                 "observation or an explicitly known offline revision") from exc
-            route = "unavailable"
-    sha = args.revision or current or args.offline_known
-    identity = {"repository": args.source, "ref": args.ref, "path": args.path, "revision": sha}
-    if current is None and args.cached_file is not None:
-        data, origin = cached_content(args.cached_file, args.receipt, identity)
+    try:
+        current, route = live_ref(args.source, args.ref)
+    except (OSError, HTTPException) as exc:
+        if not (args.revision or args.offline_known):
+            raise ValueError("cannot read the current branch through available routes") from exc
+        current, route = None, "unavailable"
+    if args.connector_head and args.connector_head != current:
+        raise ValueError("connector observation does not match the live branch")
+    if current is not None and args.revision is None:
+        for _ in range(3):
+            data, origin, fetched = content_from_ref(args.source, args.repo, args.ref, args.path, current)
+            after, route = live_ref(args.source, args.ref)
+            if after == current and (fetched is None or fetched == after):
+                break
+            current = after
+        else:
+            raise ValueError("branch kept changing during the read; no current document returned")
+        sha = current
     else:
-        data, origin = content_at(args.source, args.repo, sha, args.path, current is not None)
+        sha = args.revision or args.offline_known
+        identity = {"repository": args.source, "ref": args.ref, "path": args.path, "revision": sha}
+        if current is None and args.cached_file is not None:
+            data, origin = cached_content(args.cached_file, args.receipt, identity)
+        else:
+            data, origin = content_at(args.source, args.repo, sha, args.path, current is not None)
+    identity = {"repository": args.source, "ref": args.ref, "path": args.path, "revision": sha}
     data.decode("utf-8")
     receipt = {**identity, "selection": "explicit" if args.revision else "ref" if current else "offline-known",
                "observed_revision": current, "ref_source": route,
-               "freshness": "connector-reported" if args.connector_head else "live" if current else "unverified",
+               "freshness": "live" if current else "unverified",
                "source": origin, "sha256": hashlib.sha256(data).hexdigest()}
     return data, receipt
 
@@ -230,11 +269,11 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("path", type=repository_path, help="repository-relative UTF-8 file")
     parser.add_argument("--source", required=True, type=source_url, help="authoritative Git repository")
-    parser.add_argument("--ref", required=True, type=ref_name, help="HEAD, branch or full branch/tag ref")
+    parser.add_argument("--ref", default=ref_name("main"), type=ref_name, help="current branch (default: main)")
     parser.add_argument("--repo", type=Path, help="optional local Git object store")
-    parser.add_argument("--revision", type=revision, help="explicit immutable revision to read")
-    parser.add_argument("--offline-known", type=revision, help="fallback commit when the source is unreachable")
-    parser.add_argument("--connector-head", type=revision, help="commit just resolved for this source and ref")
+    parser.add_argument("--revision", type=revision, help="only for explicitly requested historical reads")
+    parser.add_argument("--offline-known", type=revision, help="only for explicitly requested offline historical reads")
+    parser.add_argument("--connector-head", type=revision, help="optional observation to check against the live branch")
     parser.add_argument("--cached-file", type=Path, help="offline file from a prior trusted read")
     parser.add_argument("--receipt", type=Path, help="JSON receipt for the offline --cached-file")
     args = parser.parse_args(argv)

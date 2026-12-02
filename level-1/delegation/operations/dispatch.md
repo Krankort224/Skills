@@ -9,7 +9,7 @@ Start from the [decision to delegate and the call selected for this assignment](
 | Assignment | The result, owner, scope, dependencies and completion criteria. |
 | Inputs | The relevant sources, exact versions, access paths and settled decisions. Spell out critical constraints even when history is shared. |
 | Authority | Role, permitted tools and effects, write area, explicit descendant rights and applicable limits. |
-| Required methods | Identify each required skill, its pin and applicable resources. Ask the executor to read and apply them. |
+| Required methods | Identify each shared skill on current `main` and its applicable resources. Ask the executor to read and apply them; use a historical version only when the user explicitly requires it. |
 | Return | Artifact or finding, version, evidence and checks, destination and any necessary checkpoint. |
 
 For a non-author check, give the checker the raw evidence, fixed target and criteria. Keep author predictions and grading keys private. Carry versions, permissions, decisions and useful partial work into any continuation or replacement.

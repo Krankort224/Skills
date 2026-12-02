@@ -55,7 +55,7 @@ Before dispatching execution:
 - identify the current execution unit: the whole Issue for a simple Issue, or the first unaccepted major pass for a multi-pass Issue;
 - read the Issue body and relevant active comments;
 - determine the concrete instruction for the next execution cycle;
-- enumerate the required skills, source revisions and selected operations, with the instruction to read and apply them, under delegation's assignment contract;
+- enumerate required skills on current Skills `main` and selected operations, with the instruction to read and apply them under delegation's assignment contract; use a historical skill version only when the user expressly requires it;
 - where arbitration applies, record category, stage, area writers/checkers and operation owners; distinguish subject documentation from accompaniment/navigation and establish independent checks for reviewer/secretary-authored areas;
 - preserve the current boundary and inherited baseline;
 - do not silently introduce a new architectural or product decision;
