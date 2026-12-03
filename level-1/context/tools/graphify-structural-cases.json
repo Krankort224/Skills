@@ -11,9 +11,9 @@
     "docs/a/duplicate.md": "# A duplicate\n",
     "docs/b/duplicate.md": "# B duplicate\n",
     "docs/unused.md": "# Unused reference target\n",
-    "notes.txt": "Uncertified plain-text input; no semantic extraction was run.\n",
+    "notes.txt": "Plain-text input for semantic reading; this probe exercises structure.\n",
     "extra.sql": "CREATE TABLE customers (id INT);\n",
-    "unknown.bin": "Unknown non-graph input.\n",
+    "unknown.bin": "UTF-8 text with an ambiguous suffix.\n",
     "vendor/ignored.py": "def vendor_marker(): pass\n",
     "generated/derived.md": "# Generated marker\n",
     ".env": "FAKE_FIXTURE_SECRET=not-a-real-secret\n",
@@ -42,6 +42,8 @@
     "**/*.gslides"
   ],
   "selected": [
+    ".gitmodules",
+    "docs/.graphifyignore",
     "docs/a/duplicate.md",
     "docs/b/duplicate.md",
     "docs/guide.md",
@@ -50,8 +52,11 @@
     "docs/policy.md",
     "docs/unused.md",
     "docs/данные с пробелом.md",
+    "extra.sql",
+    "notes.txt",
     "src/lease.py",
-    "src/other.py"
+    "src/other.py",
+    "unknown.bin"
   ],
   "locations": {
     "src_lease_renew": "L1",

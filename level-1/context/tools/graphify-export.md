@@ -21,7 +21,7 @@ The HTML embeds nodes/edges/counts that must correspond to exact JSON; the repor
 
 The pinned renderer loads vis-network 9.1.6 from unpkg with SRI. JavaScript, network, origin/CORS and browser policy affect rendering; an empty canvas with counts is not a working graph. The browser can save theme preference in localStorage, separate from project-file effects. No browser-rendering claim follows from an HTML file, XML parse or recipe success.
 
-The native default limit is 5000 nodes. Without an override, oversized input raises. With an explicit lower `node_limit`, HTML can aggregate into an UNDIRECTED community summary: internal arcs vanish and opposing/parallel cross-community arcs merge into a count, even if an arrow is drawn. Full mixed staging refuses oversized graphs; an aggregate cannot replace the full-evidence trio. Aggregation with fewer than two communities can return false and omit HTML. Its recursive export can read a sibling learning overlay even when the outer caller passed `{}`; use a separate fresh destination. The recorded small explicit-limit control does not establish large-corpus/browser performance.
+The native HTML exporter defaults to a 5000-node threshold. Full structural and mixed staging use the configured project node limit and preserve every node in the canonical trio. A smaller threshold in a standalone HTML export can aggregate into an undirected community summary. Internal arcs disappear and opposing or parallel cross-community arcs combine into a count. Aggregation with fewer than two communities can return false and omit HTML. Its recursive export can read a sibling learning overlay even when the outer caller passed `{}`. Use a separate fresh destination and assess browser performance for the actual graph size.
 
 ## Visual encoding and annotation
 
@@ -38,7 +38,7 @@ python /absolute/context/tools/graphify_run.py export --root ROOT --trio TRIO --
   --format wiki --output-dir DIR
 ```
 
-Use `graphml` for a directed interchange file, `wiki` for a generated catalog and articles, or `obsidian` for a generated vault. To create a standalone HTML view, use `--format html --node-limit N` with an explicit aggregation threshold from 1 to 5000. This writes only `DIR/graph.html` using the pinned exporter, without using any input sidecar. A graph larger than the threshold is shown as a lossy community summary; the threshold is not a bound on the number of communities. HTML is not a trio, even without aggregation. False or missing output is a refusal. Verify the returned file(s) against the requested view; a partial failed export is not an authorized replacement. SVG and real browser/Obsidian presentation checks retain their separate prerequisites.
+Use `graphml` for a directed interchange file, `wiki` for a generated catalog and articles, or `obsidian` for a generated vault. To create a standalone HTML view, use `--format html --node-limit N` with an explicit positive aggregation threshold. This writes only `DIR/graph.html` using the pinned exporter, without using any input sidecar. A graph larger than the threshold is shown as a lossy community summary; the threshold is not a bound on the number of communities. HTML is not a trio, even without aggregation. False or missing output is a refusal. Verify the returned file(s) against the requested view; a partial failed export is not an authorized replacement. SVG and real browser/Obsidian presentation checks retain their separate prerequisites.
 
 ## Compose from immutable local Git inputs
 
@@ -48,7 +48,7 @@ python /absolute/context/tools/graphify_run.py compose --inputs MANIFEST.json --
 
 `MANIFEST.json` is a UTF-8 JSON array of two to four records. Each record has exactly `tag` (distinct explicit label without `::`), `repository` (absolute local Git working root), `artifact_commit` (full lowercase 40-hex commit ID), and `artifact_target` (canonical repo-relative POSIX trio directory). Select the intended immutable commits and authorized fresh external destination yourself. The runtime reads the trio and every selected source/configuration from their actual commit objects with no lazy fetch, replacements, index updates or checkout. It refuses an unproven source ancestry, bad trio/digest, masked repository overrides and namespace collisions. It uses Git with support for `--no-lazy-fetch`; a missing object or unsupported Git is a refusal, not permission to fetch or install Git.
 
-`DIR/namespace.json` is a reloaded directed multigraph with input commit and evidence identities, at most 5000 nodes and 10000 arcs. It does not assess current working roots. To claim currentness, separately check each target root with [status](graphify-read.md#check-and-query-a-project-graph). Follow sources at their recorded input tag and immutable source commit. This view cannot be used as a repository trio. The native direct recipes below remain available when an explicit-runtime developer check needs materialized views.
+`DIR/namespace.json` is a separate directed multigraph with input commit and evidence identities. The managed route validates its round trip and applies the [default node, edge and artifact size limits](graphify.md#source-inventory-and-coverage). Check currentness at each target root using [status](graphify-read.md#check-and-query-a-project-graph). Follow sources at their recorded input tag and immutable source commit. The direct recipes below remain available for explicit-runtime checks on materialized views.
 
 ## Optional exporters
 
@@ -69,11 +69,10 @@ Inputs have stable explicit repository tags excluding `::`, distinct from checko
 
 Native `prefix_graph_for_global` with NetworkX `MultiDiGraph` preserves directed/parallel arcs. CLI `merge-graphs` instead converts to undirected simple graphs and adds shared-type/member-call inferences, collapsing opposing/parallel evidence; it is a lossy overview, not an exact merged snapshot.
 
-First load the `validator` module as in [the read recipe](graphify-read.md#validated-graph-recipe). `cross_records` contains `tag`, canonical local `repository`, full `artifact_commit`, its explicit normalized repository-relative POSIX `artifact_target`, and `checked` returned by `validate_trio` for a materialized trio. This block binds it to real Git objects without checkout/fetch/index/ref changes. The tested Git 2.52.0 [no-lazy-fetch option](https://git-scm.com/docs/git/2.52.0#Documentation/git.txt---no-lazy-fetch) prevents missing promisor objects triggering retrieval; optional locks are disabled. Other Git versions must enforce the same boundary or refuse. Each record identifies its own verified publication target; do not infer it from the shared helper directory.
+First load the `validator` module as in [the read recipe](graphify-read.md#validated-graph-recipe). `cross_records` contains `tag`, canonical local `repository`, full `artifact_commit`, its explicit normalized repository-relative POSIX `artifact_target`, and `checked` from `validate_trio(..., require_canonical=True)` on a materialized Git trio. The recipe compares the three exact canonical LF Git blobs and checks the canonical identities of source and configuration blobs from their recorded commit. It performs no checkout, fetch, index or ref changes. Its Git invocation requires [no-lazy-fetch support](https://git-scm.com/docs/git/2.52.0#Documentation/git.txt---no-lazy-fetch). Each record supplies its verified publication target.
 
 ```python
 # context-bind-cross-inputs
-import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -102,12 +101,14 @@ for item in cross_records:
         assert object_read(repository, "cat-file", "-t", commit).strip() == b"commit"
     object_read(repository, "merge-base", "--is-ancestor", source_commit, artifact_commit)
     for name in ("graph.json", "graph.html", "GRAPH_REPORT.md"):
-        assert object_read(repository, "show", artifact_commit + ":" + target + "/" + name) == checked["blobs"][name], "Artifact commit/view mismatch"
+        blob = object_read(repository, "cat-file", "blob", artifact_commit + ":" + target + "/" + name)
+        assert blob == checked["blobs"][name] == validator.canonical_utf8(blob), "Artifact commit/view mismatch or noncanonical Git bytes"
     assert json.loads(checked["blobs"]["graph.json"]) == checked["graph"], "Checked graph/buffer mismatch"
     for group in ("sources", "configuration"):
         for path, digest in checked["snapshot"][group].items():
             assert validator._relative(path) == path
-            assert hashlib.sha256(object_read(repository, "show", source_commit + ":" + path)).hexdigest() == digest, "Source commit/input mismatch"
+            blob = object_read(repository, "cat-file", "blob", source_commit + ":" + path)
+            assert validator.sha(validator.canonical_utf8(blob)) == digest, "Source commit/input mismatch"
     checked_inputs.append((item["tag"], artifact_commit, checked))
 ```
 
@@ -127,6 +128,7 @@ from graphify.paths import load_node_link_graph
 if "CONTEXT_TOOLS" in os.environ:
     sys.path.insert(0, str(Path(os.environ["CONTEXT_TOOLS"]).resolve(strict=True)))
 from context_namespace import attach_checked_hyperedges, prefix_checked_graph
+from validate_context_fragments import DEFAULT_LIMITS
 
 assert 1 < len(checked_inputs) <= 4
 assert len({tag for tag, _, _ in checked_inputs}) == len(checked_inputs)
@@ -150,7 +152,7 @@ for tag, artifact_commit, checked in checked_inputs:
     hyperedges.extend(copy.deepcopy(H.graph.get("hyperedges", [])))
     offset = max([offset] + [d["community"] + 1 for _, d in H.nodes(data=True) if type(d.get("community")) is int])
     merged = nx.compose(merged, H)
-    assert len(merged) <= 5000 and merged.number_of_edges() <= 10000
+    assert len(merged) <= DEFAULT_LIMITS["max_nodes"] and merged.number_of_edges() <= DEFAULT_LIMITS["max_edges"]
     c = checked["graph"]["graph"]["context"]
     assert isinstance(artifact_commit, str) and len(artifact_commit) == 40 and all(ch in "0123456789abcdef" for ch in artifact_commit)
     inputs.append({"repo": tag, "artifact_commit": artifact_commit, "source_commit": c["source_commit"], "graph_sha256": checked["digests"]["graph.json"], "input_identity": checked["input_identity"], "generation_identity": checked["generation_identity"], "graphify_revision": c["graphify_revision"]})

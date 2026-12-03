@@ -20,15 +20,22 @@ def list_summary(values, limit):
     return {"items": [describe(item) for item in values[:limit]], "omitted": max(0, len(values) - limit)}
 
 
-def coverage(needed, selected, limit):
+def coverage(needed, selected, limit, *, extraction=None, semantic=None):
     if not needed:
         return {"status": "unspecified"}
-    missing = sorted(set(needed) - selected.keys())
-    return {"status": "outside" if missing else "covered", "outside": list_summary(missing, limit)}
+    needed = sorted(set(needed))
+    outside = [name for name in needed if name not in selected]
+    outcomes = [{"source_file": describe(name), "selected": name in selected,
+                 "structural": extraction.get(name, {}).get("status") if extraction is not None else None,
+                 "semantic_read": name in semantic if semantic is not None else None} for name in needed]
+    evidence = all(item["structural"] in {"extracted", "empty"} or item["semantic_read"] for item in outcomes)
+    return {"status": "outside" if outside else "covered" if evidence else "inventory-only",
+            "outside": list_summary(outside, limit),
+            "evidence": {"items": outcomes[:limit], "omitted": max(0, len(outcomes) - limit)}}
 
 
-def read_trio(view):
-    if view.is_symlink():
+def read_trio(view, *, limits=None):
+    if view.is_symlink() or view.is_junction():
         raise ValueError("Symlinked trio directory")
     try:
         names = {path.name for path in view.iterdir()}
@@ -40,17 +47,17 @@ def read_trio(view):
         raise ValueError("Incomplete or unexpected contents in trio view")
     import validate_context_fragments as validator
     if names == TRIO:
-        return validator.validate_trio(view)
+        return validator.validate_trio(view, limits=limits)
     # A tracked placeholder is outside the three-artifact validator contract.
     # Copy only checked, bounded regular files into a private exact-trio view.
     with tempfile.TemporaryDirectory(prefix="context-graph-view-") as directory:
         private = Path(directory)
         for name in TRIO:
             path = view / name
-            if path.is_symlink():
-                raise ValueError("Symlinked trio artifact")
-            (private / name).write_bytes(validator.read_bounded(path))
-        return validator.validate_trio(private)
+            if not validator.regular(path):
+                raise ValueError("Expected a regular trio artifact")
+            (private / name).write_bytes(validator.read_bounded(path, 2 * validator.resolve_limits(limits)["max_artifact_bytes"]))
+        return validator.validate_trio(private, limits=limits)
 
 
 def current_policy(args, previous, validator):
@@ -59,12 +66,13 @@ def current_policy(args, previous, validator):
     policy = validator.strict_json(args.policy)
     if not isinstance(policy, dict) or not isinstance(policy.get("scope"), str):
         raise ValueError("Expected project policy with scope, exclusions and authority_sources")
-    for key in ("exclusions", "authority_sources", "derived_paths"):
-        if key == "derived_paths" and key not in policy:
+    for key in ("exclusions", "authority_sources", "derived_paths", "semantic_exclusions"):
+        if key in {"derived_paths", "semantic_exclusions"} and key not in policy:
             continue
         if not isinstance(policy.get(key), list) or any(not isinstance(path, str) for path in policy[key]):
             raise ValueError("Expected a list of strings for " + key)
     removals = policy.get("confirmed_removals", {})
+    validator.resolve_limits(policy.get("limits"))
     if not isinstance(removals, dict) or any(not isinstance(entry, dict) for entry in removals.values()):
         raise ValueError("Expected confirmed_removals records keyed by previous path")
     return policy
@@ -209,31 +217,37 @@ def structural_query(args):
     for path in (receipt, baseline):
         if path.resolve(strict=True) != path or path.is_symlink():
             raise ValueError("Structural stage must contain its original real files")
-    data = validator.read_bounded(baseline)
-    graph = validator.strict_json_bytes(data)
     policy = current_policy(args, {}, validator)
+    bounds = validator.resolve_limits(policy.get("limits"))
+    data = validator.read_text_bytes(baseline, bounds["max_artifact_bytes"])
+    graph = validator.strict_json_bytes(data, bounds["max_artifact_bytes"])
     recorded = validator.strict_json(receipt)
     if not isinstance(recorded, dict) or not isinstance(recorded.get("derived_paths"), list):
         raise ValueError("Invalid structural stage binding")
     for path in args.need:
         validator._relative(path)
     options = {"derived_paths": policy.get("derived_paths", recorded["derived_paths"])}
-    observed = validator.snapshot(root, policy["exclusions"], policy["authority_sources"], scope=policy["scope"], **options)
-    bindings = structural_binding(root, observed, validator.profile(Path(__file__).resolve().parent), data, validator)
+    observed = validator.snapshot(root, policy["exclusions"], policy["authority_sources"], scope=policy["scope"],
+                                  semantic_exclusions=policy.get("semantic_exclusions", []), limits=policy.get("limits"), **options)
+    profile = validator.profile(Path(__file__).resolve().parent)
+    bindings = structural_binding(root, observed, profile, data, validator)
     c = graph["graph"]["context"]
     if (recorded != bindings or graph.get("directed") is not True or c.get("graphify_revision") != validator.REVISION
-            or c.get("mode") != "utf8-python-markdown-structural-v1" or c.get("semantic_extraction") != "not performed"
+            or c.get("mode") != validator.STRUCTURAL_MODE or c.get("text_identity") != validator.CANONICAL_TEXT
+            or c.get("selection_sha256") != observed["identity"] or c.get("extraction_profile_sha256") != validator._digest(profile)
+            or c.get("semantic_extraction") != "not performed"
             or "maintenance" in c or c["sources"] != observed["sources"] or c["excludes"] != observed["exclusions"]
             or c["configuration_hashes"] != observed["configuration"]):
         raise ValueError("Structural evidence does not match its baseline, project policy or runtime profile")
     return {"status": "structural", "input": c["input_identity"], "structural_sha256": bindings["sha256"],
-            "coverage": coverage(args.need, observed["sources"], args.limit),
+            "coverage": coverage(args.need, observed["sources"], args.limit, extraction=c["extraction_status"], semantic=()),
             "query": investigate({"graph": graph}, args.seed, args.limit, args=args)}
 
 
 def structural_binding(root, snapshot, profile, data, validator):
-    selected = {k: v for k, v in snapshot.items() if k != "previous_status"}
-    return {"root": str(root), "scope_profile": validator._digest({"snapshot": selected, "profile": profile}),
+    selected = validator.portable_snapshot(snapshot)
+    return {"schema": "context-structural-binding-v3", "text_identity": validator.CANONICAL_TEXT,
+            "scope_profile": validator._digest({"snapshot": selected, "profile": profile}),
             "derived_paths": snapshot["derived_paths"], "sha256": validator.sha(data)}
 
 
@@ -298,22 +312,23 @@ def run(args):
         return compose(args.records, output)
     if getattr(args, "structural", None):
         return structural_query(args)
+    import validate_context_fragments as validator
+    explicit_policy = None if args.use_recorded_policy else current_policy(args, {}, validator)
     try:
-        checked = read_trio(args.trio)
+        checked = read_trio(args.trio, limits=explicit_policy.get("limits") if explicit_policy else None)
     except (ValueError, KeyError, TypeError, IndexError, RecursionError, NotADirectoryError) as error:
         return {"status": "invalid", "detail": describe(error)}
     if checked is None:
         return {"status": "missing"}
-    import validate_context_fragments as validator
-
     for path in args.need:
         validator._relative(path)
     previous = checked["snapshot"]
-    policy = current_policy(args, previous, validator)
+    policy = explicit_policy or current_policy(args, previous, validator)
     selection = validator.snapshot(
         args.root, policy["exclusions"], policy["authority_sources"],
         previous_sources=previous["sources"], scope=policy["scope"],
-        derived_paths=policy.get("derived_paths", previous["derived_paths"]))
+        derived_paths=policy.get("derived_paths", previous["derived_paths"]),
+        semantic_exclusions=policy.get("semantic_exclusions", []), limits=policy.get("limits"))
     assessment = validator.assess_reuse(
         checked["graph"]["graph"]["context"]["maintenance"], selection,
         validator.profile(Path(__file__).resolve().parent),
@@ -321,11 +336,19 @@ def run(args):
     action = assessment["status"]
     state = {"noop": "current", "blocked": "blocked",
              "reuse_some": "stale", "reextract_all": "stale"}[action]
-    if state == "current" and previous != {k: v for k, v in selection.items() if k != "previous_status"}:
+    if state == "current" and previous != validator.portable_snapshot(selection):
         return {"status": "invalid", "detail": "No-op assessment and complete snapshot disagree"}
+    captured = checked["graph"]["graph"]["context"]
+    read_sources = captured["semantic"]["sources"] if state == "current" else None
+    extraction = captured["extraction_status"] if state == "current" else None
     result = {"status": state, "assessment": action, "input": checked["input_identity"],
               "generation": checked["generation_identity"], "selected_sources": len(selection["sources"]),
-              "coverage": coverage(args.need, selection["sources"], args.limit),
+              "structural_sources": len(selection["structural_sources"]),
+              "semantic_sources": len(selection["semantic_sources"]),
+              "unsupported_native_lines": len(selection["unsupported_native_lines"]),
+              "semantic_read_sources": len(read_sources) if read_sources is not None else None,
+              "semantic_unread_sources": len(selection["sources"]) - len(read_sources) if read_sources is not None else None,
+              "coverage": coverage(args.need, selection["sources"], args.limit, extraction=extraction, semantic=read_sources),
               "reason": [describe(reason) for reason in assessment["reasons"]],
               "unconfirmed_removals": list_summary(assessment["required_removal_confirmations"], args.limit)}
     if args.command == "query" and state == "current":
@@ -375,7 +398,7 @@ def parse_args(argv=None):
             sub.add_argument("--depth", type=int, choices=range(1, 9))
         if command == "export":
             sub.add_argument("--format", choices=("graphml", "wiki", "obsidian", "html"), required=True)
-            sub.add_argument("--node-limit", type=int, help="HTML aggregation threshold, 1 to 5000")
+            sub.add_argument("--node-limit", type=int, help="positive HTML aggregation threshold")
             sub.add_argument("--output-dir", type=Path, required=True, help="fresh external destination directory")
     args = parser.parse_args(argv)
     if args.command == "compose":
@@ -387,9 +410,9 @@ def parse_args(argv=None):
         return args
     if not 1 <= args.limit <= 32:
         parser.error("--limit must be between 1 and 32")
-    if args.command == "export" and ((args.format == "html" and not 1 <= (args.node_limit or 0) <= 5000)
+    if args.command == "export" and ((args.format == "html" and (args.node_limit or 0) < 1)
                                      or (args.format != "html" and args.node_limit is not None)):
-        parser.error("HTML requires --node-limit between 1 and 5000; not valid for other formats")
+        parser.error("HTML requires a positive --node-limit; not valid for other formats")
     if args.command == "query":
         if (args.overview and (args.target or args.question or args.impact)
                 or args.community is not None and not args.overview

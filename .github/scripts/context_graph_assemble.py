@@ -1,241 +1,220 @@
-"""Run the Skills graph's baseline or supplied-evidence assembly on Windows."""
-import base64
-import gzip
-import io
+"""Stage a managed Graphify refresh on GitHub Actions using reviewed evidence files."""
+
+import argparse
+import hashlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
-import traceback
-
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from context_graph_evidence import POLICY, TOOLS
 
 
-VERIFY_SOURCE = """
-import json, os, sys
-from pathlib import Path
-sys.path.insert(0, os.environ["CONTEXT_TOOLS"])
-from context_source_view import verify_build
-import validate_context_fragments as validator
-print(json.dumps(verify_build(Path(os.environ["CONTEXT_ROOT"]), Path(os.environ["CONTEXT_TOOLS"]), validator)))
-"""
+POLICY = "level-1/context/references/graph-policy.json"
+GENERATED_POLICY = "generated-policy.json"
+TOOLS = "level-1/context/tools"
+TRIO = ("graph.json", "graph.html", "GRAPH_REPORT.md")
+BASELINE_FILES = ("structural-read.json", *(f"structural/artifacts/{name}" for name in TRIO))
+SCHEMA = "context-actions-v2"
 
 
-def materialize(view, git, source, validator):
-    from context_source_view import portable
+def git(root, revision):
+    return subprocess.check_output(
+        ["git", "--no-replace-objects", "-C", root, "rev-parse", "--verify", revision], text=True
+    ).strip()
 
-    view.mkdir()
-    for entry in git("ls-tree", "-r", "-t", "-z", "--full-tree", source).split(b"\0"):
-        if not entry:
-            continue
-        header, raw_name = entry.split(b"\t", 1)
-        mode, kind, oid = header.decode("ascii").split()
-        path = view / portable(raw_name.decode("utf-8"), validator)
-        if (mode, kind) == ("040000", "tree"):
-            path.mkdir()
-        elif kind == "blob" and mode in {"100644", "100755"} and not validator._is_sensitive(path):
-            if int(git("cat-file", "-s", oid)) > validator.MAX_BYTES:
-                raise ValueError(f"Source view blob exceeds the supported bound: {path.name}")
-            with path.open("xb") as stream:
-                stream.write(git("cat-file", "blob", oid))
+
+def sha256(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def write_json(path, value):
+    path.write_text(json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + "\n",
+                    encoding="utf-8", newline="\n")
+
+
+def text(value):
+    if value != value.strip() or any(ord(char) < 32 or ord(char) == 127 for char in value):
+        raise ValueError("Use inputs without surrounding whitespace or control characters")
+    return value
+
+
+def repository(value):
+    if not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+", value) or value.split("/")[1] in {".", ".."}:
+        raise ValueError("Provide a GitHub repository as owner/repository")
+    return value
+
+
+def commit(value):
+    if not re.fullmatch(r"[0-9a-f]{40}", value):
+        raise ValueError("Provide a full lowercase Git commit SHA")
+    return value
+
+
+def relative(value):
+    text(value)
+    path = PurePosixPath(value)
+    if (not path.parts or path.is_absolute() or path.as_posix() != value or "\\" in value
+            or any(part in {"..", ".git"} for part in path.parts)):
+        raise ValueError("Provide a canonical project-relative path")
+    return path
+
+
+def real_path(root, value):
+    path = root / relative(value)
+    if path.resolve() != path:
+        raise ValueError(f"Symbolic links are unsupported for staged inputs: {value}")
+    return path
+
+
+def baseline_receipt(incoming):
+    path = real_path(incoming, "receipt.json")
+    receipt = json.loads(path.read_text(encoding="utf-8"))
+    if (receipt["schema"] != SCHEMA or receipt["phase"] != "baseline"
+            or receipt["result"]["status"] != "awaiting_semantics"):
+        raise ValueError("Select a successful managed structural baseline artifact awaiting semantic evidence")
+    return receipt
+
+
+def selection(phase, methods, incoming):
+    own_repo = repository(os.environ["GITHUB_REPOSITORY"])
+    if phase == "baseline":
+        repo = repository(os.environ.get("GRAPH_TARGET_REPOSITORY") or own_repo)
+        own_target = repo.casefold() == own_repo.casefold()
+        policy = os.environ.get("GRAPH_POLICY") or (POLICY if own_target else "")
+        policy = relative(policy) if policy else None
+        default_trio = str(policy.with_name("graphify")) if policy else "graphify-out"
+        previous = os.environ.get("GRAPH_TRIO") or default_trio
+        ref = text(os.environ.get("GRAPH_TARGET_REF") or (git(methods, "HEAD") if own_target else ""))
+        return dict(target_repository=repo, target_ref=ref, policy=str(policy) if policy else "", trio=str(relative(previous)))
+    if any(os.environ.get(name) for name in ("GRAPH_TARGET_REPOSITORY", "GRAPH_TARGET_REF", "GRAPH_POLICY", "GRAPH_TRIO")):
+        raise ValueError("Members and seal use the target and policy from the selected baseline")
+    target = baseline_receipt(incoming)["target"]
+    return dict(target_repository=repository(target["repository"]), target_ref=commit(target["commit"]),
+                policy=str(relative(target["policy"])) if target["policy"] is not None else "",
+                trio=str(relative(target["trio"])),
+                evidence_repository=repository(os.environ.get("GRAPH_EVIDENCE_REPOSITORY") or own_repo),
+                evidence_commit=commit(os.environ.get("GRAPH_EVIDENCE_COMMIT", "")),
+                evidence_path=str(relative(os.environ.get("GRAPH_EVIDENCE_PATH") or "context-graph-evidence")))
+
+
+def copy_paths(source, destination, names):
+    for name in names:
+        path = destination / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(real_path(source, name), path)
+
+
+def stage_refresh(phase, selected, methods, root, evidence_root, incoming, output, work):
+    sys.path.insert(0, str(methods / TOOLS))
+    from context_text import CANONICAL_TEXT, canonical_utf8
+
+    target = dict(repository=selected["target_repository"], commit=commit(git(root, "HEAD")),
+                  tree=commit(git(root, "HEAD^{tree}")), policy=selected["policy"] or None, trio=selected["trio"])
+    requested_ref = selected["target_ref"]
+    if re.fullmatch(r"[0-9a-fA-F]{40}", requested_ref) and target["commit"] != requested_ref.lower():
+        raise ValueError("The target checkout differs from the requested commit")
+    receipt = {"schema": SCHEMA, "text_identity": CANONICAL_TEXT, "phase": phase,
+               "methods_commit": commit(git(methods, "HEAD")), "target": target}
+    trio = real_path(root, target["trio"])
+    if target["policy"] is None:
+        policy = work / GENERATED_POLICY
+        if phase == "baseline":
+            write_json(policy, {"scope": f"Full eligible source inventory for {target['repository']}",
+                                "exclusions": [], "authority_sources": [], "derived_paths": [target["trio"]]})
         else:
-            raise ValueError(f"Source view contains an unsupported tree entry: {path.name}")
+            copy_paths(incoming, work, (GENERATED_POLICY,))
+        receipt["policy_artifact"] = GENERATED_POLICY
+    else:
+        policy = real_path(root, target["policy"])
+    policy_raw = policy.read_bytes()
+    target["policy_sha256"] = hashlib.sha256(canonical_utf8(policy_raw)).hexdigest()
+    receipt["policy_raw_sha256"] = hashlib.sha256(policy_raw).hexdigest()
+    stage = work / "stage"
+    argv = [sys.executable, "-B", methods / TOOLS / "graphify_run.py", "refresh", "--root", root,
+            "--policy", policy, "--trio", trio, "--stage", stage]
+    if phase != "baseline":
+        baseline = baseline_receipt(incoming)
+        if baseline.get("text_identity") != CANONICAL_TEXT:
+            raise ValueError("Baseline uses an incompatible text identity; create a new baseline")
+        if target["policy_sha256"] != baseline["target"]["policy_sha256"]:
+            raise ValueError("Baseline policy checksum differs")
+        if target != baseline["target"] or git(evidence_root, "HEAD") != selected["evidence_commit"]:
+            raise ValueError("The checked out target or prepared evidence differs from the selected commit")
+        copy_paths(incoming / "stage", stage, BASELINE_FILES)
+        for name in BASELINE_FILES:
+            if sha256(stage / name) != baseline["stage_sha256"][name]:
+                raise ValueError(f"Baseline checksum differs: {name}")
+        evidence = real_path(evidence_root, selected["evidence_path"])
+        plan = real_path(evidence, "plan.json")
+        fragments = sorted(real_path(evidence, "fragments").glob("*.json"))
+        paths = [real_path(evidence, file.relative_to(evidence).as_posix()) for file in fragments]
+        manifest = work / "fragment-paths.json"
+        write_json(manifest, [str(path) for path in paths])
+        argv.extend(("--plan", plan, "--fragments-from", manifest))
+        if phase == "seal":
+            labels = real_path(evidence, "labels.json")
+            argv.extend(("--labels", labels))
+            paths.append(labels)
+        receipt["baseline"] = {key: os.environ["GRAPH_BASELINE_" + key.upper()] for key in ("run", "artifact")}
+        receipt["evidence"] = {"repository": selected["evidence_repository"], "commit": selected["evidence_commit"],
+                               "path": selected["evidence_path"],
+                               "sha256": {p.relative_to(evidence).as_posix(): sha256(p) for p in [plan, *paths]}}
 
-
-def payload(phase, validator):
-    first, extra = (os.environ.get(name, "") for name in ("GRAPH_PAYLOAD", "GRAPH_PAYLOAD_EXTRA"))
-    if not first or max(len(first), len(extra)) > 30000:
-        raise ValueError("Provide gzip/base64 JSON in one or two segments of up to 30000 characters")
-    with gzip.GzipFile(fileobj=io.BytesIO(base64.b64decode(first + extra, validate=True))) as stream:
-        bundle = validator.strict_json_bytes(stream.read(validator.MAX_BYTES + 1))
-    required = {"plan", "fragments"} | ({"labels"} if phase == "seal" else set())
-    if (not isinstance(bundle, dict) or bundle.keys() != required
-            or not isinstance(bundle["plan"], dict) or not isinstance(bundle["fragments"], list)
-            or not 1 <= len(bundle["fragments"]) <= 100
-            or any(not isinstance(item, dict) for item in bundle["fragments"])
-            or (phase == "seal" and not isinstance(bundle["labels"], dict))):
-        raise ValueError(f"Expected JSON fields {sorted(required)} with a nonempty array of fragment objects")
-    return bundle
-
-
-def write_input(path, payload):
-    text = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
-    path.write_text(text + "\n", encoding="utf-8", newline="\n")
-
-
-def validate_transaction(repository, view, stage, source, command, receipts, env):
-    from check_graphify_windows import dump
-
-    remote = receipts.work / "publication.git"
-    ref = "refs/heads/main"
-    target = POLICY.rsplit("/", 1)[0] + "/graphify"
-    # This phase can use only the file transport, even if a Git URL rewrite is configured.
-    local = dict(env, GIT_ALLOW_PROTOCOL="file")
-    receipts.run("local-bare-init", ["git", "init", "--bare", "--initial-branch=main", remote], local)
-    receipts.run("local-bare-seed", ["git", "-C", repository, "push", remote, f"{source}:{ref}"], local)
-    guide = (view / TOOLS / "graphify-maintenance.md").read_text(encoding="utf-8")
-    recipe, = re.findall(r"```python\n(# context-publish-trio\n.*?)\n```", guide, re.S)
-    transaction = dict(local, CONTEXT_ROOT=str(repository), CONTEXT_SOURCE_VIEW=str(view),
-                       CONTEXT_STAGE=str(stage), CONTEXT_REMOTE=str(remote), CONTEXT_REMOTE_REF=ref,
-                       CONTEXT_GRAPH_TARGET=target, GIT_AUTHOR_NAME="Skills Graph CI",
-                       GIT_AUTHOR_EMAIL="skills-graph@users.noreply.github.com", GIT_COMMITTER_NAME="Skills Graph CI",
-                       GIT_COMMITTER_EMAIL="skills-graph@users.noreply.github.com")
-    raw, _ = receipts.run("validate-local-bare-transaction", [*command, recipe], transaction, timeout=900)
-    native = json.loads(raw.splitlines()[-1])
-    names = ("graph.json", "graph.html", "GRAPH_REPORT.md")
-    locators = [ref, ref + "^", ref + "^{tree}", *(f"{ref}:{target}/{name}" for name in names)]
-    raw, _ = receipts.run("readback-local-bare", ["git", "--no-replace-objects", "-C", remote,
-                                                 "rev-parse", "--verify", ref], local)
-    assert raw.strip() == native["commit"]
-    raw, _ = receipts.run("readback-local-bare-tree", ["git", "--no-replace-objects", "-C", remote,
-                                                      "rev-parse", *locators], local)
-    commit, parent, tree, *blobs = raw.splitlines()
-    assert native == {"status": "published", "commit": commit, "parent": parent} and parent == source
-    dump(receipts.output / "transaction.json", {
-        "transaction_scope": "local-bare-validation", "ref": ref, "artifact_target": target,
-        "commit": commit, "parent": parent, "tree": tree, "blobs": dict(zip(names, blobs)), "native": native,
-    })
-
-
-def assemble(phase, incoming, bundle, repository, source, base_python, flags, receipts, env):
-    from check_graphify_windows import digest, dump, read_json
-    from context_namespace import git_objects
-    import validate_context_fragments as validator
-
-    git = git_objects(repository)
-    tree = git("rev-parse", "--verify", source + "^{tree}").decode("ascii").strip()
-    hashes = read_json(incoming / "SHA256SUMS.json")
-    for name in ("binding.json", "source-tree.json", "structural/graph.json"):
-        if digest(incoming / name) != hashes.get(name):
-            raise ValueError("Baseline checksum differs: " + name)
-    binding = read_json(incoming / "binding.json")
-    material = read_json(incoming / "source-tree.json")
-    if binding["source"] != source or material["source"] != source or material["tree"] != tree:
-        raise ValueError("The selected baseline must belong to this main commit and its complete Git tree")
-    baseline = incoming / "structural" / "graph.json"
-    if (bundle["plan"].get("structural_sha256") != hashes["structural/graph.json"]
-            or bundle["plan"].get("expected_profile") != binding["profile"]):
-        raise ValueError("The supplied plan must bind the exact baseline SHA-256 and declared profile")
-
-    work, output = receipts.work, receipts.output
-    view, stage = work / "view", work / "mixed"
-    materialize(view, git, source, validator)
-    plan = work / "plan.json"
-    write_input(plan, bundle["plan"])
-    fragments = [work / f"fragment-{index}.json" for index in range(len(bundle["fragments"]))]
-    for path, fragment in zip(fragments, bundle["fragments"]):
-        write_input(path, fragment)
-    inputs = [plan, *fragments]
-    owned_environment = dict(
-        CONTEXT_ROOT=str(view), CONTEXT_TOOLS=str(view / TOOLS), CONTEXT_GIT_ROOT=str(repository),
-        CONTEXT_EXPECTED=source, CONTEXT_SOURCE_POLICY=POLICY, CONTEXT_STRUCTURAL=str(baseline),
-        CONTEXT_PLAN=str(plan), CONTEXT_FRAGMENTS=json.dumps([str(path) for path in fragments]),
-        CONTEXT_DERIVED_PATHS=json.dumps(binding["snapshot"]["derived_paths"]), CONTEXT_MIXED_STAGE=str(stage),
-        GRAPHIFY_OUT=str(work / "native-cache"), GRAPHIFY_BACKEND="none", GRAPHIFY_QUERY_LOG_DISABLE="1",
-        GIT_OPTIONAL_LOCKS="0",
-    )
-    if phase == "seal":
-        labels = work / "labels.json"
-        write_input(labels, bundle["labels"])
-        inputs.append(labels)
-        owned_environment["CONTEXT_LABELS"] = str(labels)
-    env.update(owned_environment)
-    dump(output / "assembly-inputs.json", {"source": source, "tree": tree,
-         "baseline_run": os.environ["BASELINE_RUN"], "baseline_artifact": os.environ["BASELINE_ARTIFACT"],
-         "baseline_sha256": hashes["structural/graph.json"], "environment": owned_environment,
-         "payload_files": {path.name: digest(path) for path in inputs}})
-    command = [sys.executable, *flags, "-c"]
-    actual = json.loads(receipts.run("verify-source-profile", [*command, VERIFY_SOURCE], env, timeout=600)[0])
-    if actual != [source, binding["snapshot"], binding["profile"]]:
-        raise ValueError("The installed runtime or declared source-view snapshot differs from the baseline")
-    guide = (view / TOOLS / "graphify-build.md").read_text(encoding="utf-8")
-    recipe, = re.findall(r"```python\n(# context-semantic-assemble\n.*?)\n```", guide, re.S)
-    stdout, _ = receipts.run("native-" + phase, [*command, recipe], env, timeout=900)
-    result = json.loads(stdout.splitlines()[-1])
-    if phase == "members":
-        assert result["communities"] and not stage.exists()
-        dump(output / "members.json", result)
-        return
-    assert Path(result["stage"]).resolve() == stage
-    needed = "level-1/context/tools/graphify_run.py"
-    caller, callee = ("level_1_context_tools_graphify_run_" + name for name in ("base_python", "path_programs"))
-    query = [base_python, *flags, view / TOOLS / "graphify_run.py", "query", "--root", view, "--policy", view / POLICY,
-             "--trio", stage, "--seed", caller, "--target", callee, "--need", needed, "--limit", "8"]
-    # Exact Git requirements may differ in line endings and require another isolated slot.
-    answer = json.loads(receipts.run("sealed-current-query", query, env, timeout=810)[0])
-    assert (answer["status"], answer["assessment"], answer["path"]["status"]) == ("current", "noop", "resolved")
-    assert answer["query"]["source_file"] == needed and "calls" in answer["path"]["detail"], answer
-    edge, = (edge for edge in read_json(stage / "graph.json")["links"]
-             if (edge["source"], edge["target"]) == (caller, callee))
-    assert (edge["relation"], edge["confidence"], edge["source_file"]) == ("calls", "EXTRACTED", needed)
-    line = (view / needed).read_text(encoding="utf-8").splitlines()[int(edge["source_location"].removeprefix("L")) - 1]
-    assert "path_programs(" in line
-    dump(output / "source-follow-through.json", {"edge": edge, "source_line": line})
-    validate_transaction(repository, view, stage, source, command, receipts, env)
-    shutil.copytree(stage, output / "trio")
-    dump(output / "sealed-result.json", {**result, "source": source, "generation": answer["generation"]})
+    if target["policy"] is None:
+        shutil.copyfile(policy, output / GENERATED_POLICY)
+    # The managed command owns runtime preparation, source selection and all graph builds and validation.
+    with (output / "managed.stderr.log").open("wb") as stderr:
+        process = subprocess.run(argv, stdout=subprocess.PIPE, stderr=stderr, cwd=work)
+    result = json.loads(process.stdout)
+    receipt["result"] = result
+    state = process.returncode, result["status"]
+    if phase == "baseline" and state == (2, "awaiting_semantics"):
+        package = work / "baseline-package"
+        copy_paths(stage, package, BASELINE_FILES)
+        receipt["stage_sha256"] = {name: sha256(package / name) for name in BASELINE_FILES}
+        package.rename(output / "stage")
+        result["structural"] = "stage/structural/artifacts/graph.json"
+    elif phase == "members" and state == (2, "awaiting_interpretation"):
+        shutil.copyfile(result["members"], output / "members.json")
+        result["members"] = "members.json"
+    elif state == (0, "current") and (phase, result["assessment"]) in {("baseline", "noop"), ("seal", "refreshed")}:
+        package = work / "trio-package"
+        copy_paths(Path(result["trio"]), package, TRIO)
+        package.rename(output / "trio")
+        result["trio"] = "trio"
+    else:
+        write_json(output / "receipt.json", receipt)
+        raise ValueError(f"Managed refresh did not complete the requested {phase} phase: {result}")
+    write_json(output / "receipt.json", receipt)
+    print(json.dumps({"phase": phase, "target": target, "result": result}, ensure_ascii=False))
 
 
 def main():
-    if sys.platform != "win32" or not __debug__ or sys.version_info[:2] != (3, 13):
-        raise SystemExit("Run with Windows CPython 3.13 and assertions enabled.")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("operation", choices=("select", "run"))
+    args = parser.parse_args()
     phase = os.environ["GRAPH_PHASE"]
     if phase not in {"baseline", "members", "seal"}:
-        raise ValueError("Expected baseline, members, or seal")
-    base = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
-    repository = Path(os.environ["GITHUB_WORKSPACE"]).resolve(strict=True)
-    sys.path.insert(0, str(repository / TOOLS))
-    from check_graphify_windows import FLAGS, Receipts, digest, dump, read_json, ready_record
-    from context_namespace import commit_id, git_objects
-
-    source = commit_id(os.environ["GITHUB_SHA"])
-    if git_objects(repository)("rev-parse", "--verify", "HEAD").decode("ascii").strip() != source:
-        raise ValueError("Checkout HEAD differs from the requested Actions source SHA")
-    output = base / "context-graph-evidence"
-    worker_env = {name: value for name, value in os.environ.items()
-                  if not name.startswith(("CONTEXT_", "GRAPH_PAYLOAD"))}
-    if sys.argv[1:2] == ["--assemble"]:
-        import validate_context_fragments as validator
-
-        if phase == "baseline" or sys.prefix == sys.base_prefix:
-            raise ValueError("The assembly worker requires a verified managed environment")
-        work, base_python = (Path(arg).resolve(strict=True) for arg in sys.argv[2:])
-        incoming = base / "context-graph-input" / "actual-skills"
-        assemble(phase, incoming, payload(phase, validator), repository, source, base_python,
-                 FLAGS, Receipts(output, work), worker_env)
+        parser.error("Expected baseline, members, or seal")
+    workspace = Path(os.environ["GITHUB_WORKSPACE"]).resolve(strict=True)
+    temp = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+    methods = workspace / "skills"
+    incoming = temp / "context-graph-input"
+    selected = selection(phase, methods, incoming)
+    if args.operation == "select":
+        with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8", newline="\n") as out:
+            for key, value in selected.items():
+                out.write(f"{key}={value}\n")
         return
+    output = temp / "context-graph-evidence"
     output.mkdir()
-    try:
-        with tempfile.TemporaryDirectory(prefix="g24-g-", dir=base, ignore_cleanup_errors=True) as directory:
-            work = Path(directory).resolve()
-            receipts = Receipts(output, work)
-            cache = work / "cache"
-            env = dict(worker_env, LOCALAPPDATA=str(cache), TMP=str(work), TEMP=str(work), TMPDIR=str(work))
-            argv = [sys.executable, *FLAGS, repository / TOOLS / "graphify_run.py", "status", "--root", repository,
-                    "--policy", repository / POLICY, "--trio", repository / Path(POLICY).parent / "graphify"]
-            stdout, _ = receipts.run("prepare-runtime", argv, env, expected=None, timeout=810)
-            status = json.loads(stdout)
-            assert status.get("phase") != "runtime", status
-            record = ready_record(cache)
-            shutil.copyfile(record, output / "runtime.json")
-            runtime = read_json(record)["verified"]["interpreter"]["executable"]
-            if phase == "baseline":
-                receipts.run("build-exact-baseline", [runtime, *FLAGS, Path(__file__).with_name("context_graph_evidence.py"),
-                                                     output], env, timeout=1700)
-            else:
-                worker = [runtime, *FLAGS, Path(__file__).resolve(), "--assemble", work, Path(sys.executable).resolve()]
-                inputs = {name: os.environ.get(name, "") for name in ("GRAPH_PAYLOAD", "GRAPH_PAYLOAD_EXTRA")}
-                receipts.run("assembly-worker", worker, dict(env, **inputs), timeout=3500)
-    except Exception:
-        (output / "failure.txt").write_text(traceback.format_exc(), encoding="utf-8")
-        raise
-    finally:
-        dump(output / "SHA256SUMS.json", {path.relative_to(output).as_posix(): digest(path)
-                                        for path in sorted(output.rglob("*")) if path.is_file()})
+    with tempfile.TemporaryDirectory(prefix="context-graph-", dir=temp) as directory:
+        stage_refresh(phase, selected, methods, workspace / "target", workspace / "evidence", incoming,
+                      output, Path(directory))
 
 
 if __name__ == "__main__":

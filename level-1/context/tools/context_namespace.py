@@ -104,7 +104,7 @@ def bind(repository, artifact, target, validator):
         view = Path(directory)
         for name in TRIO:
             (view / name).write_bytes(regular_blob(git, artifact, target + "/" + name, validator))
-        checked = validator.validate_trio(view)
+        checked = validator.validate_trio(view, require_canonical=True)
     context = checked["graph"]["graph"]["context"]
     source = commit_id(context.get("source_commit"))
     if git("cat-file", "-t", source).strip() != b"commit":
@@ -114,7 +114,7 @@ def bind(repository, artifact, target, validator):
         raise ValueError("Namespace input has a different Graphify revision")
     for group in ("sources", "configuration"):
         for path, digest in checked["snapshot"][group].items():
-            if validator.sha(regular_blob(git, source, path, validator)) != digest:
+            if validator.sha(validator.canonical_utf8(regular_blob(git, source, path, validator))) != digest:
                 raise ValueError("Source commit/input mismatch: " + path)
     return checked, source
 
@@ -198,8 +198,9 @@ def compose(records, output):
         hyperedges.extend(prefixed.graph.get("hyperedges", []))
         offset = max([offset] + [d["community"] + 1 for _, d in prefixed.nodes(data=True) if type(d.get("community")) is int])
         merged = nx.compose(merged, prefixed)
-        if len(merged) > 5000 or merged.number_of_edges() > 10000:
-            raise ValueError("Namespace view exceeds 5000 nodes or 10000 arcs")
+        limits = validator.resolve_limits()
+        if len(merged) > limits["max_nodes"] or merged.number_of_edges() > limits["max_edges"]:
+            raise ValueError("Namespace view exceeds the declared default graph resource limits")
         ledger.append({"repo": tag, "artifact_commit": artifact, "artifact_target": target, "source_commit": source,
                        "graph_sha256": checked["digests"]["graph.json"], "input_identity": checked["input_identity"],
                        "generation_identity": checked["generation_identity"], "graphify_revision": validator.REVISION})
@@ -209,6 +210,8 @@ def compose(records, output):
         "limits": ["separate versioned navigation view", "no inferred cross-repository links or compatibility claim"]}
     payload = nx.node_link_data(merged, edges="links")
     data = json.dumps(payload, ensure_ascii=False, allow_nan=False).encode("utf-8")
+    if len(data) > validator.resolve_limits()["max_artifact_bytes"]:
+        raise ValueError("Namespace view exceeds the declared default artifact byte limit")
     reloaded = load_node_link_graph(json.loads(data))
     if (not reloaded.is_directed() or not reloaded.is_multigraph() or reloaded.graph != merged.graph
             or dict(reloaded.nodes(data=True)) != dict(merged.nodes(data=True))

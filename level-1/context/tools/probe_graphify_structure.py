@@ -70,6 +70,20 @@ def run(name, environment, **kwargs):
     return execute(BLOCKS[name], environment, **kwargs)
 
 
+def mutate_after_extraction(mutation):
+    return f'''import graphify.extract as module
+import os
+from pathlib import Path
+_original_extract = module.extract
+def changed(*a, **kw):
+    result = _original_extract(*a, **kw)
+    root = Path(os.environ["CONTEXT_ROOT"])
+    {mutation}
+    return result
+module.extract = changed
+'''
+
+
 def main():
     if not __debug__:
         raise SystemExit("Run without -O")
@@ -84,10 +98,6 @@ def main():
             path.write_text(text, encoding="utf-8", newline="\n")
         outside = base / "external.py"
         outside.write_text("def out_of_scope_marker(): pass\n", encoding="utf-8", newline="\n")
-        try:
-            (root / "escaped.py").symlink_to(outside)
-        except OSError as error:
-            raise RuntimeError("The structural compatibility probe could not create its out-of-root symlink fixture") from error
         environment = {k: v for k, v in os.environ.items()
                        if not any(word in k.upper() for word in ("API_KEY", "TOKEN", "SECRET", "PASSWORD", "PROVIDER", "AWS_", "GOOGLE_", "GEMINI_", "OPENAI_", "ANTHROPIC_"))}
         environment.update(CONTEXT_ROOT=str(root), CONTEXT_TOOLS=str(TOOLS),
@@ -125,9 +135,14 @@ def main():
         assert not any(e["source"] == "docs_guide" and e["target"] in {"src_lease", "docs_b_duplicate", "docs_missing"} and e["relation"] == "references" for e in links)
         assert not any("not_a_heading" in node.lower() for node in nodes)
         assert metadata["dangling_raw_edges"] == 1
-        assert "notes.txt" in metadata["omissions"]["uncertified_detected"]
-        assert "extra.sql" in metadata["omissions"]["uncertified_detected"]
-        assert any("escaped.py" in p for p in metadata["omissions"]["sensitive_or_unsafe"])
+        accounted = metadata["extraction_status"]
+        for name in ("notes.txt", "unknown.bin"):
+            assert accounted[name]["status"] == "semantic-only", accounted[name]
+            assert not any(n.get("source_file") == name for n in nodes.values())
+        assert accounted["extra.sql"]["status"] == "extracted"
+        assert any(n["label"] == "customers" and n["source_file"] == "extra.sql" and
+                   n["source_location"] == "L1" and n["_origin"] == "ast" for n in nodes.values())
+        assert ".env" not in metadata["sources"] and ".env" not in metadata["omissions"]
         assert any("unselected/module" in p for p in metadata["excludes"])
         assert snapshot(root) == original
         report = (artifacts / "GRAPH_REPORT.md").read_text(encoding="utf-8")
@@ -172,33 +187,51 @@ def main():
         absent = run("profile-check", env, before="from pathlib import Path\n_real_is_file=Path.is_file\nPath.is_file=lambda p: False if p.name in ('graphify', 'graphify.exe') else _real_is_file(p)", success=False, reason="Candidate CLI is missing")
         assert "Candidate CLI is missing" in absent.stderr
 
-        # Native optional grammar really is absent in the base profile.
-        sql_code = '''from graphify.extract import extract
-from pathlib import Path
-r=extract([Path(os.environ["CONTEXT_ROOT"])/"extra.sql"],root=Path(os.environ["CONTEXT_ROOT"]),cache_root=Path(os.environ["CONTEXT_STAGE"]),parallel=False)
-assert r["failed_sources"] and not r["nodes"]
-'''
-        missing = execute("import os\n" + sql_code, stage_environment("optional-sql"))
-        assert "not installed" in missing.stderr, missing.stderr
-
-        for name, content, reason in (("binary", "# Bad\n\x00\n", "Uncertified binary/NUL source"), ("encoding", "\xff", "UnicodeDecodeError"), ("parse", "def broken(:\n return 1\n", "Parser recovery is not clean coverage")):
-            path = root / ("broken.py" if name == "parse" else "broken.md")
-            if name == "encoding":
-                path.write_bytes(b"\xff")
-            else:
-                path.write_text(content, encoding="utf-8", newline="\n")
-            failed = run("structural-build", stage_environment(name), success=False, reason=reason)
-            assert not (base / name / "artifacts").exists(), failed.stderr
+        escaped = root / "escaped.py"
+        try:
+            escaped.symlink_to(outside)
+        except OSError as error:
+            raise RuntimeError("The structural compatibility probe could not create its out-of-root symlink fixture") from error
+        run("structural-build", stage_environment("escaped"), success=False, reason="Unsafe selected source type")
+        assert not (base / "escaped" / "artifacts").exists()
+        escaped.unlink()
+        for name, body, reason in (("binary", b"# Bad\n\x00\n", "binary"), ("encoding", b"\xff", "non-UTF8-or-binary")):
+            path = root / "opaque.md"
+            path.write_bytes(body)
+            run("structural-build", stage_environment(name))
+            raw_opaque = json.loads((base / name / "artifacts" / "graph.json").read_bytes())
+            opaque_context = raw_opaque["graph"]["context"]
+            assert "opaque.md" not in opaque_context["sources"]
+            assert opaque_context["omissions"]["opaque.md"]["reason"] == reason
+            assert not any(n.get("source_file") == "opaque.md" for n in raw_opaque["nodes"])
             path.unlink()
+        residual = root / "residual-cr.py"
+        body = b"def residual_cr():\r\r\n    return 1\r\n"
+        residual.write_bytes(body)
+        run("structural-build", stage_environment("residual-cr"))
+        residual_graph = json.loads((base / "residual-cr/artifacts/graph.json").read_bytes())
+        residual_context = residual_graph["graph"]["context"]
+        assert residual_context["sources"][residual.name] == hashlib.sha256(b"def residual_cr():\r\n    return 1\n").hexdigest()
+        assert residual_context["extraction_status"][residual.name]["status"] == "unsupported-native-line-break"
+        assert residual.name in residual_context["semantic_sources"]
+        assert not any(node.get("source_file") == residual.name for node in residual_graph["nodes"])
+        assert residual.read_bytes() == body
+        residual.unlink()
+        path = root / "broken.py"
+        path.write_text("def broken(:\n return 1\n", encoding="utf-8", newline="\n")
+        failed = run("structural-build", stage_environment("parse"), success=False, reason="broken.py")
+        assert not (base / "parse" / "artifacts").exists(), failed.stderr
+        path.unlink()
 
         # Mutate inputs after extraction: each observed change must invalidate staging.
-        for name, mutation, reason in (
-            ("new-source", '(root / "added.md").write_text("# Added\\n")', "Inventory changed during build"),
-            ("config-edit", '(root / "docs/.graphifyignore").write_text("# Changed\\n")', "Configuration changed during build"),
-            ("source-edit", '(root / "src/lease.py").write_text("def replacement(): pass\\n")', "Sources changed during extraction"),
+        for name, mutation in (
+            ("new-source", '(root / "added.md").write_text("# Added\\n")'),
+            ("config-edit", '(root / "docs/.graphifyignore").write_text("# Changed\\n")'),
+            ("source-edit", '(root / "src/lease.py").write_text("def replacement(): pass\\n")'),
         ):
-            hook = 'import graphify.extract as module\n_original_extract = module.extract\ndef changed(*a, **kw):\n    result = _original_extract(*a, **kw)\n    root = kw["root"]\n    ' + mutation + '\n    return result\nmodule.extract = changed\n'
-            run("structural-build", stage_environment(name), before=hook, success=False, reason=reason)
+            hook = mutate_after_extraction(mutation)
+            run("structural-build", stage_environment(name), before=hook, success=False,
+                reason="Source inventory, bytes or policy changed during extraction")
             (root / "added.md").unlink(missing_ok=True)
             (root / "docs/.graphifyignore").write_text(data["files"]["docs/.graphifyignore"], encoding="utf-8", newline="\n")
             (root / "src/lease.py").write_text(data["files"]["src/lease.py"], encoding="utf-8", newline="\n")
@@ -213,8 +246,9 @@ assert r["failed_sources"] and not r["nodes"]
         run("structural-build", allowed_env)
         allowed = json.loads((Path(allowed_env["CONTEXT_STAGE"]) / "artifacts/graph.json").read_text(encoding="utf-8"))
         assert "docs/.graphifyignore" in allowed["graph"]["context"]["configuration_hashes"]
-        hook = 'import graphify.extract as module\n_original_extract=module.extract\ndef changed(*a, **kw):\n    result=_original_extract(*a, **kw)\n    (kw["root"] / "docs/.graphifyignore").write_text("# Mutated\\n")\n    return result\nmodule.extract=changed\n'
-        run("structural-build", stage_environment("allowlist-mutation"), before=hook, success=False, reason="Configuration changed during build")
+        hook = mutate_after_extraction('(root / "docs/.graphifyignore").write_text("# Mutated\\n")')
+        run("structural-build", stage_environment("allowlist-mutation"), before=hook, success=False,
+            reason="Source inventory, bytes or policy changed during extraction")
         allowlist.unlink()
         (root / "docs/.graphifyignore").write_text(data["files"]["docs/.graphifyignore"], encoding="utf-8", newline="\n")
         modules = root / ".gitmodules"
@@ -230,7 +264,7 @@ assert r["failed_sources"] and not r["nodes"]
         print(json.dumps({"status": "PASS", "profile": json.loads(profile.stdout),
                           "selected_files": len(metadata["sources"]), "nodes": len(nodes), "edges": len(links),
                           "raw_dangling_edges": metadata["dangling_raw_edges"],
-                          "cases": ["documented blocks", "exact identity", "compatible reuse", "source/root exclusion", "native structural truth", "trio counts and embedded HTML evidence", "read-only query", "real last-good target unchanged", "metadata mismatch simulated", "CLI absence simulated", "optional SQL dependency absent", "binary/encoding/parser failure", "source/inventory/config mutation", "submodule pattern rejection", "Office conversion excluded for all casing", "nested exclusion negations", "allowlisted nested configuration"],
+                          "cases": ["documented blocks", "exact identity", "compatible reuse", "source/root exclusion", "native structural truth", "trio counts and embedded HTML evidence", "read-only query", "real last-good target unchanged", "metadata mismatch simulated", "CLI absence simulated", "pinned SQL extraction", "binary/encoding omissions and parser failure", "residual CR source remains eligible for semantic reading", "source/inventory/config mutation", "submodule pattern rejection", "Office conversion excluded for all casing", "nested exclusion negations", "allowlisted nested configuration"],
                           "semantic_extraction": "not performed", "network_or_provider_attempts": len(ATTEMPTS)}, ensure_ascii=False, indent=2))
 
 

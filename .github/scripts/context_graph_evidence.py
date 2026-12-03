@@ -109,7 +109,7 @@ def main():
                 target = output / "selected-sources" / name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(view / name, target)
-                assert digest(target) == expected, name
+                assert validator.sha(validator.read_text_bytes(target)) == expected, name
             raw, _ = receipts.run("structural-build", [*python, probe.BLOCKS["structural-build"]], env, timeout=900)
             result = json.loads(raw.splitlines()[-1])
             artifacts = Path(result["stage"])

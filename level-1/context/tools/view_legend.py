@@ -9,13 +9,13 @@ import re
 from decimal import Decimal
 import xml.etree.ElementTree as ET
 
-MAX_BYTES = 2 * 1024 * 1024
+MAX_BYTES = 128 * 1024 * 1024
 KEY_ID = "context-visual-key"
 
 
-def html_key(text: str) -> str:
+def html_key(text: str, *, maximum_bytes: int = MAX_BYTES) -> str:
     """Insert the pinned renderer's size/style explanation in its sidebar."""
-    if len(text.encode("utf-8")) > MAX_BYTES or f'id="{KEY_ID}"' in text:
+    if len(text.encode("utf-8")) > maximum_bytes or f'id="{KEY_ID}"' in text:
         raise ValueError("Oversized/already annotated native HTML")
     anchor = '<div id="legend-wrap">'
     if text.count(anchor) != 1:

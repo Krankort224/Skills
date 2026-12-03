@@ -7,8 +7,9 @@ from pathlib import Path
 import subprocess
 import sys
 
-
 TOOLS = Path(__file__).resolve().parent
+sys.path.insert(0, str(TOOLS))
+from probe_graphify_recorded import replay_trial
 
 
 def read(path):
@@ -61,11 +62,11 @@ def trial(work):
     ready_hash = digest(ready)
 
     plan = work / "plan.json"
-    dump(plan, {**recorded["plan"], "authority_sources": authority_sources,
-                "expected_profile": structural["expected_profile"],
-                "structural_sha256": digest(Path(structural["structural"]))})
+    upgrade, fragments = replay_trial(recorded, fixture["files"], structural["expected_profile"],
+                                      Path(structural["structural"]))
+    dump(plan, {**upgrade, "authority_sources": authority_sources})
     assemble = [*refresh, "--plan", plan]
-    for fragment in recorded["fragments"]:
+    for fragment in fragments:
         path = work / f"fragment-{fragment['shard_id']}.json"
         dump(path, fragment)
         assemble.extend(("--fragment", path))

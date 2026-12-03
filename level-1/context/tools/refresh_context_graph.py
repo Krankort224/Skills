@@ -11,12 +11,13 @@ import tempfile
 sys.dont_write_bytecode = True
 
 import context_graph
+from context_text import canonical_utf8
 
 TOOLS = Path(__file__).resolve().parent
 
 
 def native(name, env, source="graphify-build.md", *, executable=None, cwd=None):
-    guide = (TOOLS / source).read_text(encoding="utf-8")
+    guide = canonical_utf8((TOOLS / source).read_bytes()).decode("utf-8")
     blocks = re.findall(r"^```python\n(# context-" + name + r"\n.*?)\n```$", guide, re.M | re.S)
     if len(blocks) != 1:
         raise ValueError("Expected one reviewed native recipe: " + name)
@@ -50,16 +51,21 @@ def refresh(args):
     policy = context_graph.current_policy(args, {}, validator)
     derived = policy.get("derived_paths")
     if derived is None and prior["status"] == "stale":
-        derived = context_graph.read_trio(args.trio)["snapshot"]["derived_paths"]
+        derived = context_graph.read_trio(args.trio, limits=policy.get("limits"))["snapshot"]["derived_paths"]
     options = {} if derived is None else {"derived_paths": derived}
     snapshot = validator.snapshot(root, policy["exclusions"], policy["authority_sources"],
-                                  scope=policy["scope"], **options)
+                                  scope=policy["scope"], semantic_exclusions=policy.get("semantic_exclusions", []),
+                                  limits=policy.get("limits"), **options)
     profile = validator.profile(TOOLS)
     structural = work / "structural"
     baseline = structural / "artifacts" / "graph.json"
     env = {k: v for k, v in os.environ.items() if not k.startswith("CONTEXT_")}
     env.update(CONTEXT_ROOT=str(root), CONTEXT_TOOLS=str(TOOLS), CONTEXT_STAGE=str(structural),
                CONTEXT_EXCLUDES=json.dumps(policy["exclusions"]),
+               CONTEXT_SCOPE=policy["scope"],
+               CONTEXT_AUTHORITY_SOURCES=json.dumps(policy["authority_sources"]),
+               CONTEXT_SEMANTIC_EXCLUDES=json.dumps(policy.get("semantic_exclusions", [])),
+               CONTEXT_LIMITS=json.dumps(snapshot["limits"]),
                CONTEXT_DERIVED_PATHS=json.dumps(snapshot["derived_paths"]),
                GRAPHIFY_OUT=str(structural / "native-cache"), GRAPHIFY_BACKEND="none",
                GRAPHIFY_QUERY_LOG_DISABLE="1", GIT_OPTIONAL_LOCKS="0", PYTHONDONTWRITEBYTECODE="1")
@@ -69,29 +75,41 @@ def refresh(args):
         native("structural-build", env)
     elif baseline.resolve() != baseline or not (structural / "native-cache").resolve().is_relative_to(work):
         raise ValueError("Expected the original private structural stage")
-    baseline_data = validator.read_bounded(baseline)
-    captured = validator.strict_json_bytes(baseline_data)["graph"]["context"]
+    baseline_data = validator.read_text_bytes(baseline, snapshot["limits"]["max_artifact_bytes"])
+    captured = validator.strict_json_bytes(baseline_data, snapshot["limits"]["max_artifact_bytes"])["graph"]["context"]
     if any(captured[k] != snapshot[v] for k, v in (("sources", "sources"), ("excludes", "exclusions"),
-                                                    ("configuration_hashes", "configuration"))):
+                                                    ("configuration_hashes", "configuration"), ("selection_sha256", "identity"),
+                                                    ("text_identity", "text_identity"))) or captured["extraction_profile_sha256"] != validator._digest(profile):
         raise ValueError("Structural baseline differs from current project sources or policy")
+    binding = context_graph.structural_binding(root, snapshot, profile, baseline_data, validator)
+    if args.plan is not None and validator.strict_json(work / "structural-read.json") != binding:
+        raise ValueError("Structural stage binding differs from current sources, policy, profile or artifact")
     if args.plan is None:
-        binding = context_graph.structural_binding(root, snapshot, profile, baseline_data, validator)
-        with (work / "structural-read.json").open("x", encoding="utf-8") as record:
+        with (work / "structural-read.json").open("x", encoding="utf-8", newline="\n") as record:
             json.dump(binding, record, ensure_ascii=False)
         return {"status": "awaiting_semantics", "previous": prior["status"],
                 "assessment": prior.get("assessment", "reextract_all"),
                 "selected_sources": len(snapshot["sources"]), "structural": str(baseline),
+                "structural_sources": len(snapshot["structural_sources"]),
+                "semantic_sources": len(snapshot["semantic_sources"]),
+                "semantic_read_sources": 0, "semantic_unread_sources": len(snapshot["sources"]),
+                "coverage": captured["coverage"],
                 "expected_profile": profile}
-    plan = validator.strict_json(args.plan)
+    plan = validator.strict_json(args.plan, maximum=snapshot["limits"]["max_artifact_bytes"])
     if (plan.get("scope") != snapshot["scope"]
             or sorted(plan.get("authority_sources", [])) != snapshot["authority_sources"]
             or plan.get("expected_profile") != profile):
         raise ValueError("Bind the plan to the current scope, authority sources and expected profile")
+    # File transport avoids Windows command-line and POSIX per-environment-string
+    # limits when a repository needs thousands of small semantic shards.
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="\n", dir=work,
+                                     prefix="fragments-", suffix=".json", delete=False) as manifest:
+        json.dump([str(path.resolve()) for path in (args.fragment or [])], manifest, ensure_ascii=False)
     env.update(CONTEXT_PLAN=str(args.plan.resolve()), CONTEXT_STRUCTURAL=str(baseline),
-               CONTEXT_FRAGMENTS=json.dumps([str(path.resolve()) for path in args.fragment]))
+               CONTEXT_FRAGMENTS_FILE=manifest.name)
     if args.labels is None:
         membership = native("semantic-assemble", env)
-        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=work,
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="\n", dir=work,
                                          prefix="members-", suffix=".json", delete=False) as output:
             json.dump(membership, output, ensure_ascii=False)
         return {"status": "awaiting_interpretation", "members": output.name,
@@ -100,10 +118,12 @@ def refresh(args):
     destination = Path(tempfile.mkdtemp(prefix="assembly-", dir=work)) / "trio"
     env.update(CONTEXT_MIXED_STAGE=str(destination), CONTEXT_LABELS=str(args.labels.resolve()))
     native("semantic-assemble", env)
-    checked = validator.validate_trio(destination, root=root, require_current=True)
-    if checked["snapshot"] != {k: v for k, v in snapshot.items() if k != "previous_status"}:
+    checked = validator.validate_trio(destination, root=root, require_current=True, require_canonical=True, limits=snapshot["limits"])
+    if checked["snapshot"] != validator.portable_snapshot(snapshot):
         raise ValueError("Selected input identity changed during assembly; discard this stage")
     return {"status": "current", "assessment": "refreshed", "trio": str(destination),
+            "selected_sources": len(snapshot["sources"]),
+            "coverage": checked["graph"]["graph"]["context"]["coverage"],
             "input": checked["input_identity"], "generation": checked["generation_identity"]}
 
 
@@ -115,10 +135,25 @@ def parse_args(argv=None):
     parser.add_argument("--stage", required=True, type=Path, help="new external work directory, reused for assembly")
     parser.add_argument("--plan", type=Path, help="complete reading plan bound to the structural baseline")
     parser.add_argument("--fragment", type=Path, action="append", help="one completed semantic shard (repeatable)")
+    parser.add_argument("--fragments-from", type=Path, help="JSON array of fragment paths, relative to this manifest or absolute")
     parser.add_argument("--labels", type=Path, help="interpretation bound to the returned membership and evidence")
     parser.set_defaults(command="status", use_recorded_policy=False, need=[], limit=8)
     args = parser.parse_args(argv)
-    if bool(args.plan) != bool(args.fragment) or args.labels and not args.plan:
+    if args.fragments_from:
+        if args.fragment:
+            parser.error("Use either --fragment or --fragments-from")
+        try:
+            with args.fragments_from.open("rb") as stream:
+                body = stream.read(16 * 1024 * 1024 + 1)
+            if len(body) > 16 * 1024 * 1024:
+                raise ValueError("Fragment path manifest exceeds 16 MiB")
+            paths = json.loads(body.decode("utf-8"))
+            if not isinstance(paths, list) or any(not isinstance(p, str) or not p for p in paths):
+                raise ValueError("Fragment path manifest must be an array of nonempty paths")
+            args.fragment = [(args.fragments_from.resolve().parent / p).resolve() for p in paths]
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
+    if args.fragment and not args.plan or args.labels and not args.plan:
         parser.error("Supply --plan and all --fragment paths together before --labels")
     return args
 

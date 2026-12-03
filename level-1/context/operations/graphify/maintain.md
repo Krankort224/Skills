@@ -4,21 +4,19 @@ Use when the required currency check finds changed inputs, profile or coverage, 
 
 ## Assess the previous generation
 
-Obtain all three prior artifacts from one resolved immutable Git commit into a fresh task-owned view. Use the [maintenance reference](../../tools/graphify-maintenance.md) to validate complete exact bytes, generation, sibling correspondence, portable state and source/profile identity. Corrupt, incomplete or legacy state cannot justify reuse. Recover a verified last-good generation or perform full extraction; do not repair hashes to bless unexplained output.
+Use the complete prior trio in the checkout or a sealed stage and assess the actual working tree, including uncommitted edits. The [maintenance reference](../../tools/graphify-maintenance.md) validates the canonical buffers, generation, sibling correspondence, portable state and source/profile identity. Recover a verified last-good generation or perform full extraction when a prior trio is corrupt, incomplete or uses a legacy identity. Keep the original files intact during recovery.
 
-For a locally validated candidate, use the exact sealed stage as the prior view and record its generation. Assess the actual working tree, including uncommitted edits. For a published claim resolve the immutable artifact commit.
+Choose current scope, authorities and exclusions from project owners. Use the [common inventory policy](../../tools/graphify.md#source-inventory-and-coverage), including material common rule owners and accounting for derived/output/cache directories and unselected submodules. Inspect current sources and profile with [managed `status`](../../tools/graphify-read.md#check-and-query-a-project-graph) before planning new work. Use the reference's lower-level assessment for specialist diagnostics.
 
-Choose current scope, authorities and exclusions from project owners. Prior policy is an inspected starting point, not authority. Include material common rule owners, actual derived/output/cache directories and unselected submodules. Inspect current sources and profile with [managed `status`](../../tools/graphify-read.md#check-and-query-a-project-graph) before planning new work. Use the reference's lower-level assessment for specialist diagnostics.
-
-The profile fingerprints both the operational semantic method and the instrumental semantic contract in fixed order. Their separation changes the profile intentionally: old reuse state must be reassessed and safely re-extracted on mismatch. Schema and prompt-version fields remain unchanged; do not bypass a profile mismatch by copying old fingerprints.
+The [portable extraction profile](../../tools/graphify.md#canonical-text-and-runtime-identity) binds the extraction and semantic contracts. An incompatible profile requires reassessment and re-extraction. Runtime OS and interpreter patch belong to provenance and cache identity. A receiving host must check the current canonical snapshot, policy, compatible profile and evidence before reusing a graph or resuming a private stage.
 
 When the task selects another extraction mode/model or adds extraction instructions, explicitly change scope/profile and requeue the affected semantics. Reader provenance alone does not invalidate prior work, and unexposed runtime identity cannot be compared automatically.
 
 Apply the returned assessment:
 
-- **No-op:** keep exact trio bytes when current input/policy/profile and intact output match. A different HEAD, date, checkout path or cache state alone requires no parser, model, export or commit.
+- **No-op:** keep existing trio bytes when canonical input, policy, profile and intact output match. LF/CRLF conversion, a different HEAD, checkout path or cache state alone leaves those bindings intact.
 - **Reuse some:** retain only eligible original semantic payloads/provenance, actually re-read invalidated work and assemble against a fresh full structural baseline.
-- **Re-extract all:** independently plan every current source when membership, policy, configuration or profile changed, or portable state/ownership is insufficient. Previous shard IDs do not define new work.
+- **Re-extract all:** independently replan the current semantic selection when membership, policy, configuration or profile changed, or portable state/ownership is insufficient. The current policy and sources determine the work.
 - **Blocked:** resolve access, unsafe paths, unexplained disappearance or missing removal evidence. Preserve last-good output; failed fresh work cannot borrow stale semantics to appear complete.
 
 Verify deletion/rename evidence from actual old/current source commits and paths or inspected coordinator evidence. An existing readable file excluded by a current rule is an exclusion, not deletion. Missing or unreadable material is not automatically removed. Preserve unresolved cases until their meaning is established.
@@ -27,13 +25,13 @@ Verify deletion/rename evidence from actual old/current source commits and paths
 
 Review dependency ownership rather than trusting declarations. Default dependencies cover all selected sources. Narrow local reuse needs complete bounded ownership with evidence/endpoint/common-authority inputs accounted for; unresolved, zero-findings or corpus-wide negative comparisons retain conservative dependencies. A local negative statement cannot prove corpus-wide absence.
 
-Changed bytes invalidate ownership/dependencies for the whole source, even if another range changed. Follow referenced semantic-owner invalidation through to completion. Added, removed, excluded or renamed inputs and changed scope/configuration/tool/schema/prompt conservatively require full semantic reconsideration under the technical assessment. Rename is deletion plus addition with source-based identities re-read and re-keyed.
+Changed canonical content invalidates ownership and dependencies for the whole source, even if another range changed. Follow referenced semantic-owner invalidation through to completion. Added, removed, excluded or renamed inputs and changed scope/configuration/tool/schema/prompt conservatively require full semantic reconsideration under the technical assessment. Rename is deletion plus addition with source-based identities re-read and re-keyed.
 
 Prepare one fresh structural-only baseline with [managed `refresh`](../../tools/graphify-read.md#refresh-into-an-external-stage) and the [build method](build.md#build-and-inspect-the-structural-baseline) before planning or dispatching semantic reading. Keep its exact artifact bytes fixed through planning, validation and mixed assembly.
 
-Plan complete current source/range coverage against that baseline before new extraction. Use the [build operation's semantic method](build.md#semantic-reading-and-reconciliation) for every new or invalidated range, through EOF for changed long sources. Preserve retained readers, receipts and original provenance as actual prior reading; do not fabricate a new read. Keep original payload identity distinct from newly serialized fragment bytes and record the verified prior commit/input/generation.
+Plan complete range coverage of the current `semantic_sources` against that baseline before new extraction. The baseline binds the canonical content of all selected sources. Use the [build operation's semantic method](build.md#semantic-reading-and-reconciliation) for every new or invalidated range, through EOF for changed long sources. Preserve retained readers, receipts and original provenance as actual prior reading. Keep original payload identity distinct from newly serialized fragment bytes and record the verified prior commit/input/generation.
 
-Validate the complete retained/new semantic set against that same baseline and use the build method's mixed assembly/interpretation steps. Do not mutate an old mixed graph as an invalidation shortcut: edge-only and zero-findings replacements must clear stale semantic claims. Reconsider community labels when evidence changes, even if members match.
+Validate the complete retained/new semantic set against that same baseline and use the build method's assembly and interpretation steps. If the policy selects zero semantic sources, carry an explicit empty plan through interpretation and sealing. Rebuild from the structural baseline so edge-only replacements, zero-findings replacements and a changed semantic selection clear stale claims. Reconsider community labels when evidence changes, even if members match.
 
 ## Seal, publish and recover
 
@@ -43,8 +41,8 @@ Use the maintenance reference's generation/sealing rules and complete-trio valid
 
 Publish only when the task authorizes it, through the reference's isolated-clone commit recipe and the project's existing workflow. Resolve its explicit destination, branch ref and expected source commit first; satisfy tracked-input, clean-clone and host/locking prerequisites. Publish the reviewed trio coherently from exact validated bytes. Neither file existence nor staged/worktree output certifies a published generation.
 
-When checkout bytes differ from committed inputs, use [verified source-view preparation](../../tools/graphify-maintenance.md#prepare-exact-inputs-for-publication). Build and interpret against that exact commit view; leave the canonical Git transaction root separate. This does not substitute a Git view for ordinary worktree checks or change target Git settings.
+Use [verified source-view preparation](../../tools/graphify-maintenance.md#prepare-exact-inputs-for-publication) when needed to bind a build to the intended commit. Keep the transaction root separate. Compare the generation's canonical source identities with the committed inputs and verify the published artifact blobs byte for byte.
 
-Readers resolve one immutable artifact commit and validate its three blobs together. An uncertain or failed push requires remote inspection before retry; refusing a stale candidate is not rollback. A rollback is a separately authorized new fast-forward commit with a previously validated trio only when current sources/profile still match. Never hard-reset history or overwrite later work.
+After publication, resolve one remote artifact commit and validate its three blobs together. An uncertain or failed push requires remote inspection before retry. A rollback is a separately authorized new fast-forward commit with a previously validated trio only when current sources/profile still match. Never hard-reset history or overwrite later work.
 
 Validation, export, interruption, corrupt output, partial reads and failed leases preserve the last-good published commit. Retain diagnostics and use a new stage after resolving the cause. An intact old trio with incompatible current sources remains labeled stale/historical; it cannot become current through repaired hashes. Report no-op/reused/re-read scope, actual publication outcome and unresolved limits separately.

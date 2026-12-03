@@ -15,7 +15,7 @@ Question selection, identity resolution and source follow-through: [read a graph
 
 ## Check and query a project graph
 
-Use the [managed launcher](graphify.md#managed-entry-point) with the target worktree and the directory containing its sealed local generation or its three blobs from one resolved commit. Select the current [project policy](graphify-maintenance.md#assess-a-previous-immutable-generation). A tracked `.gitkeep` beside the three blobs is supported using a temporary exact-trio view outside the project. An empty directory or a lone placeholder reports `missing` once the runtime is ready.
+Use the [managed launcher](graphify.md#managed-entry-point) with the target worktree, current [project policy](graphify-maintenance.md#assess-a-previous-immutable-generation) and directory containing the sealed trio. An intact LF or CRLF checkout can be read directly. The reader validates the [canonical buffers](graphify.md#canonical-text-and-runtime-identity) and leaves the trio and sources untouched. A tracked `.gitkeep` may sit beside the trio. An empty directory or a lone placeholder reports `missing` once the runtime is ready. Exact Git blob verification applies when establishing publication provenance.
 
 ```sh
 python /absolute/context/tools/graphify_run.py status \
@@ -25,13 +25,13 @@ python /absolute/context/tools/graphify_run.py query \
   --seed "$CONTEXT_SEED" --need "$PROJECT_RELATIVE_OWNER" --limit 8
 ```
 
-A single `query` performs the status assessment and queries the same validated graph in memory. Use `status` separately for maintenance or diagnosis. Supply the actual source owner(s) with repeated `--need` arguments when known. `coverage.status` reports whether those paths belong to the current source selection (`covered`, `outside`, or `unspecified`). Membership alone cannot certify semantic completeness. For a verified, still-applicable selection already embedded in the graph, `--use-recorded-policy` can stand in for `--policy`.
+A single `query` performs the status assessment and queries the same validated graph in memory. Use `status` separately for maintenance or diagnosis. Supply actual source owners with repeated `--need` arguments. The response lists their structural outcome and whether semantic reading was confirmed. `coverage.status` is `covered` when each requested source has outcome `extracted` or `empty`, or has a completed semantic read. It is `inventory-only` when all are selected and some lack confirmed evidence, and `outside` when any requested source falls outside the current selection. Consult the [coverage ledger](graphify.md#source-inventory-and-coverage) for details. Use `--use-recorded-policy` only when the embedded policy remains applicable and default read limits suffice. Supply the explicit policy for custom limits.
 
 | Result | Meaning |
 |---|---|
 | `current` | Complete trio validated against the current target inputs, selection and profile. Query returns an exact ID or native disambiguation, source locator, and bounded incoming/outgoing relations. |
-| `stale` | Selection or inputs changed. Follow the returned reuse assessment and the [maintenance operation](../operations/graphify/maintain.md). |
-| `missing` / `invalid` | No trio is present, or its contents failed checks. Use the [build](../operations/graphify/build.md) or recovery procedure. |
+| `stale` | Canonical inputs, selection or extraction profile changed. Follow the returned reuse assessment and the [maintenance operation](../operations/graphify/maintain.md). |
+| `missing` / `invalid` | No trio is present, or its contents or schema failed checks. Use the [build](../operations/graphify/build.md) or recovery procedure. |
 | `blocked` | A named access, environment, inventory or removal-evidence problem prevents a currentness claim. Resolve it within the task's scope. |
 
 `blocked` with `phase: runtime` means preparation or startup failed; no graph assessment ran. Direct-source fallback is not a graph query.
@@ -40,7 +40,7 @@ JSON output includes the generation and input identities after successful assess
 
 ## Refresh into an external stage
 
-Select managed `refresh` only when the operation permits a build. Pass the current project policy and a new, task-owned directory outside both the project and the prior trio. Keep sources, policy, tools and structural stage stable throughout the reading.
+Select managed `refresh` only when the operation permits a build. Pass the current project policy and a new, task-owned directory outside both the project and the prior trio. Keep canonical source content, policy, tools and structural artifacts stable throughout the reading. To resume a moved stage, preserve its complete contents. The receiving launcher checks its portable binding against the current checkout and policy before assembly.
 
 For local or cloud Linux, the [complete setup route](graphify-linux.md) covers a separate shared tool checkout, another GitHub target, first-use preparation and the semantic handoffs below.
 
@@ -51,10 +51,12 @@ python /absolute/context/tools/graphify_run.py refresh \
 ```
 
 * **`current`, `assessment: noop` (exit 0).** The complete existing generation matches. The command leaves it intact and creates no build stage.
-* **`awaiting_semantics` (exit 2).** A missing, invalid or stale generation required a new structural baseline. Its JSON path, refresh assessment and exact `expected_profile` object are in the result. Use the [semantic reading and reconciliation method](../operations/graphify/build.md#semantic-reading-and-reconciliation) with that exact baseline. For `reuse_some`, first verify eligible original shards and provenance per the [reuse interface](graphify-maintenance.md#input-identity-and-reuse-assessment). Supply a complete current plan with the policy's `scope` and `authority_sources`, the returned `expected_profile`, and every retained or freshly read fragment. The command invokes no model.
-* **`awaiting_interpretation` (exit 2).** Repeat the command with the same options and add `--plan PLAN --fragment FILE` (repeat `--fragment` for each shard). The returned `members` file is in private staging. Review the exact evidence and membership to produce the [community interpretation](graphify-build.md#assemble-interpret-and-verify-a-fresh-mixed-trio).
+* **`awaiting_semantics` (exit 2).** A missing, invalid or stale generation required a new structural baseline. Its JSON path, refresh assessment and exact `expected_profile` object are in the result. Query the work directory with `--structural` for a structural question. To seal a trio, use the [semantic reading and reconciliation method](../operations/graphify/build.md#semantic-reading-and-reconciliation) with that baseline. Start from the policy-selected `semantic_sources`. For `reuse_some`, first verify eligible original shards and provenance through the [reuse interface](graphify-maintenance.md#input-identity-and-reuse-assessment). Supply a complete current plan with the policy's `scope` and `authority_sources`, the returned `expected_profile` and every retained or freshly read fragment. A policy with zero semantic sources uses an explicit plan with empty `sources` and `shards` and no fragments. The command invokes no model.
+* **`awaiting_interpretation` (exit 2).** Repeat the command with the same options and add `--plan PLAN` with the complete planned fragment set. The returned `members` file is in private staging. Review the exact evidence and membership to produce the [community interpretation](graphify-build.md#assemble-interpret-and-verify-a-fresh-mixed-trio), including for an empty semantic plan.
 * **`current`, `assessment: refreshed` (exit 0).** Repeat the assembly command with `--labels INTERPRETATION`. It validates and seals a new local trio, then reports its path, generation and input identity. Use that path for the task query; apply the authorized project integration separately.
 * **`blocked` (exit 1).** Inspect the reason and preserve the previous generation. Failed attempts can leave diagnostics in the private stage. A source or policy change requires a new structural stage and reassessment of reading.
+
+Pass fragments with one `--fragment FILE` per shard or a single `--fragments-from MANIFEST`. The options are mutually exclusive. A manifest is a UTF-8 JSON array of nonempty path strings, at most 16 MiB. Relative paths resolve from the manifest's parent directory. Use a manifest for batches that may exceed host argument-length limits. Reuse the same plan and exact fragment bytes for the labels phase.
 
 Developer compatibility: [context_graph.py](context_graph.py) retains direct `status`/`query` and accepts the new operations below; [refresh_context_graph.py](refresh_context_graph.py) takes the same refresh options without the `refresh` word. Use a separately verified interpreter and the [low-level environment](graphify.md#prepare-and-verify-the-structural-environment) for direct invocations. Neither route publishes a trio.
 
@@ -104,6 +106,7 @@ from graphify.serve import _resolve_single_node, _query_graph_text, _neighbor_li
 root = Path(os.environ["CONTEXT_ROOT"]).resolve(strict=True)
 view = Path(os.environ["CONTEXT_TRIO"]).resolve(strict=True)
 module = Path(os.environ["CONTEXT_TOOLS"]) / "validate_context_fragments.py"
+sys.path.insert(0, str(module.parent))
 spec = importlib.util.spec_from_file_location("context_read_validator", module)
 validator = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(validator)

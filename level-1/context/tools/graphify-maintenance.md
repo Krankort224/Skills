@@ -13,15 +13,15 @@ Agent decisions, source verification and recovery: [maintain a graph](../operati
 
 ## Portable state and validation API
 
-The flat [validator](validate_context_fragments.py) exposes read-only `profile(tools)`, `exclusion_policy(root, exclusions)`, `snapshot(root, exclusions, authority_sources, scope=...)`, `make_state(...)`, `assess_reuse(...)` and `validate_trio(...)`. They inspect/return data without inference, graph construction, installation, caches or publication. `validate_trio(view)` consumes bounded exact buffers of all three artifacts, verifies generation, final sibling hashes, embedded HTML data/counts and report correspondence, and returns those same consumed bytes.
+The flat [validator](validate_context_fragments.py) exposes `profile(tools)`, `exclusion_policy(root, exclusions)`, `snapshot(root, exclusions, authority_sources, scope=...)`, `make_state(...)`, `assess_reuse(...)` and `validate_trio(...)`. They inspect and return data without inference, graph construction, installation, cache updates or publication. `validate_trio(view)` consumes bounded exact buffers of all three artifacts and verifies their canonical representations. It returns the exact received buffers and their raw SHA-256 digests for Git object checks.
 
-Portable state lives in `graph.context.maintenance`: version/snapshot/profile, original validated fragment payloads, zero-result/reader/receipt provenance, raw-byte and canonical-payload hashes, source dependencies and referenced semantic-owner shards. There is no fourth portable manifest or warm-cache prerequisite. Checksums detect corruption, not forged truth; exported source names cannot reconstruct original range/edge-only/empty-group payloads.
+Portable state lives in `graph.context.maintenance`. It contains the versioned text identity, source snapshot, extraction profile, original validated fragment payloads, zero-result/reader/receipt provenance, canonical text and canonical payload hashes, source dependencies and referenced semantic-owner shards. The three artifacts carry all reuse evidence. Checksums detect corruption. Source names alone cannot reconstruct original range, edge-only or empty-group payloads.
 
-`profile()` verifies installed pins and fingerprints interpreter patch/platform, requirements, validator bytes, schema/mode and BOTH marked contracts: [semantic reading method](../operations/graphify/build.md#semantic-reading-and-reconciliation) and [semantic protocol](graphify-build.md#semantic-protocol), in that order. The combined contract replaces the previous single-file contract. This refactor changes the validator/profile fingerprint; an old-profile generation must pass the normal conservative re-extraction path before becoming eligible for reuse. No checksum is rewritten to imply compatibility. Reader assignment and unknown usage remain provenance; unexposed model identity cannot be compared automatically.
+`profile()` verifies the installed pins and compatible runtime. It fingerprints canonical requirements, validator and text implementation bytes, executable build recipes, schemas and both marked contracts in order ([semantic reading method](../operations/graphify/build.md#semantic-reading-and-reconciliation), [semantic protocol](graphify-build.md#semantic-protocol)). Actual OS and Python version remain runtime cache identity and build provenance. The same extraction profile applies across the qualified Linux and Windows runtimes. A legacy raw-byte generation requires structural re-extraction and a new plan with actual semantic reading for the selected scope. Reader assignment and unknown usage remain provenance.
 
 ## Input identity and reuse assessment
 
-Native ignore/noise/sensitive facilities govern bounded source snapshots. Inputs include source hashes/line counts, consumed configuration, scope/exclusions, authority sources and visible unsupported paths. The same `exclusion_policy` expands raw `CONTEXT_EXCLUDES` and already-effective graph rules before structural detection and refresh snapshots: required case-insensitive conversion and declared-submodule exclusions are appended, followed by the reserved derived paths. This expansion is idempotent for unchanged configuration. Native user-rule order is significant (last match wins); only earlier identical duplicates are removed. The structural artifact records this ordered effective list, never a sorted set. Reusing the original raw policy on unchanged inputs therefore yields the same snapshot/no-op; it does not require copying generated rules from a graph. Explicit rule-order or configuration changes remain identity changes. Derived-tree/Git existence and local secret contents/presence are not snapshot inputs. Sensitive exclusion policy is recorded; `.env` need not exist in a cold checkout. Pruned subtrees are exclusion policies, not exhaustive descendant inventories. Unreadable enumeration/source/type failure is blocking evidence, not deletion.
+Native ignore, noise and sensitive-file rules govern bounded source snapshots. The portable snapshot includes canonical source hashes and line counts, consumed configuration, scope and exclusions, authority sources, text and extraction membership, resource limits, and unsupported input membership. The baseline records observed omissions outside portable identity. Scope coverage and semantic reading coverage are separate. The same `exclusion_policy` expands raw `CONTEXT_EXCLUDES` and already-effective graph rules before structural detection and refresh snapshots. Required conversion and declared-submodule exclusions are appended, followed by the reserved derived paths. Bare-name and slash rules match path spelling case-sensitively on every supported host. Mandatory conversion patterns explicitly include both extension cases. Native rule order remains significant, with the last match winning and earlier identical duplicates removed. The structural artifact records the ordered effective list. Rule-order or configuration changes can change identity. Sensitive names and contents stay outside the snapshot. Pruned subtrees are recorded as boundaries. An unreadable enumeration or unsafe source type blocks completion.
 
 The bounded lane supports semantic-shard reuse. Changed inputs always require a fresh FULL structural baseline; changed-only native structural update is not certified. Native Markdown cache normalization and incomplete reference context make a changed-file shortcut insufficient. Native build-state mismatch can avoid fast skip while a per-file manifest still filters unchanged files, so tool/config/schema/prompt changes must participate in full identity checks.
 
@@ -34,15 +34,15 @@ The bounded lane supports semantic-shard reuse. Changed inputs always require a 
 
 Default shard dependency is ALL selected sources. A local `dependency_reviews` declaration is `{mode:"local", reviewed:true, ownership_complete:true, negative_or_global_comparison:false, sources:[...], reason:"<source-backed review>"}`. It includes owned/evidence/endpoint sources and common authorities. Zero-findings, unresolved/corpus-wide negative comparisons and incomplete ownership retain all-source dependency. These declarations encode a review; booleans do not perform it.
 
-Changed bytes invalidate all shards owning or depending on the WHOLE source, even if only another assigned range changed. Invalidation propagates through semantic owners to a fixed point. Added/deleted/excluded input or changed scope/configuration/schema/tool/prompt conservatively requeues all. Rename is deletion plus addition; IDs remain source-based.
+Changed canonical bytes invalidate all shards owning or depending on the whole source, even if only another assigned range changed. Invalidation propagates through semantic owners to a fixed point. Added, deleted or excluded input and changed scope, configuration, schema, tool or prompt conservatively requeue all. A rename is a deletion plus an addition and IDs remain source-based.
 
-Eligible original `payload` can be copied to explicit task-owned files while preserving original reader/receipts. `reuse_provenance` names prior commit/input/generation, original raw-fragment hash and canonical-payload hash. Reserialization creates a NEW raw-fragment hash. A new plan binds `expected_profile`, authority sources and reviewed dependencies before dispatch; all retained/new fragments validate against the NEW structural baseline.
+Eligible original `payload` can be copied to explicit task-owned files while preserving the original reader and receipts. `reuse_provenance` names the prior commit, input and generation, original fragment text hash and canonical payload hash. A line-ending conversion retains the original fragment text hash. Other changes to JSON formatting produce a new text hash. A new plan binds `expected_profile`, authority sources and reviewed dependencies before dispatch. All retained and new fragments validate against the new structural baseline.
 
 Native tier replacement derives ownership from nodes. Updating a previous mixed graph can leave old edge-only/zero semantics, while `prune_sources` removes both tiers. The supported assembly therefore uses a fresh structural-only graph plus the complete retained/new semantic set. `graphify update` retaining a semantic tier is not evidence that tier is current.
 
 ## Assess a previous immutable generation
 
-`CONTEXT_PREVIOUS_TRIO` names a new task-owned view containing three blobs from ONE resolved immutable commit. `CONTEXT_REFRESH_POLICY` names a task-local JSON object with `scope`, `exclusions`, `authority_sources`, and optional `derived_paths` and `confirmed_removals`. Choose the current project policy at its owner. When adopting custom derived directories, include them in the source exclusions for structural staging as well as in assessment. The [status command](graphify-read.md#check-and-query-a-project-graph) checks these inputs without publishing. Root and tools are explicit. The recipe prints bounded assessment summaries rather than every portable fragment.
+`CONTEXT_PREVIOUS_TRIO` names a new task-owned view containing three blobs from ONE resolved immutable commit. `CONTEXT_REFRESH_POLICY` names a task-local JSON object with `scope`, `exclusions`, `authority_sources`, and optional `derived_paths`, `semantic_exclusions`, `limits` and `confirmed_removals`. Choose the current project policy at its owner. When adopting custom derived directories, include them in the source exclusions for structural staging as well as in assessment. The [status command](graphify-read.md#check-and-query-a-project-graph) checks these inputs without publishing. Root and tools are explicit. The recipe prints bounded assessment summaries rather than every portable fragment.
 
 ```python
 # context-assess-refresh
@@ -50,25 +50,27 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import sys
 module = Path(os.environ["CONTEXT_TOOLS"]) / "validate_context_fragments.py"
+sys.path.insert(0, str(module.parent))
 spec = importlib.util.spec_from_file_location("context_refresh_validator", module)
 validator = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(validator)
-previous = validator.validate_trio(Path(os.environ["CONTEXT_PREVIOUS_TRIO"]))
-state = previous["graph"]["graph"]["context"]["maintenance"]
 policy = validator.strict_json(os.environ["CONTEXT_REFRESH_POLICY"])
-current = validator.snapshot(Path(os.environ["CONTEXT_ROOT"]), policy["exclusions"], policy["authority_sources"], previous_sources=state["snapshot"]["sources"], scope=policy["scope"], derived_paths=policy.get("derived_paths", state["snapshot"]["derived_paths"]))
+previous = validator.validate_trio(Path(os.environ["CONTEXT_PREVIOUS_TRIO"]), limits=policy.get("limits"))
+state = previous["graph"]["graph"]["context"]["maintenance"]
+current = validator.snapshot(Path(os.environ["CONTEXT_ROOT"]), policy["exclusions"], policy["authority_sources"], previous_sources=state["snapshot"]["sources"], scope=policy["scope"], derived_paths=policy.get("derived_paths", state["snapshot"]["derived_paths"]), semantic_exclusions=policy.get("semantic_exclusions", []), limits=policy.get("limits"))
 assessment = validator.assess_reuse(state, current, validator.profile(module.parent), confirmed_removals=policy.get("confirmed_removals", {}))
 if assessment["status"] == "noop":
-    validator.validate_trio(Path(os.environ["CONTEXT_PREVIOUS_TRIO"]), root=Path(os.environ["CONTEXT_ROOT"]), require_current=True)
+    validator.validate_trio(Path(os.environ["CONTEXT_PREVIOUS_TRIO"]), root=Path(os.environ["CONTEXT_ROOT"]), require_current=True, limits=policy.get("limits"))
 print(json.dumps({"status": assessment["status"], "reasons": assessment["reasons"], "invalidated": assessment["invalidated"], "reusable_shard_ids": sorted(assessment["reusable"]), "required_removal_confirmations": assessment["required_removal_confirmations"]}, ensure_ascii=False))
 ```
 
-A removal confirmation maps an old relative path to `{kind:"git"|"coordinator", previous_sha256:"<old source bytes>", evidence:"<verified deletion/rename evidence>"}`. The operation verifies the actual old/current commit/path evidence; the JSON string does not prove it. A readable file excluded by a current positive rule is an exclusion. Missing/unreadable/unsafe/unexplained disappearance refuses destructive completion.
+A removal confirmation maps an old relative path to `{kind:"git"|"coordinator", previous_sha256:"<old canonical source hash>", evidence:"<verified deletion/rename evidence>"}`. The operation verifies actual old and current commit and path evidence. A readable file excluded by a current positive rule is an exclusion. A missing, unreadable, unsafe or unexplained disappearance blocks completion until resolved.
 
 ## Sealing and publication model
 
-Native JSON/HTML/report writes are independent. Mixed assembly computes a noncircular graph/evidence generation ID, adds it to HTML/report, hashes their FINAL bytes and writes sibling hashes into JSON LAST; JSON never hashes itself. `validate_trio` verifies exact buffers, data/counts, markers, provenance, portable state and current source/profile/config/inventory. Source rechecks assume quiescent inputs, not atomic snapshots or change-and-revert protection.
+Mixed assembly writes UTF-8/LF artifacts, adds a noncircular graph generation ID to HTML and report, then stores their final byte digests in the canonical JSON. Ordinary `validate_trio` accepts CRLF-converted copies with the same canonical JSON, sibling bytes, data, counts and markers. Validation verifies portable state and, when requested, current source, profile, configuration and inventory. It leaves the read files untouched. Source rechecks assume quiescent inputs and cannot detect every change-and-revert race.
 
 Publication is atomic at the Git commit/ref boundary, not a live-directory replacement. A reader resolves one commit and obtains its three blobs into a new view before validation. An export-in-progress worktree is not a certified generation. Compatible rollback uses a new fast-forward commit of a validated prior trio only when present sources/profile still match; old output with incompatible identity remains historical.
 
@@ -78,15 +80,15 @@ The recipe takes an authorized explicit remote URL, an EXISTING full branch ref,
 
 Native `_rebuild_lock(out_dir: Path, *, blocking: bool=False)` is advisory among cooperating callers sharing the same clone/common-directory and ref convention; it does not automatically coordinate watch/update or independent clones. An explicit Git lease arbitrates competing ref writers. The recipe requires actual native locks and refuses lock diagnostics. On Windows use a local filesystem with byte-range locking.
 
-`validate_trio(stage, root=root, require_current=True)` returns `blobs`, `digests`, `graph`, `input_identity`, `generation_identity`, `profile` and `snapshot` with `sources`, `configuration`, `exclusions` and `authority_sources`. The publisher consumes precisely those buffers, checks every selected source/config file is tracked and agrees with the expected commit, and revalidates before push. A validation error, source change or failed lease refuses publication. Unknown push outcome requires remote inspection before retry.
+`validate_trio(stage, root=root, require_current=True, require_canonical=True)` provides exact `blobs` and raw `digests` for publication. The publisher checks every selected source and configuration file against the expected Git path, mode and exact raw blob, and separately compares the blob's canonical text hash to the snapshot. It revalidates before push and verifies published objects against the sealed bytes. A validation error, source change or failed lease refuses publication. An unknown push outcome requires remote inspection before retry.
 
-Environment: `CONTEXT_ROOT` = isolated clone; `CONTEXT_STAGE` = fresh external stage; `CONTEXT_TOOLS` = reviewed helpers; `CONTEXT_EXPECTED` = full source commit; `CONTEXT_REMOTE` = explicit remote URL; `CONTEXT_REMOTE_REF` = existing `refs/heads/...` ref. `CONTEXT_GRAPH_TARGET` = required normalized repository-relative POSIX directory, verified from the destination project context (for example, `skills/context/references/graphify`, `level-1/context/references/graphify` or a custom project-owned directory). No default is inferred from the helper location. A user's checkout is not the task-owned clone.
+Environment: `CONTEXT_ROOT` = isolated clone; `CONTEXT_STAGE` = fresh external stage; `CONTEXT_TOOLS` = reviewed helpers; `CONTEXT_EXPECTED` = full source commit; `CONTEXT_REMOTE` = explicit remote URL; `CONTEXT_REMOTE_REF` = existing `refs/heads/...` ref. `CONTEXT_GRAPH_TARGET` = required normalized repository-relative POSIX directory, verified from the destination project context (for example, `skills/context/references/graphify`, `level-1/context/references/graphify` or a custom project-owned directory). No default is inferred from the helper location. For project bounds above the defaults, pass the same policy limit object through `CONTEXT_LIMITS` as JSON. A user's checkout is not the task-owned clone.
 
 ### Prepare exact inputs for publication
 
 When checkout bytes differ from committed bytes, use a separate task-owned source view. Obtain the complete resolved source commit tree from local Git objects as regular names, modes and exact blob bytes (no checkout filters, archive transforms, or source rewrites). The verifier refuses incomplete trees, extra paths, links/gitlinks, unsafe names, tracked sensitive files and oversized files. Do not build from a previous graph's claimed file list. Keep the view quiescent and exclude the chosen artifact directory from the committed extraction policy.
 
-Before opening the publication lock, the recipe proves directory exclusion using the checked snapshot's derived paths or effective Graphify ignore rules. For ignore rules it evaluates real prospective directories in temporary scratch with the committed `.graphifyignore` ancestry; Git ignore status alone is not evidence. It refuses configuration paths and targets beneath content-sensitive native scan directories (for example, `out/` or `env/`): creating even an excluded directory there may break policy loading or change whether sibling sources are consumed. Choose a destination whose exclusion can be established without changing the checked policy.
+Before opening the publication lock, the recipe proves directory exclusion using the checked snapshot's derived paths or effective Graphify ignore rules. The ignore proof evaluates real prospective directories in temporary scratch using the committed `.graphifyignore` ancestry. Git ignore status alone is insufficient. The recipe refuses configuration paths and targets beneath content-sensitive native scan directories such as `out/` or `env/` because creating a directory there can change how sibling sources are selected.
 
 For the explicit-environment [structural and assembly recipes](graphify-build.md#build-and-inspect-structural-evidence), set `CONTEXT_ROOT` to that view, `CONTEXT_GIT_ROOT` to the canonical isolated repository, `CONTEXT_EXPECTED` to its full expected commit, and `CONTEXT_SOURCE_POLICY` to the committed project policy path relative to the source root. Pass that policy's exclusions and, when present, derived paths as the usual recipe inputs. Use tools from the verified view, or declare the independent local tool repository, full commit and repository-relative skill directory with `CONTEXT_TOOL_GIT_ROOT`, `CONTEXT_TOOL_COMMIT`, `CONTEXT_TOOL_PATH`. The helpers and profile inputs must match those exact tool blobs. Both recipes verify the source and profile before using them; ordinary managed worktree operations do not use these inputs.
 
@@ -101,12 +103,13 @@ import importlib.util
 import json
 import os
 from pathlib import Path, PurePosixPath
+import stat
 import subprocess
 import sys
 import tempfile
 from urllib.parse import urlsplit
 from urllib.request import url2pathname
-from graphify.detect import _is_ignored, _load_dir_own_ignore, _parse_gitignore_line
+from graphify.detect import _load_dir_own_ignore, _parse_gitignore_line
 from graphify.watch import _rebuild_lock
 
 assert __debug__
@@ -166,11 +169,11 @@ common = Path(text("rev-parse", "--git-common-dir"))
 common = (root / common).resolve(strict=True) if not common.is_absolute() else common.resolve(strict=True)
 lock = common / "context-publish-locks" / hashlib.sha256(ref.encode()).hexdigest()
 module = Path(os.environ["CONTEXT_TOOLS"]) / "validate_context_fragments.py"
+sys.path.insert(0, str(module.parent))
 spec = importlib.util.spec_from_file_location("context_publication_validator", module)
 validator = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(validator)
 if separate:
-    sys.path.insert(0, str(module.parent))
     from context_source_view import verify_inputs
     from context_namespace import commit_id
     source = commit_id(os.environ.get("CONTEXT_SOURCE_COMMIT", expected))
@@ -184,7 +187,8 @@ def sha(data):
 
 def validate():
     check_checkout()
-    result = validator.validate_trio(stage, root=source_root, require_current=True)
+    result = validator.validate_trio(stage, root=source_root, require_current=True, require_canonical=True,
+                                     limits=json.loads(os.environ.get("CONTEXT_LIMITS", "{}")))
     if separate:
         snapshot, profile = verify_inputs(source_root, module.parent, root, source, os.environ["CONTEXT_SOURCE_POLICY"], validator)
         assert (result["snapshot"], result["profile"]) == (snapshot, profile), "Trio differs from the committed policy or verified profile"
@@ -192,6 +196,7 @@ def validate():
     assert result["generation_identity"] and result["input_identity"] and result["profile"]
     assert set(result["blobs"]) == set(result["digests"]) == set(names)
     assert all(sha(result["blobs"][n]) == result["digests"][n] for n in names)
+    verify_sources(result)
     return result
 
 def tree_entry(path):
@@ -211,7 +216,15 @@ def verify_sources(result):
             assert not p.is_absolute() and p.as_posix() == path and all(x not in ("", ".", "..") for x in p.parts)
             item = tree_entry(path)
             assert item is not None and item[0] in (b"100644", b"100755") and item[1] == b"blob"
-            assert sha(git("cat-file", "blob", item[2]).stdout) == digest, ("Source/config differs from commit", path)
+            local_source = source_root.absolute() / path
+            assert validator.regular(local_source) and local_source.resolve(strict=True) == local_source, ("Unsafe source/config path", path)
+            info = local_source.lstat()
+            if os.name != "nt":
+                assert bool(info.st_mode & stat.S_IXUSR) == (item[0] == b"100755"), ("Source/config mode differs from commit", path)
+            assert info.st_size == int(git("cat-file", "-s", item[2]).stdout), ("Source/config differs from commit", path)
+            raw = git("cat-file", "blob", item[2]).stdout
+            assert validator.read_bounded(local_source, info.st_size) == raw, ("Source/config differs from commit", path)
+            assert sha(validator.canonical_utf8(raw)) == digest, ("Source/config canonical identity differs from commit", path)
 
 def check_inventory_target(snapshot):
     # A configuration filename cannot become a directory: e.g. .gitmodules
@@ -250,11 +263,11 @@ def check_inventory_target(snapshot):
                 assert config.resolve(strict=True).is_relative_to(scope_root), ("Publication ignore configuration escaped source view", path)
                 raw = validator.read_bounded(config)
                 assert raw == git("cat-file", "blob", item[2]).stdout, ("Publication ignore configuration differs from commit", path)
-                (anchor / ".graphifyignore").write_bytes(raw)
+                (anchor / ".graphifyignore").write_bytes(validator.canonical_utf8(raw))
             patterns.extend(_load_dir_own_ignore(anchor, gitignore=False))
             if i == 0:
                 patterns.extend((mirror, line) for rule in snapshot["exclusions"] if (line := _parse_gitignore_line(rule)))
-        assert _is_ignored(destination, mirror, patterns), "Publication target is not excluded from graph inventory: " + target
+        assert validator.portable_is_ignored(destination, mirror, patterns), "Publication target is not excluded from graph inventory: " + target
 
 def remote_tip():
     found = git("ls-remote", "--exit-code", "--refs", remote, ref).stdout.splitlines()
@@ -273,7 +286,8 @@ for i in range(1, len(target_parts) + 1):
     item = tree_entry(prefix)
     assert item is None or item[:2] == (b"040000", b"tree"), ("Unsafe target ancestor", prefix)
 
-preflight_snapshot = validator.validate_trio(stage)["snapshot"]
+preflight_snapshot = validator.validate_trio(stage, require_canonical=True,
+                                            limits=json.loads(os.environ.get("CONTEXT_LIMITS", "{}")))["snapshot"]
 check_inventory_target(preflight_snapshot)
 with contextlib.ExitStack() as locks:
     # Native Windows locking can deliberately continue unlocked on unsupported
@@ -283,7 +297,6 @@ with contextlib.ExitStack() as locks:
     assert acquired and not lock_messages.getvalue(), "Publication lock unavailable: " + lock_messages.getvalue()
     first = validate()
     assert first["snapshot"] == preflight_snapshot, "Inputs changed after publication target check"
-    verify_sources(first)
     assert remote_tip() == expected, "Remote moved; rebuild/review against new tip"
     blobs = first["blobs"]
     entries = git("ls-tree", "-r", "-z", expected, "--", target + "/").stdout.split(b"\0")

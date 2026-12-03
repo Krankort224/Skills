@@ -190,7 +190,11 @@
       "scope": "Current archive admission rule and operator semantics; distinguish kitchen/unapproved material and do not invent approval.",
       "exclusions": [
         "skills/context/references/graphify/",
-        "graphify-out/"
+        "graphify-out/",
+        ".gitignore",
+        ".gitattributes",
+        ".graphifyignore",
+        ".gitmodules"
       ],
       "community_interpretation": {
         "0": {
@@ -354,7 +358,11 @@
       "scope": "Current archive admission rule and operator semantics; distinguish kitchen/unapproved material and do not invent approval.",
       "exclusions": [
         "skills/context/references/graphify/",
-        "graphify-out/"
+        "graphify-out/",
+        ".gitignore",
+        ".gitattributes",
+        ".graphifyignore",
+        ".gitmodules"
       ],
       "community_interpretation": {
         "0": {
@@ -573,7 +581,11 @@
       "scope": "Current archive admission rule and operator semantics; distinguish kitchen/unapproved material and do not invent approval.",
       "exclusions": [
         "skills/context/references/graphify/",
-        "graphify-out/"
+        "graphify-out/",
+        ".gitignore",
+        ".gitattributes",
+        ".graphifyignore",
+        ".gitmodules"
       ],
       "community_interpretation": {
         "0": {
@@ -876,7 +888,11 @@
       "scope": "Current archive admission rule and operator semantics; distinguish kitchen/unapproved material and do not invent approval.",
       "exclusions": [
         "skills/context/references/graphify/",
-        "graphify-out/"
+        "graphify-out/",
+        ".gitignore",
+        ".gitattributes",
+        ".graphifyignore",
+        ".gitmodules"
       ],
       "community_interpretation": {
         "0": {
@@ -1111,7 +1127,11 @@
       "scope": "Current archive admission rule and operator semantics; distinguish kitchen/unapproved material and do not invent approval.",
       "exclusions": [
         "skills/context/references/graphify/",
-        "graphify-out/"
+        "graphify-out/",
+        ".gitignore",
+        ".gitattributes",
+        ".graphifyignore",
+        ".gitmodules"
       ],
       "community_interpretation": {
         "0": {
@@ -1248,7 +1268,11 @@
       "scope": "Current archive admission rule and operator semantics; distinguish kitchen/unapproved material and do not invent approval.",
       "exclusions": [
         "skills/context/references/graphify/",
-        "graphify-out/"
+        "graphify-out/",
+        ".gitignore",
+        ".gitattributes",
+        ".graphifyignore",
+        ".gitmodules"
       ],
       "community_interpretation": {
         "0": {
@@ -1378,7 +1402,11 @@
       "scope": "Current archive admission rule and operator semantics; distinguish kitchen/unapproved material and do not invent approval.",
       "exclusions": [
         "skills/context/references/graphify/",
-        "graphify-out/"
+        "graphify-out/",
+        ".gitignore",
+        ".gitattributes",
+        ".graphifyignore",
+        ".gitmodules"
       ],
       "community_interpretation": {
         "0": {
@@ -1595,7 +1623,11 @@
       "scope": "Current archive admission rule and operator semantics; distinguish kitchen/unapproved material and do not invent approval.",
       "exclusions": [
         "skills/context/references/graphify/",
-        "graphify-out/"
+        "graphify-out/",
+        ".gitignore",
+        ".gitattributes",
+        ".graphifyignore",
+        ".gitmodules"
       ],
       "community_interpretation": {
         "0": {
@@ -1758,7 +1790,11 @@
       "scope": "Current archive admission rule and operator semantics; distinguish kitchen/unapproved material and do not invent approval.",
       "exclusions": [
         "skills/context/references/graphify/",
-        "graphify-out/"
+        "graphify-out/",
+        ".gitignore",
+        ".gitattributes",
+        ".graphifyignore",
+        ".gitmodules"
       ],
       "community_interpretation": {
         "0": {

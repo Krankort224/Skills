@@ -145,7 +145,7 @@ def cache_root(args):
     if source_checkout is None and TOOLS.parent.parent.name == "level-1":
         source_checkout = TOOLS.parents[2]
     protected.append(source_checkout)
-    protected.extend(getattr(args, name, None) for name in ("policy", "stage", "structural", "plan", "labels", "inputs", "output_dir"))
+    protected.extend(getattr(args, name, None) for name in ("policy", "stage", "structural", "plan", "labels", "inputs", "output_dir", "fragments_from"))
     protected.extend(record[1] for record in getattr(args, "records", ()))
     protected.extend(getattr(args, "fragment", None) or [])
 
@@ -257,7 +257,9 @@ def verify_runtime(environment, base):
 
 
 def runtime(cache, base):
-    requirements = hashlib.sha256(REQUIREMENTS.read_bytes()).hexdigest()
+    from context_text import canonical_utf8
+
+    requirements = hashlib.sha256(canonical_utf8(REQUIREMENTS.read_bytes())).hexdigest()
     key = hashlib.sha256(json.dumps([1, base, requirements], sort_keys=True).encode()).hexdigest()[:24]
     slot = cache_child(cache / key)
     slot.mkdir(mode=0o700, parents=True, exist_ok=True)

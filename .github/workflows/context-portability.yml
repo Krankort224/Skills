@@ -1,0 +1,102 @@
+name: Context Graphify portability
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/context-portability.yml
+      - .github/scripts/context_graph_portability.ps1
+      - level-1/context/**
+      - '!level-1/context/references/graphify/**'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    name: Native build and seal (${{ matrix.host }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - host: linux
+            runner: ubuntu-24.04
+          - host: windows
+            runner: windows-2025
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Cold native build and warm recorded-fixture assembly
+        shell: pwsh
+        run: |
+          & ./.github/scripts/context_graph_portability.ps1 level-1/context/tools/check_graphify_portability.py `
+            build (Join-Path $env:RUNNER_TEMP 'gp') (Join-Path $env:RUNNER_TEMP 'gp-build')
+      - name: Verify text identity and legacy envelope regression controls
+        shell: pwsh
+        run: |
+          $cache = Join-Path $env:RUNNER_TEMP 'gp/cache/Skills/graphify'
+          $records = @(Get-Item -Path (Join-Path $cache '*/ready.json'))
+          if ($records.Count -ne 1) { throw 'Expected exactly one managed ready record.' }
+          $runtime = Get-Content -Raw -LiteralPath $records[0].FullName | ConvertFrom-Json
+          & $runtime.verified.interpreter.executable -E -s -B -X utf8 level-1/context/tools/test_graphify_portability.py `
+            (Join-Path $env:RUNNER_TEMP 'gp-build/trio')
+          exit $LASTEXITCODE
+      - name: Upload the platform build and raw command receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: context-portability-build-${{ matrix.host }}
+          path: ${{ runner.temp }}/gp-build
+          if-no-files-found: error
+          overwrite: true
+
+  exchange:
+    name: Read ${{ matrix.peer }} trio on ${{ matrix.host }}
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - host: linux
+            peer: windows
+            runner: ubuntu-24.04
+          - host: windows
+            peer: linux
+            runner: windows-2025
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Download the local native build
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: context-portability-build-${{ matrix.host }}
+          path: ${{ runner.temp }}/gp-local
+          digest-mismatch: error
+      - name: Download the foreign sealed trio
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: context-portability-build-${{ matrix.peer }}
+          path: ${{ runner.temp }}/gp-peer
+          digest-mismatch: error
+      - name: Compare native evidence and read the same foreign generation
+        shell: pwsh
+        run: |
+          & ./.github/scripts/context_graph_portability.ps1 level-1/context/tools/check_graphify_portability.py `
+            verify (Join-Path $env:RUNNER_TEMP 'gp') (Join-Path $env:RUNNER_TEMP 'gp-exchange') `
+            --local (Join-Path $env:RUNNER_TEMP 'gp-local') --peer (Join-Path $env:RUNNER_TEMP 'gp-peer')
+      - name: Upload exchange command receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: context-portability-exchange-${{ matrix.peer }}-to-${{ matrix.host }}
+          path: ${{ runner.temp }}/gp-exchange
+          if-no-files-found: error
+          overwrite: true

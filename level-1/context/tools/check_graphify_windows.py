@@ -13,8 +13,11 @@ from threading import Thread
 import time
 import traceback
 
-
 TOOLS = Path(__file__).resolve().parent
+sys.path.insert(0, str(TOOLS))
+from probe_graphify_recorded import replay_trial
+
+
 ENTRY = TOOLS / "graphify_run.py"
 FLAGS = ("-E", "-s", "-B", "-X", "utf8")
 
@@ -178,9 +181,10 @@ def trial(receipts, base_python, bootstrap):
     dump(receipts.output / "portable-profile.json", profile)
     shutil.copyfile(structural, receipts.output / "fixture-structural.json")
     plan = work / "plan.json"
-    dump(plan, {**recorded["plan"], "expected_profile": profile, "structural_sha256": digest(structural)})
+    upgrade, fragments = replay_trial(recorded, fixture["files"], profile, structural)
+    dump(plan, upgrade)
     assembly = [*refresh, "--plan", plan]
-    for index, fragment in enumerate(recorded["fragments"]):
+    for index, fragment in enumerate(fragments):
         fragment_path = work / f"fragment-{index}.json"
         dump(fragment_path, fragment)
         assembly.extend(("--fragment", fragment_path))

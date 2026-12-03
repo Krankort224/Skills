@@ -4,9 +4,9 @@ Use for every substantive project task. Select one question with a useful source
 
 ## Select a verified input
 
-For a published mixed generation, resolve one immutable artifact commit and obtain its complete trio in a new task-owned view. Follow the [read reference](../../tools/graphify-read.md) and its complete-trio checks; inspect current source/profile compatibility before calling claims current. Integrity checks do not establish source truth. Use the separate bounded staged query only for its known sidecar-free structural/mixed-stage conditions.
+For an ordinary project read, point the [managed reader](../../tools/graphify-read.md) at the complete trio in the target checkout or verified private stage. It validates the canonical trio without editing it, including after ordinary LF/CRLF checkout conversion. Inspect current source and profile compatibility before calling claims current. When asserting publication, resolve one immutable artifact commit and verify its three exact Git blobs together through [maintenance](maintain.md#seal-publish-and-recover).
 
-A verified private stage can serve an unpublished worktree. Bind it to its validated bytes and current sources just as for a published generation. With a connector-only view and no validated currentness evidence, identify the gap and continue at the owners.
+With a connector-only view and no validated currentness evidence, identify the gap and continue at the owners.
 
 Use the [managed status/query entry](../../tools/graphify-read.md#check-and-query-a-project-graph) for ordinary reads, including [deeper context, filtered impact and community analysis](../../tools/graphify-read.md#bounded-context-impact-and-communities). Before mixed sealing, use the [managed structural-stage query](../../tools/graphify-build.md#bounded-structural-stage-query) with its own scope. The launcher verifies an isolated runtime and reads validated graph data without learning sidecars. Native CLI query/path/explain can attempt file writes; use the reference's direct validated-dict recipe for low-level compatibility. Consider whole-graph load/resource suitability separately from bounded agent-facing output.
 

@@ -43,6 +43,16 @@ jobs:
           $otherPython = Join-Path $other.FullName 'x64/python.exe'
           & $basePython -I -B -X utf8 level-1/context/tools/check_graphify_windows.py $basePython $otherPython $evidence
           exit $LASTEXITCODE
+      - name: Verify polyglot coverage and graph scale
+        shell: pwsh
+        run: |
+          $evidence = Join-Path $env:RUNNER_TEMP 'context-windows-evidence'
+          $runtime = Get-Content -Raw (Join-Path $evidence 'runtime.json') | ConvertFrom-Json
+          $python = $runtime.verified.interpreter.executable
+          $stdout = Join-Path $evidence 'polyglot-coverage.stdout.log'
+          $stderr = Join-Path $evidence 'polyglot-coverage.stderr.log'
+          & $python -I -B -X utf8 level-1/context/tools/probe_graphify_coverage.py 1> $stdout 2> $stderr
+          exit $LASTEXITCODE
       - name: Build the Skills structural baseline from exact Git objects
         shell: pwsh
         run: |

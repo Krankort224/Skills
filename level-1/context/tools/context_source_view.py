@@ -89,7 +89,7 @@ def verify_inputs(root, tools, repository, source, policy_path, validator):
         for file in ("tools/validate_context_fragments.py", "tools/graphify-requirements.txt",
                      "tools/graphify-build.md", "tools/graphify.md", "operations/graphify/build.md",
                      "tools/view_legend.py", "tools/context_graph.py", "tools/context_namespace.py",
-                     "tools/context_source_view.py"):
+                     "tools/context_source_view.py", "tools/context_text.py"):
             regular(tools.parent/file)
             if validator.read_bounded(tools.parent/file) != regular_blob(tool_read, tool_commit, prefix + "/" + file, validator):
                 raise ValueError("Installed tool bytes differ from origin: " + file)
@@ -98,8 +98,8 @@ def verify_inputs(root, tools, repository, source, policy_path, validator):
     policy = current_policy(SimpleNamespace(use_recorded_policy=False, policy=policy_file), {}, validator)
     options = {"derived_paths": policy["derived_paths"]} if "derived_paths" in policy else {}
     selected = validator.snapshot(root, policy["exclusions"], policy["authority_sources"],
-                                  scope=policy["scope"], **options)
-    return {k: v for k, v in selected.items() if k != "previous_status"}, validator.profile(tools)
+                                  scope=policy["scope"], semantic_exclusions=policy.get("semantic_exclusions", []), limits=policy.get("limits"), **options)
+    return validator.portable_snapshot(selected), validator.profile(tools)
 
 
 def verify_build(root, tools, validator):

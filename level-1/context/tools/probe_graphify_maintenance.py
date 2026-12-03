@@ -16,6 +16,10 @@ import tempfile
 import time
 
 TOOLS = Path(__file__).resolve().parent
+sys.path.insert(0, str(TOOLS))
+from probe_graphify_recorded import replay_fragment
+
+
 TARGET = 'skills/context/references/graphify'
 NAMES = ('graph.json', 'graph.html', 'GRAPH_REPORT.md')
 
@@ -82,21 +86,21 @@ def bind_labels(members, interpretation):
     return {'input_identity': members['input_identity'], 'evidence_identity':members['evidence_identity'], 'communities': interpretation}
 
 def annotate(oldStage, newStage, text):
-    from graphify.paths import write_json_atomic
     shutil.copytree(oldStage, newStage)
     report = newStage / 'GRAPH_REPORT.md'
     report.write_text(report.read_text(encoding='utf-8') + '\n' + text + '\n', encoding='utf-8', newline="\n")
     path = newStage / 'graph.json'
     graph = json.loads(path.read_text(encoding='utf-8'))
-    graph['graph']['context']['artifacts']['GRAPH_REPORT.md'] = sha(report)
-    write_json_atomic(path, graph, compact=True)
+    graph['graph']['context']['artifacts']['GRAPH_REPORT.md'] = v.sha(v.read_text_bytes(report))
+    v.write_lf(path, v.render_graph_json(graph))
 
 def build(root, case, work, *, assignments_override=None, dependency_reviews_override=None, fragments_override=None):
     """Fresh D plus explicitly recorded fragments; no provider or inferred labels."""
     work.mkdir()
     structural = work / 'structural'
     env = env_for(root, structural)
-    env['CONTEXT_EXCLUDES'] = json.dumps(case['exclusions'])
+    env.update(CONTEXT_EXCLUDES=json.dumps(case['exclusions']), CONTEXT_SCOPE=case['scope'],
+               CONTEXT_AUTHORITY_SOURCES=json.dumps(case['authority_sources']))
     original = d.snapshot(root)
     d.run('profile-check', env)
     d.run('structural-build', env)
@@ -115,15 +119,18 @@ def build(root, case, work, *, assignments_override=None, dependency_reviews_ove
         ranges[sid] = []
         for name in files:
             raw = (root / name).read_bytes()
-            lines = raw.decode('utf-8-sig').splitlines(keepends=True)
+            # The archived receipts were computed over these same LF bytes.
+            assert raw == v.canonical_utf8(raw)
+            lines = v.source_lines(raw)
             sources[name] = {'sha256': hashlib.sha256(raw).hexdigest(), 'line_count': len(lines)}
             ranges[sid].append({'source_file': name, 'start': 1 if lines else 0, 'end': len(lines),
-                                'sha256': hashlib.sha256(''.join(lines).encode('utf-8')).hexdigest()})
-    plan = {'schema': 'context-semantic-v1', 'prompt_version': 'context-semantic-v1',
-            'graphify_revision': '16218bfc80d4ca2799734d045039f7ed1a5fa9fb', 'scope': case['scope'],
-            'structural_sha256': sha(baseline), 'sources': sources,
+                                'sha256': hashlib.sha256(b''.join(lines)).hexdigest()})
+    profile = v.profile(TOOLS)
+    plan = {'schema': profile['fragment_schema'], 'prompt_version': profile['prompt_schema'],
+            'text_identity': profile['text_identity'], 'graphify_revision': profile['graphify_revision'], 'scope': case['scope'],
+            'structural_sha256': v.sha(v.read_text_bytes(baseline)), 'sources': sources,
             'shards': [{'id': sid, 'ranges': rs} for sid, rs in ranges.items()],
-            'expected_profile': v.profile(TOOLS), 'authority_sources': case['authority_sources'],
+            'expected_profile': profile, 'authority_sources': case['authority_sources'],
             'dependency_reviews': dependency_reviews_override if dependency_reviews_override is not None else case['dependency_reviews']}
     plan_path = work / 'plan.json'
     dump(plan_path, plan)
@@ -133,7 +140,7 @@ def build(root, case, work, *, assignments_override=None, dependency_reviews_ove
     paths = []
     for fragment in fragments:
         path = work / ('fragment-' + fragment['shard_id'] + '.json')
-        dump(path, fragment)
+        dump(path, replay_fragment(fragment, ranges[fragment['shard_id']], profile))
         paths.append(path)
     assert {p.stem.removeprefix('fragment-') for p in paths} == set(assignments)
     output = work / 'mixed'

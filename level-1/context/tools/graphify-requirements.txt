@@ -1,4 +1,4 @@
-# Audited Linux CPython 3.12 profile; no optional extras.
+# Native-language profile for Linux CPython 3.12 / Windows CPython 3.13.
 graphifyy @ git+https://github.com/Graphify-Labs/graphify.git@16218bfc80d4ca2799734d045039f7ed1a5fa9fb
 networkx==3.7
 numpy==2.5.4
@@ -30,3 +30,15 @@ tree-sitter-swift==0.7.4
 tree-sitter-typescript==0.23.2
 tree-sitter-verilog==1.0.3
 tree-sitter-zig==1.1.2
+tree-sitter-sql==0.3.13
+tree-sitter-pascal==0.11.0
+tree-sitter-dm==0.25.4
+tree-sitter-hcl==1.2.0
+tree-sitter-ocaml==0.26.0
+tree-sitter-commonlisp==0.4.1
+robotframework==7.5.1
+tree-sitter-vb-dotnet==0.3.0
+tree-sitter-language-pack==0.11.0
+tree-sitter-solidity==1.2.13
+tree-sitter-embedded-template==0.25.0
+tree-sitter-yaml==0.7.2

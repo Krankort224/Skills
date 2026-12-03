@@ -17,6 +17,10 @@ import sys
 import tempfile
 
 TOOLS = Path(__file__).resolve().parent
+sys.path.insert(0, str(TOOLS))
+from probe_graphify_recorded import replay_trial
+
+
 spec = importlib.util.spec_from_file_location("structural_probe", TOOLS / "probe_graphify_structure.py")
 probe = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(probe)
@@ -41,7 +45,8 @@ def check_profile_contracts(base, state):
     for source, target in ((TOOLS.parent / "operations/graphify/build.md", owners[0]),
                            (TOOLS / "graphify-build.md", owners[1]),
                            (TOOLS / "graphify-requirements.txt", tools / "graphify-requirements.txt"),
-                           (TOOLS / "validate_context_fragments.py", tools / "validate_context_fragments.py")):
+                           (TOOLS / "validate_context_fragments.py", tools / "validate_context_fragments.py"),
+                           (TOOLS / "context_text.py", tools / "context_text.py")):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, target)
     expected = validator.profile(TOOLS)
@@ -50,7 +55,7 @@ def check_profile_contracts(base, state):
         return validator.assess_reuse(state, state["snapshot"], profile)
     assert assessment(expected)["status"] == "noop"
     start, end = validator.CONTRACT_START, validator.CONTRACT_END
-    bodies = [path.read_bytes().decode("utf-8").split(start)[1].split(end)[0] for path in owners]
+    bodies = [validator.read_text_bytes(path).decode("utf-8").split(start)[1].split(end)[0] for path in owners]
     assert expected["extraction_contract_sha256"] == hashlib.sha256(validator._canonical(bodies)).hexdigest()
     assert expected["extraction_contract_sha256"] != hashlib.sha256(validator._canonical(bodies[::-1])).hexdigest()
     refusals = []
@@ -101,6 +106,8 @@ def check_profile_contracts(base, state):
 def main():
     if not __debug__:
         raise SystemExit("Run without -O")
+    import validate_context_fragments as validator
+
     data = json.loads((TOOLS / "graphify-semantic-cases.json").read_text(encoding="utf-8"))
     with tempfile.TemporaryDirectory(prefix="context-semantic-") as temporary:
         base = Path(temporary)
@@ -112,28 +119,31 @@ def main():
         initial_sources = probe.snapshot(root)
         env = {k: v for k, v in os.environ.items() if not any(word in k.upper() for word in ("API_KEY", "TOKEN", "SECRET", "PASSWORD", "PROVIDER", "AWS_", "GOOGLE_", "GEMINI_", "OPENAI_", "ANTHROPIC_"))}
         env.update(CONTEXT_ROOT=str(root), CONTEXT_TOOLS=str(TOOLS), CONTEXT_STAGE=str(base / "structural"), CONTEXT_EXCLUDES="[]", GRAPHIFY_OUT=str(base / "structural/native-cache"), GRAPHIFY_BACKEND="none", GRAPHIFY_QUERY_LOG_DISABLE="1", PYTHONDONTWRITEBYTECODE="1", OPENAI_API_KEY="forbidden-synthetic", GEMINI_API_KEY="forbidden-synthetic")
+        env["CONTEXT_SCOPE"] = data["recorded_trials"]["parallel"]["plan"]["scope"]
         probe.run("profile-check", env)
         probe.run("structural-build", env)
         baseline = base / "structural/artifacts/graph.json"
         structural = json.loads(baseline.read_text(encoding="utf-8"))
         env["CONTEXT_STRUCTURAL"] = str(baseline)
         totals = {}
+        profile = validator.profile(TOOLS)
         for mode, trial in data["recorded_trials"].items():
-            plan = dict(trial["plan"], structural_sha256=hashlib.sha256(baseline.read_bytes()).hexdigest())
+            plan, fragments = replay_trial(trial, data["files"], profile, baseline)
             plan_path = base / mode / "plan.json"
             dump(plan_path, plan)
             paths = []
-            for i, fragment in enumerate(trial["fragments"]):
+            for i, fragment in enumerate(fragments):
                 path = base / mode / f"fragment-{i}.json"
                 dump(path, fragment)
                 paths.append(path)
             # Exercise the documented CLI as well as the assembly's in-process validator.
-            cli = 'import runpy,sys\nsys.argv=' + repr([str(TOOLS / "validate_context_fragments.py"), "--root", str(root), "--plan", str(plan_path), "--structural", str(baseline), "--fragments", *map(str, paths)]) + '\nrunpy.run_path(' + repr(str(TOOLS / "validate_context_fragments.py")) + ',run_name="__main__")'
+            launcher = 'import runpy,sys\nsys.path.insert(0,' + repr(str(TOOLS)) + ')\nsys.argv='
+            cli = launcher + repr([str(TOOLS / "validate_context_fragments.py"), "--root", str(root), "--plan", str(plan_path), "--structural", str(baseline), "--fragments", *map(str, paths)]) + '\nrunpy.run_path(' + repr(str(TOOLS / "validate_context_fragments.py")) + ',run_name="__main__")'
             before_cli = probe.snapshot(base)
             checked = json.loads(probe.execute(cli, env).stdout)
             assert probe.snapshot(base) == before_cli and checked["context_semantic"]["usage"] is None
             if mode == "parallel":
-                missing_cli = 'import runpy,sys\nsys.argv=' + repr([str(TOOLS / "validate_context_fragments.py"), "--root", str(root), "--plan", str(plan_path), "--structural", str(baseline), "--fragments", *map(str, paths[:-1])]) + '\nrunpy.run_path(' + repr(str(TOOLS / "validate_context_fragments.py")) + ',run_name="__main__")'
+                missing_cli = launcher + repr([str(TOOLS / "validate_context_fragments.py"), "--root", str(root), "--plan", str(plan_path), "--structural", str(baseline), "--fragments", *map(str, paths[:-1])]) + '\nrunpy.run_path(' + repr(str(TOOLS / "validate_context_fragments.py")) + ',run_name="__main__")'
                 refused = probe.execute(missing_cli, env, success=False, reason="Missing expected shard")
                 assert not refused.stdout and probe.snapshot(base) == before_cli
             e = dict(env, CONTEXT_PLAN=str(plan_path), CONTEXT_FRAGMENTS=json.dumps(list(map(str, paths))), CONTEXT_MIXED_STAGE=str(base / f"{mode}-artifacts"))
@@ -187,11 +197,10 @@ for edge in original["links"]:
         assert probe.snapshot(root) == initial_sources
         # Negative/recovery tests use the real recorded serial output; source truth is unchanged.
         trial = data["recorded_trials"]["serial"]
-        original_plan = dict(trial["plan"], structural_sha256=hashlib.sha256(baseline.read_bytes()).hexdigest())
-        original_fragment = trial["fragments"][0]
+        original_plan, (original_fragment,) = replay_trial(trial, data["files"], profile, baseline)
         negative_root = base / "negative"
         plan_path, fragment_path = negative_root / "plan.json", negative_root / "fragment.json"
-        check_code = 'import importlib.util,os\nfrom pathlib import Path\nspec=importlib.util.spec_from_file_location("validator",Path(os.environ["CONTEXT_TOOLS"])/"validate_context_fragments.py")\nv=importlib.util.module_from_spec(spec);spec.loader.exec_module(v)\nv.validate(os.environ["CONTEXT_ROOT"],os.environ["CHECK_PLAN"],os.environ["CONTEXT_STRUCTURAL"],[Path(os.environ["CHECK_FRAGMENT"])])'
+        check_code = 'import os,sys\nfrom pathlib import Path\nsys.path.insert(0,os.environ["CONTEXT_TOOLS"])\nimport validate_context_fragments as v\nv.validate(os.environ["CONTEXT_ROOT"],os.environ["CHECK_PLAN"],os.environ["CONTEXT_STRUCTURAL"],[Path(os.environ["CHECK_FRAGMENT"])])'
         checks = []
         def refusal(name, reason, change_fragment=None, change_plan=None, raw=None):
             fragment, plan = copy.deepcopy(original_fragment), copy.deepcopy(original_plan)
@@ -208,13 +217,17 @@ for edge in original["links"]:
             assert probe.snapshot(base) == before
             checks.append(name)
         refusal("partial shard", "Incomplete/incompatible", lambda f: f.update(status="partial"))
+        refusal("legacy reading plan", "Plan schema/prompt/text identity/profile mismatch",
+                change_plan=lambda p: p.update(schema="context-semantic-v1"))
+        refusal("legacy fragment", "Incomplete/incompatible", lambda f: f.update(schema="context-semantic-v1"))
         refusal("native partial marker", "Partial extraction marker", lambda f: f.update(partial=True))
         refusal("partial record", "Partial extraction marker", lambda f: f["nodes"][0].update(_partial=True))
         refusal("missing/short receipt", "Missing/short/changed", lambda f: f["receipts"].pop())
         refusal("unknown shard", "Unexpected/duplicate shard", lambda f: f.update(shard_id="unexpected"))
         refusal("range gap through EOF", "Planned coverage misses EOF", change_plan=lambda p: p["shards"][0]["ranges"].pop())
-        refusal("source path escape", "Unsafe/noncanonical", change_plan=lambda p: p["sources"].update({"../outside.md": p["sources"].pop("docs/policy.md")}))
-        refusal("uncovered baseline source", "complete structural baseline", change_plan=lambda p: p["sources"].pop("src/ledger.py"))
+        refusal("source path escape", "Expected canonical root-relative source path",
+                change_plan=lambda p: p["sources"].update({"../outside.md": p["sources"].pop("docs/policy.md")}))
+        refusal("uncovered baseline source", "policy-selected semantic sources", change_plan=lambda p: p["sources"].pop("src/ledger.py"))
         refusal("no actual findings", "Findings receipt has no owned", lambda f: f.update(nodes=[],edges=[],hyperedges=[],open_questions=[]))
         refusal("false zero findings", "Zero-findings receipt contradicts", lambda f: f["receipts"][0].update(outcome="zero-findings"))
         refusal("bad evidence", "Evidence quote mismatch", lambda f: f["nodes"][0]["evidence"][0].update(quote="invented"))
@@ -235,7 +248,7 @@ for edge in original["links"]:
         refusal("duplicate JSON key", "Duplicate JSON key", raw='{"nodes":[],"nodes":[]}')
         refusal("NaN", "Nonfinite JSON number", raw='{"bad":NaN}')
         refusal("exponent overflow", "Nonfinite JSON number", raw='{"bad":1e999}')
-        refusal("oversized JSON", "Oversized JSON/source", raw=" " * (2*1024*1024+1))
+        refusal("oversized fragment", "Resource limit", raw=" " * (16*1024*1024+1))
         # Changes after D must invalidate even without a new semantic finding.
         changed = root / "src/gate.py"
         changed.write_text(data["files"]["src/gate.py"].replace("168", "169"), encoding="utf-8", newline="\n")
