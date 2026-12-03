@@ -39,7 +39,7 @@ class CanonicalTextTests(unittest.TestCase):
         import graphify_run as runner
 
         with tempfile.TemporaryDirectory() as directory:
-            base = Path(directory)
+            base = Path(directory).resolve(strict=True)
             requirements = base / "requirements.txt"
             cache = base / "cache"
             interpreter = {"version": [*sys.version_info[:3], "final", 0]}
