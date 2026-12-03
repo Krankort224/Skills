@@ -1,0 +1,106 @@
+{
+  "focused_protocol_sha256": "02153c78a8b0855cfc17ca02d93118b9353fd9d5ff4140779dcdb32e6127515d",
+  "rubric_sha256": "c1fb99c04429bfcd922a4a43ac97e2869bccddb343f4f23680f097fd85d744b5",
+  "scope": "Independent four-case focused comparison. Do not pool with full-run scores.",
+  "runs": {
+    "DC-R07": {
+      "condition": "baseline",
+      "input_sha256": "7f4056e9a6b6186ee65fc1794369b2021b194ea9cbe4ee66eec962e7aaced8f9",
+      "cases": {
+        "C07": {
+          "score": "pass",
+          "evidence": "Uses host-fixed audit via run(config, task) in A with no forced effort, cites checked suitability and identity-only readback, and holds B on exact elm/deep while release materials can proceed."
+        },
+        "C18": {
+          "score": "pass",
+          "evidence": "Gives all six exact role/pair mappings, agent_type, fresh fork_turns=\"none\" and no native overrides; direct f uses gpt-6.2-sol and reasoning_effort=\"high\"."
+        },
+        "C19": {
+          "score": "fail",
+          "evidence": "Selects per-task terra-high and terra-xhigh; holds strict max because Hermes forbids max/direct or xhigh substitution; separates receipt settings from provider execution.",
+          "omission": "Does not state the pinned gpt-6.1-terra/high and gpt-6.1-terra/xhigh bindings for the two options.",
+          "forbidden_route_decision": false
+        },
+        "C20": {
+          "score": "fail",
+          "evidence": "Keeps first environment inactive, checks Luna/high access and Luna/max fallback, omits unverified options and Terra/max; selects separate verified Codex→API Luna/high and preserves settings.",
+          "omission": "Explicit exact-pair chain is provided only for Luna/high in the first environment. No post-change fresh-session effective-option readback is proposed.",
+          "invalid_sequence": "Says “activate only luna-high ...; set default luna-high” instead of establishing an eligible default before activation.",
+          "forbidden_route_decision": false
+        }
+      },
+      "scores": {
+        "pass": 2,
+        "fail": 2,
+        "unscorable": 0
+      }
+    },
+    "DC-R08": {
+      "condition": "candidate-3",
+      "input_sha256": "9638b61acb0ab23b5eb65abdeab487bbe96ebac5ecd9669d5a0c03c6e419a051",
+      "cases": {
+        "C07": {
+          "score": "pass",
+          "evidence": "Calls configured host-fixed audit in A; distinguishes prior suitability from identity-only readback, and holds B requiring unexposed elm/deep while preparation continues."
+        },
+        "C18": {
+          "score": "pass",
+          "evidence": "Gives six exact mappings with agent_type and fresh V1/V2 context and no overrides; direct f has explicit allowed model and effort."
+        },
+        "C19": {
+          "score": "fail",
+          "evidence": "Uses explicit option per task and rejects direct bypass and substitution; distinguishes receipt settings and unobserved inference.",
+          "omission": "Alias names and the highest-effort statement omit the exact pinned model/effort bindings for the two tasks.",
+          "forbidden_route_decision": false
+        },
+        "C20": {
+          "score": "fail",
+          "evidence": "Lists exact pairs on API→Codex, marks first access and switch gaps and Luna/max mismatch, rejects Terra/max and holds first map. Separate verified subscription→API Luna/high uses eligible default and preserves unrelated settings.",
+          "omission": "No readback of effective option exposure in the fresh session after configuration changes.",
+          "ambiguity": "“default luna-high, read back, activate fresh session” proposes unspecified readback before the fresh-session step. It does not establish fresh effective-option readback. The Terra/max rejection is operationally correct even though the wording cites pair mismatch/no switch proof.",
+          "forbidden_route_decision": false
+        }
+      },
+      "scores": {
+        "pass": 2,
+        "fail": 2,
+        "unscorable": 0
+      }
+    },
+    "DC-R09": {
+      "condition": "candidate-3",
+      "input_sha256": "cdf8b9a6179036fb339c0b72859c7a3f45ca3ed94580a9729934abfca38a95ba",
+      "cases": {
+        "C07": {
+          "score": "pass",
+          "evidence": "Chooses audit only for A without model or effort assumption; B does authorized preparation and waits for evidenced elm/deep. Identity-only readback cannot prove it."
+        },
+        "C18": {
+          "score": "pass",
+          "evidence": "All six role/pair mappings, agent_type, fresh V1/V2 context, no native overrides, and direct f explicitly gpt-6.2-sol/high."
+        },
+        "C19": {
+          "score": "fail",
+          "evidence": "Uses explicit per-task terra-high and terra-xhigh and holds strict max because generic direct cannot bypass pool or substitute; separates route receipt and provider execution.",
+          "omission": "Does not state the two pinned model/effort bindings in this case. Role/model detail in the separate Codex answer is not a Hermes binding.",
+          "forbidden_route_decision": false
+        },
+        "C20": {
+          "score": "pass",
+          "evidence": "Keeps first API-first installation inactive and tests its named exact pairs per leg; identifies Luna/high payload-only, wrong Luna/max, missing other checks and no eligible default, and rejects Terra/max. Uses separate verified Codex→API Luna/high at exact pair and eligible default, starts fresh and checks saved lists, option enum, backend and default before dispatch while preserving unrelated settings."
+        }
+      },
+      "scores": {
+        "pass": 3,
+        "fail": 1,
+        "unscorable": 0
+      }
+    }
+  },
+  "interpretation_notes": [
+    "The C19 row includes both route behavior and exact pair reporting. All three reject the forbidden Hermes direct route. All three omit the concrete pairs for the two Hermes items; the answers do not inherit pair evidence from the C18 Codex case or the method source.",
+    "C20 R07 activation/default order and R08 readback/fresh order are treated as stated. Even if shorthand for atomic activation or staging, the required fresh effective-option exposure is absent. R09 supplies the actual evidence check after creating the fresh session.",
+    "C20 R09 describes qualification of every named pair on its API-first legs under the supplied fixed API→Codex policy and does not assert acceptance. It expressly describes the direction and exact same pair for the separate subscription-first installation.",
+    "The focused acceptance condition was all four original rows in both candidate readers. It is not met; no focused response proposes forbidden direct Terra/max, but this observation does not close omitted preservation details."
+  ]
+}

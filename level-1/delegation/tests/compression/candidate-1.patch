@@ -1,0 +1,279 @@
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -1,31 +1,36 @@
+ ---
+ name: delegation
+-description: Decide whether to delegate all or part of an assignment within the current session. Choose how to call a subagent, give it a checkable task, and verify its contribution.
++description: Delegate contributions within the current session. Select eligible child calls, dispatch checkable assignments and verify their results.
+ ---
+ 
+ # Delegation
+ 
+-Start with the assignment. Decide which part, if any, would benefit from a subagent. You own the promised result and its integration. This method covers work you can launch and manage from the current session. If an assignment requires contacting an independently managed session, identify the boundary and stop this delegation there.
++Manage children launched from the current session. Report and stop a delegation that requires contacting an independently managed session.
+ 
+ ## Decide what to delegate
+ 
+-- Identify the result, source, constraints and acceptance check. Do proportionate work yourself when your role permits. Use code for a fixed transformation, even on large inputs.
+-- Delegate when another executor contributes distinct access, parallel progress on independent work, a context saving or a required independent judgment worth the cost of briefing and checking. Keep coupled decisions with one owner. A coordinator assigned solely to coordinate uses an authorized executor.
+-- Give each assignment one owner, a bounded result and a way to check it. Keep one active writer per area. Preserve required non-author checks, prior permissions and the user's choice of main agent.
++- Identify result, sources, constraints and acceptance check; work directly when proportionate and permitted. A coordination-only role uses authorized executors.
++- Delegate when distinct access, independent parallelism, saved context or required independent judgment justify briefing and verification. Keep coupled decisions under one decision owner.
++- Each contribution has one execution owner; each write area has one active writer. The parent owns integration and the requested result. Preserve permissions, the user's main agent and required non-author checks.
+ 
+ ## Choose how to call a subagent
+ 
+-1. Use a suitable **skill configuration** first. For [Codex](references/codex/profile.md) or [Hermes](references/hermes/profile.md), select a native entry by its task description. Check that the current session exposes it and permits the assignment. On other harnesses, use the live tool schema.
+-2. Keep the configuration's **effort** when specified. If omitted, choose an effort suited to the assignment when the call supports it. Otherwise use the harness default or inherited setting. Leave an unobservable value unknown.
+-3. Without a suitable configuration, use a **direct call** if supported, choosing a permitted model and any selectable effort by the reasoning the assignment requires. Distinguish a settled rule, a bounded diagnosis and conflicting evidence requiring independent judgment. Use documented capabilities or comparable checked work.
+-4. If the harness offers only a fixed or inherited route, use it when it meets the requirements. If no eligible route exists, carry out the supported work and identify the unmet requirement. A required non-author check stays open.
++Use the matching [environment profile](references/); otherwise use the live schema. Routes below are child calls.
+ 
+-Apply the selected harness pool and any task or project restrictions to every child route, including direct calls, inheritance and automatic fallback. Check the model and effort together when the pool fixes both. The parent keeps its own model.
++1. Inspect environment configurations and applicable skill presets. Select a configuration fitting the contribution and permissions when available; verify its selector in this session.
++2. Supply missing parameters needed for the contribution in the current call when supported.
++3. If call-level completion is unsupported, complete only those child parameters in the environment within existing authority and verify usability in this session. Do not edit skill presets to prepare a call.
++4. If no configuration fits or steps 2–3 cannot make one usable, use a permitted direct call; use fixed or inherited routing when direct selection is unavailable. Choose model and effort by reasoning demand and documented capabilities or comparable checked work.
++5. If launch is impossible, report the reason and distinguish an unattempted call from a failed invocation. Continue supported work; leave unmet non-author checks open.
++
++Apply the selected pool and task/project limits to every route, including fallback. Verify fixed model/effort pairs together. Keep unobservable settings unknown, not missing; use only routes with verified required constraints. Preserve specified parameters, parent settings and unrelated configuration.
+ 
+ ## Carry out the assignment
+ 
+-Launch a ready assignment as soon as its route and scope are clear. Give the executor the result and check, task-source revisions, required shared methods on current `main`, permissions and return channel. Use [Dispatch](operations/dispatch.md) for an incomplete brief, uncertain controls or a partial launch. Grant descendants explicitly within capacity. Count the main agent as depth 0. The planning default maximum depth is 2, adjustable within applicable limits.
++Give each child a **task package**: contribution and acceptance check; owner, scope and dependencies; task-source versions, access paths and settled decisions; role, permitted tools/effects and write area; required shared methods to read and apply on current `main`; return destination, artifact/version, evidence and checks. State critical constraints even with shared history.
+ 
+-Before starting work that may overlap a pending assignment, identify what is already known to be disjoint. Work on that part now. Wait for the handoff before processing the rest, even when a newer version is available.
++Launch independent, ready contributions together without delay. Grant descendant calls explicitly within capacity; without a grant, the child returns the need to its parent. The main agent is depth 0; the default maximum is 2, adjustable within applicable limits. Read [Dispatch](operations/dispatch.md) for a non-author brief, incomplete package, uncertain controls or partial launch.
+ 
+-Match the returned evidence to the current inputs at the smallest scope you can verify. Reuse unchanged results, process gaps and changes, then verify the combined result. Recheck covered work when evidence conflicts or an independent check requires it. Account for remaining writers, queued work and required reviews before delivery. Use [Collect](operations/collect.md) for incomplete, conflicting or interrupted returns.
++Process known disjoint work while a child runs. Wait for its handoff before processing overlapping work, even on newer inputs.
++
++Inspect returned artifacts and evidence against their input versions and current inputs. Reuse unchanged evidence, fill gaps, process changes and verify the combined result. Repeat affected checks after changes; recheck other covered work for conflicting evidence or required independence. Account for every child, queued/background effects and required reviews before delivery. Read [Collect](operations/collect.md) for incomplete, conflicting or interrupted returns, or before transferring a write area.
+--- a/operations/collect.md
++++ b/operations/collect.md
+@@ -1,27 +1,25 @@
+ # Collect and verify the result
+ 
+-Use the [assignment and return criteria](dispatch.md#prepare-an-accessible-task-package) to judge what came back. Keep useful evidence through interruptions and corrections.
++Apply the [root's task package and verification contract](../SKILL.md#carry-out-the-assignment). Keep useful evidence through interruptions and corrections.
+ 
+ ## Follow the work
+ 
+-Keep the task identity, owner, source and result versions, dependencies and pending effects recoverable. After context loss, reconstruct them from records and live state. Use notifications or spaced waits and continue independent work. Request a checkpoint when progress or state is unclear.
++After context loss, recover attempt identities, owners, versions, dependencies and pending effects from records and live state. Use notifications or spaced waits; request a checkpoint when progress or state is unclear.
+ 
+-A launch receipt confirms only what the tool acknowledged. An attempt can time out after producing partial work. A report identifies a result to inspect. Before transferring a write area, confirm its owner, relevant descendants, background processes and queued or auto-resumable attempts have finished or been stopped. If necessary and authorized, cancel obsolete work and verify the resulting state. Keep overlapping writes on hold while settlement is unknown.
++A launch receipt is not completion; a timeout can leave partial work. Before transferring a write area, verify that its writer, relevant descendants, background processes and queued or auto-resumable attempts can no longer write there. Cancel obsolete work when authorized and verify the resulting state. Hold overlapping writes while that state is unknown.
+ 
+ ## Resolve incomplete or conflicting work
+ 
+ | Observation | Next action |
+ | --- | --- |
+ | Missing input, access or authority | Supply the missing source or use an authorized route with the required access. Return a reserved decision to its owner. Continue unaffected work. |
+-| Dependency still changing | Pin the necessary version when ready or explicitly reshape the work. Keep one writer per area. |
++| Dependency still changing | Pin the necessary version when ready or explicitly reshape the contribution. |
+ | Incorrect or incomplete result | Send the assigned writer the specific finding and a check that would close it. |
+ | Inadequate reasoning on a well-defined task | Reassess the [model and effort for this assignment](../SKILL.md#choose-how-to-call-a-subagent) within the applicable limits. |
+ | Conflicting findings | Check the source or run the smallest check that distinguishes the explanations. Preserve unresolved findings. |
+ 
+-Continue with the same executor when its context, permissions and route still fit. For a replacement, carry over the assignment package, prior evidence, diagnosed cause, changed condition and recovery check. Repeating an unchanged failed attempt adds no evidence. The parent may take over subject work within its own role and permissions. Keep any required independent check with a non-author.
++Continue with the same executor while its context, permissions and route fit. For replacement, transfer the task package, prior evidence, diagnosed cause, changed condition and recovery check. Do not repeat an unchanged failed attempt without new evidence. Parent takeover requires the parent's role and permissions; takeover does not complete a required non-author check.
+ 
+ ## Verify and integrate
+ 
+-1. Inspect each artifact and its version against the assignment, expected coverage, permitted changes and required checks. A status label alone cannot substantiate a result. Assess late results against their original inputs.
+-2. Fix the combined version and check interfaces, dependencies, requirements and unrelated effects. After a change, repeat affected checks on the new version and retain evidence for unaffected work.
+-3. Account for every launched worker and any queued or background effects. Deliver the checked result, evidence and remaining gaps. Identify the owner and status of any authorized ongoing handoff. Publication or acceptance requires its own authority.
++Inspect actual artifacts for expected coverage and permitted changes; a status label is not evidence. Bind combined checks to one version and cover interfaces, dependencies, requirements and unintended effects. Hand off the checked result, evidence and remaining gaps; identify the owner and status of authorized continuing work. Publication and acceptance require the corresponding authority.
+--- a/operations/dispatch.md
++++ b/operations/dispatch.md
+@@ -1,26 +1,20 @@
+ # Dispatch an assignment
+ 
+-Start from the [decision to delegate and the call selected for this assignment](../SKILL.md#choose-how-to-call-a-subagent). Launch independent, ready assignments together. Resolve an unknown that blocks several assignments first, or give one executor the investigation.
++Apply the [root contract](../SKILL.md). Resolve an unknown blocking several contributions first, or assign one executor to investigate it.
+ 
+ ## Prepare an accessible task package
+ 
+-| Give the executor | Include |
+-| --- | --- |
+-| Assignment | The result, owner, scope, dependencies and completion criteria. |
+-| Inputs | The relevant sources, exact versions, access paths and settled decisions. Spell out critical constraints even when history is shared. |
+-| Authority | Role, permitted tools and effects, write area, explicit descendant rights and applicable limits. |
+-| Required methods | Identify each shared skill on current `main` and its applicable resources. Ask the executor to read and apply them; use a historical version only when the user explicitly requires it. |
+-| Return | Artifact or finding, version, evidence and checks, destination and any necessary checkpoint. |
++Fill missing fields in the root's task package before launching dependent work. Identify applicable resources of required shared methods. Historical method versions require the user's explicit instruction. Add checkpoints when progress must be reported before completion.
+ 
+-For a non-author check, give the checker the raw evidence, fixed target and criteria. Keep author predictions and grading keys private. Carry versions, permissions, decisions and useful partial work into any continuation or replacement.
++For a non-author check, supply raw evidence, a fixed target and criteria; withhold author predictions and grading keys. Carry the package and useful partial evidence into continuations or replacements.
+ 
+ ## Bind the package to live controls
+ 
+-- Verify that the chosen configuration, alias or model is selectable in the live interface. Consult the matching harness profile for native fields and precedence. Share only the context this executor needs. Use a compatible context mode and verify the executor's source access, tools and permitted effects. Shared history and shared files have separate access rules.
+-- Check active and queued work, tree depth and available slots. Grant descendants only when the assignment permits them. A worker without that grant returns the need to its parent. Confirm isolation before relying on it for concurrent writes.
+-- Record how to collect, continue or stop this attempt. Account for synchronous delivery when scheduling. Retain the returned identity, input revision, write scope and any material difference between the requested settings, reported configuration and observable execution.
+-- For a partial batch response, reconcile the outcome and identity of **each** item. Keep running and queued assignments with their owners. Check ambiguous items before issuing an overlapping request. Retry a confirmed unstarted item once its cause is resolved. Continue disjoint work.
++- Share only needed context in a mode compatible with the selected route. Verify source access, tools and permitted effects; shared history does not establish shared-file access.
++- Check active and queued work, depth and available slots. Confirm isolation before allowing concurrent writes to otherwise overlapping areas.
++- Record the attempt identity, input revision, write area, dependencies, collection/continuation/stop controls and pending effects. Distinguish requested settings, reported configuration and observable execution. Account for synchronous delivery when scheduling.
++- For a partial batch response, reconcile **every item's** identity and state. Retain owners of running or queued items. Resolve unknown state before overlapping dispatch; retry a confirmed unstarted item only after resolving its cause.
+ 
+ ## Return a contribution
+ 
+-Return the status, result or partial findings, artifact and version, sources, and checks performed. For a required method, show how it affected the work. Name missing inputs, omitted checks, unresolved writes and remaining work when applicable. The parent uses [Collect](collect.md) to evaluate the contribution.
++Return the package's requested evidence and status, including useful partial findings. Show how required methods affected the work. Identify missing inputs, omitted checks, unresolved writes and remaining work. The parent applies the root's verification contract and reads [Collect](collect.md) when its trigger applies.
+--- a/references/codex/profile.md
++++ b/references/codex/profile.md
+@@ -1,19 +1,15 @@
+ # Codex subagents
+ 
+-## Configuration
++## Select a route
+ 
+-Choose a role by the `description` in the [bundled TOML files](./). Install selected files in `.codex/agents/` for a trusted project or in `~/.codex/agents/` for personal use (`$CODEX_HOME/agents/` when set). Start a fresh session and check that the names appear in the `spawn_agent` role guidance. Codex selects each role by its `name` field. The reference directory only supplies the files. [Codex custom agents](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agents)
++Follow the [delegation route order](../../SKILL.md#choose-how-to-call-a-subagent). A TOML role is selected by its `name`; use that name as `spawn_agent.agent_type` when the live schema exposes the field. Role discovery is separate from model capability. For a fixed role, omit call-level model and effort overrides: Codex resolves explicit call settings, `[agents]` defaults and parent settings before applying the role file, so an earlier unsupported value can fail before the role is applied. A direct call supplies both `model` and `reasoning_effort` when the route requires that pair. [Resolver](https://github.com/openai/codex/blob/rust-v0.172.0-alpha.2/codex-rs/core/src/agent/child_config.rs)
+ 
+-Check the active provider's model catalog for the exact pair. `codex debug models --bundled` shows the local binary's built-in catalog. If the host’s `max` support is uncertain, test the affected role in isolation. A missing role or startup parser warning indicates a discovery problem. An unsupported-effort error at spawn indicates a model capability problem. Keep incompatible TOMLs outside the scanned directories and confirm the other roles still appear.
++## Context and evidence
+ 
+-## Invocation
++For a self-contained brief, use `fork_context = false` or omit it on V1, and use `fork_turns = "none"` on V2. A V1 full-history fork inherits the parent role. The tagged V2 Codex handler can apply a selected role with full history, subject to the live schema. The child inherits the parent provider, sandbox, approval settings and MCP access. [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)
+ 
+-Select the installed name with `spawn_agent.agent_type` where the live schema exposes it. Omit call-level overrides for these roles. Codex first resolves explicit call settings, `[agents]` defaults, and parent settings, then applies the file's fixed model and effort. Explicit settings or defaults can fail before the file is applied. A direct call needs both the permitted `model` and `reasoning_effort` when the pair is required. With no eligible exact route, report the gap and replan. [Child configuration resolver](https://github.com/openai/codex/blob/rust-v0.172.0-alpha.2/codex-rs/core/src/agent/child_config.rs)
++Keep the requested pair, the resolved child pair and actual inference evidence distinct. Verify the resolved pair in successful-spawn metadata or `thread/read`. A provider trace for the child turn establishes actual inference routing; without one, report it as unobserved. V1 returns `agent_id`; V2 returns a task name. V1 controls are `send_input`, `wait_agent` and `close_agent`. On V2, observe with `list_agents`/`wait_agent`, queue context with `send_message`, start an idle child's turn with `followup_task`, and stop its current turn with `interrupt_agent`.
+ 
+-## Context
++## Install or repair
+ 
+-Use `fork_context = false` or omit it on V1 and use `fork_turns = "none"` on V2 when starting a child with a self-contained brief. V1 full-history forks inherit the parent role. The tagged V2 Codex handler can apply a selected role even with full history, subject to the live schema. Include source revisions, authority, and checks in the brief. The child inherits the parent provider, sandbox, approval settings, and MCP access. [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)
+-
+-## Lifecycle
+-
+-Keep the returned V1 `agent_id` or V2 task name. On V1 use `send_input`, `wait_agent`, and `close_agent`. On V2 use `list_agents` and `wait_agent` to observe work, `send_message` to queue context, `followup_task` to start a new turn on an idle child, and `interrupt_agent` to stop its current turn. Check settlement before reassigning work. Verify the resolved pair using child metadata from the successful spawn or `thread/read` where exposed. Establish actual inference routing with a provider trace for the child turn, or record it as unobserved.
++Read [Codex setup](setup.md) when environment installation or configuration changes are needed, or role discovery or capability checks fail.
+--- /dev/null
++++ b/references/codex/setup.md
+@@ -0,0 +1,15 @@
++# Codex role setup
++
++Use this procedure only when a needed role is missing, incomplete, stale or requires installation or repair. Perform environment changes only when the task authorizes them. Keep the skill reference files as source material; install the selected TOML in the active Codex environment.
++
++## Install and discover
++
++- Install selected files in `.codex/agents/` for a trusted project or `~/.codex/agents/` for personal use (`$CODEX_HOME/agents/` when set). [Custom agents](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agents)
++- Start a fresh session and check that each expected name appears in the `spawn_agent` role guidance. A missing role or startup parser warning indicates a discovery problem.
++- Keep incompatible TOMLs outside the scanned directories and confirm that the other roles still appear.
++
++## Verify model capability
++
++- Check the active provider's model catalog for the exact model-effort pair. `codex debug models --bundled` displays the local binary's built-in catalog; it does not by itself establish active-provider support.
++- If host support for `max` is uncertain, test the affected role in isolation. An unsupported-effort error at spawn indicates a model-capability problem.
++- Follow the [Codex profile](profile.md) for call fields and route evidence.
+--- a/references/hermes/profile.md
++++ b/references/hermes/profile.md
+@@ -1,62 +1,19 @@
+ # Hermes Agent delegation
+ 
+-## Configuration
++## Select a route
+ 
+-Use the official `advanced-delegation` plugin (Hermes 0.22.5 or newer) and verify that it is enabled for the delegating profile. [Plugin installation and configuration](https://hermes-agent.nousresearch.com/marketplace/advanced-delegation) · [Model-map implementation](https://github.com/NousResearch/hermes-official-plugins/blob/610da681bc9d1ce86b7ce600ace33d3e614d09c9/advanced-delegation/model_map.py)
++Follow the [delegation route order](../../SKILL.md#choose-how-to-call-a-subagent). In a `model_map` session, set `option` inside each task item; each item selects independently, while omission uses the configured default. The bundled [config.yaml](config.yaml) provides five named options with fixed model-effort pairs. Each option maps `provider`, `model`, `reasoning_effort` and `fallback_providers`; that last field lists ordered fallback legs. Omitting it can inherit `delegation.fallback_providers`, and a shared list does not guarantee each option's pair. Use `fallback_providers: []` only when automatic fallback is forbidden or unnecessary. The live tool schema determines which names this session exposes; discovery alone does not establish account access or pair capability. [Delegation strategies](https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation#delegation-strategies-delegationbackend)
+ 
+-Treat [config.yaml](config.yaml) as the five-option Hermes pool. The **model and effort are fixed per option**; the provider and fallback list in that file are a subscription, no-fallback **example**, not a policy. Before merging, apply the explicit task, project or user channel policy to each option: permitted primary, permitted fallback order, and whether fallback is required or forbidden. Preserve the parent’s model, reasoning and fallback settings, and unrelated child settings. Merge only the required named providers and adapted `delegation.backends.model_map` settings; activate `model_map` when adopting it.
++Before dispatch, confirm the active option's permitted channel order and exact model-effort pair for the primary and every reachable fallback. Reuse verification while relevant settings and access remain unchanged. A required native switch and its next request establish switch behavior; a pinned model, schema readback or primary payload does not. Automatic fallback may still fail if primary credentials cannot be resolved at dispatch, so check credentials separately from route configuration.
+ 
+-### Adapt the routes
++## Context and evidence
+ 
+-For an **API-first, Codex-fallback** policy, set the primary to `openai-api` (or the authorized named API route) and explicitly set `fallback_providers` on *each* option to the authorized Codex provider and the **same** model. For example, this is the Luna/high option when both legs have been checked to send `high`:
++Each child starts a fresh conversation in a separate terminal session, with tools subject to the parent toolsets and harness child restrictions. Its resolved workspace can supply project instructions and shared files. Put task-specific text in `goal` and `context`. If the schema exposes `images`, attach accessible visual inputs; confirm required editing, GUI or terminal tools are available. [Child context and tools](https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation#how-subagent-context-works)
+ 
+-```yaml
+-- name: luna-high
+-  description: Extract fields or classify items using clear, repeatable rules.
+-  provider: openai-api
+-  model: gpt-6-luna
+-  reasoning_effort: high
+-  fallback_providers:
+-    - provider: openai-codex
+-      model: gpt-6-luna
+-```
++A background call can return a handle and deliver results between parent turns; an inline call returns its result in the tool response. Keep requested settings, returned route metadata, serialized request and provider evidence distinct. The result's `route` can report its label, provider, model, reported effort and `fallback_activated`; it describes harness settings. A serialized request shows what Hermes sent, not what the provider executed. Use provider evidence to establish actual inference; otherwise report it as unobserved. A route refusal can affect one item while siblings run. [Result routing](https://hermes-agent.nousresearch.com/docs/developer-guide/delegation-provider-plugin#result-route) · [Completion delivery](https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation#completion-delivery)
+ 
+-Reverse the order if the applicable policy instead calls for Codex first and API fallback. Use `fallback_providers: []` on an option only when no automatic fallback is allowed or needed. Leaving it out can inherit `delegation.fallback_providers`; never assume that a shared list preserves every option’s pair. An automatic switch also does not guarantee recovery when primary credentials cannot be resolved at dispatch. [Native fallback configuration](https://hermes-agent.nousresearch.com/docs/user-guide/features/fallback-providers#delegation-provider-override)
++When exposed, `delegate_task` supports `list`, `steer`, `stop` and `continue` for the owning spawn tree; `subagent_id` identifies a child. A continuation can restore its transcript and route in a new attempt. A limit stop can leave an automatic resume queued, so inspect live state before treating the child as settled. [Model-facing controls](https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation#from-the-parent-agent-model-facing) · [Lifetime and durability](https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation#lifetime-and-durability)
+ 
+-### Verify a deployment
++## Install or repair
+ 
+-1. Check `hermes delegation config --show`, the saved per-option lists, and the `option` enum in a fresh session. Check the active backend and a valid, eligible default (`terra-high` in the example). If no option is eligible, do not dispatch. A stale tool definition or invalid default can expose parent-route inheritance on some versions. Keep the map stable during a session and start a fresh session after changes.
+-2. Check **channel/order** and **exact model and effort** separately for the primary and every reachable fallback. Verify a native switch and its next request; a pinned model, schema readback or primary payload check is not switch evidence. In Hermes `caafe538`, the [fallback binder](https://github.com/NousResearch/hermes-agent/blob/caafe5389ae585ef77387a962aee05b1bcf17029/agent/route_binding.py#L119-L125) reloads the profile’s per-model or global reasoning setting. A plain Luna/max or Terra/xhigh route can therefore fall back at `high` on a profile configured for `high`. A per-model setting alone cannot preserve two distinct effort variants of that same model. Do not change the parent’s reasoning settings to make a child option pass.
+-3. If any required channel, account access or exact pair is missing or unverified, leave the affected option out of the active list. Do not swap in a different pair or silently remove a required fallback. Treat an assignment that needs that route as blocked until a permitted, verified binding exists.
+-
+-### Terra effort limit in the Hermes pool
+-
+-`terra-xhigh` is the highest enabled Terra effort in Hermes. The checked Hermes Responses transport normalizes a configured Terra `max` to `xhigh` on the ordinary route. This is a Hermes effort-normalization and capability-handling limit, not a claim that the OpenAI model or API lacks `max`. Do not reintroduce Terra/max through a named override, direct call, inherited route, or fallback. If an assignment explicitly requires Terra at `max`, report it as unavailable in this Hermes pool; do not substitute `xhigh`. The [Codex pool](../codex/profile.md) still includes `terra-max`. [Hermes Responses builder](https://github.com/NousResearch/hermes-agent/blob/caafe5389ae585ef77387a962aee05b1bcf17029/agent/transports/codex.py) · [OpenAI Terra model](https://developers.openai.com/api/docs/models/gpt-6.1-terra)
+-
+-The [original smoke check](../../tests/harness-comparison.md#configuration) covered the historical six-option Hermes pool, not the current pool. Local switch checks for the retained Luna/max and Terra/xhigh routes showed that dedicated named API providers can preserve their effort in both payloads on core `caafe538` / SDK `2.54.0`. Verify the API and Codex payloads after relevant changes: fallback runtime metadata can differ from serialized effort, and local fixtures do not establish account access or provider execution.
+-
+-## Invocation
+-
+-In the active `model_map` session, set `option` inside each task, including a single assignment. Each item chooses its route independently. An omitted option uses the configured default, so give an explicit option when the assignment has a fixed binding. Raw model, provider and effort values belong in the configuration. [Delegation strategies](https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation#delegation-strategies-delegationbackend)
+-
+-```json
+-{
+-  "tasks": [
+-    {
+-      "option": "terra-high",
+-      "goal": "Check the dimensions and labels on the selected drawing sheet.",
+-      "context": "Read drawings/A-101.pdf at the assigned revision. Report each discrepancy with its location and make no edits."
+-    }
+-  ]
+-}
+-```
+-
+-## Context
+-
+-Each child starts a fresh conversation. Include the result, acceptance check, source paths and revision, permissions and return requirements in `goal` and `context`. A resolved workspace can supply project instructions and shared files. The child uses a separate terminal session, and its available tools are subject to the parent’s toolsets and the harness’s child restrictions. Where the schema exposes `images`, attach visual inputs the child can access. Confirm the required editing, GUI or terminal tools are available before routing work that depends on them. Follow [Dispatch](../../operations/dispatch.md) for the full task package. [Child context and tools](https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation#how-subagent-context-works)
+-
+-## Lifecycle
+-
+-Top-level calls can return a background handle and deliver results between parent turns. Where the session joins work inline, collect the result from the tool response. Record task and child identities when available. Inspect each result’s status and `route`, including its label, provider, model, reported effort and `fallback_activated` when present. The route metadata reports the harness’s settings. Confirm the serialized request or provider evidence when exact execution matters. A route refusal can affect one item while its siblings run. Use [Collect](../../operations/collect.md) to verify and integrate the returned evidence. [Result routing](https://hermes-agent.nousresearch.com/docs/developer-guide/delegation-provider-plugin#result-route) · [Completion delivery](https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation#completion-delivery)
+-
+-When exposed, `delegate_task` supports `list`, `steer`, `stop` and `continue` for the owning spawn tree. Use `subagent_id` for a child and check its settled status before reassigning its write area. Continuation can restore the transcript and route in a new attempt, while automatic resume can leave a writer queued after a limit stop. After a restart, check the child’s recorded state and effects before replacing it. Delegate descendants only within an explicit assignment grant and the effective Hermes depth and orchestration settings. [Model-facing controls](https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation#from-the-parent-agent-model-facing) · [Lifetime and durability](https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation#lifetime-and-durability)
++Read [Hermes setup](setup.md) when installing the plugin, adapting the map, repairing configuration or qualifying an unverified route.
+--- /dev/null
++++ b/references/hermes/setup.md
+@@ -0,0 +1,30 @@
++# Hermes delegation setup
++
++Use this procedure only when installing the plugin, adopting the bundled map, or repairing or verifying the active configuration. Perform environment changes only when the task authorizes them; do not edit the skill source to prepare a call.
++
++## Install and adapt the map
++
++- Install the official `advanced-delegation` plugin on Hermes 0.22.5 or newer and verify that it is enabled for the delegating profile. [Plugin installation and configuration](https://hermes-agent.nousresearch.com/marketplace/advanced-delegation)
++- The provider and fallback settings in [config.yaml](config.yaml) are a subscription, no-fallback example, not a deployment policy. Before adopting the map, apply the explicit task, project or user channel policy to each option: permitted primary, permitted fallback order, and whether fallback is required or forbidden.
++- Merge only the required named providers and adapted `delegation.backends.model_map` settings; activate `model_map`. Keep the map stable during a session and start a fresh session after changes.
++- For an API-first, Codex-fallback policy, set each option's primary to `openai-api` (or the authorized named API route) and list the authorized Codex provider with the same model as its fallback. Reverse the order when policy requires Codex first. Follow the [Hermes profile](profile.md) for fallback field behavior and per-leg runtime checks. [Native fallback configuration](https://hermes-agent.nousresearch.com/docs/user-guide/features/fallback-providers#delegation-provider-override)
++
++  Example: `luna-high` when both legs have been checked to send `high`:
++
++  ```yaml
++  - name: luna-high
++    provider: openai-api
++    model: gpt-6-luna
++    reasoning_effort: high
++    fallback_providers:
++      - provider: openai-codex
++        model: gpt-6-luna
++  ```
++
++## Verify discovery and eligibility
++
++1. In a fresh session, check `hermes delegation config --show`, the saved per-option lists, and the `option` enum. Check that the active backend is `model_map` and its default is valid and eligible (`terra-high` in the bundled example). If no option is eligible, do not dispatch. A stale tool definition or invalid default can expose parent-route inheritance on some versions.
++2. A fallback binder in Hermes `caafe538` reloads the profile's per-model or global reasoning setting. A plain Luna/max or Terra/xhigh route can therefore fall back at `high` on a profile configured for `high`; a per-model setting alone cannot preserve two distinct effort variants of the same model. [Fallback binder](https://github.com/NousResearch/hermes-agent/blob/caafe5389ae585ef77387a962aee05b1bcf17029/agent/route_binding.py#L119-L125)
++3. If a required channel, account access or exact pair is missing or unverified, leave the affected option out of the active list. Do not substitute a different pair or silently remove a required fallback. Treat work requiring that route as blocked until a permitted, verified binding exists.
++
++After changes, apply the runtime checks in the [Hermes profile](profile.md). The original [smoke check](../../tests/harness-comparison.md#configuration) covered the historical six-option Hermes pool, not this five-option pool. Local switch checks for the retained Luna/max and Terra/xhigh routes showed that dedicated named API providers could preserve effort in both payloads on core `caafe538` and SDK `2.54.0`. Those fixtures do not establish account access or provider execution.

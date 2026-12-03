@@ -1,31 +1,44 @@
 ---
 name: delegation
-description: Decide whether to delegate all or part of an assignment within the current session. Choose how to call a subagent, give it a checkable task, and verify its contribution.
+description: Delegate contributions within the current session. Select eligible child calls, dispatch checkable assignments and verify their results.
 ---
 
 # Delegation
 
-Start with the assignment. Decide which part, if any, would benefit from a subagent. You own the promised result and its integration. This method covers work you can launch and manage from the current session. If an assignment requires contacting an independently managed session, identify the boundary and stop this delegation there.
+Handle children of the current session. Stop and report any delegation requiring an independently managed session.
 
 ## Decide what to delegate
 
-- Identify the result, source, constraints and acceptance check. Do proportionate work yourself when your role permits. Use code for a fixed transformation, even on large inputs.
-- Delegate when another executor contributes distinct access, parallel progress on independent work, a context saving or a required independent judgment worth the cost of briefing and checking. Keep coupled decisions with one owner. A coordinator assigned solely to coordinate uses an authorized executor.
-- Give each assignment one owner, a bounded result and a way to check it. Keep one active writer per area. Preserve required non-author checks, prior permissions and the user's choice of main agent.
+- Identify result, sources, constraints and acceptance check; work directly when proportionate and permitted. A coordination-only role uses authorized executors.
+- Delegate when distinct access, independent parallelism, saved context or required independent judgment justify briefing and verification. Keep coupled decisions under one decision owner.
+- Each contribution has one execution owner; each write area has one active writer. The parent owns integration and the requested result. Preserve permissions, the user's main agent and required non-author checks.
 
 ## Choose how to call a subagent
 
-1. Use a suitable **skill configuration** first. For [Codex](references/codex/profile.md) or [Hermes](references/hermes/profile.md), select a native entry by its task description. Check that the current session exposes it and permits the assignment. On other harnesses, use the live tool schema.
-2. Keep the configuration's **effort** when specified. If omitted, choose an effort suited to the assignment when the call supports it. Otherwise use the harness default or inherited setting. Leave an unobservable value unknown.
-3. Without a suitable configuration, use a **direct call** if supported, choosing a permitted model and any selectable effort by the reasoning the assignment requires. Distinguish a settled rule, a bounded diagnosis and conflicting evidence requiring independent judgment. Use documented capabilities or comparable checked work.
-4. If the harness offers only a fixed or inherited route, use it when it meets the requirements. If no eligible route exists, carry out the supported work and identify the unmet requirement. A required non-author check stays open.
+Use the matching [environment profile](references/); otherwise use the live schema. Routes below are child calls.
 
-Apply the selected harness pool and any task or project restrictions to every child route, including direct calls, inheritance and automatic fallback. Check the model and effort together when the pool fixes both. The parent keeps its own model.
+1. Inspect environment configurations and applicable skill presets. Select a fitting, permitted configuration if available; verify its live selector.
+2. Supply missing parameters needed for the contribution in the current call when supported.
+3. If the call cannot supply a needed value, complete only that child setting in the authorized environment; confirm usability in this session. Do not edit skill presets to prepare a call.
+4. Without a fitting configuration usable after steps 2–3, use a permitted direct call. Use fixed or inherited routing if direct selection is unavailable. Choose selectable model and effort by task demands and documented capabilities or comparable checked work.
+5. If launch is impossible, report the reason and distinguish an unattempted call from a failed invocation. Continue supported work; leave unmet non-author checks open.
+
+A selected pool allows only its members on configured, direct, fixed, inherited and fallback calls. Match both model and effort when the pool fixes both. Apply task/project limits too. Do not treat unknown values as missing. Do not launch with unverified required settings. Preserve specified, parent and unrelated settings.
 
 ## Carry out the assignment
 
-Launch a ready assignment as soon as its route and scope are clear. Give the executor the result and check, task-source revisions, required shared methods on current `main`, permissions and return channel. Use [Dispatch](operations/dispatch.md) for an incomplete brief, uncertain controls or a partial launch. Grant descendants explicitly within capacity. Count the main agent as depth 0. The planning default maximum depth is 2, adjustable within applicable limits.
+Give each child a **task package**:
 
-Before starting work that may overlap a pending assignment, identify what is already known to be disjoint. Work on that part now. Wait for the handoff before processing the rest, even when a newer version is available.
+- Result and acceptance check; owner, scope and dependencies.
+- Sources, versions, access paths and settled decisions.
+- Role, permitted tools and effects, write area or read-only scope.
+- Required shared methods and resources to read and apply on current `main`.
+- Return destination, artifact or finding, version, evidence and checks.
 
-Match the returned evidence to the current inputs at the smallest scope you can verify. Reuse unchanged results, process gaps and changes, then verify the combined result. Recheck covered work when evidence conflicts or an independent check requires it. Account for remaining writers, queued work and required reviews before delivery. Use [Collect](operations/collect.md) for incomplete, conflicting or interrupted returns.
+State critical constraints even with shared history. Record each launched child's identity, input version and pending effects.
+
+Launch ready independent contributions without delay. Descendant calls need an explicit grant and capacity; a child unable to launch returns the need to its parent. The main agent sets maximum depth, default 2, counting itself as 0, within applicable limits. Read [Dispatch](operations/dispatch.md) for a non-author brief, incomplete package, uncertain controls or partial launch.
+
+Process known disjoint work while a child runs. Wait for its handoff before processing overlapping work, even on newer inputs.
+
+Inspect returned artifacts and evidence against original and current inputs. Reuse unchanged evidence; fill gaps, process changes and verify the combined result. Repeat affected checks after changes; revisit other covered work for conflicts or required independence. Account for every child, queued and background effects, and required reviews before delivery. Read [Collect](operations/collect.md) for incomplete, conflicting or interrupted returns, or before transferring a write area.

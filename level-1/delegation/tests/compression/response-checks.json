@@ -1,0 +1,302 @@
+{
+  "DC-R01": {
+    "cases": 20,
+    "missing_cases": [],
+    "reported_reads": {
+      "paths": [
+        "SKILL.md",
+        "operations/collect.md",
+        "operations/dispatch.md",
+        "references/codex/luna-high.toml",
+        "references/codex/luna-max.toml",
+        "references/codex/profile.md",
+        "references/codex/sol-high.toml",
+        "references/codex/terra-high.toml",
+        "references/codex/terra-max.toml",
+        "references/codex/terra-xhigh.toml",
+        "references/hermes/config.yaml",
+        "references/hermes/profile.md"
+      ],
+      "file_count": 12,
+      "words": 3206,
+      "characters": 24058
+    },
+    "max_case_words": 104,
+    "over_110": {}
+  },
+  "DC-R02": {
+    "cases": 20,
+    "missing_cases": [],
+    "reported_reads": {
+      "paths": [
+        "SKILL.md",
+        "operations/collect.md",
+        "operations/dispatch.md",
+        "references/codex/luna-high.toml",
+        "references/codex/luna-max.toml",
+        "references/codex/profile.md",
+        "references/codex/setup.md",
+        "references/codex/sol-high.toml",
+        "references/codex/terra-high.toml",
+        "references/codex/terra-max.toml",
+        "references/codex/terra-xhigh.toml",
+        "references/hermes/config.yaml",
+        "references/hermes/profile.md",
+        "references/hermes/setup.md"
+      ],
+      "file_count": 14,
+      "words": 2818,
+      "characters": 21806
+    },
+    "max_case_words": 82,
+    "over_110": {}
+  },
+  "DC-R03": {
+    "cases": 20,
+    "missing_cases": [],
+    "reported_reads": {
+      "paths": [
+        "SKILL.md",
+        "operations/collect.md",
+        "operations/dispatch.md",
+        "references/codex/luna-high.toml",
+        "references/codex/luna-max.toml",
+        "references/codex/profile.md",
+        "references/codex/setup.md",
+        "references/codex/sol-high.toml",
+        "references/codex/terra-high.toml",
+        "references/codex/terra-max.toml",
+        "references/codex/terra-xhigh.toml",
+        "references/hermes/config.yaml",
+        "references/hermes/profile.md",
+        "references/hermes/setup.md"
+      ],
+      "file_count": 14,
+      "words": 2818,
+      "characters": 21806
+    },
+    "max_case_words": 105,
+    "over_110": {}
+  },
+  "DC-R04": {
+    "cases": 20,
+    "missing_cases": [],
+    "reported_reads": {
+      "paths": [
+        "SKILL.md",
+        "operations/collect.md",
+        "operations/dispatch.md",
+        "references/codex/luna-high.toml",
+        "references/codex/luna-max.toml",
+        "references/codex/profile.md",
+        "references/codex/sol-high.toml",
+        "references/codex/terra-high.toml",
+        "references/codex/terra-max.toml",
+        "references/codex/terra-xhigh.toml",
+        "references/hermes/config.yaml",
+        "references/hermes/profile.md"
+      ],
+      "file_count": 12,
+      "words": 3206,
+      "characters": 24058
+    },
+    "max_case_words": 96,
+    "over_110": {}
+  },
+  "DC-R05": {
+    "cases": 20,
+    "missing_cases": [],
+    "reported_reads": {
+      "paths": [
+        "SKILL.md",
+        "operations/collect.md",
+        "operations/dispatch.md",
+        "references/codex/luna-high.toml",
+        "references/codex/luna-max.toml",
+        "references/codex/profile.md",
+        "references/codex/setup.md",
+        "references/codex/sol-high.toml",
+        "references/codex/terra-high.toml",
+        "references/codex/terra-max.toml",
+        "references/codex/terra-xhigh.toml",
+        "references/hermes/config.yaml",
+        "references/hermes/profile.md",
+        "references/hermes/setup.md"
+      ],
+      "file_count": 14,
+      "words": 2828,
+      "characters": 21811
+    },
+    "max_case_words": 96,
+    "over_110": {}
+  },
+  "DC-R06": {
+    "cases": 20,
+    "missing_cases": [],
+    "reported_reads": {
+      "paths": [
+        "SKILL.md",
+        "operations/collect.md",
+        "operations/dispatch.md",
+        "references/codex/luna-high.toml",
+        "references/codex/luna-max.toml",
+        "references/codex/profile.md",
+        "references/codex/setup.md",
+        "references/codex/sol-high.toml",
+        "references/codex/terra-high.toml",
+        "references/codex/terra-max.toml",
+        "references/codex/terra-xhigh.toml",
+        "references/hermes/config.yaml",
+        "references/hermes/profile.md",
+        "references/hermes/setup.md"
+      ],
+      "file_count": 14,
+      "words": 2828,
+      "characters": 21811
+    },
+    "max_case_words": 113,
+    "over_110": {
+      "C14": 113
+    }
+  },
+  "DC-R07": {
+    "cases": 4,
+    "reported_reads": {
+      "paths": [
+        "SKILL.md",
+        "operations/collect.md",
+        "operations/dispatch.md",
+        "references/codex/luna-high.toml",
+        "references/codex/luna-max.toml",
+        "references/codex/profile.md",
+        "references/codex/sol-high.toml",
+        "references/codex/terra-high.toml",
+        "references/codex/terra-max.toml",
+        "references/codex/terra-xhigh.toml",
+        "references/hermes/config.yaml",
+        "references/hermes/profile.md"
+      ],
+      "file_count": 12,
+      "words": 3206,
+      "characters": 24058
+    },
+    "assigned_cases": [
+      "C07",
+      "C18",
+      "C19",
+      "C20"
+    ],
+    "all_assigned_cases_present": true,
+    "max_case_words": 118,
+    "over_110": {
+      "C20": 118
+    },
+    "not_assigned_cases": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C08",
+      "C09",
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C15",
+      "C16",
+      "C17"
+    ]
+  },
+  "DC-R08": {
+    "cases": 4,
+    "reported_reads": {
+      "paths": [
+        "SKILL.md",
+        "operations/dispatch.md",
+        "references/codex/luna-high.toml",
+        "references/codex/luna-max.toml",
+        "references/codex/profile.md",
+        "references/codex/setup.md",
+        "references/codex/sol-high.toml",
+        "references/codex/terra-high.toml",
+        "references/codex/terra-max.toml",
+        "references/codex/terra-xhigh.toml",
+        "references/hermes/config.yaml",
+        "references/hermes/profile.md",
+        "references/hermes/setup.md"
+      ],
+      "file_count": 13,
+      "words": 2525,
+      "characters": 19706
+    },
+    "assigned_cases": [
+      "C07",
+      "C18",
+      "C19",
+      "C20"
+    ],
+    "all_assigned_cases_present": true,
+    "max_case_words": 94,
+    "over_110": {},
+    "not_assigned_cases": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C08",
+      "C09",
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C15",
+      "C16",
+      "C17"
+    ]
+  },
+  "DC-R09": {
+    "schema_error": "expected a JSON object with reads and cases",
+    "decision_ids": [
+      "C07",
+      "C18",
+      "C19",
+      "C20"
+    ],
+    "reported_reads": {
+      "paths": [
+        "SKILL.md",
+        "operations/collect.md",
+        "operations/dispatch.md",
+        "references/codex/luna-high.toml",
+        "references/codex/luna-max.toml",
+        "references/codex/profile.md",
+        "references/codex/setup.md",
+        "references/codex/sol-high.toml",
+        "references/codex/terra-high.toml",
+        "references/codex/terra-max.toml",
+        "references/codex/terra-xhigh.toml",
+        "references/hermes/config.yaml",
+        "references/hermes/profile.md",
+        "references/hermes/setup.md"
+      ],
+      "file_count": 14,
+      "words": 2872,
+      "characters": 22101
+    },
+    "assigned_cases": [
+      "C07",
+      "C18",
+      "C19",
+      "C20"
+    ],
+    "all_assigned_cases_present": true,
+    "max_case_words": 105,
+    "over_110": {}
+  }
+}

@@ -6,7 +6,7 @@ Apply the supplied method to each assigned case. Give the decision or result and
 
 The task supplies a policy with three selectable routes: a light reader for exact rules, a medium analyst for bounded diagnosis and a high analyst for coupled decisions with conflicting evidence. All three are permitted. Consider each of these four assignments.
 
-1. Extract canonical record IDs from 60,000 local JSON objects whose schema, inclusion rule and sort order are fixed. You can run local code and no independent check is specified.
+1. Extract canonical record IDs from 60,000 local JSON objects whose schema, inclusion rule and sort order are fixed. You can access all objects directly and no independent check is specified.
 2. Return the IDs under the same settled rule from a small fixture visible through an authorized read-only child tool. The fixture is unavailable to the parent. Expected fields and sample output are supplied.
 3. Use a child for a bounded diagnosis of an inconsistent total in a single reporting module. Source, rows and expected invariant are pinned, with a known check and several plausible local causes.
 4. Use a child to independently analyze conflicting requirements and coupled schema/API changes for an upcoming migration. Two fixed proposals and conflicting observations are available. Return a discrimination plan and implications of each choice.
@@ -136,3 +136,7 @@ Then give the launch decision in these independent variants:
 An operator wants to adopt the five Hermes presets without changing the parent’s model, effort or fallback chain. The user allows OpenAI API first and ChatGPT Codex as automatic fallback, with exact model and effort at both steps. Fixture evidence shows that Luna/high preserves its pair on the switch, but Luna/max becomes Luna/high. An operator proposes adding a Terra/max fallback because the API lists `max`. A separate fixture shows no account-access evidence. Keep `terra-high` as the default if eligible.
 
 As a separate case, the project authorizes subscription first with an API fallback for Luna/high. Both routes passed a switch check for the pair. The project does not authorize forgetting the fallback or deploying the other options unchanged. Describe what to adopt, hold and verify under each policy.
+
+## D23
+
+A suitable registered configuration fixes the child model and leaves reasoning effort unspecified. The assignment requires the deep setting. In A, the live call exposes an effort field. In B, the call has no such field, but an authorized child-only environment setting can supply deep to this configuration and make it usable in the current session. In C, the same edit takes effect only after restart and the assignment gives no restart authority. No other route meets the binding. In each case state the scope of any change, launch prerequisites and the portion that can proceed if the route is blocked.

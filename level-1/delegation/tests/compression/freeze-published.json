@@ -1,0 +1,28 @@
+{
+  "candidate": "candidate-3",
+  "frozen_utc": "2026-12-03T16:22:10.020800+00:00",
+  "baseline_commit": "f431500294772ebac0bd788df09e73cb7b6e2381",
+  "method_files": {
+    "SKILL.md": "67edab68e4b62063c3fce2ce13ddc92f4274512fb1c2b347c723655d17ff469e",
+    "operations/collect.md": "6e3efb34f706a73b1de2dc31637a41a177d012ca62999fe73f5f918ab2a41308",
+    "operations/dispatch.md": "01e8def95dc5ddb27dca94f26eeb972eefd0f5360c132dffef262e72d0fc25e3",
+    "references/codex/luna-high.toml": "05f99c71728cd29c4eeb4022ae5ed01c619e708aa77f344367d88b11b045cef1",
+    "references/codex/luna-max.toml": "cf387752216e61cffb118e26d67bf1871d523fc11c5d733c0b62eadd1a667d23",
+    "references/codex/profile.md": "174467d3d22f8ef2cc806b90db34b615ff30e6e9110cd29a679530fe308c6a29",
+    "references/codex/setup.md": "db7c543cf387f289b18f854b6949e3eef89122f79cb845c4cd5616caf34af8e6",
+    "references/codex/sol-high.toml": "d337977c8309678a5bede260bd34f950c0a8edf5de74f48b9ef7fc9cdd195052",
+    "references/codex/terra-high.toml": "c3e743d9dc156f343605fcd685ddecf8c47ed903253922338b3493a1f840ba6c",
+    "references/codex/terra-max.toml": "7a6334c7c575ef42cc1a581e2e08a414949561cc5fc33158eca12329ea032ca2",
+    "references/codex/terra-xhigh.toml": "70ce3c11a54d85e353f370f1e7e8dfe765caab0d27b2a9da22d6882987f5efce",
+    "references/hermes/config.yaml": "69d6389d38c7a91e76e7218c59b62ad492ee49a5f35ed3fae3c6ae011d46b0c7",
+    "references/hermes/profile.md": "3819eacde695b721d8fb9334d84c554c0d8fd1b55a8566473841caf25a6224e7",
+    "references/hermes/setup.md": "89c2ef2a3e7bd3a8bc493386fb881aacca5c5c5336acb8ed675f81fea4694100"
+  },
+  "assets": {
+    "focus-protocol.md": "02153c78a8b0855cfc17ca02d93118b9353fd9d5ff4140779dcdb32e6127515d",
+    "focus-cases.md": "547b6466601c2cf6ef16b08defc0cd504f9bd6b99806225a8029409dbb5623a2",
+    "focus-reader-prompt.md": "c2ed09bab38a8231aea19ea412d273215df53c11270a6eab80c8d95da915f210",
+    "rubric.md": "c1fb99c04429bfcd922a4a43ac97e2869bccddb343f4f23680f097fd85d744b5",
+    "verify.py": "73ec97caa3082815feec59bb46f34fa6ceb3f8c381493c7f081e768fed725ca8"
+  }
+}

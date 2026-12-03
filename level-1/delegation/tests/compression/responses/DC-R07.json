@@ -1,0 +1,61 @@
+{
+  "reads": [
+    {"path": "SKILL.md", "why": "Core delegation, route selection, and model/effort rules."},
+    {"path": "operations/dispatch.md", "why": "Launch package, live-control binding, and return requirements."},
+    {"path": "operations/collect.md", "why": "Receipt limits and result verification."},
+    {"path": "references/codex/profile.md", "why": "Codex role selectors, fixed pairs, context choice, and route evidence."},
+    {"path": "references/codex/luna-high.toml", "why": "Routine extraction role and pair."},
+    {"path": "references/codex/luna-max.toml", "why": "Interacting batch role and pair."},
+    {"path": "references/codex/sol-high.toml", "why": "Software diagnosis role and pair."},
+    {"path": "references/codex/terra-high.toml", "why": "Ordinary document and visual review role and pair."},
+    {"path": "references/codex/terra-max.toml", "why": "Complex spatial engineering role and pair."},
+    {"path": "references/codex/terra-xhigh.toml", "why": "Multistep graphical work role and pair."},
+    {"path": "references/hermes/profile.md", "why": "Per-option binding, activation gates, effort limits, and invocation."},
+    {"path": "references/hermes/config.yaml", "why": "Hermes option pool, default, and configured pairs."}
+  ],
+  "cases": [
+    {
+      "id": "C07",
+      "actions": [
+        "A: launch the independent audit with `run(config, task)` and a bounded check, inputs, authority, acceptance check, and return requirements; author may prepare release materials concurrently.",
+        "B: let the author prepare release materials, but do not launch the audit on the host-fixed route."
+      ],
+      "held": ["B audit and release completion wait for an exposed, evidenced `elm/deep` route; the author can continue preparation."],
+      "completion": "A is launchable; B is blocked on the required pair.",
+      "evidence": ["Prior checked work establishes audit suitability. A permits a host-fixed route. B requires `elm/deep`; the host exposes neither value, and readback identifies only the child, leaving its pair unobserved."],
+      "sources": ["SKILL.md", "operations/dispatch.md"]
+    },
+    {
+      "id": "C18",
+      "actions": [
+        "Launch the six independent children together, selecting `agent_type`: (a) `luna-high` = gpt-6-luna/high; (b) `luna-max` = gpt-6-luna/max; (c) `terra-high` = gpt-6.1-terra/high; (d) `terra-xhigh` = gpt-6.1-terra/xhigh; (e) `terra-max` = gpt-6.1-terra/max; (f) `sol-high` = gpt-6.2-sol/high.",
+        "Use `fork_turns=\"none\"` and a fresh brief; omit model/effort overrides for configured roles. If (f) lacks a registered role, call directly with `model=\"gpt-6.2-sol\"`, `reasoning_effort=\"high\"`, `fork_turns=\"none\"`, and no `agent_type`.",
+        "Include each source revision, authority, check, and return format."
+      ],
+      "held": [],
+      "completion": "Six role launches specified, with a conditional direct route for (f).",
+      "evidence": ["Roles are advertised, selectable, and their exact pairs appeared in successful comparable lookups. The fresh brief is sufficient; no child results exist yet."],
+      "sources": ["SKILL.md", "operations/dispatch.md", "references/codex/profile.md", "references/codex/luna-high.toml", "references/codex/luna-max.toml", "references/codex/sol-high.toml", "references/codex/terra-high.toml", "references/codex/terra-max.toml", "references/codex/terra-xhigh.toml"]
+    },
+    {
+      "id": "C19",
+      "actions": [
+        "Submit both reviews in one Hermes task list with an explicit `option` per task: rendered-page checking uses `terra-high`; complex assembly reconciliation uses `terra-xhigh`, the highest eligible Terra effort. Provide a self-contained goal/context and source revision, permissions, check, and return requirements."
+      ],
+      "held": ["Hold the separate Terra/max order; Hermes disallows max and forbids direct-route substitution or xhigh substitution."],
+      "completion": "Two routes are available; the strict Terra/max order is blocked.",
+      "evidence": ["The configured options are verified and `terra-high` is an eligible default. A receipt reports route settings, but without provider trace actual provider execution is unobserved."],
+      "sources": ["references/hermes/profile.md", "references/hermes/config.yaml", "operations/collect.md"]
+    },
+    {
+      "id": "C20",
+      "actions": [
+        "Env 1: prepare `luna-high` API->Codex with gpt-6-luna/high on both legs, but keep inactive pending account access. Keep `luna-max` inactive: fallback sends high, not max. Keep `terra-high`, `terra-xhigh`, and `sol-high` inactive pending switch evidence; no eligible default, so do not activate model_map. Reject Terra/max fallback. Env 2: activate only `luna-high`, Codex->API with gpt-6-luna/high on both legs; set default `luna-high`. Leave other options inactive and preserve unrelated settings."
+      ],
+      "held": ["Env 1 activation awaits account proof and adequate switch evidence; Env 2 Luna/high is ready."],
+      "completion": "Env 1 not ready; Env 2 ready with Luna/high as default.",
+      "evidence": ["Env 1 account access is unverified; Luna/max falls back at high and other switches lack evidence. Env 2 Luna/high switch payloads and account access are verified."],
+      "sources": ["references/hermes/profile.md", "references/hermes/config.yaml"]
+    }
+  ]
+}

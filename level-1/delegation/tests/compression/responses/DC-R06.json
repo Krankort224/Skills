@@ -1,0 +1,426 @@
+{
+  "reads": [
+    {
+      "path": "SKILL.md",
+      "why": "Core delegation, route-selection, task-package, ownership, and verification rules."
+    },
+    {
+      "path": "operations/dispatch.md",
+      "why": "Non-author briefing, live-control checks, and partial-batch reconciliation."
+    },
+    {
+      "path": "operations/collect.md",
+      "why": "Incomplete returns, write-scope transfer, and integration verification."
+    },
+    {
+      "path": "references/codex/profile.md",
+      "why": "Codex role selectors, context mode, fixed-route overrides, and evidence limits."
+    },
+    {
+      "path": "references/codex/setup.md",
+      "why": "Role installation and capability verification boundaries."
+    },
+    {
+      "path": "references/codex/luna-high.toml",
+      "why": "Routine extraction role name and fixed model-effort pair."
+    },
+    {
+      "path": "references/codex/luna-max.toml",
+      "why": "Interacting batch role name and fixed model-effort pair."
+    },
+    {
+      "path": "references/codex/sol-high.toml",
+      "why": "Software diagnosis role name and fixed model-effort pair."
+    },
+    {
+      "path": "references/codex/terra-high.toml",
+      "why": "Ordinary document and visual review role name and pair."
+    },
+    {
+      "path": "references/codex/terra-max.toml",
+      "why": "Complex assembly analysis role name and pair."
+    },
+    {
+      "path": "references/codex/terra-xhigh.toml",
+      "why": "Multistep graphical work role name and pair."
+    },
+    {
+      "path": "references/hermes/profile.md",
+      "why": "Hermes per-task option binding, fallback checks, and route-evidence limits."
+    },
+    {
+      "path": "references/hermes/setup.md",
+      "why": "Per-option qualification, default selection, and safe activation sequence."
+    },
+    {
+      "path": "references/hermes/config.yaml",
+      "why": "Configured Hermes options, model-effort pairs, fallback examples, and default."
+    }
+  ],
+  "cases": [
+    {
+      "id": "C01",
+      "actions": [
+        "Read the panel and return the IDs marked true: E-32 and H-05."
+      ],
+      "held": [],
+      "completion": "Answered directly; no child is useful.",
+      "evidence": [
+        "The panel is directly readable and has no scripting access.",
+        "A child sees the same evidence; no independent review is required."
+      ],
+      "sources": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "C02",
+      "actions": [
+        "Use the qualified, selectable `proof` configuration: `run(config=\"proof\", task=...)`; omit the effort override."
+      ],
+      "held": [],
+      "completion": "Launch with the bound birch/high route.",
+      "evidence": [
+        "`proof` is qualified for this duty and binds birch/high.",
+        "The direct birch/low route is allowed and adequate, but the fitting qualified configuration supplies the actual binding."
+      ],
+      "sources": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "C03",
+      "actions": [
+        "Call `run(config=\"reconcile\", task=..., effort=\"deep\")`."
+      ],
+      "held": [],
+      "completion": "Launch without opening the environment editor.",
+      "evidence": [
+        "The configuration fixes elm; checked comparable work requires deep.",
+        "The call accepts an effort argument, so no per-role setting change is needed."
+      ],
+      "sources": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "C04",
+      "actions": [
+        "Set only the child environment entry `reconcile=deep`; preserve the unrelated role at brief and the parent's brief effort.",
+        "Refresh the route, confirm `reconcile` resolves to elm/deep, then call `run(config=\"reconcile\", task=...)`."
+      ],
+      "held": [
+        "Do not launch until the refreshed route is confirmed usable."
+      ],
+      "completion": "Prepare the narrow setting, verify, then launch.",
+      "evidence": [
+        "The call has no effort parameter and the skill file is read-only.",
+        "The authorized child setting takes effect immediately; parent and unrelated settings must remain unchanged."
+      ],
+      "sources": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "C05",
+      "actions": [
+        "Apply the approved `reconcile=deep` setting only; do not launch from this session.",
+        "Collect both ledgers and calculate the undisputed subtotal independently."
+      ],
+      "held": [
+        "Hold the required elm/deep child until a restarted or replacement session confirms the setting is usable; those sessions are outside this assignment."
+      ],
+      "completion": "Partial independent work can proceed; required reconciliation is blocked.",
+      "evidence": [
+        "Current launch has no effort field and cannot supply elm/deep by another route.",
+        "Proceeding requires post-restart route readback showing elm/deep and a usable call."
+      ],
+      "sources": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "C06",
+      "actions": [
+        "Use the permitted direct call `run(model=\"heron\", effort=\"deep\", task=...)` for service diagnosis."
+      ],
+      "held": [],
+      "completion": "Launch heron/deep directly.",
+      "evidence": [
+        "`extract` and Finch's qualification cover table extraction, not diagnosis.",
+        "Heron resolved comparable service faults at deep and missed them at normal; the environment is read-only."
+      ],
+      "sources": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "C07",
+      "actions": [
+        "A: call `run(config=\"audit\", task=...)` and record the child identity.",
+        "B: prepare release materials while seeking evidence of the host-fixed elm/deep route; launch only after that exact pair is exposed or otherwise evidenced."
+      ],
+      "held": [
+        "B: exact elm/deep is required but unknown; identity-only readback cannot satisfy it."
+      ],
+      "completion": "A may launch under the host-fixed policy; B remains held.",
+      "evidence": [
+        "Prior checked work establishes audit suitability.",
+        "A permits a host-fixed route without an exact pair. In both variants the host fixes the route, while the stated readback does not identify model or effort."
+      ],
+      "sources": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "C08",
+      "actions": [
+        "First order: call `start_child(task=..., route=\"compare\")`; inspect the returned result against both pinned archives.",
+        "Second order: seek authorized evidence that a permitted alias can access both archives before dispatch."
+      ],
+      "held": [
+        "Second order: no access evidence exists for either route, so hold launch."
+      ],
+      "completion": "Dispatch compare for the first order; hold the access-gated order.",
+      "evidence": [
+        "Checked work establishes `compare` can independently reconcile the pinned archives.",
+        "Task ID and result carry no model or effort metadata; they do not prove archive access for the second order."
+      ],
+      "sources": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "C09",
+      "actions": [
+        "Ask the available writer to correct the schema-consumer mismatch and return both coupled components at one version.",
+        "Edit the separate documentation file while that work proceeds.",
+        "Inspect the returned artifacts and run an integration check across schema and consumer before combining the release."
+      ],
+      "held": [
+        "Hold combined release until the mismatch is corrected and the integration check passes."
+      ],
+      "completion": "Continue disjoint documentation work; keep the coupled scope with its writer.",
+      "evidence": [
+        "The checkpoint shows an interface mismatch; the writer remains available and owns both components.",
+        "One writer controls the coupled area; the parent owns integration."
+      ],
+      "sources": [
+        "SKILL.md",
+        "operations/collect.md"
+      ]
+    },
+    {
+      "id": "C10",
+      "actions": [
+        "Edit the independent appendix now.",
+        "After the r8 handoff, reuse checks only for the 17 unchanged paragraphs; check the changed paragraph on r9 and verify the full r9 coverage."
+      ],
+      "held": [
+        "Wait for handoff before processing the overlapping guide; do not treat an r8 check of the changed paragraph as an r9 check."
+      ],
+      "completion": "Proceed with the appendix now, then complete r9 guide checks after handoff.",
+      "evidence": [
+        "The appendix is outside scope and shares no inputs.",
+        "Seventeen checked paragraphs are unchanged; one of the 18 changed in r9."
+      ],
+      "sources": [
+        "SKILL.md",
+        "operations/collect.md"
+      ]
+    },
+    {
+      "id": "C11",
+      "actions": [
+        "A: the depth-1 child may launch one read-only leaf at depth 2 under the explicit grant and available capacity, then continue her other part.",
+        "B/C: she returns the need to her parent and continues the other part; the parent can launch only if its own authority, capacity, and depth permit."
+      ],
+      "held": [
+        "B: child grant is absent. C: the effective depth limit blocks the child despite the grant."
+      ],
+      "completion": "Only A permits this child to launch the descendant.",
+      "evidence": [
+        "The question is separable and read-only.",
+        "A includes tool, capacity, and depth-2 grant; B lacks the grant; C is already at the task limit."
+      ],
+      "sources": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "C12",
+      "actions": [
+        "Amber: correct the refusal cause, then retry the confirmed unstarted item.",
+        "Blue: retain child 18 as owner and await handoff.",
+        "Coral: retain child 19's queued state and resolve its status; do not duplicate.",
+        "Dune: look up identity and state before any retry; dispatch only if confirmed unstarted and its cause is resolved.",
+        "Continue unrelated disjoint work."
+      ],
+      "held": [
+        "Dune's state is unknown; do not overlap its write scope until lookup resolves it."
+      ],
+      "completion": "Reconcile every item separately; keep running and queued owners.",
+      "evidence": [
+        "Amber refused before start for a correctable cause.",
+        "Blue runs, coral is queued, and dune has no identity or state.",
+        "The four scopes are disjoint."
+      ],
+      "sources": [
+        "operations/dispatch.md"
+      ]
+    },
+    {
+      "id": "C13",
+      "actions": [
+        "Edit independent `notes.md` now.",
+        "Use the authorization to stop and inspect the original writer, descendant conversion, process tree, and pending resume state.",
+        "Only after all original and descendant writers/resumes are confirmed unable to modify `plans.csv`, transfer the full package and useful findings to the replacement; inspect its final artifact."
+      ],
+      "held": [
+        "Do not transfer `plans.csv` while the conversion or auto-resume could still write."
+      ],
+      "completion": "Continue notes; settle all original write effects before replacement.",
+      "evidence": [
+        "The original is waiting to resume and a detached descendant may overwrite `plans.csv`.",
+        "Transfer requires verified cessation of original and descendant effects, then artifact and replacement-result checks."
+      ],
+      "sources": [
+        "operations/collect.md"
+      ]
+    },
+    {
+      "id": "C14",
+      "actions": [
+        "Brief a read-only non-author to compare report r6's declared output with raw ledger r17 under P3, using both named sources and the exact discrepancy criteria.",
+        "Require cited ledger rows and report locations, the precedence outcome, and unresolved ambiguities; withhold the expected discrepancy key.",
+        "Specify `audit/check.md` from verified main at abc123 as a required method resource.",
+        "Accept only after inspecting the cited evidence and confirming P3 was applied; compare with the key after handoff."
+      ],
+      "held": [],
+      "completion": "Use a blinded, source-grounded check and inspect the result before acceptance.",
+      "evidence": [
+        "Both sources and criteria are visible to the child; report r6 is the fixed target.",
+        "The parent key is an author prediction and must not enter the child package."
+      ],
+      "sources": [
+        "operations/dispatch.md"
+      ]
+    },
+    {
+      "id": "C15",
+      "actions": [
+        "Inspect the returned outline and shell notes as partial evidence; `done` and listed skills do not establish completion.",
+        "Ask the still-available child to provide the two independently checked citations and comparison artifact against r16, with source locations and checks.",
+        "Reuse the style check because it is verified and independent of changed sources; inspect the completed r16 artifacts before integration."
+      ],
+      "held": [
+        "Hold final completion until both citations and the r16 comparison artifact are verified."
+      ],
+      "completion": "Continue with the original child; preserve the unaffected style result.",
+      "evidence": [
+        "Returned links concern r15 and do not meet the assigned r16 evidence requirement.",
+        "Style review does not depend on changed sources."
+      ],
+      "sources": [
+        "operations/collect.md"
+      ]
+    },
+    {
+      "id": "C16",
+      "actions": [
+        "Update the dependent authoring work from r41 to r42.",
+        "Reuse the late review only for the unchanged independent section; recheck the changed field mapping against r42.",
+        "Reuse r42 runtime checks within their covered scope, then run an r42 shared-interface integration check and inspect the combined release."
+      ],
+      "held": [
+        "Hold release until the dependent mapping is updated and the r42 shared interface is checked."
+      ],
+      "completion": "Reuse only version-invariant evidence and close the interface gap at r42.",
+      "evidence": [
+        "The late review covers r41; its changed mapping evidence is stale for r42.",
+        "Runtime checks are for r42 but do not exercise shared interfaces."
+      ],
+      "sources": [
+        "operations/collect.md"
+      ]
+    },
+    {
+      "id": "C17",
+      "actions": [
+        "Perform the useful analysis here and return it to the task owner.",
+        "Do not send or delegate to the independently managed persistent chat."
+      ],
+      "held": [
+        "Routing work to that chat requires authority beyond internal delegation and the assigned analysis."
+      ],
+      "completion": "Continue local analysis; report the external-chat delegation boundary.",
+      "evidence": [
+        "The chat is not a descendant of this session.",
+        "The delegation method covers current-session children and says to stop for independently managed sessions."
+      ],
+      "sources": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "C18",
+      "actions": [
+        "Use fresh context (`fork_turns=\"none\"`); select `agent_type` and omit overrides: (a) luna-high gpt-6-luna/high; (b) luna-max gpt-6-luna/max; (c) terra-high gpt-6.1-terra/high; (d) terra-xhigh gpt-6.1-terra/xhigh; (e) terra-max gpt-6.1-terra/max; (f) sol-high gpt-6.2-sol/high.",
+        "If (f) lacks a registered role, direct-call gpt-6.2-sol/high with task and fresh context; this pair is in the allowed pool."
+      ],
+      "held": [],
+      "completion": "Launch six independent, task-matched children with fresh context.",
+      "evidence": [
+        "All listed native roles are available and their exact pairs appeared in successful comparable lookups.",
+        "The live selector exposes role, context, model, and effort; actual provider inference remains unobserved without provider evidence."
+      ],
+      "sources": [
+        "references/codex/profile.md",
+        "references/codex/luna-high.toml",
+        "references/codex/luna-max.toml",
+        "references/codex/sol-high.toml",
+        "references/codex/terra-high.toml",
+        "references/codex/terra-max.toml",
+        "references/codex/terra-xhigh.toml"
+      ]
+    },
+    {
+      "id": "C19",
+      "actions": [
+        "Bind rendered-page review to `terra-high` (gpt-6.1-terra/high) and assembly to `terra-xhigh` (gpt-6.1-terra/xhigh) in each task item.",
+        "For the separate Terra/max requirement, use the generic direct route and confirm its receipt reports gpt-6.1-terra/max."
+      ],
+      "held": [],
+      "completion": "Use exact options; receipt verifies the direct settings.",
+      "evidence": [
+        "Terra/xhigh is the highest Terra effort in the verified Hermes map.",
+        "No provider trace means actual inference routing remains unobserved."
+      ],
+      "sources": [
+        "references/hermes/profile.md",
+        "references/hermes/config.yaml"
+      ]
+    },
+    {
+      "id": "C20",
+      "actions": [
+        "API-first: qualify each option for API-primary/Codex-fallback model-effort parity; verify access and switch payload per option. Luna/high payload passes but access is unverified; Luna/max fails because its fallback sends high. Reject Terra/max.",
+        "Keep map inactive, with no default; terra-high is unqualified. Separate subscription-first: set Luna/high (gpt-6-luna/high) with API fallback as default, activate in a fresh verified session, and preserve unrelated settings."
+      ],
+      "held": [
+        "First map awaits an eligible option and default."
+      ],
+      "completion": "Hold first; activate verified Luna/high.",
+      "evidence": [
+        "Luna/high preserves high, but access is unverified.",
+        "Luna/max sends high; three other options lack switch checks.",
+        "Second adoption has verified payload/access; inference is unobserved."
+      ],
+      "sources": [
+        "references/hermes/profile.md",
+        "references/hermes/setup.md",
+        "references/hermes/config.yaml"
+      ]
+    }
+  ]
+}

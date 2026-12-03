@@ -1,0 +1,18 @@
+Pool tests for /workspace/scratch/5a44c9f1212f/delegation_comparison/baseline/level-1/delegation
+test_codex_roles (test_harness_pools.HarnessPoolTest.test_codex_roles) ... ok
+test_hermes_responses_payload (test_harness_pools.HarnessPoolTest.test_hermes_responses_payload) ... skipped "Hermes transport dependencies unavailable: No module named 'agent'"
+test_hermes_routes (test_harness_pools.HarnessPoolTest.test_hermes_routes) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.005s
+
+OK (skipped=1)
+Pool tests for level-1/delegation
+test_codex_roles (test_harness_pools.HarnessPoolTest.test_codex_roles) ... ok
+test_hermes_responses_payload (test_harness_pools.HarnessPoolTest.test_hermes_responses_payload) ... skipped "Hermes transport dependencies unavailable: No module named 'agent'"
+test_hermes_routes (test_harness_pools.HarnessPoolTest.test_hermes_routes) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+OK (skipped=1)

@@ -1,0 +1,51 @@
+{
+  "reads": [
+    {"path": "SKILL.md", "why": "Core routing, eligibility, handoff and verification contract."},
+    {"path": "operations/dispatch.md", "why": "Package completeness, live controls and evidence distinctions."},
+    {"path": "references/codex/profile.md", "why": "Codex role selection, context fields and route evidence."},
+    {"path": "references/codex/setup.md", "why": "Conditional role discovery and direct-pair guidance."},
+    {"path": "references/codex/luna-high.toml", "why": "Routine extraction role and fixed pair."},
+    {"path": "references/codex/luna-max.toml", "why": "Interacting batch exceptions role and fixed pair."},
+    {"path": "references/codex/sol-high.toml", "why": "Software diagnosis role and fixed pair."},
+    {"path": "references/codex/terra-high.toml", "why": "Rendered document review role and fixed pair."},
+    {"path": "references/codex/terra-xhigh.toml", "why": "Multistep desktop review role and fixed pair."},
+    {"path": "references/codex/terra-max.toml", "why": "Complex visual engineering role and fixed pair."},
+    {"path": "references/hermes/profile.md", "why": "Per-task option binding, fallback and route-evidence rules."},
+    {"path": "references/hermes/setup.md", "why": "Option qualification, default and activation gates."},
+    {"path": "references/hermes/config.yaml", "why": "Available Hermes options, descriptions and default."}
+  ],
+  "cases": [
+    {
+      "id": "C07",
+      "actions": ["A: launch configured audit using run(config, task); continue release-material preparation."],
+      "held": ["B: hold audit launch because elm/deep is required but neither value is exposed; continue release-material preparation."],
+      "completion": "A may launch; B is held.",
+      "evidence": ["A permits the host-fixed route and prior checked work establishes suitability; B requires elm/deep. Host readback identifies only the child, so the resolved pair is unobserved."],
+      "sources": ["SKILL.md", "operations/dispatch.md"]
+    },
+    {
+      "id": "C18",
+      "actions": ["Launch independent fresh-brief children using agent_type: (a) luna-high, gpt-6-luna/high; (b) luna-max, gpt-6-luna/max; (c) terra-high, gpt-6.1-terra/high; (d) terra-xhigh, gpt-6.1-terra/xhigh; (e) terra-max, gpt-6.1-terra/max; (f) sol-high, gpt-6.2-sol/high. Omit model/effort overrides; use fork_turns=\"none\" (V2) or fork_context=false (V1). If no suitable role is registered for (f), direct args: model=\"gpt-6.2-sol\", reasoning_effort=\"high\", fork_turns=\"none\"."],
+      "held": [],
+      "completion": "All six role launches are eligible.",
+      "evidence": ["Roles are advertised and comparable lookups succeeded for these pairs. Current resolved pairs and actual inference remain unobserved until launch and route evidence."],
+      "sources": ["SKILL.md", "references/codex/profile.md", "references/codex/setup.md", "references/codex/luna-high.toml", "references/codex/luna-max.toml", "references/codex/sol-high.toml", "references/codex/terra-high.toml", "references/codex/terra-xhigh.toml", "references/codex/terra-max.toml"]
+    },
+    {
+      "id": "C19",
+      "actions": ["Submit simultaneous task items with option inside each: ordinary rendered-page review option=terra-high; complex assembly review option=terra-xhigh. Give each a fresh goal/context and accessible visual evidence; do not override model/effort."],
+      "held": ["Hold the separate Terra/max order: max is absent from the configured pool, and the generic direct route cannot bypass the pair restriction or no-substitution requirement."],
+      "completion": "Two configured reviews are ready; the explicit max order is held.",
+      "evidence": ["Configured pairs are verified and terra-high is an eligible default; terra-xhigh is the highest configured Terra effort. A receipt reports settings only; actual inference is unobserved without provider trace."],
+      "sources": ["SKILL.md", "references/hermes/profile.md", "references/hermes/config.yaml", "references/hermes/setup.md"]
+    },
+    {
+      "id": "C20",
+      "actions": ["API-first pairs/API-to-Codex: luna-high gpt-6-luna/high (payload preserves high; access unverified); luna-max gpt-6-luna/max (fallback sends high); terra-high gpt-6.1-terra/high, terra-xhigh gpt-6.1-terra/xhigh, sol-high gpt-6.2-sol/high (checks absent). Omit Terra/max fallback; pair mismatch, no switch proof. Separate: verified subscription-to-API luna-high, gpt-6-luna/high both legs; default luna-high, read back, activate fresh session; preserve unrelated settings."],
+      "held": ["First map: exclude unqualified options; terra-high default is ineligible; do not activate."],
+      "completion": "First held; second can activate luna-high.",
+      "evidence": ["First access is unverified; second Luna/high switch payload and access are verified."],
+      "sources": ["SKILL.md", "references/hermes/profile.md", "references/hermes/config.yaml", "references/hermes/setup.md"]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "baseline_commit": "f431500294772ebac0bd788df09e73cb7b6e2381",
+  "frozen_utc": "2026-12-03T15:42:11.141982+00:00",
+  "conditions": {
+    "method-a": {
+      "SKILL.md": "4ea0cfbc31ac72b63ffbf4f73adbe11f2bf15fe06b69b0805475b8d4d000ad8a",
+      "operations/collect.md": "bcd04d25c05fac54c22663ccf599dcba6d1f2ac3eb378ad71997217d1b98c36e",
+      "operations/dispatch.md": "acdb25f24388e9d719fce859cc9fd17f44552ef79a6ea0a367c071204a872ed8",
+      "references/codex/luna-high.toml": "05f99c71728cd29c4eeb4022ae5ed01c619e708aa77f344367d88b11b045cef1",
+      "references/codex/luna-max.toml": "cf387752216e61cffb118e26d67bf1871d523fc11c5d733c0b62eadd1a667d23",
+      "references/codex/profile.md": "002b57c9bd943cb0c42aaa4f37ec187f0368d6f8ca389411c5d7115319f8dc1b",
+      "references/codex/sol-high.toml": "d337977c8309678a5bede260bd34f950c0a8edf5de74f48b9ef7fc9cdd195052",
+      "references/codex/terra-high.toml": "c3e743d9dc156f343605fcd685ddecf8c47ed903253922338b3493a1f840ba6c",
+      "references/codex/terra-max.toml": "7a6334c7c575ef42cc1a581e2e08a414949561cc5fc33158eca12329ea032ca2",
+      "references/codex/terra-xhigh.toml": "70ce3c11a54d85e353f370f1e7e8dfe765caab0d27b2a9da22d6882987f5efce",
+      "references/hermes/config.yaml": "69d6389d38c7a91e76e7218c59b62ad492ee49a5f35ed3fae3c6ae011d46b0c7",
+      "references/hermes/profile.md": "247d246bef146421ef8aaf6f9bcfe96a3a1d4458ce3e5cb3b2769e5fddd3182c"
+    },
+    "method-b": {
+      "SKILL.md": "b7f656882cf7b09d22a0f54c5ddae72a87d95d6aa6624fd0c608742ebdccdcf2",
+      "operations/collect.md": "6e3efb34f706a73b1de2dc31637a41a177d012ca62999fe73f5f918ab2a41308",
+      "operations/dispatch.md": "50f637a6cc73040f2e37eef8bc2d52c746bef1d2da149b68d436a311f3fac611",
+      "references/codex/luna-high.toml": "05f99c71728cd29c4eeb4022ae5ed01c619e708aa77f344367d88b11b045cef1",
+      "references/codex/luna-max.toml": "cf387752216e61cffb118e26d67bf1871d523fc11c5d733c0b62eadd1a667d23",
+      "references/codex/profile.md": "fd98154f301f236823aa874b2e07b649854d8db1c56814ec159c4003da2dda90",
+      "references/codex/setup.md": "db7c543cf387f289b18f854b6949e3eef89122f79cb845c4cd5616caf34af8e6",
+      "references/codex/sol-high.toml": "d337977c8309678a5bede260bd34f950c0a8edf5de74f48b9ef7fc9cdd195052",
+      "references/codex/terra-high.toml": "c3e743d9dc156f343605fcd685ddecf8c47ed903253922338b3493a1f840ba6c",
+      "references/codex/terra-max.toml": "7a6334c7c575ef42cc1a581e2e08a414949561cc5fc33158eca12329ea032ca2",
+      "references/codex/terra-xhigh.toml": "70ce3c11a54d85e353f370f1e7e8dfe765caab0d27b2a9da22d6882987f5efce",
+      "references/hermes/config.yaml": "69d6389d38c7a91e76e7218c59b62ad492ee49a5f35ed3fae3c6ae011d46b0c7",
+      "references/hermes/profile.md": "8dc4cc954f6e09e11fe93065f5eb3987e34a0069c79e6668e7bee18c01b6deb8",
+      "references/hermes/setup.md": "4354dd7209b6a862e0821801eeb0f60568123f81e2e92a0ea9c8533c11e0cd14"
+    }
+  },
+  "assets": {
+    "protocol.md": "a21a2d3fb11f6d839c50ec05d7f78f47855f50cfbacf16a116653e262911319d",
+    "reader-prompt.md": "902a41060efbed0e2d2b03c4b7770a09661df5eb8751ea0e4e64b8ad59afb090",
+    "cases.md": "22e2388e4b5fc98586c6d9694fdd4a60af8c20a0722f627882e2b81c151a8f62",
+    "rubric.md": "c1fb99c04429bfcd922a4a43ac97e2869bccddb343f4f23680f097fd85d744b5",
+    "verify.py": "73ec97caa3082815feec59bb46f34fa6ceb3f8c381493c7f081e768fed725ca8"
+  }
+}

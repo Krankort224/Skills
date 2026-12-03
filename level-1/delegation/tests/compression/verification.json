@@ -1,0 +1,18 @@
+{
+  "candidate_1_patch_reproduced": true,
+  "candidate_2_patch_reproduced": true,
+  "published_method_matches_frozen_candidate_3": true,
+  "local_links_checked": 248,
+  "link_errors": [],
+  "native_config_bytes_unchanged": true,
+  "baseline_static_pool_tests": {
+    "passed": 2,
+    "skipped": 1
+  },
+  "candidate_static_pool_tests": {
+    "passed": 2,
+    "skipped": 1
+  },
+  "transport_skip_reason": "No module named 'agent'",
+  "diff_whitespace_check": "passed"
+}

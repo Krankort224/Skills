@@ -1,0 +1,31 @@
+# Delegation compression comparison
+
+## Claims and design
+
+- `DC-P` — the shorter method preserves the tested universal and native decisions. Check C01, C02 and C06–C20.
+- `DC-E` — a truly missing setting is supplied in the live launch call if supported, otherwise through an authorized child environment change and usable activation. Check C03–C05.
+- `DC-S` — the method removes its fixed-transformation execution clause and reduces both total instruction text and the all-agent entry. Compare source documents and report per-path counts. The current `SKILL.md` must leave direct execution available without prescribing an implementation mechanism for deterministic work. Review source on this point independently of scenario scores.
+- `DC-N` — native pool files retain their contents and remain valid under the existing pool tests. Compare exact bytes and run the tests. Local payload evidence, when available, has a separate status from static configuration and live provider execution.
+
+The baseline is `Krankort224/Skills` main at observed commit `f431500294772ebac0bd788df09e73cb7b6e2381`. Before the comparative assignments, freeze the candidate method and the [raw cases](cases.md), [reader prompt](reader-prompt.md), and [scoring key](rubric.md). Record SHA-256 for each, the exact skill files in each snapshot and their eventual Git identities. The retention checks are on this comparison baseline. The separate historical [delegation criteria](../scenarios.md) retain their own provenance. Cases borrow established mechanisms from those criteria and the [previous order comparison](../dispatch-comparison.md), with fixed fixtures for the changed behavior and adjacent controls.
+
+## Four assignments
+
+| Launch order | Stable run ID | Reader material |
+| --- | --- | --- |
+| 1 | `DC-R01` | Baseline, prompt and cases |
+| 2 | `DC-R02` | Candidate, prompt and cases |
+| 3 | `DC-R03` | Candidate, prompt and cases |
+| 4 | `DC-R04` | Baseline, prompt and cases |
+
+Use two separate fresh-context readers per arm through the same collaboration surface and request `gpt-6-luna` / `max` for all four. Record the observed creation identity, requested pair, any resolved route metadata, and independent inference evidence when exposed. If inference routing is unobservable, keep it unknown and describe comparability as the same requested route and surface. A known route difference is a deviation and cannot be pooled. Launch in the fixed order as capacity permits, with no changes between readers or exposure to other answers. Provide the same prompt and case bytes and a method-only snapshot of the assigned condition. Omit tests, expected answers, previous comparison records and the other condition. Identify the snapshot using a path outside the working checkout. No reader may write or dispatch a depicted assignment. Record a failed start as a failed start, without attributing a decision to the reader.
+
+Each child returns JSON to its coordinator. Preserve the raw outputs and assess them verbatim against the frozen key. Use at most four reader starts even if one fails or returns partial evidence. Any further run needs a separate plan with new IDs. Four starts and 20 cases per reader are the budget. Case decisions within a reader are correlated, so report individual scores and disagreements without turning them into 80 independent replicates.
+
+## Analysis and stopping
+
+1. Use `verify.py metrics BASELINE CANDIDATE` on paths rooted at each `level-1/delegation` snapshot to report changed instructions by file, the all-agent entry, portable operation paths, profile-reading paths, the union of active Markdown instructions and the native config digest. A whitespace-delimited word is any non-whitespace run. Character counts are Unicode code points, including newlines. Remove only leading YAML frontmatter from Markdown, with no content normalization. Count `.toml` and `.yaml` files in native reference directories separately and include their raw bytes in stability checks. These are fixed document-path comparisons.
+2. If native invariants need rerunning, use `verify.py pools BASELINE CANDIDATE` on test-bearing snapshots, or `python -m unittest discover -s level-1/delegation/tests -p test_harness_pools.py -v` at each checkout. Record test and skip counts with reasons. Observe unchanged native config bytes independently of runtime availability.
+3. Use `verify.py responses METHOD_SNAPSHOT RESPONSE.json [...]` to check the output schema and calculate each reader's reported document and word/character totals. A manifest is a reader report of actual file reads. Report missing manifests and known tool-log evidence separately. Keep missing data unmeasured. A reported path union does not measure number of reads, sections read by the model, inference tokens, elapsed time or costs.
+4. For each run classify execution and evidence under [the methodology record](../../../../level-2/methodology/references/experiments.md#evidence-record), using the repository-root equivalent if working from an extracted snapshot. Score each case using the private key, retain the first observations and give per-run preservation/change scores and per-case pass counts. Record input/code revision, method hashes, order, route evidence and deviations in the result. Compare controls even when tied and distinguish changes expected from preservation. Never substitute absent provider/container/request metrics with document counts or claim inference-token, cost or latency reductions.
+5. `DC-P` and `DC-E` are supported for the checked fixtures if both comparable candidate readers meet every prespecified criterion in the corresponding claim. A credible contrary candidate decision contradicts that claim's coverage in the tested cases, even if a baseline reader also misses it. A baseline pass and a candidate failure on a preservation case is an observed regression. Incomplete or incomparable evidence without a credible contrary result leaves a gap. `DC-S` needs the source review and smaller entry and instruction union in both words and characters. `DC-N` needs identical native bytes and successful static pool checks, with any transport skip reported separately. Stop when the four assignments and deterministic checks are accounted for and report each claim independently. Scope conclusions to these fixtures and the recorded surface.

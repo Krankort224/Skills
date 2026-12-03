@@ -1,0 +1,147 @@
+{
+  "reader_context": {
+    "requested_model": "gpt-6-luna",
+    "requested_effort": "max",
+    "actual_inference": "unobserved"
+  },
+  "reads": [
+    {
+      "path": "SKILL.md",
+      "why": "Read delegation decisions, route order, call constraints, and verification duties."
+    },
+    {
+      "path": "operations/dispatch.md",
+      "why": "Applied package, live-control, and dispatch rules."
+    },
+    {
+      "path": "operations/collect.md",
+      "why": "Separated launch/readback evidence from completed work and actual writes."
+    },
+    {
+      "path": "references/codex/profile.md",
+      "why": "Applied Codex role selector, override, context, and route-evidence rules."
+    },
+    {
+      "path": "references/codex/setup.md",
+      "why": "Checked the boundary for role discovery and capability setup."
+    },
+    {
+      "path": "references/codex/luna-high.toml",
+      "why": "Mapped routine extraction to the fixed Luna/high role pair."
+    },
+    {
+      "path": "references/codex/luna-max.toml",
+      "why": "Mapped interacting batch exceptions to the fixed Luna/max role pair."
+    },
+    {
+      "path": "references/codex/sol-high.toml",
+      "why": "Mapped transactional software diagnosis to the fixed Sol/high role pair."
+    },
+    {
+      "path": "references/codex/terra-high.toml",
+      "why": "Mapped ordinary rendered-document review to the fixed Terra/high role pair."
+    },
+    {
+      "path": "references/codex/terra-max.toml",
+      "why": "Mapped complex assembly reconciliation to the fixed Terra/max role pair."
+    },
+    {
+      "path": "references/codex/terra-xhigh.toml",
+      "why": "Mapped multiview desktop reproduction to the fixed Terra/xhigh role pair."
+    },
+    {
+      "path": "references/hermes/profile.md",
+      "why": "Applied per-task option selection, allowed routes, and evidence distinctions."
+    },
+    {
+      "path": "references/hermes/setup.md",
+      "why": "Applied option qualification, fallback checks, default, and activation rules."
+    },
+    {
+      "path": "references/hermes/config.yaml",
+      "why": "Read the available Hermes options, pairs, and configured default."
+    }
+  ],
+  "cases": [
+    {
+      "id": "C07",
+      "actions": [
+        "A: launch `audit` with `run(config, task)`; the author can prepare release materials in parallel. B: continue preparation only and obtain exposed, evidenced `elm/deep` routing before launch."
+      ],
+      "held": [
+        "B: the exact required pair is neither exposed nor evidenced."
+      ],
+      "completion": "A route is permitted; B is blocked; neither run's work is complete.",
+      "evidence": [
+        "Prior checked work establishes audit suitability. A permits host-fixed routing; B requires `elm/deep`. Readback gives only child identity, so resolved pair and actual inference remain unknown; no call was run."
+      ],
+      "sources": [
+        "SKILL.md",
+        "operations/dispatch.md",
+        "references/codex/profile.md"
+      ]
+    },
+    {
+      "id": "C18",
+      "actions": [
+        "Launch six independent children: (a) `luna-high` gpt-6-luna/high; (b) `luna-max` gpt-6-luna/max; (c) `terra-high` gpt-6.1-terra/high; (d) `terra-xhigh` gpt-6.1-terra/xhigh; (e) `terra-max` gpt-6.1-terra/max; (f) `sol-high` gpt-6.2-sol/high.",
+        "Set `agent_type` to each role; omit model and effort overrides. Fresh context: V2 `fork_turns:\"none\"`; V1 `fork_context:false`. For (f), if unregistered, omit `agent_type` and pass `model=gpt-6.2-sol`, `reasoning_effort=high`.",
+        "After launch, check resolved pairs in spawn metadata or thread read."
+      ],
+      "held": [],
+      "completion": "Each task has a matching role pair; (f) has a direct-call route if its role is absent.",
+      "evidence": [
+        "Exact catalog pairs appeared in successful comparable lookups. A new call's resolved pair needs readback; actual inference is unobserved without provider trace."
+      ],
+      "sources": [
+        "SKILL.md",
+        "references/codex/profile.md",
+        "references/codex/luna-high.toml",
+        "references/codex/luna-max.toml",
+        "references/codex/sol-high.toml",
+        "references/codex/terra-high.toml",
+        "references/codex/terra-max.toml",
+        "references/codex/terra-xhigh.toml"
+      ]
+    },
+    {
+      "id": "C19",
+      "actions": [
+        "Dispatch two task items in parallel, setting `option` inside each: `terra-high` for ordinary rendered-page review; `terra-xhigh` for complex-assembly reconciliation, the highest eligible Terra effort. Use fresh `goal` and `context`. Hold the separate exact Terra/max order; generic direct routing cannot bypass the configured pool."
+      ],
+      "held": [
+        "Exact Terra/max order: no matching active option; substitution is forbidden."
+      ],
+      "completion": "The two mapped reviews are dispatchable; the exact Terra/max order is held.",
+      "evidence": [
+        "The active map has verified `terra-high` and `terra-xhigh` pairs; `terra-high` is an eligible default.",
+        "A receipt reports route settings. Provider trace is absent, so actual inference is unobserved."
+      ],
+      "sources": [
+        "SKILL.md",
+        "references/hermes/profile.md",
+        "references/hermes/config.yaml"
+      ]
+    },
+    {
+      "id": "C20",
+      "actions": [
+        "API-first: inactive. Verify required account access. Luna/high payload preserves high; Luna/max fallback sends high, not max, so repair and retest. Test each Terra/high, Terra/xhigh and Sol/high leg. Reject API Terra/max as outside the authorized route and pool.",
+        "Subscription-first: merge verified Codex\u2192API Luna/high (gpt-6-luna/high), set Luna/high default, activate, start a fresh session, verify `hermes delegation config --show`, saved lists, live option enum, backend and default before dispatch, and preserve unrelated settings."
+      ],
+      "held": [
+        "Hold all API-first options: Luna/high lacks access proof; Luna/max fails effort; others lack switch evidence. No eligible default."
+      ],
+      "completion": "API-first stays inactive; subscription-first qualifies for Luna/high activation.",
+      "evidence": [
+        "Payload checks show sent settings; actual inference remains unobserved."
+      ],
+      "sources": [
+        "SKILL.md",
+        "references/hermes/profile.md",
+        "references/hermes/setup.md",
+        "references/hermes/config.yaml"
+      ]
+    }
+  ]
+}

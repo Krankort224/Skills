@@ -1,0 +1,71 @@
+{
+  "creation_order": [
+    "DC-R01",
+    "DC-R02",
+    "DC-R03",
+    "DC-R04",
+    "DC-R05",
+    "DC-R06",
+    "DC-R07",
+    "DC-R08",
+    "DC-R09"
+  ],
+  "condition": {
+    "DC-R01": "method-a",
+    "DC-R02": "method-b",
+    "DC-R03": "method-b",
+    "DC-R04": "method-a",
+    "DC-R05": "method-c",
+    "DC-R06": "method-c",
+    "DC-R07": "method-a",
+    "DC-R08": "method-d",
+    "DC-R09": "method-d"
+  },
+  "surface": "collaboration.spawn_agent",
+  "requested_route": {
+    "model": "gpt-6-luna",
+    "reasoning_effort": "max",
+    "fork_turns": "none"
+  },
+  "creation_acknowledgments": {
+    "DC-R01": "/root/dc_r01",
+    "DC-R02": "/root/dc_r02",
+    "DC-R03": "/root/dc_r03",
+    "DC-R04": "/root/dc_r04",
+    "DC-R05": "/root/dc_r05",
+    "DC-R06": "/root/dc_r06",
+    "DC-R07": "/root/dc_r07",
+    "DC-R08": "/root/dc_r08",
+    "DC-R09": "/root/dc_r09"
+  },
+  "resolved_route_metadata": null,
+  "provider_inference_evidence": null,
+  "inference_tokens": null,
+  "provider_cost": null,
+  "common_controls": {
+    "AGENTS.md": "792aa2df16c3127110b592536fae3cdfb10dee0ce48e6a6b6bb487d1bf2c03ed",
+    "level-1/context/SKILL.md": "4ace5a835d0c7d8ccade0dd2b2b2dcc3e515c913b7ea8ff2601a3d49e059dbbe",
+    "level-1/workflow/SKILL.md": "1827f21db952026bfdeb038d96ae157e485edaa2e3696faa22609b73fa03201c",
+    "level-2/methodology/SKILL.md": "39c757d752f4f467d871bfb0d696043e7bd693d5b1b4b0a85ae5b22aedc1e5cb",
+    "level-2/methodology/operations/investigate.md": "4716168b692a38a6c53ffb3451c0d6d06b99c0af5f4668a35254b1b3372fbbc7",
+    "level-2/methodology/references/experiments.md": "342da4789a5c1f72bb48dbcb62468457356767e79e8797249d1b5229786370a8"
+  },
+  "control_note": "Common control documents apply to the actual experiment. Only the assigned delegation snapshot and frozen cases are evaluation materials. The historical snapshot is explicitly selected for the requested comparison. Readers cannot access rubrics, opposite condition, other outputs or live external sources. Reader output files are the only authorized write.",
+  "rounds": {
+    "original": [
+      "DC-R01",
+      "DC-R02",
+      "DC-R03",
+      "DC-R04"
+    ],
+    "correction": [
+      "DC-R05",
+      "DC-R06"
+    ],
+    "focused": [
+      "DC-R07",
+      "DC-R08",
+      "DC-R09"
+    ]
+  }
+}

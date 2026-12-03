@@ -86,9 +86,11 @@ Canonical Issue artifact schemas are kept in `level-1/workflow/templates/`; oper
 
 #### delegation
 
-[Delegation](level-1/delegation/SKILL.md) helps a parent decide whether to do the work directly, use deterministic code or assign a bounded contribution to an internal child. The parent owns the promised result. [Dispatch](level-1/delegation/operations/dispatch.md#prepare-an-accessible-task-package) packages the inputs, authority and expected evidence. [Collect](level-1/delegation/operations/collect.md) checks the returned work, resolves failures and settles outstanding writers.
+[Delegation](level-1/delegation/SKILL.md) helps a parent decide whether to perform work directly or assign bounded contributions to internal children. The parent owns integration and the promised result. Its task package defines inputs, authority and expected evidence; [Dispatch](level-1/delegation/operations/dispatch.md) resolves incomplete packages, uncertain controls and partial launches. [Collect](level-1/delegation/operations/collect.md) resolves incomplete or conflicting returns and verifies that prior writers can no longer affect a transferred area.
 
-[Call selection](level-1/delegation/SKILL.md#choose-how-to-call-a-subagent) starts with a suitable skill configuration. The shared method covers effort, direct model choice and fixed routes. The [Codex profile](level-1/delegation/references/codex/profile.md) and [Hermes profile](level-1/delegation/references/hermes/profile.md) describe their packaged configurations, native selectors and lifecycle controls. Other tools can use their exposed schema and role names. [Decision scenarios](level-1/delegation/tests/scenarios.md) cover the portable behavior.
+[Call selection](level-1/delegation/SKILL.md#choose-how-to-call-a-subagent) inspects configurations, fills missing parameters in the call or authorized environment configuration, then considers permitted direct, fixed or inherited routes. The [Codex profile](level-1/delegation/references/codex/profile.md) and [Hermes profile](level-1/delegation/references/hermes/profile.md) describe native selectors and lifecycle controls, with setup instructions loaded when needed. Other tools use their live schema. [Decision scenarios](level-1/delegation/tests/scenarios.md) cover the portable behavior.
+
+The [compression comparison](level-1/delegation/tests/compression/report.md) records frozen versions, reader decisions, text measurements and verification limits.
 
 ### Level 2
 

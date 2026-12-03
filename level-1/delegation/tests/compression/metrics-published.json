@@ -1,0 +1,345 @@
+{
+  "baseline": {
+    "files": {
+      "SKILL.md": {
+        "words": 533,
+        "characters": 3571,
+        "sha256": "4ea0cfbc31ac72b63ffbf4f73adbe11f2bf15fe06b69b0805475b8d4d000ad8a"
+      },
+      "operations/collect.md": {
+        "words": 431,
+        "characters": 2909,
+        "sha256": "bcd04d25c05fac54c22663ccf599dcba6d1f2ac3eb378ad71997217d1b98c36e"
+      },
+      "operations/dispatch.md": {
+        "words": 421,
+        "characters": 2822,
+        "sha256": "acdb25f24388e9d719fce859cc9fd17f44552ef79a6ea0a367c071204a872ed8"
+      },
+      "references/codex/luna-high.toml": {
+        "words": 42,
+        "characters": 307,
+        "sha256": "05f99c71728cd29c4eeb4022ae5ed01c619e708aa77f344367d88b11b045cef1"
+      },
+      "references/codex/luna-max.toml": {
+        "words": 45,
+        "characters": 333,
+        "sha256": "cf387752216e61cffb118e26d67bf1871d523fc11c5d733c0b62eadd1a667d23"
+      },
+      "references/codex/profile.md": {
+        "words": 373,
+        "characters": 2713,
+        "sha256": "002b57c9bd943cb0c42aaa4f37ec187f0368d6f8ca389411c5d7115319f8dc1b"
+      },
+      "references/codex/sol-high.toml": {
+        "words": 44,
+        "characters": 360,
+        "sha256": "d337977c8309678a5bede260bd34f950c0a8edf5de74f48b9ef7fc9cdd195052"
+      },
+      "references/codex/terra-high.toml": {
+        "words": 49,
+        "characters": 351,
+        "sha256": "c3e743d9dc156f343605fcd685ddecf8c47ed903253922338b3493a1f840ba6c"
+      },
+      "references/codex/terra-max.toml": {
+        "words": 44,
+        "characters": 358,
+        "sha256": "7a6334c7c575ef42cc1a581e2e08a414949561cc5fc33158eca12329ea032ca2"
+      },
+      "references/codex/terra-xhigh.toml": {
+        "words": 48,
+        "characters": 365,
+        "sha256": "70ce3c11a54d85e353f370f1e7e8dfe765caab0d27b2a9da22d6882987f5efce"
+      },
+      "references/hermes/config.yaml": {
+        "words": 157,
+        "characters": 1630,
+        "sha256": "69d6389d38c7a91e76e7218c59b62ad492ee49a5f35ed3fae3c6ae011d46b0c7"
+      },
+      "references/hermes/profile.md": {
+        "words": 1019,
+        "characters": 8339,
+        "sha256": "247d246bef146421ef8aaf6f9bcfe96a3a1d4458ce3e5cb3b2769e5fddd3182c"
+      }
+    },
+    "totals": {
+      "entry": {
+        "paths": [
+          "SKILL.md"
+        ],
+        "file_count": 1,
+        "words": 533,
+        "characters": 3571
+      },
+      "portable_dispatch": {
+        "paths": [
+          "SKILL.md",
+          "operations/dispatch.md"
+        ],
+        "file_count": 2,
+        "words": 954,
+        "characters": 6393
+      },
+      "portable_collect": {
+        "paths": [
+          "SKILL.md",
+          "operations/collect.md"
+        ],
+        "file_count": 2,
+        "words": 964,
+        "characters": 6480
+      },
+      "portable_recovery": {
+        "paths": [
+          "SKILL.md",
+          "operations/dispatch.md",
+          "operations/collect.md"
+        ],
+        "file_count": 3,
+        "words": 1385,
+        "characters": 9302
+      },
+      "instruction_union": {
+        "paths": [
+          "SKILL.md",
+          "operations/collect.md",
+          "operations/dispatch.md",
+          "references/codex/profile.md",
+          "references/hermes/profile.md"
+        ],
+        "file_count": 5,
+        "words": 2777,
+        "characters": 20354
+      },
+      "native_config": {
+        "paths": [
+          "references/codex/luna-high.toml",
+          "references/codex/luna-max.toml",
+          "references/codex/sol-high.toml",
+          "references/codex/terra-high.toml",
+          "references/codex/terra-max.toml",
+          "references/codex/terra-xhigh.toml",
+          "references/hermes/config.yaml"
+        ],
+        "file_count": 7,
+        "words": 429,
+        "characters": 3704
+      },
+      "codex_profile": {
+        "paths": [
+          "SKILL.md",
+          "references/codex/profile.md"
+        ],
+        "file_count": 2,
+        "words": 906,
+        "characters": 6284
+      },
+      "codex_setup": {
+        "paths": [
+          "SKILL.md",
+          "references/codex/profile.md"
+        ],
+        "file_count": 2,
+        "words": 906,
+        "characters": 6284
+      },
+      "hermes_profile": {
+        "paths": [
+          "SKILL.md",
+          "references/hermes/profile.md"
+        ],
+        "file_count": 2,
+        "words": 1552,
+        "characters": 11910
+      },
+      "hermes_setup": {
+        "paths": [
+          "SKILL.md",
+          "references/hermes/profile.md"
+        ],
+        "file_count": 2,
+        "words": 1552,
+        "characters": 11910
+      }
+    }
+  },
+  "candidate": {
+    "files": {
+      "SKILL.md": {
+        "words": 514,
+        "characters": 3594,
+        "sha256": "67edab68e4b62063c3fce2ce13ddc92f4274512fb1c2b347c723655d17ff469e"
+      },
+      "operations/collect.md": {
+        "words": 347,
+        "characters": 2395,
+        "sha256": "6e3efb34f706a73b1de2dc31637a41a177d012ca62999fe73f5f918ab2a41308"
+      },
+      "operations/dispatch.md": {
+        "words": 252,
+        "characters": 1813,
+        "sha256": "01e8def95dc5ddb27dca94f26eeb972eefd0f5360c132dffef262e72d0fc25e3"
+      },
+      "references/codex/luna-high.toml": {
+        "words": 42,
+        "characters": 307,
+        "sha256": "05f99c71728cd29c4eeb4022ae5ed01c619e708aa77f344367d88b11b045cef1"
+      },
+      "references/codex/luna-max.toml": {
+        "words": 45,
+        "characters": 333,
+        "sha256": "cf387752216e61cffb118e26d67bf1871d523fc11c5d733c0b62eadd1a667d23"
+      },
+      "references/codex/profile.md": {
+        "words": 282,
+        "characters": 2104,
+        "sha256": "174467d3d22f8ef2cc806b90db34b615ff30e6e9110cd29a679530fe308c6a29"
+      },
+      "references/codex/setup.md": {
+        "words": 183,
+        "characters": 1311,
+        "sha256": "db7c543cf387f289b18f854b6949e3eef89122f79cb845c4cd5616caf34af8e6"
+      },
+      "references/codex/sol-high.toml": {
+        "words": 44,
+        "characters": 360,
+        "sha256": "d337977c8309678a5bede260bd34f950c0a8edf5de74f48b9ef7fc9cdd195052"
+      },
+      "references/codex/terra-high.toml": {
+        "words": 49,
+        "characters": 351,
+        "sha256": "c3e743d9dc156f343605fcd685ddecf8c47ed903253922338b3493a1f840ba6c"
+      },
+      "references/codex/terra-max.toml": {
+        "words": 44,
+        "characters": 358,
+        "sha256": "7a6334c7c575ef42cc1a581e2e08a414949561cc5fc33158eca12329ea032ca2"
+      },
+      "references/codex/terra-xhigh.toml": {
+        "words": 48,
+        "characters": 365,
+        "sha256": "70ce3c11a54d85e353f370f1e7e8dfe765caab0d27b2a9da22d6882987f5efce"
+      },
+      "references/hermes/config.yaml": {
+        "words": 157,
+        "characters": 1630,
+        "sha256": "69d6389d38c7a91e76e7218c59b62ad492ee49a5f35ed3fae3c6ae011d46b0c7"
+      },
+      "references/hermes/profile.md": {
+        "words": 424,
+        "characters": 3676,
+        "sha256": "3819eacde695b721d8fb9334d84c554c0d8fd1b55a8566473841caf25a6224e7"
+      },
+      "references/hermes/setup.md": {
+        "words": 441,
+        "characters": 3504,
+        "sha256": "89c2ef2a3e7bd3a8bc493386fb881aacca5c5c5336acb8ed675f81fea4694100"
+      }
+    },
+    "totals": {
+      "entry": {
+        "paths": [
+          "SKILL.md"
+        ],
+        "file_count": 1,
+        "words": 514,
+        "characters": 3594
+      },
+      "portable_dispatch": {
+        "paths": [
+          "SKILL.md",
+          "operations/dispatch.md"
+        ],
+        "file_count": 2,
+        "words": 766,
+        "characters": 5407
+      },
+      "portable_collect": {
+        "paths": [
+          "SKILL.md",
+          "operations/collect.md"
+        ],
+        "file_count": 2,
+        "words": 861,
+        "characters": 5989
+      },
+      "portable_recovery": {
+        "paths": [
+          "SKILL.md",
+          "operations/dispatch.md",
+          "operations/collect.md"
+        ],
+        "file_count": 3,
+        "words": 1113,
+        "characters": 7802
+      },
+      "instruction_union": {
+        "paths": [
+          "SKILL.md",
+          "operations/collect.md",
+          "operations/dispatch.md",
+          "references/codex/profile.md",
+          "references/codex/setup.md",
+          "references/hermes/profile.md",
+          "references/hermes/setup.md"
+        ],
+        "file_count": 7,
+        "words": 2443,
+        "characters": 18397
+      },
+      "native_config": {
+        "paths": [
+          "references/codex/luna-high.toml",
+          "references/codex/luna-max.toml",
+          "references/codex/sol-high.toml",
+          "references/codex/terra-high.toml",
+          "references/codex/terra-max.toml",
+          "references/codex/terra-xhigh.toml",
+          "references/hermes/config.yaml"
+        ],
+        "file_count": 7,
+        "words": 429,
+        "characters": 3704
+      },
+      "codex_profile": {
+        "paths": [
+          "SKILL.md",
+          "references/codex/profile.md"
+        ],
+        "file_count": 2,
+        "words": 796,
+        "characters": 5698
+      },
+      "codex_setup": {
+        "paths": [
+          "SKILL.md",
+          "references/codex/profile.md",
+          "references/codex/setup.md"
+        ],
+        "file_count": 3,
+        "words": 979,
+        "characters": 7009
+      },
+      "hermes_profile": {
+        "paths": [
+          "SKILL.md",
+          "references/hermes/profile.md"
+        ],
+        "file_count": 2,
+        "words": 938,
+        "characters": 7270
+      },
+      "hermes_setup": {
+        "paths": [
+          "SKILL.md",
+          "references/hermes/profile.md",
+          "references/hermes/setup.md"
+        ],
+        "file_count": 3,
+        "words": 1379,
+        "characters": 10774
+      }
+    }
+  },
+  "native_bytes_match": true
+}
