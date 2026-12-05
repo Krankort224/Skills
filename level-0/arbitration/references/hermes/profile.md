@@ -28,6 +28,6 @@ For example, assume the configured profiles assign export reconciliation to one 
 
 ## Package and native references
 
-Install the full directory in the profile's skills directory or configure `skills.external_dirs` with its parent. Check the selected module and operation with `skill_view` and run the two bundled scripts on the actual execution backend. A selective URL importer can omit the operations directory.
+For a local installation, place the full directory in the profile's skills directory or configure `skills.external_dirs` with its parent. Check discovery and access to the selected module and operation with `skill_view`. Use the configured source's current `main` for turn-start and supporting reads. Before using bundled tools, verify them against that source and check that they run on the actual execution backend. A selective URL importer can omit the operations directory.
 
 [Bot Mode and direct messages](https://hermes-agent.nousresearch.com/docs/user-guide/bot-mode) · [Profiles, agents and bots](https://hermes-agent.nousresearch.com/docs/user-guide/profiles) · [Canonical session creation and resumption](https://github.com/NousResearch/hermes-agent/blob/4b8866474cc77db7ae114af514ef0f7bf4fac236/tests/gateway/test_canonical_session_inventory.py) · [Child lifetime and delivery](https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation)

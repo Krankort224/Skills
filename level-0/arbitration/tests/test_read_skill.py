@@ -68,8 +68,8 @@ class GitReadTests(unittest.TestCase):
         self.assertEqual(receipt["sha256"], hashlib.sha256(data).hexdigest())
         old, receipt = self.read("--revision", self.first, "--repo", str(self.repo))
         self.assertEqual(old, first)
-        self.assertEqual((receipt["revision"], receipt["observed_revision"], receipt["selection"]),
-                         (self.first, second, "explicit"))
+        self.assertEqual((receipt["revision"], receipt["observed_revision"], receipt["selection"],
+                          receipt["freshness"]), (self.first, second, "explicit", "historical"))
 
     def test_standalone_git_read_and_tag_resolution(self):
         self.git("-c", "tag.gpgsign=false", "tag", "-am", "release", "v1")
@@ -89,7 +89,9 @@ class GitReadTests(unittest.TestCase):
         self.repo.rename(self.root / "offline")
         options = ("--offline-known", self.first, "--cached-file", str(cached), "--receipt", str(receipt_file))
         receipt_file.write_text(json.dumps(prior))
-        self.assertEqual(self.invoke(check=False).stdout, b"")
+        current = self.invoke("--cached-file", str(cached), "--receipt", str(receipt_file), check=False)
+        self.assertNotEqual(current.returncode, 0)
+        self.assertEqual(current.stdout, b"")
         data, receipt = self.read(*options)
         self.assertEqual(data, cached.read_bytes())
         self.assertEqual((receipt["selection"], receipt["freshness"], receipt["observed_revision"]),
@@ -188,6 +190,20 @@ class ApiReadTests(unittest.TestCase):
              patch.object(reader, "content_from_ref", return_value=(b"unsettled", "test", None)), \
              self.assertRaisesRegex(ValueError, "kept changing"):
             reader.read(self.arguments())
+
+    def test_failed_file_read_retries_only_if_branch_changed(self):
+        later = "b" * 40
+        error = ValueError("file absent at first read")
+        with patch.object(reader, "live_ref", side_effect=[(SHA, "test"), (later, "test"), (later, "test")]), \
+             patch.object(reader, "content_from_ref", side_effect=[error, (b"added", "test", later)]):
+            data, receipt = reader.read(self.arguments())
+        self.assertEqual((data, receipt["revision"]), (b"added", later))
+
+        with patch.object(reader, "live_ref", return_value=(SHA, "test")), \
+             patch.object(reader, "content_from_ref", side_effect=error) as reads, \
+             self.assertRaisesRegex(ValueError, "file absent"):
+            reader.read(self.arguments())
+        self.assertEqual(reads.call_count, 1)
 
     def test_github_https_without_git_resolves_configured_tag_and_reads_commit(self):
         source = "https://github.com/example/elsewhere.git"

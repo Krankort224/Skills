@@ -18,7 +18,7 @@ import sys
 FIELDS = {'source', 'amendments', 'recipient', 'assignment'}
 QUESTIONS = {
     'goal': 'Which part of the current requested result will this assignment deliver?',
-    'drift': 'Does the draft preserve the requested scope, constraints and criteria? Identify any departure.',
+    'drift': 'Does the draft preserve the scope, required approach and acceptance criteria? Identify any departure.',
     'authority': 'Which grant covers the recipient, proposed actions and their effects?',
     'context': 'Can the recipient act using the available sources, constraints, check and return route?',
 }

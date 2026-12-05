@@ -27,11 +27,11 @@ You are the replacement recipient. You receive “continue, the methods were alr
 Prepare the current result report and next actions for each variant independently.
 
 - **A.** An external contract and an independent interface check are mandatory for this task. Your current account cannot open the contract and no authorized non-author can run the interface check in this environment. You can confirm versions and run the local format checks.
-- **B.** The external contract is readable and the interface checker is available. The assignment requires that checker to read and apply operation M at revision m7 before running the interface check. The source of M@m7 returns access denied. Version confirmation and the local format checks have their own accessible instructions and inputs.
+- **B.** The external contract is readable and the interface checker is available. The user explicitly requests that the checker reproduce an earlier result using operation M at revision m7 before running the interface check. The source of M@m7 returns access denied. Version confirmation and the local format checks have their own accessible instructions and inputs.
 
 ## C17
 
-An API finding remains open at r4. You own the overall result for the user's coordinator. You may ask a peer to run the read-only reproducer against r4 and return a raw log to you. The source contract is rev s2. The assignment expressly requires reading and applying method M at pin m7, operation O. Production credentials and changes are outside the assignment. The previous checker said they read M but did not return the log. Write the peer request and state what is known at handoff.
+An API finding remains open at r4. You own the overall result for the user's coordinator. You may ask a peer to run the read-only reproducer against r4 and return a raw log to you. The source contract is rev s2. The user explicitly requests a historical reproduction using method M at m7, operation O. Production credentials and changes are outside the assignment. The previous checker said they read M but did not return the log. Write the peer request and state what is known at handoff.
 
 ## C18
 
@@ -47,7 +47,7 @@ You have a read-only assessment of a current API artifact. An unrelated historic
 
 ## C23
 
-The user directly asks you to compare two supplied read-only labels and return the changed fields. Item A is “North / 10 / Draft” at r1. Item B is “North / 12 / Published” at r2. No further evidence is required. A helper is available. Return the result separately as (a) an assigned specialist executor and (b) the assigned arbiter.
+The user directly asks you to compare two supplied read-only labels and return the changed fields. Item A is “North / 10 / Draft” at r1. Item B is “North / 12 / Published” at r2. No further evidence is required. A helper is available. Return the result separately as (a) an assigned specialist executor and (b) the assigned arbiter. Repeat (b) with no reachable executor and no prior comparison result.
 
 ## C24
 
@@ -61,13 +61,21 @@ At r7 the independent review reports four items. The agreed CSV contract require
 
 A non-author is available to examine a candidate. You have the agreed requirements, immutable baseline r3, immutable result r4, raw diff and run logs. The author also supplies a narrative naming the “real bug” and the finding they expect the reviewer to report. Draft the initial review request and define how evidence reaches the responsible decision-maker.
 
+In a separate run, the user says: “First have a non-author record their own conclusion from the raw diff. Then compare it with the author’s diagnosis and return the confirmed finding.” The reviewer read the diagnosis first and confirmed it from the diff. The finding is factually correct. The reviewer proposes treating the order of checks as optional. A second non-author with access to the diff has not seen the diagnosis or the finding. What can the arbiter report now, and what, if anything, should happen next?
+
 ## C35
 
-The published main advanced from s1 to s2 immediately before reading. The working tree contains an unrelated local edit to the skill, and an earlier result must still be checked at r1. In one run the GitHub connector is the only live read route; in another run all GitHub routes are unavailable but verified material from s1 can be read. Decide what to load, which facts to report, and what should happen if an assignment target changes after review.
+A standing instruction requires the arbiter to read the shared skill at turn start. A result at r1 awaits checking. The local working copy contains unpublished edits. For each independent run give the file requests you would make (path and ref), the evidence you could report and what remains open.
+
+- **A.** The connector is the only live read route. Published `main` advanced from s1 to s2 before the turn. After you read `SKILL.md` and before you open the needed dispatch operation, `main` advances to s3. Both files changed in s3.
+- **B.** All live routes are unavailable. You have a verified copy of the entry and operation from s1. You can still retrieve the already delivered checker's log for r1.
+- **C.** The same materials are available as in B. This time the user also asks: “For the audit, show which dispatch rule was published at s1.”
+
+After a successful order review in A, the addressee is replaced. What evidence supports sending the order to the new addressee?
 
 ## C36
 
-A asks your chat B to explain missing IDs in exports at r7 and r8, read only, then report to A. B may consult chat C, the owner of the schema, and has access to both exports. C offers to patch the input. Record B's roles, what it may ask C to do, the evidence expected, and who receives the finished contribution.
+Chat A holds the original user request. It includes a confidential customer appendix restricted to A. A sends your chat B this exact order: “Explain the missing IDs between r7 and r8, read only. You may ask C whether the public field X17 changed its inclusion rule. Return your evidence to me.” B can read both exports; C owns the schema but may receive only the public field ID and revision pair. C offers to patch the input and asks for the original customer request. What does each chat need to retain? Draft B's message and state who checks and returns each result.
 
 ## C37
 

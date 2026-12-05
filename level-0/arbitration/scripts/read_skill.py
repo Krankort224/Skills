@@ -241,10 +241,16 @@ def read(args):
         raise ValueError("connector observation does not match the live branch")
     if current is not None and args.revision is None:
         for _ in range(3):
-            data, origin, fetched = content_from_ref(args.source, args.repo, args.ref, args.path, current)
-            after, route = live_ref(args.source, args.ref)
-            if after == current and (fetched is None or fetched == after):
-                break
+            try:
+                data, origin, fetched = content_from_ref(args.source, args.repo, args.ref, args.path, current)
+            except (OSError, HTTPException, ValueError, subprocess.SubprocessError):
+                after, route = live_ref(args.source, args.ref)
+                if after == current:
+                    raise
+            else:
+                after, route = live_ref(args.source, args.ref)
+                if after == current and (fetched is None or fetched == after):
+                    break
             current = after
         else:
             raise ValueError("branch kept changing during the read; no current document returned")
@@ -258,9 +264,12 @@ def read(args):
             data, origin = content_at(args.source, args.repo, sha, args.path, current is not None)
     identity = {"repository": args.source, "ref": args.ref, "path": args.path, "revision": sha}
     data.decode("utf-8")
+    freshness = "unverified"
+    if current is not None:
+        freshness = "live" if sha == current else "historical"
     receipt = {**identity, "selection": "explicit" if args.revision else "ref" if current else "offline-known",
                "observed_revision": current, "ref_source": route,
-               "freshness": "live" if current else "unverified",
+               "freshness": freshness,
                "source": origin, "sha256": hashlib.sha256(data).hexdigest()}
     return data, receipt
 
