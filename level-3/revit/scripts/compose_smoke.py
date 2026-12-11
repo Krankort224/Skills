@@ -19,6 +19,13 @@ STRING_KEYS = (
     "WidthParameter", "HeightParameter",
 )
 NUMBER_KEYS = ("WidthMm", "HeightMm")
+AIR_TERMINAL_BLOCKS = (*BLOCKS[:2], "assets/blocks/mep/round-duct-air-terminals.md")
+AIR_TERMINAL_HARNESS = "tests/native-air-terminals-smoke.cs"
+AIR_TERMINAL_EVIDENCE = "evidence/revit-2022-mcp-air-terminals.json"
+AIR_TERMINAL_STRING_KEYS = (
+    "TerminalFamily", "TerminalType", "WidthParameter",
+    "HeightParameter", "TapParameter", "TapDepthParameter",
+)
 IMPORTS = "\n".join((
     "using System;",
     "using System.Linq;",
@@ -29,15 +36,15 @@ IMPORTS = "\n".join((
 ))
 
 
-def read_sources():
+def read_sources(blocks=BLOCKS, harness=HARNESS):
     sources = {}
-    for path in BLOCKS:
+    for path in blocks:
         contents = (ROOT / path).read_text(encoding="utf-8")
         matches = re.findall(r"^```csharp\n(.*?)^```\s*$", contents, re.MULTILINE | re.DOTALL)
         if len(matches) != 1:
             raise ValueError(f"{path} must have one C# block")
         sources[path] = matches[0].strip()
-    sources[HARNESS] = (ROOT / HARNESS).read_text(encoding="utf-8").strip()
+    sources[harness] = (ROOT / harness).read_text(encoding="utf-8").strip()
     return sources
 
 
@@ -45,22 +52,23 @@ def source_hashes(sources):
     return {path: hashlib.sha256(code.encode("utf-8")).hexdigest() for path, code in sources.items()}
 
 
-def fixture_class(config):
-    keys = (*STRING_KEYS, *NUMBER_KEYS)
+def fixture_class(config, string_keys=STRING_KEYS, number_keys=NUMBER_KEYS,
+                  path_keys=(("DuctTemplate", ".rte"), ("AccessoryProject", ".rvt"))):
+    keys = (*string_keys, *number_keys)
     if set(config) != set(keys):
         raise ValueError("Config must contain exactly: " + ", ".join(keys))
-    if any(not isinstance(config[key], str) or not config[key].strip() for key in STRING_KEYS):
+    if any(not isinstance(config[key], str) or not config[key].strip() for key in string_keys):
         raise ValueError("The fixture names and paths must be nonempty strings")
-    if any(type(config[key]) is not int or config[key] <= 0 for key in NUMBER_KEYS):
+    if any(type(config[key]) is not int or config[key] <= 0 for key in number_keys):
         raise ValueError("The section must use positive integer millimetres")
-    if config["WidthMm"] == config["HeightMm"]:
+    if number_keys and config["WidthMm"] == config["HeightMm"]:
         raise ValueError("The swapped-dimension check requires a non-square section")
-    for key, extension in (("DuctTemplate", ".rte"), ("AccessoryProject", ".rvt")):
+    for key, extension in path_keys:
         path = Path(config[key])
         if not path.is_absolute() or path.suffix.lower() != extension or not path.is_file():
             raise ValueError(f"{key} must be an existing absolute {extension} path")
     declarations = [
-        f'    public const {"string" if key in STRING_KEYS else "int"} {key} = '
+        f'    public const {"string" if key in string_keys else "int"} {key} = '
         f'{json.dumps(config[key], ensure_ascii=False)};'
         for key in keys
     ]
@@ -70,12 +78,19 @@ def fixture_class(config):
 def main():
     parser = argparse.ArgumentParser(description="Verify Revit MCP block hashes or compose a disposable native smoke test.")
     parser.add_argument("--hashes", action="store_true", help="Print SHA-256 digests of the extracted C# sources")
+    parser.add_argument("--scenario", choices=("baseline", "air-terminals"), default="baseline",
+                        help="Choose the existing smoke suite or the round duct air terminal fixture")
     parser.add_argument("--candidate", action="store_true", help="Compose changed sources for a new native run")
     parser.add_argument("--config", type=Path, help="Local fixture JSON")
     parser.add_argument("--output", type=Path, help="New C# output file")
     args = parser.parse_args()
 
-    sources = read_sources()
+    air_terminals = args.scenario == "air-terminals"
+    blocks, harness, evidence_path = (
+        (AIR_TERMINAL_BLOCKS, AIR_TERMINAL_HARNESS, AIR_TERMINAL_EVIDENCE)
+        if air_terminals else (BLOCKS, HARNESS, EVIDENCE)
+    )
+    sources = read_sources(blocks, harness)
     hashes = source_hashes(sources)
     if args.hashes:
         if args.config or args.output or args.candidate:
@@ -88,19 +103,21 @@ def main():
     if args.candidate and not args.config:
         parser.error("--candidate requires --config and --output")
 
-    evidence = json.loads((ROOT / EVIDENCE).read_text(encoding="utf-8"))
-    if not args.candidate and evidence["source_sha256"] != hashes:
-        raise SystemExit("C# sources differ from the recorded native run")
+    if not args.candidate:
+        evidence = json.loads((ROOT / evidence_path).read_text(encoding="utf-8"))
+        if evidence["source_sha256"] != hashes:
+            raise SystemExit("C# sources differ from the recorded native run")
 
     if args.config:
         config = json.loads(args.config.read_text(encoding="utf-8-sig"))
-        source = "\n\n".join((IMPORTS, *(sources[path] for path in BLOCKS),
-                            fixture_class(config), sources[HARNESS])) + "\n"
+        fixture = (fixture_class(config, AIR_TERMINAL_STRING_KEYS, (), (("TerminalFamily", ".rfa"),))
+                   if air_terminals else fixture_class(config))
+        source = "\n\n".join((IMPORTS, *(sources[path] for path in blocks), fixture, sources[harness])) + "\n"
         with args.output.open("x", encoding="utf-8", newline="\n") as out:
             out.write(source)
         print(args.output)
     else:
-        print(f"Verified {len(BLOCKS)} blocks and the smoke harness against the recorded hashes.")
+        print(f"Verified {len(blocks)} blocks and the smoke harness against the recorded hashes.")
 
 
 if __name__ == "__main__":

@@ -31,6 +31,7 @@ C# snippets are not compiled or syntax-checked offline.
 | [rectangular-takeoff-to-round-riser](mep/rectangular-takeoff-to-round-riser.md) | csharp | reviewed | Revit 2022.1 / rvt-mcp / C# | runtime | physical-hvac, checked-model-edit | document-write |
 | [reference-level](mep/reference-level.md) | python | reviewed | Revit 2022 / Dynamo 2.12 / IronPython 2.7; pure helpers Python 2.7 or 3 | offline | none | document-write |
 | [retarget-rectangular-accessory](mep/retarget-rectangular-accessory.md) | csharp | reviewed | Revit 2022.1 / rvt-mcp / C# | runtime | physical-hvac | document-write |
+| [round-duct-air-terminals](mep/round-duct-air-terminals.md) | csharp | reviewed | Revit 2022.1 / rvt-mcp / C# | runtime | physical-hvac, checked-model-edit | document-write |
 
 ## views
 

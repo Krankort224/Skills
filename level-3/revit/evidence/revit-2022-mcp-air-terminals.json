@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-11",
+  "runtime": {
+    "revit_version": "2022.1",
+    "revit_build": "22.1.70.9",
+    "rvt_mcp_assembly_version": "2.5.1.0"
+  },
+  "fixture": "Disposable metric project created through the Revit API with a locally supplied, unhosted rectangular return air terminal family. The fixture includes an End-to-End pair of round ducts with two direct terminals and a standalone round riser with one terminal. The working project supplied the family and remained outside the edit scope.",
+  "source_sha256": {
+    "assets/blocks/core/checked-model-edit.md": "c7a4fe4cae4cbbbf8606636c3b23a2e463cd51e4e6d643c633f8a697f98cd645",
+    "assets/blocks/core/physical-hvac.md": "04bd1ddd035fb06641e33396be70ed98ab00a9216eadfb177ff8664b6ea892b9",
+    "assets/blocks/mep/round-duct-air-terminals.md": "cc992065c0add778ec8142da322edda417a63ad59983a98b483e326ce6579c04",
+    "tests/native-air-terminals-smoke.cs": "b577c76608cfb9efaef7da2dfe12c06ffd014cdd5154db05e4b74dc07a0e763e"
+  },
+  "submitted_script_sha256": "a1c973efd11d363a3f7de9a6f662a9d90bc5338342013ca076061baf9c6e9b96",
+  "result": {
+    "status": "passed",
+    "merge_terminal_count": 2,
+    "standalone_terminal_count": 1,
+    "merge_dry_run_rolled_back": true,
+    "post_commit_cancellation_rolled_back": true,
+    "mismatched_diameter_rejected": true,
+    "standalone_quarter_turn_verified": true,
+    "instance_parameter_edits_committed_and_rolled_back": 6
+  },
+  "verification_scope": [
+    "The retained duct and all terminals kept their IDs. The removable span remained deleted only after the merge group committed.",
+    "Both exterior joints and the terminals' positions, directions and systems survived. The native child transaction and rollback paths were exercised.",
+    "Width and tap depth edits committed on the merged and standalone fixtures, with all tested Curve connections retained.",
+    "The native fixture covers vertical round ducts. It contains no project tags, spot elevations or Dynamo graph."
+  ]
+}

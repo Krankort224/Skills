@@ -31,6 +31,27 @@ Run the script only with dedicated fixtures. It creates a document from the temp
 
 Record the Revit version, the MCP version when applicable, fixture details, command result and block hashes. After changing the code, run it in Revit again and record the new evidence. Use `--hashes` to print the current hashes.
 
+## Direct round duct air terminal fixture
+
+Select `--scenario air-terminals` to compose the separate smoke test for [round-duct-air-terminals](../assets/blocks/mep/round-duct-air-terminals.md). Give the test a local RFA containing an unhosted return air terminal with one rectangular End connector. The named parameters must be writable instance parameters. The cut toggle must be Yes/No and the width, height and depth must be lengths. The example uses illustrative names.
+
+```json
+{
+  "TerminalFamily": "C:/temp/air-terminal-fixture.rfa",
+  "TerminalType": "Test Return Grille",
+  "WidthParameter": "Width",
+  "HeightParameter": "Height",
+  "TapParameter": "Show Tap",
+  "TapDepthParameter": "Tap Depth"
+}
+```
+
+```powershell
+python scripts/compose_smoke.py --scenario air-terminals --config C:/temp/air-terminals.json --output C:/temp/air-terminals-smoke.cs
+```
+
+The test opens a disposable metric project document in the background and closes it without saving. It covers a two-span merge, a one-terminal standalone riser, preserved boundary joints and terminal positions, the axial quarter-turn, a diameter mismatch, a dry-run rollback and cancellation after native commit. It commits and rolls back width and cut-depth probes while checking the `Curve` connections. The fixture does not carry project tags, spot elevations or a production Dynamo graph. For a new revision use `--candidate`, then record the exact submitted source and result in the [separate evidence record](../evidence/revit-2022-mcp-air-terminals.json).
+
 ## Add a native smoke scenario
 
 For the first run of a new source revision, build the script with `--candidate`, `--config` and `--output`.
