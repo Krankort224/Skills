@@ -46,6 +46,16 @@ Within each size group, separate incompatible categories, families, target types
 
 Resolve driving family parameters through the actual family bindings and project configuration. The generic workflow uses connector geometry without prescribing user-defined parameter names. Verify resulting geometry after regeneration when writing a driving parameter or assigning a type.
 
+## Continuous duct runs
+
+Minimize fragmentation while modeling. Before creating ducts, combine consecutive compatible spans into the longest straight runs the design allows. Check forward progress and alignment against the full 3D axis within tolerance. Treat intermediate waypoints and takeoff locations as planning coordinates. They do not by themselves require a joint. Create one duct between the outer endpoints wherever possible and place side takeoffs on that duct. When routing incrementally, extend a compatible free end within scope instead of adding another segment.
+
+Keep a joint where the design or model requires one, including bends, inline fittings, changes in section, slope or rectangular orientation, and intentional fabrication or reporting boundaries. Check duct type, system, level, workset, phase, design option, insulation, lining and project fields for compatibility. Preserve unresolved boundaries.
+
+If a redundant joint remains in scope, require the same alignment and compatibility checks plus a direct physical `End`–`End` connection with coincident endpoints within tolerance. Choose the retained duct by authoritative values and dependencies such as dimensions, tags and hosted branches. Plan any transfers before removing a span. Leave the joint intact if required data or references cannot be preserved.
+
+Keep each coupled change within the [edit boundaries](#edit-boundaries). After commit, check the actual segment count, outer joints, branch positions and connections, insulation, lining, annotation references and placement. Resolve remaining unintended splits within scope or report what prevents consolidation.
+
 ## Edit boundaries
 
 Before modifying a connected segment, capture both sides of each boundary joint with owner/connector IDs, position, orientation, section and system membership. Include both ends and the distant node of a transition. Assess dependent tags, dimensions and insulation when replacing elements. Identify the segment through continuous physical connections; system names and matching sections help find candidates. Check native connector-system membership separately from project labels. Takeoffs can involve physical `ConnectorType.Curve` connections.
