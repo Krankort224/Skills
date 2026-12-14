@@ -25,6 +25,8 @@ In a workshared document, a successful group rollback can restore model values w
 
 Reacquire changed elements and verify values/geometry/connectivity against explicit tolerances. Setter success is insufficient. Regenerate at declared boundaries needed for readback/subsequent geometry; avoid unconditional per-item regeneration. A regeneration failure invalidates further model inspection in that attempt and requires the owner's failure path.
 
+When reviewing unexpected deletions, account for Revit automatically recreating or cleaning up internal elements. For internal representations, verify that the associated project elements, their geometry, parameters and connections are preserved as required. Changes to internal representation IDs are acceptable when the required result is confirmed. The absence of direct instances or dependent elements alone is insufficient to classify an object as unused.
+
 Inspect Start, Commit, RollBack and current status. Non-Committed returns do not prove a write. Pending means failure processing is unfinished: suspend further mutation/transactions and preserve the unresolved status for the host's supported lifecycle. Do not force rollback/disposal to bypass Pending. Commit-return and current status may differ with a finalizer.
 
 Failed verification follows the declared rollback policy. Preserve original and cleanup failures. Do not report rolled back if rollback failed/remains pending. A committed SubTransaction still needs outer commit evidence.
