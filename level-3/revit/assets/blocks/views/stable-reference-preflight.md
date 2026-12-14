@@ -21,6 +21,9 @@
 | verification | offline |
 | dependencies | none |
 | mutation | read-only |
+| purpose | Check reference ownership |
+| result | Resolution and suitability |
+| transaction | None |
 
 ## Purpose
 

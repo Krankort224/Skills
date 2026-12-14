@@ -21,6 +21,9 @@
 | verification | offline |
 | dependencies | none |
 | mutation | read-only |
+| purpose | Resolve a CLR getter |
+| result | Value and failure stage |
+| transaction | None |
 
 ## Purpose
 

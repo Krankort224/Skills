@@ -21,6 +21,9 @@
 | verification | offline |
 | dependencies | none |
 | mutation | read-only |
+| purpose | Preserve unrelated graphics |
+| result | Prepared foreground settings |
+| transaction | Caller applies settings |
 
 ## Purpose
 

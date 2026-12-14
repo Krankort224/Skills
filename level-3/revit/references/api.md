@@ -16,7 +16,8 @@ The skill owns methods, preconditions, failure interpretation and verification. 
 | --- | --- |
 | Document changes, commit, regeneration and rollback | [Transactions](transactions.md) |
 | Element/type identity, parameters and quantities | [Parameters and units](parameters-and-units.md), then selected identity/access blocks |
-| Coordinates, linked geometry and physical connections | [Geometry and connectors](geometry-and-connectors.md) |
+| Coordinates, linked geometry and clash checks | [Geometry and coordinate frames](geometry-and-connectors.md) |
+| Physical connections, fittings and attachments | [Physical topology](physical-topology.md), [installation and joints](installation-and-joints.md) |
 | View scope, graphics and annotation references | [Annotations and references](annotations-and-references.md) |
 | Invocation, API context and language/host adaptation | [Execution](execution.md) and [runtime](runtime.md) |
 

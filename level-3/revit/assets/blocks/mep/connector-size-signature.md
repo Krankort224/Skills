@@ -21,6 +21,9 @@
 | verification | offline |
 | dependencies | none |
 | mutation | read-only |
+| purpose | Group measured sections |
+| result | Sizes in mm and rejects |
+| transaction | None |
 
 ## Purpose
 

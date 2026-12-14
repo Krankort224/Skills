@@ -1,32 +1,33 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-14",
   "runtime": {
     "revit_version": "2022.1",
     "revit_build": "22.1.70.9",
     "rvt_mcp_assembly_version": "2.5.1.0"
   },
-  "fixture": "Disposable metric project created through the Revit API with a locally supplied, unhosted rectangular return air terminal family. The fixture includes an End-to-End pair of round ducts with two direct terminals and a standalone round riser with one terminal. The working project supplied the family and remained outside the edit scope.",
+  "fixture": "Disposable metric project with a return terminal family, two-span pair and standalone riser.",
+  "operation_id": "6fa268f919a24d2c876b38dff5e8a58f",
+  "active_document_changed": false,
+  "submitted_script_sha256": "05b5e9bff189f56bc1a288df2a0d1708f4755a47dbbae813c655c94837efad37",
+  "result": {
+    "ok": true,
+    "revitBuild": "22.1.70.9",
+    "gatewayAssembly": "2.5.1.0",
+    "mergedTerminals": 2,
+    "standaloneTerminals": 1,
+    "dryRunRolledBack": true,
+    "postCommitCancellationRolledBack": true,
+    "mismatchedDiameterRejected": true,
+    "quarterTurnVerified": true,
+    "parameterEditsCommittedAndRolledBack": 6
+  },
   "source_sha256": {
     "assets/blocks/core/checked-model-edit.md": "c7a4fe4cae4cbbbf8606636c3b23a2e463cd51e4e6d643c633f8a697f98cd645",
-    "assets/blocks/core/physical-hvac.md": "04bd1ddd035fb06641e33396be70ed98ab00a9216eadfb177ff8664b6ea892b9",
-    "assets/blocks/mep/round-duct-air-terminals.md": "cc992065c0add778ec8142da322edda417a63ad59983a98b483e326ce6579c04",
-    "tests/native-air-terminals-smoke.cs": "b577c76608cfb9efaef7da2dfe12c06ffd014cdd5154db05e4b74dc07a0e763e"
-  },
-  "submitted_script_sha256": "a1c973efd11d363a3f7de9a6f662a9d90bc5338342013ca076061baf9c6e9b96",
-  "result": {
-    "status": "passed",
-    "merge_terminal_count": 2,
-    "standalone_terminal_count": 1,
-    "merge_dry_run_rolled_back": true,
-    "post_commit_cancellation_rolled_back": true,
-    "mismatched_diameter_rejected": true,
-    "standalone_quarter_turn_verified": true,
-    "instance_parameter_edits_committed_and_rolled_back": 6
-  },
-  "verification_scope": [
-    "The retained duct and all terminals kept their IDs. The removable span remained deleted only after the merge group committed.",
-    "Both exterior joints and the terminals' positions, directions and systems survived. The native child transaction and rollback paths were exercised.",
-    "Width and tap depth edits committed on the merged and standalone fixtures, with all tested Curve connections retained.",
-    "The native fixture covers vertical round ducts. It contains no project tags, spot elevations or Dynamo graph."
-  ]
+    "assets/blocks/core/physical-hvac.md": "0b94fb24f2cf06824f239d8d8af596a7c4f977973f1334a14f2fe7adbf5f8e91",
+    "assets/blocks/mep/terminal-attachment.md": "6db6d52809954d5173a139bb76b01a81c655feaa617af66edaee68bb1acb94dc",
+    "assets/blocks/core/port-snapshot.md": "1970ac9966e5fdd25cc84628227398e40370051a636bb22ed88ed8b5c6ec6e90",
+    "assets/blocks/core/joint-check.md": "226b86cc932279a8f2148d458bca33cd0e1d87a497a8bca0bd82faf3159de3a6",
+    "assets/blocks/views/annotation-state.md": "81f9852b02d535418a38016d33a838766a92440b687d12e9115cce66b04657fe",
+    "tests/native-air-terminals-smoke.cs": "bfdb6ac61a255c5a97cf8eae57ead9cd5f5d24e82532b93f3d6cf7bc5e9dc796"
+  }
 }

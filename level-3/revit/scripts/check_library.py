@@ -12,10 +12,13 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-FIELDS = ('id', 'group', 'status', 'runtime', 'verification', 'dependencies', 'mutation')
+FIELDS = ('id', 'group', 'status', 'runtime', 'verification', 'dependencies', 'mutation',
+          'purpose', 'result', 'transaction')
 HEADINGS = ('Contract', 'Purpose', 'Inputs and outputs', 'Implementation',
             'Adaptation and limits', 'Verification', 'Provenance')
 GROUPS = ('core', 'mep', 'views')
+BLOCK_ID = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
+LANGUAGES = ('python', 'csharp')
 REQUIRED = ['SKILL.md', 'assets/blocks/catalog.md', 'assets/examples/graph-contract.dyn'] + [
     'operations/' + name + '.md' for name in
     ('creation', 'adaptation', 'diagnostics', 'borrowing', 'modeling')] + [
@@ -43,8 +46,8 @@ def sections(text):
     return {key: ['\n'.join(part).strip() for part in parts] for key, parts in result.items()}
 
 
-def metadata(text):
-    parts = sections(text).get('Contract', [])
+def metadata(sec):
+    parts = sec.get('Contract', [])
     errors, data = [], {}
     if len(parts) != 1:
         return data, ['expected exactly one ## Contract heading']
@@ -129,17 +132,10 @@ def evidence_target(target, path, root):
         return False
 
 
-def check_block(path, root):
-    text = path.read_text(encoding='utf-8-sig')
-    data, errors = metadata(text)
-    sec = sections(text)
-    for heading in HEADINGS:
-        if len(sec.get(heading, [])) != 1 or not sec[heading][0]:
-            errors.append('requires one nonempty ## ' + heading)
-    for heading in ('Verification', 'Provenance'):
-        if PLACEHOLDER.search('\n'.join(sec.get(heading, []))):
-            errors.append(heading + ' contains an unfinished placeholder')
-    if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', data.get('id', '')):
+def block_contract(path, sec):
+    """Read the shared Contract fields and canonical implementation without checking evidence."""
+    data, errors = metadata(sec)
+    if not BLOCK_ID.fullmatch(data.get('id', '')):
         errors.append('id must be kebab-case')
     if data.get('id') != path.stem:
         errors.append('id must match filename stem')
@@ -150,32 +146,48 @@ def check_block(path, root):
                          ('mutation', ('read-only', 'document-write', 'view-write', 'file-write'))]:
         if data.get(key) not in allowed:
             errors.append(key + ' must be one of: ' + ', '.join(allowed))
-    if PLACEHOLDER.search(data.get('runtime', '')):
-        errors.append('runtime contains an unfinished placeholder')
+    for key in ('runtime', 'purpose', 'result', 'transaction'):
+        if PLACEHOLDER.search(data.get(key, '')):
+            errors.append(key + ' contains an unfinished placeholder')
     dep = data.get('dependencies', '')
     dependencies = [] if dep == 'none' else [d.strip() for d in dep.split(',')]
-    if dep != 'none' and (not dependencies or any(not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', d) for d in dependencies)):
+    if dep != 'none' and any(not BLOCK_ID.fullmatch(d) for d in dependencies):
         errors.append('dependencies must be comma-separated kebab-case IDs or none')
     if len(dependencies) != len(set(dependencies)):
         errors.append('duplicate dependency')
     implementation = '\n'.join(sec.get('Implementation', []))
     fences = re.findall(r'(?ms)^```([^\n]*)\n(.*?)^```\s*$', implementation)
     declared = data.get('language')
-    if declared is not None and declared not in ('python', 'csharp'):
+    if declared is not None and declared not in LANGUAGES:
         errors.append('language must be one of: python, csharp')
     markers = re.findall(r'(?m)^\s*(?:```|~~~)', implementation)
-    if len(markers) != 2 or len(fences) != 1 or fences[0][0].strip() not in ('python', 'csharp') or not fences[0][1].strip():
+    code = ''
+    if len(markers) != 2 or len(fences) != 1 or fences[0][0].strip() not in LANGUAGES or not fences[0][1].strip():
         errors.append('Implementation requires exactly one nonempty ```python or ```csharp fence')
     else:
         language = fences[0][0].strip()
         if declared is not None and declared != language:
             errors.append('language must match Implementation fence')
-        if declared is None:
-            data['language'] = language
-    if len(fences) == 1 and fences[0][0].strip() == 'python' and fences[0][1].strip():
+        data['language'] = language
+        code = fences[0][1]
+    data['dependencies'] = dependencies
+    return data, code, errors
+
+
+def check_block(path, root):
+    text = path.read_text(encoding='utf-8-sig')
+    sec = sections(text)
+    data, code, errors = block_contract(path, sec)
+    for heading in HEADINGS:
+        if len(sec.get(heading, [])) != 1 or not sec[heading][0]:
+            errors.append('requires one nonempty ## ' + heading)
+    for heading in ('Verification', 'Provenance'):
+        if PLACEHOLDER.search('\n'.join(sec.get(heading, []))):
+            errors.append(heading + ' contains an unfinished placeholder')
+    if data.get('language') == 'python' and code:
         try:
-            tree = ast.parse(fences[0][1], filename=str(path))
-            compile(fences[0][1], str(path), 'exec')
+            tree = ast.parse(code, filename=str(path))
+            compile(code, str(path), 'exec')
             if re.search(r'2\.7|IronPython2', data.get('runtime', ''), re.I):
                 py3 = (ast.JoinedStr, ast.AnnAssign, ast.AsyncFunctionDef, ast.AsyncFor,
                        ast.AsyncWith, ast.Await, ast.NamedExpr, ast.Nonlocal, ast.YieldFrom)
@@ -197,8 +209,11 @@ def check_block(path, root):
             evidence_target(t, path, root) for t in evidence):
         errors.append('runtime verification requires a linked evidence artifact in ## Verification (contained local file or valid HTTPS artifact URL)')
     errors.extend(link_errors(path, text, root))
-    data['dependencies'] = dependencies
     return data, errors
+
+
+def block_paths(root):
+    return sorted(p for p in (root / 'assets/blocks').rglob('*.md') if p.name != 'catalog.md')
 
 
 def validate(root, catalog_mode=False):
@@ -218,7 +233,7 @@ def validate(root, catalog_mode=False):
             if len(matches) != 1 or not matches[0].strip().strip('\"\'') or PLACEHOLDER.search(matches[0]):
                 errors.append({'path': 'SKILL.md', 'error': 'frontmatter needs nonempty ' + key})
     block_root = root / 'assets/blocks'
-    paths = sorted(p for p in block_root.rglob('*.md') if p.name != 'catalog.md') if block_root.exists() else []
+    paths = block_paths(root)
     if not paths:
         errors.append({'path': 'assets/blocks', 'error': 'library contains no blocks'})
     for path in paths:
@@ -232,9 +247,13 @@ def validate(root, catalog_mode=False):
         if ident in by_id:
             errors.append({'path': block['path'], 'error': 'duplicate block id: ' + ident})
         by_id[ident] = block
+    for block in blocks:
         for dep in block['dependencies']:
-            if dep not in {b.get('id') for b in blocks}:
+            dependency = by_id.get(dep)
+            if dependency is None:
                 errors.append({'path': block['path'], 'error': 'unknown dependency: ' + dep})
+            elif block.get('language') and dependency.get('language') and block['language'] != dependency['language']:
+                errors.append({'path': block['path'], 'error': 'dependency has a different language: ' + dep})
     visited, active = set(), set()
     def visit(ident):
         if ident in active:
@@ -260,12 +279,15 @@ def validate(root, catalog_mode=False):
 def catalog(blocks):
     lines = ['# Block catalog', '', 'Derived from block contracts by `scripts/check_library.py --catalog`.',
              'C# snippets are not compiled or syntax-checked offline.', '']
+    columns = ('Block', 'Language', 'Purpose', 'Result', 'Mutation', 'Transaction',
+               'Dependencies', 'Runtime', 'Verification', 'Status')
     for group in GROUPS:
-        lines += ['## ' + group, '', '| Block | Language | Status | Runtime | Verification | Dependencies | Mutation |',
-                  '| --- | --- | --- | --- | --- | --- | --- |']
+        lines += ['## ' + group, '', '| ' + ' | '.join(columns) + ' |',
+                  '| ' + ' | '.join(['---'] * len(columns)) + ' |']
         for b in sorted((b for b in blocks if b['group'] == group), key=lambda b: b['id']):
-            values = ['[{}]({}/{})'.format(b['id'], group, b['id'] + '.md'), b['language'], b['status'], b['runtime'],
-                      b['verification'], ', '.join(b['dependencies']) or 'none', b['mutation']]
+            values = ['[{}]({}/{}.md)'.format(b['id'], group, b['id']), b['language'], b['purpose'], b['result'],
+                      b['mutation'], b['transaction'], ', '.join(b['dependencies']) or 'none',
+                      b['runtime'], b['verification'], b['status']]
             lines.append('| ' + ' | '.join(v.replace('|', '\\|') for v in values) + ' |')
         lines.append('')
     return '\n'.join(lines)
@@ -281,7 +303,7 @@ def main(argv=None):
     try:
         root = Path(args.root).resolve()
         if args.show_block:
-            if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', args.show_block):
+            if not BLOCK_ID.fullmatch(args.show_block):
                 raise ValueError('invalid block ID')
             paths = [root / 'assets/blocks' / g / (args.show_block + '.md') for g in GROUPS]
             matches = [p for p in paths if p.is_file()]

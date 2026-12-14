@@ -21,6 +21,9 @@
 | verification | offline |
 | dependencies | none |
 | mutation | read-only |
+| purpose | Transform points, axes and boxes |
+| result | Coordinates in target frame |
+| transaction | None |
 
 ## Purpose
 

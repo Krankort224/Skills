@@ -36,6 +36,10 @@ Run-local DREF-style IDs are payload lookup keys, not ElementIds/stable strings.
 
 Reject stale, missing, cross-document or unsupported references before creation. Coplanarity, alignment, view geometry and constraints may still cause native failure; capture it in transaction/readback evidence.
 
+## Annotation state
+
+Capture each affected annotation's owner view, type, actual native targets, position and applicable leader, text or witness state before editing supporting elements. Keep linked target provenance. After the edit, resolve the targets and compare the actual placement and visible annotations with the intended result. Use [annotation-state](../assets/blocks/views/annotation-state.md) for read-only records within its stated coverage and [dependency transfer](dependency-transfer.md#dependent-state) when hosts change.
+
 ## Linear dimensions
 
 - **References.** Use geometric references to the intended faces, axes or planes. For family instances, `GetReferenceByName` can resolve a named reference plane exposed by the family. `GetReferences(FamilyInstanceReferenceType)` can return several candidates. Check the actual geometry and orientation in the target view before choosing one.

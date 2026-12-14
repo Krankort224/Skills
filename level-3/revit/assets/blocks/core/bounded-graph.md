@@ -21,6 +21,9 @@
 | verification | offline |
 | dependencies | none |
 | mutation | read-only |
+| purpose | Traverse a finite graph |
+| result | Reachability, owners and caps |
+| transaction | None |
 
 ## Purpose
 

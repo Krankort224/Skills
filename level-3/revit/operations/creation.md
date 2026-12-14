@@ -6,12 +6,11 @@ Use requested behavior, runtime, representative elements/data, intended scope an
 
 ## Procedure
 
-1. Define inputs/outputs, units, parameter scope, missing/ambiguous behavior, iteration caps and acceptance cases. For a graph, identify the relevant nodes, ports, wires and expected payloads.
-2. Choose the [execution route](../references/execution.md), establish [runtime](../references/runtime.md), and resolve unfamiliar or version-sensitive [API contracts](../references/api.md). Locate [blocks](../assets/blocks/catalog.md); read selected complete contracts and dependencies before adapting them.
-3. Separate project bindings from generic logic. Preserve element identity and skip reasons.
-4. For model writes, build a deterministic plan from read-only discovery and check prerequisites before writing. Declare the [transaction owner](../references/transactions.md), execution switch, regeneration boundaries and readback. Bound batches and record actual effects on targets and dependents.
-5. For a graph, inspect wiring with `scripts/inspect_dyn.py` and verify [port and payload contracts](../references/dynamo.md#ports-and-payloads) against the relevant nodes. For C#, compile against the selected host and target assemblies when available. For an add-in, include its entry point, dependency/build configuration and manifest, then distinguish compilation, installation, loading and native execution evidence.
-6. Choose checks by changed behavior and risk. Test critical logic and failure paths offline, including relevant no-op and ambiguity cases. When available and authorized, run a bounded case in the target profile and verify rollback where applicable.
+- Define inputs, outputs, units, scope, limits and acceptance cases. Keep project bindings configurable and preserve element identities and explicit skip reasons. Give missing or ambiguous inputs a defined outcome.
+- Choose the [execution route](../references/execution.md) and resolve version-sensitive [API contracts](../references/api.md). Reuse applicable [blocks](../assets/blocks/catalog.md) under their declared contracts.
+- For writes, build the plan from read-only discovery. Declare the execution switch, [transaction owner](../references/transactions.md), regeneration and readback. Account for dependent effects.
+- Check [wiring, ports and payloads](../references/dynamo.md) for a graph. Compile C# against the specified host and target assemblies when available. An [add-in deliverable](../references/execution.md#add-in-boundary) includes the applicable entry point, dependencies, build configuration and manifest.
+- Exercise critical behavior and failure paths at the available evidence level. Where authorized, use a bounded native case and verify rollback when it belongs to the contract.
 
 ## Result and completion
 

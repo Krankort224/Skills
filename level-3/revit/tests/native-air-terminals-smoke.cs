@@ -1,3 +1,4 @@
+// blocks: checked-model-edit terminal-attachment joint-check annotation-state
 public static class McpDynamicScript
 {
     private static readonly double LinearTolerance = Mm(0.05);
@@ -5,6 +6,8 @@ public static class McpDynamicScript
 
     public static object Run(UIApplication app)
     {
+        var active = app.ActiveUIDocument?.Document;
+        var modified = active?.IsModified;
         var fixture = app.Application.NewProjectDocument(UnitSystem.Metric);
         try
         {
@@ -37,43 +40,31 @@ public static class McpDynamicScript
             VerifyNode(fixture, split, false);
             VerifyNode(fixture, standalone, false);
             var dry = Edit(fixture, split, true, false);
-            Check(dry.Edit.Transaction == TransactionStatus.Committed && dry.Edit.Group == TransactionStatus.RolledBack,
+            Check(dry.Transaction == TransactionStatus.Committed && dry.Group == TransactionStatus.RolledBack,
                 "Merge dry run did not commit and roll back natively.");
             VerifyNode(fixture, split, false);
 
-            var rejected = false;
-            try
-            {
-                RoundDuctAirTerminals.Run(fixture, narrow, wide, LinearTolerance, AngularTolerance, false);
-            }
-            catch (InvalidOperationException e) when (e.Message == "Round diameters differ.")
-            {
-                rejected = true;
-            }
-            Check(rejected && fixture.GetElement(narrow) != null && fixture.GetElement(wide) != null,
-                "The mismatched diameter case was not rejected without a mutation.");
+            var incompatible = PhysicalHvac.Ports(fixture.GetElement(narrow)).First(p=>p.ConnectorType==ConnectorType.End);
+            var original = PortSnapshot.Capture(incompatible, "fixture");
+            var width = ((Duct)fixture.GetElement(wide)).Diameter;
+            var rejected = JointCheck.Compare(original,original,LinearTolerance,AngularTolerance,
+                section:new[]{width}).Contains("section");
+            Check(rejected && fixture.GetElement(narrow)!=null && fixture.GetElement(wide)!=null, "Diameter mismatch missed");
 
             var cancelledAfterCommit = false;
             try
             {
-                RoundDuctAirTerminals.Run(fixture, split.KeepId, split.RemoveId, LinearTolerance, AngularTolerance,
-                    false, tapParameter: Tap, checkCancellation: () =>
-                    {
-                        if (!fixture.IsModifiable && fixture.GetElement(split.RemoveId) == null)
-                            throw new OperationCanceledException("Smoke cancellation after the child committed.");
-                    });
+                Edit(fixture,split,false,false,() => {
+                    if (!fixture.IsModifiable && fixture.GetElement(split.RemoveId) == null)
+                        throw new OperationCanceledException("Smoke cancellation after the child committed.");
+                });
             }
-            catch (OperationCanceledException)
-            {
-                cancelledAfterCommit = true;
-            }
+            catch (OperationCanceledException) { cancelledAfterCommit = true; }
             Check(cancelledAfterCommit, "The post-commit cancellation did not reach the rollback path.");
             VerifyNode(fixture, split, false);
 
             var merged = Edit(fixture, split, false, false);
-            Check(merged.Edit.Transaction == TransactionStatus.Committed && merged.Edit.Group == TransactionStatus.Committed
-                && merged.RetainedDuctId == split.KeepId && merged.RemovedDuctId == split.RemoveId
-                && merged.TerminalIds.SequenceEqual(split.TerminalIds), "Merge receipt did not match the planned node.");
+            Check(merged.Transaction == TransactionStatus.Committed && merged.Group == TransactionStatus.Committed, "Merge status");
             VerifyNode(fixture, split, true);
 
             var originalBasisY = PhysicalHvac.AtEnd(fixture.GetElement(standalone.KeepId), standalone.Start,
@@ -81,8 +72,7 @@ public static class McpDynamicScript
             var rebuilt = Edit(fixture, standalone, false, true);
             var rotatedBasisY = PhysicalHvac.AtEnd(fixture.GetElement(standalone.KeepId), standalone.Start,
                 LinearTolerance).CoordinateSystem.BasisY;
-            Check(rebuilt.Edit.Group == TransactionStatus.Committed && rebuilt.RemovedDuctId == null
-                && rebuilt.TerminalIds.SequenceEqual(standalone.TerminalIds)
+            Check(rebuilt.Group == TransactionStatus.Committed
                 && Math.Abs(originalBasisY.DotProduct(rotatedBasisY)) <= Math.Sin(AngularTolerance),
                 "Standalone repair did not retain the duct and apply the axial quarter-turn.");
             VerifyNode(fixture, standalone, false);
@@ -111,6 +101,8 @@ public static class McpDynamicScript
         finally
         {
             Check(fixture.Close(false), "The disposable fixture did not close.");
+            Check(Equals(app.ActiveUIDocument?.Document,active) && active?.IsModified==modified,
+                "Active project changed");
         }
     }
 
@@ -194,9 +186,78 @@ public static class McpDynamicScript
         return new Node(keep, remove, terminals, hosts, new[] { lower, upper }, start, joint, finish);
     }
 
-    private static RoundDuctAirTerminalEditReceipt Edit(Document doc, Node node, bool dryRun, bool quarterTurn) =>
-        RoundDuctAirTerminals.Run(doc, node.KeepId, node.RemoveId, LinearTolerance, AngularTolerance, dryRun,
-            quarterTurn, Tap);
+    // Local arrangement of calls for these fixtures only. The original node remains the rollback oracle.
+    private static ModelEditReceipt Edit(Document doc, Node node, bool dryRun, bool quarterTurn, Action cancel=null)
+    {
+        var keep = node.KeepId;
+        var split = node.RemoveId!=null;
+        var line = Line.CreateBound(node.Start,node.Finish);
+        FamilyInstance Terminal(int i) => (FamilyInstance)doc.GetElement(node.Terminals[i]);
+        Connector End(ElementId id,XYZ pt) => PhysicalHvac.AtEnd(doc.GetElement(id),pt,LinearTolerance);
+        var retained = node.Terminals.Concat(node.Boundaries).Concat(new[]{keep}).ToArray();
+        var notes = retained.ToDictionary(id=>id,id=>AnnotationState.Dependents(doc.GetElement(id)));
+        var terminalTypes = node.Terminals.Select(id=>doc.GetElement(id).GetTypeId()).ToArray();
+        var points = node.Terminals.Select(id=>((LocationPoint)doc.GetElement(id).Location).Point).ToArray();
+        var saved = node.Terminals.Select(id=>PortSnapshot.Capture(
+            TerminalAttachment.End((FamilyInstance)doc.GetElement(id)),"fixture")).ToArray();
+        var neighbors = node.Boundaries.SelectMany(id=>PhysicalHvac.Ports(doc.GetElement(id)))
+            .Select(c=>PortSnapshot.Capture(c,"fixture")).ToArray();
+        var flows = node.Terminals.Select(id=>doc.GetElement(id).get_Parameter(BuiltInParameter.RBS_DUCT_FLOW_PARAM)?.AsDouble()).ToArray();
+        void Verify(bool original)
+        {
+            VerifyNode(doc,node,!original && split);
+            foreach (var id in retained)
+                Check(notes[id].Differences(AnnotationState.Dependents(doc.GetElement(id)),LinearTolerance).Length==0,"Annotation changed");
+            foreach (var prior in neighbors) {
+                var current = PhysicalHvac.Resolve(doc,new ElementId(prior.OwnerId),prior.ConnectorId);
+                var changed = !original && split && prior.OwnerId==node.Boundaries[1].IntegerValue && prior.Peers.Length==1;
+                var links = changed ? new[]{PortSnapshot.PortKey(End(keep,node.Finish),"fixture")} : prior.Peers;
+                var diff = JointCheck.Compare(prior,PortSnapshot.Capture(current,"fixture"),LinearTolerance,AngularTolerance,peers:links);
+                Check(diff.Length==0,"Boundary " + string.Join(",",diff));
+            }
+            for (int i=0;i<saved.Length;i++) {
+                var terminal=Terminal(i);
+                Check(terminal.GetTypeId()==terminalTypes[i] &&
+                    ((LocationPoint)terminal.Location).Point.DistanceTo(points[i])<=LinearTolerance,
+                    "Terminal type or insertion point changed");
+                var expected=(Duct)doc.GetElement(original ? node.Hosts[i] : keep);
+                var peer=TerminalAttachment.HostPort(terminal,expected);
+                var diff=JointCheck.Compare(saved[i],PortSnapshot.Capture(TerminalAttachment.End(terminal),"fixture"),
+                    LinearTolerance,AngularTolerance,peers:new[]{PortSnapshot.PortKey(peer,"fixture")});
+                Check(diff.Length==0 && flows[i]==terminal.get_Parameter(BuiltInParameter.RBS_DUCT_FLOW_PARAM)?.AsDouble(),
+                    "Terminal changed " + string.Join(",",diff));
+            }
+        }
+        return CheckedModelEdit.Run(doc,"Fixture attachment",dryRun,()=>{
+            for(int i=0;i<saved.Length;i++) {
+                var t=Terminal(i);
+                TerminalAttachment.End(t).DisconnectFrom(TerminalAttachment.HostPort(t,(Duct)doc.GetElement(node.Hosts[i])));
+                Tap(t).Set(0);
+            }
+            doc.Regenerate();
+            End(node.Boundaries[0],node.Start).DisconnectFrom(End(keep,node.Start));
+            End(node.Boundaries[1],node.Finish).DisconnectFrom(End(node.RemoveId??keep,node.Finish));
+            if (split) {
+                End(keep,node.Joint).DisconnectFrom(End(node.RemoveId,node.Joint));
+                var allowed=doc.GetElement(node.RemoveId).GetDependentElements(
+                    new ElementCategoryFilter(BuiltInCategory.OST_DuctCurvesCenterLine));
+                var deleted=doc.Delete(node.RemoveId);
+                Check(deleted.Contains(node.RemoveId) && deleted.All(i=>i==node.RemoveId||allowed.Contains(i)), "Unplanned removal");
+                ((LocationCurve)doc.GetElement(keep).Location).Curve=line;
+                doc.Regenerate();
+            }
+            if (quarterTurn) {
+                ElementTransformUtils.RotateElement(doc,keep,line,Math.PI/2);
+                doc.Regenerate();
+            }
+            End(keep,node.Start).ConnectTo(End(node.Boundaries[0],node.Start));
+            End(keep,node.Finish).ConnectTo(End(node.Boundaries[1],node.Finish));
+            doc.Regenerate();
+            for(int i=0;i<saved.Length;i++) TerminalAttachment.Attach(Terminal(i),(Duct)doc.GetElement(keep));
+            for(int i=0;i<saved.Length;i++) Tap(Terminal(i)).Set(1);
+            doc.Regenerate();
+        },()=>Verify(false),()=>Verify(true),cancel);
+    }
 
     private static void VerifyNode(Document doc, Node node, bool merged)
     {

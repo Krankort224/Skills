@@ -2,24 +2,31 @@
 
 ## Reusing C# blocks
 
-Check target assembly references separately from namespace imports. The `IMPORTS` constant in [compose_smoke.py](../scripts/compose_smoke.py) covers the full fixture. A standalone script needs only the namespaces used by its blocks and caller.
+Use the [catalog](../assets/blocks/catalog.md) to select only the mechanisms needed for the caller. Inspect their inputs, failure behavior and transaction ownership. The offline composer emits declarations in dependency order, once per ID. No Revit installation, saved MCP modules or model access are needed for composition.
 
-For example, include [physical-hvac](../assets/blocks/core/physical-hvac.md) before [rectangular-elbow-run](../assets/blocks/mep/rectangular-elbow-run.md). These blocks use `System`, `System.Linq`, `System.Collections.Generic`, `Autodesk.Revit.DB` and `Autodesk.Revit.DB.Mechanical` (for `Duct`). If the caller uses [checked-model-edit](../assets/blocks/core/checked-model-edit.md), it also needs the gateway’s `RvtMcp.Plugin.SafeFailuresPreprocessor` or a separately verified host adaptation.
+```bash
+python scripts/compose_smoke.py --blocks joint-check annotation-state --output checks.cs
+python scripts/compose_smoke.py --blocks takeoff-geometry fitting-check --hashes
+```
 
-## Baseline fixture
+Add the caller's entry point and target assembly references separately. The `IMPORTS` in [compose_smoke.py](../scripts/compose_smoke.py) cover the fixture namespaces, including `Autodesk.Revit.DB.Mechanical` for ducts. [checked-model-edit](../assets/blocks/core/checked-model-edit.md) additionally uses `RvtMcp.Plugin.SafeFailuresPreprocessor`. Check that dependency before using the block on another host.
 
-`scripts/compose_smoke.py` verifies the sources against the hashes in the evidence record. Given a local configuration, it builds one C# script for `revit_send_code_to_revit`.
+## Fixture checks
 
-The sources and [evidence record](../evidence/revit-2022-mcp-smoke.json) came from a local `revit-mcp` installation on 12 November 2026. The record covers a prior run with Revit 2022 build 22.1.70.9 and rvt-mcp 1.2.1. Matching hashes confirm that the tested source was preserved. Runtime evidence comes from that prior run. Project owners retain their working logs separately.
+Each test file starts with a `// blocks:` declaration. The composer resolves those IDs through the same contract graph as standalone composition. It hashes the canonical block bodies and harness, normalized to LF and stripped of outer whitespace. The submitted script hash in each record additionally identifies that specific assembly of imports, code, local fixture configuration and harness. A different configuration requires its own run to claim the same behavior.
 
-The original field cases `evidence/kod-separate-calls-field-case.md` and `evidence/rectangular-takeoff-field-case.md` are in the local archive of the original skill. Their reusable methods are documented under [invocation boundaries](mcp-operations.md#invocation-boundaries) and [edit boundaries](geometry-and-connectors.md#edit-boundaries). The field cases establish the source of those methods. The separate evidence record above covers the generalized C# blocks. The local adapter records the archive location.
+Run each scenario separately with dedicated test inputs. Use new output filenames. Running without a config checks source hashes only. A candidate script has no verified status until the exact source passes a native run.
 
-```powershell
+```bash
 python scripts/compose_smoke.py
+python scripts/compose_smoke.py --scenario air-terminals
+python scripts/compose_smoke.py --scenario r47
 python scripts/compose_smoke.py --config C:/temp/fixture.json --output C:/temp/revit-mcp-smoke.cs
 ```
 
-The configuration specifies the absolute path to an MEP template with a rectangular elbow routing rule and the absolute path to a separate test RVT with two loaded types of the same damper. The RVT needs a level, a rectangular duct type and a supply air system type. The example uses illustrative names. The damper parameters must drive the sizes of both connectors.
+## Baseline fixture
+
+The configuration specifies the absolute path to an MEP template with a rectangular elbow routing rule and the absolute path to a separate test RVT with two loaded types of the same damper. Use a standalone test copy with a level, a rectangular duct type and a supply air system type. The example uses illustrative names. The writable instance parameters must drive the sizes of both connectors.
 
 ```json
 {
@@ -41,7 +48,7 @@ Record the Revit version, the MCP version when applicable, fixture details, comm
 
 ## Direct round duct air terminal fixture
 
-Select `--scenario air-terminals` to compose the separate smoke test for [round-duct-air-terminals](../assets/blocks/mep/round-duct-air-terminals.md). Give the test a local RFA containing an unhosted return air terminal with one rectangular End connector. The named parameters must be writable instance parameters. The cut toggle must be Yes/No and the width, height and depth must be lengths. The example uses illustrative names.
+Select `--scenario air-terminals` to compose the separate smoke test for [direct attachments](../assets/blocks/mep/terminal-attachment.md). Give the test a local RFA containing an unhosted return air terminal with one rectangular End connector. The named parameters must be writable instance parameters. The cut toggle must be Yes/No and the width, height and depth must be lengths. The example uses illustrative names.
 
 ```json
 {
@@ -60,6 +67,10 @@ python scripts/compose_smoke.py --scenario air-terminals --config C:/temp/air-te
 
 The test opens a disposable metric project document in the background and closes it without saving. It covers a two-span merge, a one-terminal standalone riser, preserved boundary joints and terminal positions, the axial quarter-turn, a diameter mismatch, a dry-run rollback and cancellation after native commit. It commits and rolls back width and cut-depth probes while checking the `Curve` connections. The fixture does not carry project tags, spot elevations or a production Dynamo graph. For a new revision use `--candidate`, then record the exact submitted source and result in the [separate evidence record](../evidence/revit-2022-mcp-air-terminals.json).
 
+## Three fixed joints
+
+Select `--scenario r47` and supply a JSON object with only `DuctTemplate`, an absolute path to a metric mechanical RTE. The recorded run used an English metric mechanical template with a floor plan, duct insulation, rectangular elbows, transitions and taps. The test builds a branch and trunk, then changes the route, section and tap position inside the isolated model. It checks the three external joints, unchanged far ports, fitting connections, dimensions and insulation. Missing insulation, an excessive straight length requirement and loss of a reference dimension must lead to rollback. The length thresholds are synthetic test inputs. [Native record](../evidence/revit-2022-mcp-r47.json)
+
 ## Add a native smoke scenario
 
 For the first run of a new source revision, build the script with `--candidate`, `--config` and `--output`.
@@ -68,6 +79,13 @@ For the first run of a new source revision, build the script with `--candidate`,
 python scripts/compose_smoke.py --candidate --config C:/temp/fixture.json --output C:/temp/revit-mcp-candidate.cs
 ```
 
-For the takeoff test, the same MEP template must contain round and rectangular duct types with Tap as the preferred junction type. The first rule in the selected rectangular duct type's Junctions group must specify a rectangular takeoff suitable for a round riser. The test creates a separate document from the template, adds the original takeoff and checks that it is preserved. It also checks the branch's far connection, selection of a different type from the same family, rejection of an occupied connector, rollback after a native commit and connectivity through the new takeoff after the write.
+For the baseline takeoff test, the same MEP template must contain round and rectangular duct types with Tap as the preferred junction type. The first rule in the selected rectangular duct type's Junctions group must specify a rectangular takeoff suitable for a round riser. The test creates a separate document from the template, adds the original takeoff and checks that it is preserved. It also checks the branch's far connection, selection of a different type from the same family, rejection of an occupied connector, rollback after a native commit and connectivity through the new takeoff after the write.
 
 Record the result of the exact script submitted to Revit. After updating the evidence, verify that the standard build succeeds without `--candidate`.
+
+
+## Evidence boundaries
+
+The current [baseline](../evidence/revit-2022-mcp-smoke.json), [terminal](../evidence/revit-2022-mcp-air-terminals.json) and [three-joint](../evidence/revit-2022-mcp-r47.json) records belong to Revit 2022.1 build 22.1.70.9 and gateway 2.5.1. Commit results refer to disposable projects closed without saving. A group rollback can make the gateway change list incomplete. The test assertions check restoration directly.
+
+The [earlier baseline](../evidence/historical/revit-2022-mcp-smoke.json) and [earlier terminal run](../evidence/historical/revit-2022-mcp-air-terminals.json) identify the retired code only. Neither supplies evidence for revised implementations.

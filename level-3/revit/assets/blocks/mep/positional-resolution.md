@@ -21,6 +21,9 @@
 | verification | offline |
 | dependencies | none |
 | mutation | read-only |
+| purpose | Match compatible candidates |
+| result | Unique or unresolved assignment |
+| transaction | None |
 
 ## Purpose
 

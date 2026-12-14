@@ -15,17 +15,21 @@ import inspect_dyn as inspector
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def block(ident='sample', group='core', dependencies='none', verification='static'):
+def block(ident='sample', group='core', dependencies='none', verification='static', language='python',
+          code='OUT = IN[0]'):
     values = dict(id=ident, group=group, status='draft', runtime='Python 2.7 or 3',
-                  verification=verification, dependencies=dependencies, mutation='read-only')
+                  verification=verification, dependencies=dependencies, mutation='read-only',
+                  purpose='Return the input value', result='Original input', transaction='None')
+    if language == 'csharp':
+        values.update(runtime='Revit 2022 / C#', purpose='Declare a fixture class', result='Class declaration')
     table = '\n'.join('| {} | {} |'.format(k, values[k]) for k in library.FIELDS)
     return '''# Sample\n\n## Contract\n\n| Field | Value |\n| --- | --- |\n%s\n
 ## Purpose\n\nReturn the input value.\n
 ## Inputs and outputs\n\nIN[0] is any value. OUT is the same value.\n
-## Implementation\n\n```python\nOUT = IN[0]\n```\n
+## Implementation\n\n```%s\n%s\n```\n
 ## Adaptation and limits\n\nNo Revit API access.\n
 ## Verification\n\nSyntax inspected offline; no runtime claim.\n
-## Provenance\n\nOriginal test fixture authored for structural validation.\n''' % table
+## Provenance\n\nOriginal test fixture authored for structural validation.\n''' % (table, language, code)
 
 
 class InspectorTests(unittest.TestCase):
@@ -198,9 +202,10 @@ class LibraryTests(unittest.TestCase):
         self.assertEqual('python', result['blocks'][0]['language'])
         catalog = library.catalog(result['blocks'])
         self.assertIn('[sample](core/sample.md)', catalog)
-        self.assertIn('| Block | Language |', catalog)
+        self.assertIn('| Block | Language | Purpose | Result | Mutation | Transaction |', catalog)
         self.assertIn('| python |', catalog)
         self.assertIn('Python 2.7 or 3', catalog)
+        self.assertIn('| Return the input value | Original input | read-only | None |', catalog)
         (self.root / 'assets/blocks/catalog.md').unlink()
         output = io.StringIO()
         with redirect_stdout(output):
@@ -239,6 +244,14 @@ class LibraryTests(unittest.TestCase):
         self.write_block('other', group='views', dependencies='sample')
         self.assertTrue(any('dependency cycle' in e for e in self.errors()))
 
+    def test_discovery_fields_are_required(self):
+        for key in ('purpose', 'result', 'transaction'):
+            with self.subTest(field=key):
+                original = block()
+                line = next(line for line in original.splitlines() if line.startswith(f'| {key} |'))
+                self.path.write_text(original.replace(line, f'| {key} |   |'))
+                self.assertIn('missing or empty Contract field: ' + key, self.errors())
+
     def test_syntax_fences_and_placeholder(self):
         self.path.write_text(block().replace('OUT = IN[0]', 'OUT = ('))
         self.assertTrue(any('Python syntax error' in e for e in self.errors()))
@@ -261,6 +274,13 @@ class LibraryTests(unittest.TestCase):
         csharp.write_text(csharp.read_text().replace('| id | native |',
                                                    '| id | native |\n| language | csharp |'))
         self.assertEqual([], self.errors())
+
+    def test_dependencies_must_match_language(self):
+        self.write_block('native', language='csharp', code='public class Example { }', dependencies='sample')
+        self.assertIn('dependency has a different language: sample', self.errors())
+        self.write_block('native', language='csharp', code='public class Example { }')
+        self.write_block('sample', dependencies='native')
+        self.assertIn('dependency has a different language: native', self.errors())
 
     def test_language_rejections(self):
         original = block()

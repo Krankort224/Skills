@@ -21,6 +21,9 @@
 | verification | offline |
 | dependencies | none |
 | mutation | document-write |
+| purpose | Correct dependent worksets |
+| result | Plan, staged change and verification |
+| transaction | Caller, verify after commit |
 
 ## Purpose
 

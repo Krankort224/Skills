@@ -21,6 +21,9 @@
 | verification | offline |
 | dependencies | none |
 | mutation | document-write |
+| purpose | Change reference level at fixed Z |
+| result | Level plan and checked edit |
+| transaction | Caller, local subtransaction |
 
 ## Purpose
 

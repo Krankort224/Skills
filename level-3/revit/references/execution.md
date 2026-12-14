@@ -15,12 +15,14 @@ MCP exposes tool contracts. Its gateway determines supported execution languages
 
 | Task and context | Route and checks |
 | --- | --- |
-| Work in a live model with a sufficient typed tool | Read its actual schema, units, selection scope, side effects and result. Verify required postconditions. |
-| Need API behavior or atomic verification beyond exposed tools | Use the available custom-code executor. rvt-mcp supports C# in its declared API context. Load [MCP operations](mcp-operations.md). |
+| Work in a live model | Prefer the available typed MCP operation when its current contract fits the scope, input units, effects and required readback. |
+| Need API behavior or a shared rollback boundary beyond typed tools | Use the supported custom-code executor or the existing project host. rvt-mcp supports C# in its declared API context. Load [MCP operations](mcp-operations.md). |
 | Deliver or maintain a Dynamo workflow | Preserve ports, payloads, bindings and engine/package versions. Load [Dynamo](dynamo.md). |
 | Deliver a reusable installed command or application integration | Prepare an add-in with the requested build/deployment contract and target-version API references. |
 
-An existing supported route can already satisfy repeatability. Choose a new deployment mechanism when the deliverable or operating requirements justify it.
+Check typed capability first for parameter reads and writes, element relationships and selection, fitting creation and MEP connections, type and workset operations, dimensions, and view graphics. Discover names and request/response contracts from the active gateway. Check whether the operation can target the exact elements, ports, dependency scope and view involved. A direct parameter write or fitting creation can use independent readback when appropriate. If verification must run before the same edit can commit or be rolled back, check that the route supports that boundary.
+
+An existing supported route can satisfy repeatability. Choose a new deployment mechanism when the deliverable or operating requirements justify it.
 
 ## Add-in boundary
 

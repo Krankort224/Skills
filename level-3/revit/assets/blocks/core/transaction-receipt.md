@@ -21,6 +21,9 @@
 | verification | offline |
 | dependencies | none |
 | mutation | document-write |
+| purpose | Track native write and failures |
+| result | Status and cleanup receipt |
+| transaction | Owns native transaction |
 
 ## Purpose
 

@@ -21,6 +21,9 @@
 | verification | offline |
 | dependencies | none |
 | mutation | read-only |
+| purpose | Map actual insulation and lining |
+| result | Host and cover IDs, scope |
+| transaction | None |
 
 ## Purpose
 

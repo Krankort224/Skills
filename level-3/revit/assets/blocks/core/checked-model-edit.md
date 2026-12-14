@@ -14,6 +14,9 @@
 | verification | runtime |
 | dependencies | none |
 | mutation | document-write |
+| purpose | Verify after native commit |
+| result | Group and transaction receipt |
+| transaction | Owns group and transaction |
 
 ## Purpose
 
@@ -108,8 +111,6 @@ public static class CheckedModelEdit
 
 Call with a writable document outside an open transaction. Keep all callbacks scoped to that document. External files, saving and synchronization require separate contracts. Read the document independently after a successful write.
 
-
-
 The implementation requires `RvtMcp.Plugin.SafeFailuresPreprocessor`. Its recorded run covers that gateway profile. Adapt and verify failure handling before using another host. Native Pending failure processing requires the host lifecycle described in [transactions](../../../references/transactions.md); the recorded smoke cases do not establish Pending handling.
 
 ## Verification
@@ -122,4 +123,4 @@ The native run verified a successful commit, dry-run rollback, rollback after a 
 
 Imported from the local `revit-mcp` skill on 2026-11-12, source path `assets/blocks/core/checked-model-edit.md`. Original block ID `mcp-checked-model-edit`. Original Markdown SHA-256 `9a9c655f0d5354bfee19aff1c379e7eda34c311a49f1a2adc4a1aec162c87ed4`.
 
-The implementation fence is preserved. The recorded native [evidence](../../../evidence/revit-2022-mcp-smoke.json) identifies its source hash, host and coverage. Contract/headings were normalized for the shared library; this import performs no new native validation.
+The implementation fence was preserved during import and exercised again in the current native fixtures.

@@ -21,6 +21,9 @@
 | verification | offline |
 | dependencies | clr-property-access |
 | mutation | read-only |
+| purpose | Read identity and match a type |
+| result | Unique match or ambiguity |
+| transaction | None |
 
 ## Purpose
 

@@ -14,6 +14,9 @@
 | verification | runtime |
 | dependencies | none |
 | mutation | read-only |
+| purpose | Resolve HVAC ports and peers |
+| result | Live physical connectors |
+| transaction | None |
 
 ## Purpose
 
@@ -41,7 +44,8 @@ public static class PhysicalHvac
     public static Connector[] Peers(Connector port)
     {
         return port.AllRefs.Cast<Connector>()
-            .Where(peer => peer.Owner.Id != port.Owner.Id && IsPhysical(peer) && port.IsConnectedTo(peer))
+            .Where(peer => peer.Owner.Id != port.Owner.Id && !(peer.Owner is MEPSystem) &&
+                IsPhysical(peer) && port.IsConnectedTo(peer))
             .OrderBy(peer => peer.Owner.Id.IntegerValue)
             .ThenBy(peer => peer.Id)
             .ToArray();
@@ -81,7 +85,7 @@ public static class PhysicalHvac
 
 ## Adaptation and limits
 
-After `Regenerate`, a type change or reconnection, resolve the connector again by owner and connector ID. Record both endpoint identities for topology. `Ports` accepts physical `Curve` connections. For [takeoff position checks](../../../references/geometry-and-connectors.md#edit-boundaries), use the fitting’s own ports. The evidence verifies `End` connections and preservation of an existing `Curve` connection in the takeoff scenario.
+After `Regenerate`, a type change or reconnection, resolve the connector again by owner and connector ID. Record both endpoint identities for topology. `Ports` accepts physical `Curve` connections. For [takeoff position checks](../../../references/installation-and-joints.md#takeoff-alignment-and-attachment), use the fitting’s own ports. The evidence verifies `End` connections and preservation of an existing `Curve` connection in the takeoff scenario.
 
 ## Verification
 
@@ -93,4 +97,4 @@ Used when creating an elbow and restoring both connections of a damper.
 
 Imported from the local `revit-mcp` skill on 2026-11-12, source path `assets/blocks/core/physical-hvac.md`. Original block ID `mcp-physical-hvac`. Original Markdown SHA-256 `087eac342e9ef095941dea2fa82af38c7a2fb5b64505dfcb7ef9bd5281fc7a77`.
 
-The implementation fence is preserved. The recorded native [evidence](../../../evidence/revit-2022-mcp-smoke.json) identifies its source hash, host and coverage. Contract/headings were normalized for the shared library; this import performs no new native validation.
+The current version excludes system owners explicitly. The imported hash above identifies the original source only.

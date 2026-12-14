@@ -130,7 +130,7 @@ Markdown content interpretation is retained inside the creation operation. Tools
 
 [revit](level-3/revit/SKILL.md) inspects and modifies models, creates/adapts/diagnoses automation and extracts reusable logical blocks. Five task-based procedures load only relevant knowledge. [Execution](level-3/revit/references/execution.md) distinguishes language, runtime, host and invocation through MCP, Dynamo or add-ins. [API contracts](level-3/revit/references/api.md) routes exact versioned questions to target documentation/SDK and assemblies. Engineering requirements can come from project sources or complementary domain skills.
 
-Each logical block has one canonical Markdown file containing its contract, Python or C# implementation, limits, verification and provenance. The derived catalog navigates core, MEP and view helpers by language and runtime. Python tests load canonical fences. Five C# blocks retain imported native evidence for Revit 2022.1 / rvt-mcp 1.2.1, with source hashes and an accompanying smoke harness. Other hosts and changed implementations require their own verification.
+Each independent block owns one implementation in Markdown. Select by purpose, result, runtime, transaction ownership and verification in the [generated catalog](level-3/revit/assets/blocks/catalog.md). Use typed operations directly where sufficient. [C# composition](level-3/revit/references/native-smoke.md) resolves dependencies by ID. Python tests load the same canonical fences. Three native fixtures exercise combinations in disposable Revit 2022.1 projects. Historical evidence is kept separately.
 
 Standard-library Python 3 tools inspect `.dyn`/ZIP metadata, validate block contracts/dependencies/links and Python syntax, and verify or compose C# smoke sources. The library validator does not compile C#. Native runs require the documented host, transaction ownership, fixtures and readback. The skill's methods remain usable beyond the current block inventory.
 
@@ -204,7 +204,17 @@ The arbitration and delegation reorganization starts at `e43d96842c1a11e134d1b77
 | Delegation | `references/model-selection.md`, `references/models/` | [Portable call selection](level-1/delegation/SKILL.md#choose-how-to-call-a-subagent) and the configuration packaged with each supported tool. |
 | Delegation | `references/runtimes/` | [Codex](level-1/delegation/references/codex/profile.md) and [Hermes](level-1/delegation/references/hermes/profile.md) keep profiles and machine-readable configurations together. Use the exposed schema for other tools. |
 
-The 2026-11-12 Revit consolidation starts from shared revision `9ff140d622f93f2a7b23356cbc4ebab878259467` and the local `revit-mcp` skill. Shared Revit owns the merged methods. MCP session guidance moves to `revit/references/mcp-operations.md`; modeling, connection boundaries and promotion rules move to the corresponding operation/subject owners. Five C# block paths remain relative to the skill root and their old `mcp-` IDs become filename-based IDs, recorded in each block's provenance with the original Markdown hash. Implementation hashes and native evidence are preserved. Full project field logs remain local. A local `revit-mcp` entry routes to this shared source on current `main`; preserve existing inbound links and historical provenance during adoption.
+The 2026-11-12 Revit consolidation started from shared revision `9ff140d622f93f2a7b23356cbc4ebab878259467` and the local `revit-mcp` skill. Five C# blocks were imported with their implementation hashes. The [native evidence guide](level-3/revit/references/native-smoke.md#evidence-boundaries) distinguishes those records from current tests. Project logs remain local.
+
+For the 2026-12-14 recomposition, migrate calls by behavior using the [catalog](level-3/revit/assets/blocks/catalog.md). The old combined entry points were removed. Select only the steps required by the caller.
+
+| Previous use | Current choices |
+| --- | --- |
+| Create a rectangular run with an elbow | Native duct and fitting tools or API, then `fitting-check` and caller-selected outer joint checks |
+| Retarget a connected accessory | `port-snapshot`, native type change under the appropriate transaction owner, `joint-check` |
+| Place a rectangular takeoff on a round riser | `takeoff-geometry`, native takeoff creation, `fitting-check` |
+| Repair direct terminals on a round duct | [Attachment and recovery](level-3/revit/references/installation-and-joints.md#direct-air-terminals-on-round-ducts), `terminal-attachment`, `annotation-state` and joint checks |
+| Python parameter operations | Resolve once for reading or preparing a guarded edit. Use [independent parameter functions](level-3/revit/assets/blocks/core/parameter-access.md#inputs-and-outputs). |
 
 At the time of the source-level migration, `architecture`, `research` and `restructure` stayed at Level 2. See [Adopting methodology](#adopting-methodology) for their subsequent catalog change. Level-0 arbitration and the three Level-1 skills retain their paths. Resources, scripts, examples and operation references move with their complete skill subtrees; source reclassification does not change their behavior.
 

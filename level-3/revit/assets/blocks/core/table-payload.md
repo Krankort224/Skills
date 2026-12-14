@@ -21,6 +21,9 @@
 | verification | offline |
 | dependencies | none |
 | mutation | read-only |
+| purpose | Check table headers and shape |
+| result | Named columns and rows |
+| transaction | None |
 
 ## Purpose
 

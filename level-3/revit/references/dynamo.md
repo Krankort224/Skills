@@ -2,7 +2,13 @@
 
 ## Inspection
 
-Run `scripts/inspect_dyn.py` on a graph or ZIP. It distinguishes Python from DesignScript CodeBlock nodes and reports versions/engines, node/port identities, connectors, unconnected ports and bad/multiple wires. A clean structural report does not establish payload compatibility.
+Run the standard-library Python 3 inspector from the skill directory on a graph or ZIP. It distinguishes Python from DesignScript CodeBlock nodes and reports versions/engines, node/port identities, connectors, unconnected ports and bad/multiple wires. Check payload compatibility separately.
+
+```bash
+python3 scripts/inspect_dyn.py path/to/graph.dyn
+python3 scripts/inspect_dyn.py path/to/graph.dyn --code NODE_ID
+python3 scripts/inspect_dyn.py path/to/scripts.zip --extract path/to/output
+```
 
 Use `--code NODE_ID` for relevant Python and `--extract DIR` for explicit extraction. Embedded code never executes. Preserve the immutable source. Extraction rejects unsafe ZIP paths and separates colliding filenames.
 

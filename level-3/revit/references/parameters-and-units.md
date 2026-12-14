@@ -6,7 +6,7 @@ Use built-in identifiers for built-in semantics, GUIDs for shared bindings, or e
 
 Declare instance/type scope. Resolve type identity deliberately; type writes may affect all its instances and belong in mutation scope. Avoid implicit instance-to-type fallback.
 
-Use [element-identity](../assets/blocks/core/element-identity.md) and [parameter-access](../assets/blocks/core/parameter-access.md). A familiar family-name substring does not establish parameter behavior; require known project mappings.
+Use [element-identity](../assets/blocks/core/element-identity.md) when the owner needs explicit matching. Check typed MCP parameter tools for scoped reads and writes in a live model. For reusable Python logic, [parameter-access](../assets/blocks/core/parameter-access.md) exposes independent resolution (`resolve_parameter`), typed read (`read_parameter`), setter-free preparation (`prepare_parameter_write`) and application (`apply_parameter_write`) under the caller's transaction. Select the behavior required by the task. Require verified project mappings for family-specific bindings.
 
 ## Built-in parameter reference
 
@@ -21,7 +21,7 @@ Use the stable identifier with `Element.get_Parameter(BuiltInParameter)` in the 
 | Pipe diameter | `RBS_PIPE_DIAMETER_PARAM` | Applicable pipe curves. |
 | System name and classification | `RBS_SYSTEM_NAME_PARAM`, `RBS_SYSTEM_CLASSIFICATION_PARAM` | MEP elements exposing these system properties. Verify physical system membership through connector/system APIs. |
 
-Identifiers and descriptions were checked against Autodesk's Revit 2022 `RevitAPI.xml`. This establishes reference availability in that release. Verify applicability and behavior in the target release and document. Availability on curves does not establish availability on fittings, accessories or equipment. Use [connector geometry](geometry-and-connectors.md#size-groups-for-connector-based-operations) for physical connection sizes and resolve each family's driving parameters separately.
+Identifiers and descriptions were checked against Autodesk's Revit 2022 `RevitAPI.xml`. Verify availability and behavior on the actual curve, fitting, accessory or equipment in the target release and document. Use [connector geometry](installation-and-joints.md#size-groups-for-connector-based-operations) for physical connection sizes and resolve each family's driving parameters separately.
 
 ## Shared parameters and definition files
 

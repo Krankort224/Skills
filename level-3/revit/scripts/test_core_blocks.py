@@ -123,38 +123,62 @@ class CoreTests(unittest.TestCase):
         return doc, owner, api
 
     def test_parameter_statuses_and_scope(self):
-        fn = load('parameter-access')['access_parameter']; p = Parameter(1)
+        functions = load('parameter-access')
+        resolve = functions['resolve_parameter']
+        read = functions['read_parameter']
+        prepare = functions['prepare_parameter_write']
+        apply = functions['apply_parameter_write']
+        p = Parameter(1)
         doc, owner, api = self.parameter_context(p)
-        def access(**kw):
-            return fn(doc, owner, 'instance', {'kind':'name','value':'x'}, api=api, **kw)
-        self.assertEqual(access()['status'], 'read')
-        self.assertEqual(access(operation='write', value=1)['status'], 'unchanged')
-        self.assertEqual(access(operation='write', value=2)['status'], 'planned')
+        selector = {'kind': 'name', 'value': 'x'}
+        resolved = resolve(doc, owner, 'instance', selector, api)
+        self.assertEqual(read(resolved)['status'], 'read')
+        self.assertEqual(prepare(resolved, 1)['status'], 'unchanged')
+        plan = prepare(resolved, 2)
+        self.assertEqual(plan['status'], 'planned')
         self.assertEqual(p.value, 1)
-        self.assertEqual(access(operation='write', value=2, dry_run=False)['status'], 'changed')
+        self.assertEqual(apply(plan)['status'], 'changed')
         p.IsReadOnly = True
-        self.assertEqual(access(operation='write', value=3)['status'], 'read_only')
+        self.assertEqual(prepare(resolved, 3)['status'], 'read_only')
         doc, owner, api = self.parameter_context(p, True)
-        self.assertEqual(fn(doc,owner,'type',{'kind':'name','value':'x'},api=api)['status'], 'ambiguous')
+        ambiguous = resolve(doc, owner, 'type', selector, api)
+        self.assertEqual(read(ambiguous)['status'], 'ambiguous')
+        self.assertEqual(prepare(ambiguous, 3)['status'], 'ambiguous')
         with self.assertRaises(ValueError):
-            fn(doc,owner,'both',{'kind':'name','value':'x'},api=api)
+            resolve(doc, owner, 'both', selector, api)
 
     def test_parameter_conversion_failed_readback_and_guards(self):
-        fn = load('parameter-access')['access_parameter']; p = Parameter(1.0,'Double')
+        functions = load('parameter-access')
+        resolve = functions['resolve_parameter']
+        read = functions['read_parameter']
+        prepare = functions['prepare_parameter_write']
+        apply = functions['apply_parameter_write']
+        p = Parameter(1.0, 'Double')
         doc, owner, api = self.parameter_context(p)
-        selector = {'kind':'bip','value':'TEST'}
-        self.assertEqual(fn(doc,owner,'instance',selector,unit='cm',api=api)['readback'],100.0)
-        self.assertEqual(fn(doc,owner,'instance',selector,'write',200.0,unit='cm',dry_run=False,api=api)['status'],'changed')
+        selector = {'kind': 'bip', 'value': 'TEST'}
+        resolved = resolve(doc, owner, 'instance', selector, api)
+        self.assertEqual(read(resolved, unit='cm')['readback'], 100.0)
+        self.assertEqual(apply(prepare(resolved, 200.0, unit='cm'))['status'], 'changed')
         p.broken = True
-        self.assertEqual(fn(doc,owner,'instance',selector,'write',300.0,unit='cm',dry_run=False,api=api)['status'],'verification_failed')
-        with self.assertRaises(ValueError): fn(doc,owner,'instance',selector,api=api)
-        with self.assertRaises(ValueError): fn(doc,owner,'instance',selector,unit='bad',api=api)
-        p.StorageType='Integer'; p.broken=False
-        with self.assertRaises(ValueError): fn(doc,owner,'instance',selector,'write',1.5,api=api)
-        doc.IsModifiable=False
-        with self.assertRaises(ValueError): fn(doc,owner,'instance',selector,'write',8,dry_run=False,api=api)
-        p.StorageType='None'
-        self.assertEqual(fn(doc,owner,'instance',selector,api=api)['status'],'unsupported_storage')
+        self.assertEqual(apply(prepare(resolved, 300.0, unit='cm'))['status'],
+                         'verification_failed')
+        with self.assertRaises(ValueError):
+            read(resolved)
+        with self.assertRaises(ValueError):
+            read(resolved, unit='bad')
+        p.StorageType = 'Integer'
+        p.broken = False
+        resolved = resolve(doc, owner, 'instance', selector, api)
+        with self.assertRaises(ValueError):
+            prepare(resolved, 1.5)
+        doc.IsModifiable = False
+        plan = prepare(resolved, 8)
+        self.assertEqual(plan['status'], 'planned')
+        with self.assertRaises(ValueError):
+            apply(plan)
+        p.StorageType = 'None'
+        self.assertEqual(read(resolve(doc, owner, 'instance', selector, api))['status'],
+                         'unsupported_storage')
 
     def test_frames_and_bbox(self):
         n=load('coordinate-frames'); f=n['coordinate_frame']((10,20,30),(0,1,0),(-1,0,0))
@@ -285,33 +309,48 @@ class CoreTests(unittest.TestCase):
             n['resolve_exact_type'](doc, [foreign], 'Fan', 'A', api)
         p = Parameter(1, 'ElementId')
         p.AsElementId = lambda: LargeId()
-        fn = load('parameter-access')['access_parameter']
+        functions = load('parameter-access')
+        resolve = functions['resolve_parameter']
+        read = functions['read_parameter']
         doc, owner, api = self.parameter_context(p)
         selector = {'kind':'name','value':'x'}
-        self.assertEqual(fn(doc,owner,'instance',selector,api=api)['readback'],2 ** 40)
-        with self.assertRaises(ValueError): fn(Obj(),owner,'instance',selector,api=api)
+        self.assertEqual(read(resolve(doc, owner, 'instance', selector, api))['readback'],
+                         2 ** 40)
+        with self.assertRaises(ValueError):
+            resolve(Obj(), owner, 'instance', selector, api)
         type_owner = Obj(Document=Obj(), GetParameters=owner.GetParameters)
         doc.GetElement = lambda key: type_owner
-        with self.assertRaises(ValueError): fn(doc,owner,'type',selector,api=api)
+        with self.assertRaises(ValueError):
+            resolve(doc, owner, 'type', selector, api)
 
     def test_nonfinite_tolerance_conversion_and_readback(self):
-        fn=load('parameter-access')['access_parameter']; p=Parameter(1.0,'Double')
-        doc, owner, api=self.parameter_context(p);selector={'kind':'name','value':'x'}
-        for bad in (float('nan'),float('inf'),-1):
+        functions = load('parameter-access')
+        resolve = functions['resolve_parameter']
+        read = functions['read_parameter']
+        prepare = functions['prepare_parameter_write']
+        apply = functions['apply_parameter_write']
+        p = Parameter(1.0, 'Double')
+        doc, owner, api = self.parameter_context(p)
+        selector = {'kind': 'name', 'value': 'x'}
+        resolved = resolve(doc, owner, 'instance', selector, api)
+        for bad in (float('nan'), float('inf'), -1):
             with self.assertRaises(ValueError):
-                fn(doc,owner,'instance',selector,unit='cm',tolerance=bad,api=api)
-        api.UnitUtils.ConvertFromInternalUnits=lambda value,unit:float('inf')
-        with self.assertRaises(ValueError): fn(doc,owner,'instance',selector,unit='cm',api=api)
-        api.UnitUtils.ConvertFromInternalUnits=lambda value,unit:value*100.0
-        api.UnitUtils.ConvertToInternalUnits=lambda value,unit:float('inf')
+                prepare(resolved, 200.0, unit='cm', tolerance=bad)
+        api.UnitUtils.ConvertFromInternalUnits = lambda value, unit: float('inf')
         with self.assertRaises(ValueError):
-            fn(doc,owner,'instance',selector,'write',200.0,unit='cm',dry_run=False,api=api)
-        self.assertEqual(p.value,1.0)
-        api.UnitUtils.ConvertToInternalUnits=lambda value,unit:value/100.0
-        p.Set=lambda value:setattr(p,'value',float('nan')) or True
+            read(resolved, unit='cm')
+        api.UnitUtils.ConvertFromInternalUnits = lambda value, unit: value * 100.0
+        api.UnitUtils.ConvertToInternalUnits = lambda value, unit: float('inf')
         with self.assertRaises(ValueError):
-            fn(doc,owner,'instance',selector,'write',200.0,unit='cm',dry_run=False,api=api)
-        with self.assertRaises(ValueError): fn(doc,owner,'instance',selector,internal_units=True,api=api)
+            prepare(resolved, 200.0, unit='cm')
+        self.assertEqual(p.value, 1.0)
+        api.UnitUtils.ConvertToInternalUnits = lambda value, unit: value / 100.0
+        p.Set = lambda value: setattr(p, 'value', float('nan')) or True
+        plan = prepare(resolved, 200.0, unit='cm')
+        with self.assertRaises(ValueError):
+            apply(plan)
+        with self.assertRaises(ValueError):
+            read(resolved, internal_units=True)
 
     def test_physical_graph_mixed_document_and_large_ids(self):
         fn=load('physical-connectors')['physical_hvac_graph']

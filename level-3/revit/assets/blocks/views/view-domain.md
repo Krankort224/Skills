@@ -21,6 +21,9 @@
 | verification | offline |
 | dependencies | none |
 | mutation | read-only |
+| purpose | Classify a view point |
+| result | Inside, outside or boundary |
+| transaction | None |
 
 ## Purpose
 

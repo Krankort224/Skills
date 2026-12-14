@@ -21,6 +21,9 @@
 | verification | offline |
 | dependencies | none |
 | mutation | read-only |
+| purpose | Trace nested families |
+| result | Bounded hierarchy with conflicts |
+| transaction | None |
 
 ## Purpose
 

@@ -1,23 +1,14 @@
 {
-  "schema_version": 1,
-  "executed_date": "2026-11-12",
-  "profile": {
-    "revit": "2022",
-    "build": "22.1.70.9",
-    "mcp_gateway": "v1.2.1",
-    "execution": "rvt-mcp send_code_to_revit",
-    "fixture": "disposable mechanical template projects and disposable RVT with two preloaded rectangular accessory types"
+  "date": "2026-12-14",
+  "runtime": {
+    "revit_version": "2022.1",
+    "revit_build": "22.1.70.9",
+    "rvt_mcp_assembly_version": "2.5.1.0"
   },
-  "operation_id": "4e608042b8a143bcb7a9017562a50b80",
+  "fixture": "Disposable template projects and separate accessory RVT with two types and instance-driven size.",
+  "operation_id": "7613d05447fe44819f282278caf3d149",
   "active_document_changed": false,
-  "source_sha256": {
-    "assets/blocks/core/checked-model-edit.md": "c7a4fe4cae4cbbbf8606636c3b23a2e463cd51e4e6d643c633f8a697f98cd645",
-    "assets/blocks/core/physical-hvac.md": "04bd1ddd035fb06641e33396be70ed98ab00a9216eadfb177ff8664b6ea892b9",
-    "assets/blocks/mep/rectangular-elbow-run.md": "71d02f48602411800200ff80e5bcf43b2ae7995ea2c95c6041fd1d6a3f8c076c",
-    "assets/blocks/mep/retarget-rectangular-accessory.md": "fef7514abff6026ae5606ecfa3f4070fdf5f0e83714574fa98ffbda8f99d72aa",
-    "assets/blocks/mep/rectangular-takeoff-to-round-riser.md": "db65d8a6621dce66cca658852025319b535742c41b5a66579b7933b41959d731",
-    "tests/native-smoke.cs": "ff18a5fca2ed1ac818b5593f1c9176a58300f0920d0e10163587a105b86ed13b"
-  },
+  "submitted_script_sha256": "abc1ae58b3183114c468d881123d9cd042d3df2351ddbd5a94569876b6254054",
   "result": {
     "duct": {
       "status": "NATIVE_OK",
@@ -37,7 +28,7 @@
       "added": 3,
       "forced_failure_rolled_back": true,
       "cancellation_rolled_back": true,
-      "routing": "\u0417\u0430\u043a\u0440\u0443\u0433\u043b\u0435\u043d\u043d\u044b\u0435 \u043e\u0442\u0432\u043e\u0434\u044b / \u0432\u0440\u0435\u0437\u043a\u0438",
+      "routing": "Radius Elbows / Taps",
       "active_unchanged": true
     },
     "accessory": {
@@ -47,7 +38,7 @@
       "dry_group": "RolledBack",
       "write_group": "Committed",
       "same_instance": true,
-      "type": "800-300",
+      "type": "B",
       "section_mm": [
         800,
         300
@@ -74,17 +65,18 @@
       "connected_port_rejected": true,
       "forced_failure_rolled_back": true,
       "added": 1,
-      "fitting": "\u0412\u0440\u0435\u0437\u043a\u0430 \u043f\u0440\u044f\u043c\u043e\u0443\u0433\u043e\u043b\u044c\u043d\u043e\u0433\u043e \u0441\u0435\u0447\u0435\u043d\u0438\u044f",
+      "fitting": "M_Rectangular Takeoff",
       "expected_type_selected": true,
       "active_unchanged": true
     }
   },
-  "coverage_limits": [
-    "One Revit build and one stock MEP template",
-    "Right-angle rectangular duct runs",
-    "One accessory family and explicit temporary disconnection",
-    "One rectangular takeoff family, one 250 x 180 mm branch and 400 mm round riser; an existing Curve connection was preserved",
-    "The project-specific correction of an off-axis existing takeoff is documented separately"
-  ],
-  "assembled_native_sha256": "778cf6b8de13c6be52e8f7743cde6fab5ac90c1d1832b0bcf6d6c326b345fda4"
+  "source_sha256": {
+    "assets/blocks/core/checked-model-edit.md": "c7a4fe4cae4cbbbf8606636c3b23a2e463cd51e4e6d643c633f8a697f98cd645",
+    "assets/blocks/core/physical-hvac.md": "0b94fb24f2cf06824f239d8d8af596a7c4f977973f1334a14f2fe7adbf5f8e91",
+    "assets/blocks/core/port-snapshot.md": "1970ac9966e5fdd25cc84628227398e40370051a636bb22ed88ed8b5c6ec6e90",
+    "assets/blocks/core/joint-check.md": "226b86cc932279a8f2148d458bca33cd0e1d87a497a8bca0bd82faf3159de3a6",
+    "assets/blocks/mep/fitting-check.md": "8db8a6903e61e164c12d7599fb311ac7bc2d38ec57ff9dfc26eb543a813f3024",
+    "assets/blocks/mep/takeoff-geometry.md": "2c22a2b1d8219474ce3556be7cf2ecb1ee86f049cce516b600ec9d2c1d89209d",
+    "tests/native-smoke.cs": "7330934c852da97d6f50e04ab4d9f8a95a64087e1804a58410a1fddcb77c22d3"
+  }
 }
