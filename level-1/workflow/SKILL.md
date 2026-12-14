@@ -1,71 +1,58 @@
 ---
 name: workflow
-description: Manage GitHub Issue definition, execution, review, and acceptance. Apply only to a specific Issue or an explicit request to create one; route by operation across Chat, Work, and Codex.
-metadata:
-  short-description: Run the Issue workflow
+description: Define, read and update task and project records. Maintain working instructions, review, authorized acceptance and durable outcomes through the selected recording tools.
 ---
 
 # Workflow
 
-## Applicability and authority
+Keep a task's requested result, current work and retained outcome identifiable. Derive the procedure from the task, its state and the available means of recording and updating it. Apply these operations when the request concerns a task/project record or asks to create one; ordinary work does not require creating a tracking record.
 
-Apply only when the current task concerns a specific Issue or the user directly requests creating one. Otherwise, continue the user's task without this lifecycle or its operation references. An Issue mentioned elsewhere in the conversation does not bind the current task to it.
+## Task and records
 
-Create an Issue, accept an Issue or major pass, or close an Issue only on direct, unambiguous user instruction. A review request, passing checks, or silence does not authorize acceptance or closure.
+| Concept | Meaning |
+| --- | --- |
+| Task | A required result with sufficient boundaries, constraints and verification conditions. |
+| Project | A common objective, scope and constraints connecting tasks. A task may exist without a project; a project need not equal a repository. |
+| Pass | An optional, separately accepted part of one task. Use passes when staged acceptance is useful, rather than turning every plan step into a pass. |
+| Record | A location holding information about a task, project or pass: a card, section, comment or document. Several records can serve one task. |
 
-## Language
+Identify the task and the scope represented by each record. A whole-task record and a pass record are not interchangeable. Use existing identifiers and links; do not require a separate universal registry or data schema.
 
-Write newly authored Issue titles, bodies, and comments in English, including dispatch, handoff, review, corrections, and accepted summaries. Preserve exact quotations and technical identifiers when needed.
+## Authority and ownership
 
-Issue language does not determine repository-artifact language; follow applicable project/source language rules. Do not translate existing Issue content as a separate cleanup task unless requested.
+Create a new task/project or a distinct tracking card for one, accept a result or close a task/project only with direct, unambiguous user authorization for that action. Reuse authorization already granted for the same scope. A request to read, propose or review does not by itself authorize those actions. Creating or updating comments, sections and supporting records needed to execute an authorized task is a routine update within that task's grant; it does not create a new task or authorize acceptance.
 
-## Task contract
+Name the responsible writer when work is assigned, and keep one active writer per area. Use an independent checker where the task requires one; a subagent may provide that check. Role names and publication ownership grant no additional authority. Do not require a coordination category, a particular session arrangement or another skill as a prerequisite.
 
-Use GitHub Issues as stable task contracts and comments as the active work surface.
+Write new agent/control instructions and task protocol records in English unless the user or project specifies another language. Preserve the established language of human-facing project knowledge. Retain exact identifiers and quotations without translating unrelated material.
 
-An Issue may be either:
+## Information and state
 
-- **simple** — the whole Issue is one execution/review unit;
-- **multi-pass** — major passes are accepted sequentially.
+Distinguish the task contract, operational work, retained outcome and supporting evidence. They may share one record. When they are split, identify the owner of each kind of information and link the relevant records; do not create competing contracts or mirror the full working discussion by default.
 
-Do not introduce passes unless they materially improve control of a larger task.
+Keep the contract stable enough to guide execution. Apply authorized changes to its owning record and identify affected work and checks. A newer comment is not automatically authority to change the goal. Keep durable project knowledge at its established source and refer to it instead of copying it into every task.
 
-A multi-pass Issue requires arbitration category Б or А; category В is not permitted. Establish an assigned coordinator and the required roles before dispatch or dependent continuation. Categories describe participant organization, not passes or additional workflow statuses; their ownership and transition contract stays in arbitration. An ordinary root is not automatically the coordinator.
+Use the tool's existing state fields and the task's agreed notation. Do not add a parallel acceptance-status field, a new label system or a universal state sequence by default. Distinguish work performed, evidence checked and user-authorized acceptance without requiring separate fields for each. A native state, successful check or code merge does not establish acceptance authority.
 
-Status flow: `codex-ready → codex-active → codex-review`.
+Retain operational history according to the authorized recording arrangement. A summary preserves the useful outcome without requiring deletion of the discussion. Do not introduce mandatory comment cleanup or a cleanup stage before further work.
 
-Designate one responsible owner per operation and cycle. Apply dispatch, Issue-status, and cycle-level publication instructions only to that owner. Supporting participants execute assignments within the owner's dispatched cycle and return results to the owner.
+## Continue and reconcile
 
-Where arbitration is assigned, preserve its per-area writer/checker boundaries: the execution owner gathers contributions and publishes the combined handoff, the reviewer publishes review, and the acceptance owner records authorized acceptance. Category А assigns that recording/protocol-control role to the secretary. Neither publication ownership nor a role name grants write access to another participant's area or authority to accept/close.
+Before a task-record operation, read the relevant live contract, working instruction, outcome and outstanding actions. Report inaccessible state rather than reconstructing it as fact. Preserve the task, current pass, active instruction, owners and prior grants when changing interfaces or records; do not repeat dispatch, acceptance or successful writes merely because work resumed.
 
-While the current execution unit is active, keep its contract stable. Implementation instructions, handoffs, review findings, and correction cycles belong in comments. Rewrite accepted contract material only after acceptance.
+When an operation's outcome is unknown, inspect the destination before retrying. Distinguish confirmed success, confirmed failure and an unconfirmed result. Complete only the missing authorized changes. Record confirmed effects and remaining reconciliation in the available working record, or in the current conversation if that record is unavailable. Continue independent work; pause only actions whose required facts or effects remain unresolved.
 
-## Operations
+## Choose an operation and tool
 
-Select by the current requested operation, independently of interface or model. Load only its reference:
+Load only the operation needed for the requested action. These are entry points, not a mandatory execution chain.
 
-- **Definition** — Issue contract, execution/correction instructions, dispatch: [definition](references/definition.md).
-- **Execution** — implementation, verification, handoff: [execution](references/execution.md).
-- **Acceptance** — result review, authorized acceptance, completion: [acceptance](references/acceptance.md).
+| Request | Operation |
+| --- | --- |
+| Define or amend a task; prepare an execution/correction instruction | [Definition](operations/definition.md) |
+| Read current work; record progress, evidence, handoff or resumed execution | [Execution](operations/execution.md) |
+| Review a result; record authorized acceptance, summary or completion | [Acceptance](operations/acceptance.md) |
+| Define, inspect or update a project and its task relationships | [Projects](operations/projects.md) |
 
-Templates in `templates/` own Issue artifact schemas; operation references define when and how to use them. Load other operation references only when the task moves to those operations or explicitly concerns inspecting or revising this workflow.
+Use the [tool-module contract](references/modules.md) to select the actual recording route and compose tools when needed. Load only relevant modules and verify the interface exposed in the current environment. An unavailable operation is a capability gap, not evidence that it succeeded or permission to substitute a different destination.
 
-## Continuation
-
-When switching or branching between Chat, Work, and Codex, preserve the current task, execution unit, cycle, instructions, and prior explicit authorizations. Verify the live Issue body, status, and relevant comments before continuing Issue operations. Report inaccessible state rather than assuming it from conversation history.
-
-Switching or branching does not create a new cycle, expand authority, or authorize acceptance. Continue an active cycle without repeating dispatch; follow the current requested operation.
-
-## Artifact roles
-
-Use these roles without replacing repository-specific context:
-
-- canonical project knowledge — durable project-wide rules and architecture;
-- Issue body — stable scope and accepted contract;
-- active Issue comments — current implementation/review workspace;
-- accepted summary — compact durable record of an accepted Issue or pass;
-- Git history — exact change history.
-
-After publishing and verifying an accepted summary, delete the intermediate comments it replaces, following the acceptance procedure. If the current environment lacks a deletion tool, carry cleanup into stage 0 of the next pass, bundled with stage 1 in one execution cycle without an intermediate manual review. The summary replaces the completed unit's working conversation to keep future Issue context compact.
-
-Do not turn the Issue body into a diary.
+Templates are optional forms linked by their operations. Include only information needed for the task; omit empty sections and retain existing sufficient records.

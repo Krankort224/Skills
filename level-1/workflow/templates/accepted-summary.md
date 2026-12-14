@@ -1,32 +1,28 @@
-## <Issue | Pass X> — accepted summary
+## <Task | Pass | Project> — accepted summary
 
-### Problems found
+### Problems and causes
 
-- ...
-
-### Root causes
-
-- ...
+- <Material finding and cause>
 
 ### Corrections and accepted decisions
 
-- <Correction or accepted task decision>
-- <Retained decision / constraint — canonical source for project-wide knowledge>
-- <Required-skill/read-use instructions on current Skills main for continuing work; observed revisions remain historical evidence; preserve material constraints before deleting intermediate comments>
+- <Useful correction or decision; link permanent knowledge at its owner>
 
 ### Rejected approaches
 
-- <approach> — <why it should not be reintroduced without review>
+- <Approach and why it should not be reintroduced without reconsideration>
 
-### Final verification
+### Verification
 
-- <Checks and results; durable evidence references that remain available after intermediate comments are deleted>
-- <When arbitration applies: independent checks of the combined result and reviewer/secretary-authored areas; non-author verification of this summary/record before deleting intermediate comments>
+- <Actual check, result and evidence reference>
+- <Required independent verification of the fixed result/record, when applicable>
 
 ### Result
 
-- accepted result: <Finished outcome of this Issue or pass>
-- final commit: `<sha>`
-- accepted baseline: <short statement>
+- accepted result: <Finished outcome and the authorization under which it was accepted>
+- final revision: <Exact commit/revision/artifact when applicable>
+- accepted baseline: <What continuing work can rely on>
+- boundary carried forward: <Material constraints and unresolved limits>
+- working record: <Operational record and relevant supporting evidence>
 
-<!-- Remove empty or irrelevant fields and sections. Link to canonical project-wide knowledge rather than duplicating it. Preserve the useful outcome so this summary remains sufficient after the completed unit's intermediate comments are deleted. -->
+<!-- Remove empty or irrelevant fields and sections. Preserve sufficient meaning to continue without replaying the working discussion. Retain that history under the authorized recording arrangement; this summary does not require deletion or duplication of it. -->
