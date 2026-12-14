@@ -44,7 +44,7 @@ This skill owns Revit representation, API use, execution and verification. Proje
 | Built-in identifiers, shared parameters, definition files and units | [Parameters and units](references/parameters-and-units.md) |
 | Embedded lookup tables, configuration coverage and calculated values | [Lookup tables](references/lookup-tables.md) |
 | Link transforms, clashes, network coverage and physical connections | [Geometry and connectors](references/geometry-and-connectors.md) |
-| Model and annotation crops, tag targets, overrides and native references | [Annotations and references](references/annotations-and-references.md) |
+| Sheet layout, crops, linear dimensions, tag targets, overrides and references | [Annotations and references](references/annotations-and-references.md) |
 | Symptom-led checks | [Error patterns](references/error-patterns.md) |
 
 ## Reuse the block library

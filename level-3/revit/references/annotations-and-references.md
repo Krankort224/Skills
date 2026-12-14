@@ -6,7 +6,13 @@ Resolve target view, frame, scale, crop/domain and supported operation. Avoid im
 
 Separate planner and native executor. Plans own candidates, geometry/references, placement and tolerances. Execution reports actual references/coordinates, skips and fallbacks. Successful alternatives do not validate intended geometry.
 
-Bboxes/raster occupancy are estimates. They do not establish exact visible contours or text/leader collision freedom. Use native/visual readback for the actual acceptance criterion.
+Bounding boxes and raster occupancy estimate visible extents. Verify the actual contours, text and leaders when clearance matters.
+
+## Sheet layout
+
+Work in sheet coordinates. Read each placed view’s actual scale, viewport rotation and position. With `revit_get_viewport_geometry`, coordinates are paper millimeters. In the Revit API, `Viewport.GetBoxOutline()` excludes the title. Check `GetLabelOutline()` separately when supported. An absent title can yield an empty outline.
+
+Overlapping viewport boxes flag a possible conflict. Check visible content against other views, titles, legends and the title block. Reserve space for planned tags, leaders and connection lines. Use project criteria for grouping and clearances. After placement, compare the sheet name, contents, scales and title positions with the plan. Inspect the rendered sheet for collisions or report what remains visually unverified.
 
 ## Model and annotation crops
 
@@ -29,6 +35,12 @@ Stable strings are model/geometry-bound serialized references. Parse in the corr
 Run-local DREF-style IDs are payload lookup keys, not ElementIds/stable strings. Do not generalize constructed RVTLINK/LINEAR suffixes into a universal resolver. Isolate any version-specific path and verify actual native results.
 
 Reject stale, missing, cross-document or unsupported references before creation. Coplanarity, alignment, view geometry and constraints may still cause native failure; capture it in transaction/readback evidence.
+
+## Linear dimensions
+
+- **References.** Use geometric references to the intended faces, axes or planes. For family instances, `GetReferenceByName` can resolve a named reference plane exposed by the family. `GetReferences(FamilyInstanceReferenceType)` can return several candidates. Check the actual geometry and orientation in the target view before choosing one.
+- **Placement.** For parallel faces or planes, lay out the dimension line in the view plane perpendicular to their projected traces. Check for coincident witness positions. Supply the intended dimension type when the default style is unsuitable. A point used to position the line cannot replace a geometric reference.
+- **Readback.** After commit, compare `Dimension.References` with all intended targets, including intermediate references. For a single span, check `Dimension.Value`. For a chain, `Dimension.Value` can be null. Read `Dimension.Segments` in order. Each segment spans two adjacent references and has its own `Value`. Check text overrides separately from measured lengths.
 
 ## Overrides
 

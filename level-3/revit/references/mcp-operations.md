@@ -4,6 +4,7 @@
 
 - For a live session, list available processes with `revit_list_available_targets` and check the connection with `revit_health`. Pin the intended process and document. Before a write, use `revit_switch_target` with `verify=true` and provide `expectedDocumentId` when known. In the script, recheck the document identifiers required by the project. Account for in-flight calls when switching the connection.
 - Use a typed tool when its actual contract covers the operation and required postconditions. Read the contract of any baked tool. Run custom C# through `revit_send_code_to_revit` in a supported API context. Check the script format, imports and dependencies supported by the current tool.
+- Read the current selection with `revit_get_selected_elements` when available. Page through the results if needed. `revit_select_elements` changes the UI selection and requires GUI authorization.
 - Check each tool's units. Typed MCP commands may take dimensions in millimeters, while direct Revit API calls use internal units.
 - `revit_batch_execute` groups compatible built-in commands. Invoke C# and baked tools separately. Check the failure policy, including `continueOnError`, before relying on atomic execution. Track file side effects separately from document Undo.
 - For C#, use the failure handling supported by the current gateway. The imported block depends on `RvtMcp.Plugin.SafeFailuresPreprocessor`. Check native statuses and profile restrictions against the [transaction guidance](transactions.md).
