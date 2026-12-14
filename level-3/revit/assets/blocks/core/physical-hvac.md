@@ -81,7 +81,7 @@ public static class PhysicalHvac
 
 ## Adaptation and limits
 
-After `Regenerate`, a type change or reconnection, resolve the connector again by owner and connector ID. Record both endpoint identities for topology. `Ports` accepts physical `Curve` connections. The evidence verifies `End` connections and preservation of an existing `Curve` connection in the takeoff scenario.
+After `Regenerate`, a type change or reconnection, resolve the connector again by owner and connector ID. Record both endpoint identities for topology. `Ports` accepts physical `Curve` connections. For [takeoff position checks](../../../references/geometry-and-connectors.md#edit-boundaries), use the fitting’s own ports. The evidence verifies `End` connections and preservation of an existing `Curve` connection in the takeoff scenario.
 
 ## Verification
 

@@ -29,7 +29,7 @@ This skill owns Revit representation, API use, execution and verification. Proje
 - Use supported Revit API context and a declared transaction owner. Record native statuses, readback, rollback and unexpected effects. An attempted write, setter return or subtransaction commit does not prove a verified document commit.
 - Preserve identity and provenance through matching/traversal. Report boundaries, caps, exclusions and shared ownership. Reject unresolved ambiguity rather than silently broadening a selection.
 - Separate logic tests, mocked API checks and actual Revit runs. State the tested profile and evidence for each claim. Legacy runtime success does not validate a generalized replacement.
-- When native execution is unavailable, deliver inspectable code, available checks and a precise native verification case. Do not simulate a successful Revit run.
+- Without native access, report verified observations, missing access and any unperformed model changes. For requested development work, deliver the implementation, available checks and a bounded native test case.
 
 ## Load technical detail by need
 
@@ -43,13 +43,13 @@ This skill owns Revit representation, API use, execution and verification. Proje
 | Transaction ownership, readback, regeneration | [Transactions](references/transactions.md) |
 | Built-in identifiers, shared parameters, definition files and units | [Parameters and units](references/parameters-and-units.md) |
 | Embedded lookup tables, configuration coverage and calculated values | [Lookup tables](references/lookup-tables.md) |
-| Frames, link transforms, physical topology | [Geometry and connectors](references/geometry-and-connectors.md) |
-| View domains, overrides, native references | [Annotations and references](references/annotations-and-references.md) |
+| Link transforms, clashes, network coverage and physical connections | [Geometry and connectors](references/geometry-and-connectors.md) |
+| Model and annotation crops, tag targets, overrides and native references | [Annotations and references](references/annotations-and-references.md) |
 | Symptom-led checks | [Error patterns](references/error-patterns.md) |
 
 ## Reuse the block library
 
-Start with the derived [catalog](assets/blocks/catalog.md). Select by behavior, language, runtime and evidence, then read the complete chosen block and its dependencies. Load only selected blocks. Each implementation has one canonical `python` or `csharp` fence. Host dependencies remain explicit when adapting code between MCP, Dynamo and add-ins.
+Select by behavior, language, runtime and evidence in the [catalog](assets/blocks/catalog.md). Read the selected blocks and their dependencies in full. Use each block’s canonical code fence. For C# check [imports and assembly dependencies](references/native-smoke.md#reusing-c-blocks).
 
 Each block owns purpose, inputs/outputs, implementation, limits, verification and provenance. Its Contract table owns `id`, `group`, `status`, `runtime`, `verification`, `dependencies` and `mutation`. New blocks declare `language`; older contracts infer it from the implementation fence. A `draft` needs review before use; `reviewed` means its recorded review/checks passed.
 
@@ -63,7 +63,7 @@ The library combines Python helpers and C# model-editing blocks in subject group
 
 ## Local tools and examples
 
-Run Python 3 tools from the skill directory. They use the standard library and require no Revit. Read tool source only for debugging or changes.
+Run the standard-library Python 3 tools from the skill directory without Revit. Inspect their source as needed.
 
 ```bash
 python3 scripts/inspect_dyn.py path/to/graph.dyn
@@ -74,6 +74,7 @@ python3 scripts/check_library.py --show-block parameter-access
 python3 scripts/check_library.py
 python3 scripts/check_library.py --catalog
 python3 scripts/compose_smoke.py
+python3 scripts/compose_smoke.py --scenario air-terminals
 python3 -m unittest discover -s scripts -p 'test_*.py'
 ```
 
@@ -83,6 +84,6 @@ Use the synthetic [graph](assets/examples/graph-contract.dyn) and [expected insp
 
 ## Delivery and local adaptation
 
-Report changed behavior, artifacts, checks that ran and remaining native uncertainty. For document writes, include requested/actual scope, native commit/rollback status and readback. Attach the smallest useful raw case.
+Report results, checks and remaining uncertainty. For writes, include requested and actual scope, native commit or rollback status and readback. Include a minimal raw example when useful.
 
 Preserve shared contracts on integration. Record the adopted source revision and configure local runtime, parameter/family bindings and evidence locations in the project's existing instructions/configuration. Project logs and unresolved pipeline state stay with their owners. Source authority, Issue lifecycle and agent orchestration remain with their applicable contracts.

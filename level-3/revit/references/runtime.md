@@ -8,7 +8,7 @@ Legacy graph sources use Dynamo 2.12.1.8246 with `IronPython2` in Revit 2022 wor
 
 ## Host adapters
 
-- Load native/host assemblies at the entry point. Keep block imports inside native helpers so pure logic can run offline.
+- In Python, load required host assemblies at the entry point and isolate Revit imports in native helpers so pure logic can run offline. For C#, verify assembly references and namespace imports in the target compiler context.
 - Obtain the document through the actual host and pass it explicitly. Do not assume an active UI document in family/background workflows.
 - Unwrap Dynamo elements at the boundary; distinguish elements, ElementIds and records. Preserve owning document identity.
 - Keep live document access in supported Revit API context. Worker threads may process immutable numeric snapshots; use supported callbacks for native API work.
@@ -50,7 +50,7 @@ UnitTypeId/ForgeTypeId and legacy unit enums are not interchangeable values. Iso
 | Revit mocks | Branch/receipt behavior under mock assumptions |
 | Revit run and readback | Native behavior in the stated model/profile/scope |
 
-Without native access, supply a bounded case: inputs, execution switch, preconditions, outputs, affected IDs, commit/rollback criteria and evidence needed. Do not invent runtime logs.
+For automation awaiting native verification, specify the host, preconditions, inputs and expected readback. For writes, include the execution switch when present, affected scope and commit or rollback criteria.
 
 ## Primary API source
 

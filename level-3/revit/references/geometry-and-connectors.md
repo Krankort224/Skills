@@ -8,6 +8,12 @@ State document and frame for every point/vector: link-local, host, view, paper o
 
 Specify model/paper tolerance and scale at conversion boundaries. Crop loops, room boundaries and view range are distinct constraints. [view-domain](../assets/blocks/views/view-domain.md) uses declared loops; do not infer an outer loop from incidental order.
 
+## Clash checks
+
+Use a common frame and apply the instance transform for each linked model. Use bounding boxes to find candidates. Confirm the requested intersection or clearance against the relevant geometry and tolerance.
+
+Identify the role of each volume from the family, parameters and project rules. An equipment family can include a body, insulation or a service clearance. Report physical clashes and clearance infringements separately, retaining the element and link identities. Report unknown roles and failed geometry checks as unresolved.
+
 ## Topology
 
 Use MEPCurve.ConnectorManager or MEPModel.ConnectorManager. Filter domain and supported physical types. AllRefs can include logical/system references; confirm physical connectivity and exclude self/system edges.
@@ -15,6 +21,12 @@ Use MEPCurve.ConnectorManager or MEPModel.ConnectorManager. Filter domain and su
 [physical-connectors](../assets/blocks/core/physical-connectors.md) yields physical edges; [bounded-graph](../assets/blocks/core/bounded-graph.md) traverses an immutable snapshot. Report seed/parent/distance, boundaries, cycles, caps and shared ownership rather than scanning the entire model.
 
 Reacquire connectors after movement/creation/regeneration/replacement. Persist snapshot records and owner identity; live connector handles are not durable cross-run identity. Distance/size matches are candidates, not proof of connection.
+
+### Network coverage
+
+For each root, compare expected terminals with those reached through physical edges. Key terminals by document, link instance where applicable and element identity. Check native system membership separately. A matching system label alone cannot establish a path.
+
+Count each terminal once in the overall total and retain all reaching roots. Flag unexpected terminals, shared paths and system mismatches separately. If a cap, missing input or boundary prevents a decision, report the affected paths as unverified. Only a complete search within the agreed scope can establish that no path exists.
 
 ## Matching
 
@@ -44,7 +56,9 @@ When resizing a connected tee or takeoff, read each relevant port after the nati
 
 If regeneration replaces a fitting, match it by role and physical neighbors on both sides. Confirm the appropriate port dimensions and branch flow. Verify insulation on the replacement by host, type and thickness and check the project fields needed for the deliverable. New fitting and insulation IDs can be valid; an absent cover or an open physical port is a different outcome.
 
-For preservation operations, record the initial gap and orientation of each physically connected pair along with both connector positions. Verify changes against that baseline and the declared tolerances. Existing connected pairs can have a small geometric gap. Preserving that gap may satisfy the operation without repairing it. Any intended geometric correction needs an explicit scope and postcondition. Do not widen tolerances merely to pass a failed verification. A revised tolerance requires a justified criterion, a revised plan and a fresh check.
+For joints with fixed endpoints, record both positions, orientation and gap before editing. Compare against this baseline within the declared tolerances. Preserve any existing gap unless correction is in scope. Never widen a tolerance just to pass verification. A change requires a justified criterion, a revised plan and a fresh check.
+
+For a takeoff, the duct’s `ConnectorType.Curve` origin can shift as the duct length changes while the fitting stays in place. Verify the fitting’s own port positions, orientation, attachment side and physical connections to both duct and branch after regeneration. Reject unintended fitting movement, a side change or a broken connection.
 
 For `The Tap must be attached to duct`, resolve the element ID in the warning. An existing takeoff elsewhere on the riser may be affected. Physical connections can survive a geometric attachment error. Inspect the approach axis and placement on the round riser. Expand the repair only within the task's authorized scope, including far joints, insulation and dependents. During a rollback probe compare `DocumentChanged` deletions with the initial inventory.
 

@@ -4,11 +4,11 @@
 
 Identify the target document, requested observations or changes, element/view scope and acceptance criteria. Take dimensions, flows, names and tolerances from project sources. Use complementary domain expertise when the engineering decision requires it. Select the available [execution route](../references/execution.md).
 
-Read-only inspection returns bounded observations, element identities and unresolved cases. It can finish at that point. A rollback probe invokes real writes and belongs to an authorized mutation scope.
+For read-only inspection, return scoped observations, element identities and unresolved cases. Follow [clash checks](../references/geometry-and-connectors.md#clash-checks), [network coverage](../references/geometry-and-connectors.md#network-coverage) or [view and annotation checks](../references/annotations-and-references.md) as applicable.
 
 ## Discover and plan
 
-For an inspection request, collect only the observations needed for the answer and report their scope. The change-plan steps below apply when model edits are requested.
+The following steps apply to model edits. Even a rollback probe requires authorized writes.
 
 1. Resolve inputs in their owning document. Inspect types, levels, parameter bindings, geometry and editability/worksharing state. Preserve ambiguity and exclusions. Changing a type can affect instances beyond the selection; inventory those effects before choosing an instance edit, a shared type edit or a separate type.
 2. Form a deterministic plan containing affected IDs, operations, boundary conditions, units, tolerances and expected readback. For MEP use actual connector geometry after regeneration and preserve rectangular width/height order. Follow [parameters](../references/parameters-and-units.md) and [connection boundaries](../references/geometry-and-connectors.md#edit-boundaries).

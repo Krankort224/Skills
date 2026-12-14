@@ -10,9 +10,11 @@ Extraction requires a present Python `Code` value to be text; non-text values pr
 
 ## Ports and payloads
 
-A Dynamo Python node has one output port carrying `OUT`. `OUT[4]` in a schema identifies a list member, not a fifth graph port. The inspector resolves native port-ID and legacy node-ID/index endpoints; compare them with actual `IN[n]` usage.
+Trace relevant wires between their producer and consumer ports. The inspector resolves port IDs and legacy node IDs with port indices. Check standard nodes and DesignScript CodeBlocks against their own ports and expressions.
 
-Specify input index, type, rank/cardinality, units and execution polarity. `execute=True` and `dry_run=True` request opposite behavior; do not infer polarity from a node label.
+Only for Python nodes, compare input order with `IN[n]` in the code and check the single output port carrying `OUT`. A schema entry such as `OUT[4]` identifies a list member within that payload.
+
+Specify input index, type, rank/cardinality and units. For execution switches, establish polarity. `execute=True` and `dry_run=True` request opposite behavior; do not infer polarity from a node label.
 
 Use named fields/table headers. [table-payload](../assets/blocks/core/table-payload.md) validates a table or `[report, table]` against required columns; do not opportunistically accept a nested list.
 
@@ -26,7 +28,7 @@ When editing embedded code, preserve IDs, relevant port/view metadata and unrela
 
 ## Native run coverage
 
-Before running a scenario, verify that the selected view and loaded links contain the inputs its contract requires. Identify the nodes that must run, their freeze state and the actual write-switch values. After evaluation, confirm that the relevant nodes ran and check a fresh `OUT` or an artifact from this run against an expected result, such as a row count, a known element or a baseline. If required input is missing or a branch is skipped, report the scope the run actually verified. When the contract calls for an empty result, verify that result explicitly.
+Before running a scenario, verify that the selected view and loaded links contain the inputs its contract requires. Identify the nodes that must run, their freeze state and the actual write-switch values. After evaluation, confirm that the relevant nodes ran and check fresh node outputs or an artifact from this run against an expected result, such as a row count, a known element or a baseline. If required input is missing or a branch is skipped, report the scope the run actually verified. When the contract calls for an empty result, verify that result explicitly.
 
 ## Example
 

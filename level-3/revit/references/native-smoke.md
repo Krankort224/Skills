@@ -1,5 +1,13 @@
 # Native C# smoke checks in Revit
 
+## Reusing C# blocks
+
+Check target assembly references separately from namespace imports. The `IMPORTS` constant in [compose_smoke.py](../scripts/compose_smoke.py) covers the full fixture. A standalone script needs only the namespaces used by its blocks and caller.
+
+For example, include [physical-hvac](../assets/blocks/core/physical-hvac.md) before [rectangular-elbow-run](../assets/blocks/mep/rectangular-elbow-run.md). These blocks use `System`, `System.Linq`, `System.Collections.Generic`, `Autodesk.Revit.DB` and `Autodesk.Revit.DB.Mechanical` (for `Duct`). If the caller uses [checked-model-edit](../assets/blocks/core/checked-model-edit.md), it also needs the gateway’s `RvtMcp.Plugin.SafeFailuresPreprocessor` or a separately verified host adaptation.
+
+## Baseline fixture
+
 `scripts/compose_smoke.py` verifies the sources against the hashes in the evidence record. Given a local configuration, it builds one C# script for `revit_send_code_to_revit`.
 
 The sources and [evidence record](../evidence/revit-2022-mcp-smoke.json) came from a local `revit-mcp` installation on 12 November 2026. The record covers a prior run with Revit 2022 build 22.1.70.9 and rvt-mcp 1.2.1. Matching hashes confirm that the tested source was preserved. Runtime evidence comes from that prior run. Project owners retain their working logs separately.
