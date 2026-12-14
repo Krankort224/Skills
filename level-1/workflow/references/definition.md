@@ -44,7 +44,7 @@ The top-level checklist contains only major passes. A checked item means the who
 
 The first unchecked major pass is the current execution unit.
 
-Before multi-pass dispatch, assign arbitration category Б or А and a coordinator with the required participant roles. Category В is not eligible, including for individually small passes. On continuation, correct an invalid arrangement within existing authorization before dependent work; preserve the current pass, active cycle, history and prior permissions. This does not authorize new user sessions or restart dispatch.
+Before multi-pass dispatch, assign arbitration category B or A and a coordinator with the required participant roles. Category C is not eligible, including for individually small passes. On continuation, correct an invalid arrangement within existing authorization before dependent work; preserve the current pass, active cycle, history and prior permissions. This does not authorize new user sessions or restart dispatch.
 
 Planned sub-passes are forecasts, not promises. Do not continuously rewrite the Issue body when they split, merge, disappear, or change during execution.
 

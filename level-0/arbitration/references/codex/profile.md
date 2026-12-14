@@ -14,9 +14,9 @@ When the user's dot protocol selects a scenario, assign its named roles to minio
 
 | Category | Responsibility |
 | --- | --- |
-| В | The executor minion owns the subject work. Dot assigns any required independent check to a non-author. No standing reviewer or secretary is required. |
-| Б | Separate executor and reviewer minions. The executor owns the subject result. The reviewer independently checks it and owns accompanying content and navigation. |
-| А | Executor and reviewer minions as in Б, plus a secretary minion for assigned protocol, navigation and authorized records. The reviewer retains accompanying content. |
+| C | The executor minion owns the subject work. Dot assigns any required independent check to a non-author. No standing reviewer or secretary is required. |
+| B | Separate executor and reviewer minions. The executor owns the subject result. The reviewer independently checks it and owns accompanying content and navigation. |
+| A | Executor and reviewer minions as in B, plus a secretary minion for assigned protocol, navigation and authorized records. The reviewer retains accompanying content. |
 
 Respect an existing minimum category or required checker established by the task. Keep the same unit, history, grants and unfinished owners on a change of arrangement. Record the evidenced problem, why the new organization addresses it, its cost and the next checkpoint. Opening a separate chat requires a usable route and authority covering the transition.
 
@@ -25,11 +25,11 @@ Respect an existing minimum category or required checker established by the task
 | Area | Writer | Check |
 | --- | --- | --- |
 | Subject result, including a manual when the user asks for the manual | Executor | Non-author under the required review arrangement |
-| Accompanying explanation or supporting knowledge in Б/А | Reviewer | Executor or another non-author independent of this area |
-| Navigation in Б / А | Reviewer / secretary | Non-author verifies working routes at the combined revision |
-| Assigned protocol and acceptance record | Named recorder, secretary in А | Non-author compares a record used for consolidation with the actual grant, result, findings and retained context |
+| Accompanying explanation or supporting knowledge in B/A | Reviewer | Executor or another non-author independent of this area |
+| Navigation in B / A | Reviewer / secretary | Non-author verifies working routes at the combined revision |
+| Assigned protocol and acceptance record | Named recorder, secretary in A | Non-author compares a record used for consolidation with the actual grant, result, findings and retained context |
 
-In В, explicitly name the owners of changed areas and any required checks. Carry assignments through corrections. A new stage may change roles after open writes and independence have been accounted for. If the project requires Б or А for a multi-pass unit, meet that requirement under the existing grant and preserve earlier decisions.
+In C, explicitly name the owners of changed areas and any required checks. Carry assignments through corrections. A new stage may change roles after open writes and independence have been accounted for. If the project requires B or A for a multi-pass unit, meet that requirement under the existing grant and preserve earlier decisions.
 
 ## Package
 

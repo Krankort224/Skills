@@ -21,7 +21,7 @@ Read:
 
 Read and apply the assigned skills under delegation's assignment contract, loading their supporting resources as required for the current work. Preserve these instructions and material constraints when passing work to another participant.
 
-For a multi-pass Issue, verify category Б or А and assigned coordinator/roles before dependent execution. If the current arrangement is В, return that assignment gap to the coordinator for a compliant arrangement within existing authority. Do not continue under В, invent a new pass/cycle or repeat a completed dispatch. Other independently supported work may continue.
+For a multi-pass Issue, verify category B or A and assigned coordinator/roles before dependent execution. If the current arrangement is C, return that assignment gap to the coordinator for a compliant arrangement within existing authority. Do not continue under C, invent a new pass/cycle or repeat a completed dispatch. Other independently supported work may continue.
 
 Treat the Issue body as the stable contract and active comments as the working surface.
 
@@ -92,7 +92,7 @@ If a required check cannot be performed in the current environment, state that e
 
 ## 4. Record durable knowledge when required
 
-If the implementation establishes or changes a durable project-wide fact, contract, accepted decision, or stable limitation, ensure its assigned writer updates the canonical repository location when the current task owns that change. The execution owner collects this contribution rather than acquiring every area's write scope. Under arbitration Б/А, the executor writes subject documentation but only reads accompanying documentation; its reviewer-owned content and assigned navigation are updated by their owners and independently checked. Authoritative knowledge destinations remain governed by context.
+If the implementation establishes or changes a durable project-wide fact, contract, accepted decision, or stable limitation, ensure its assigned writer updates the canonical repository location when the current task owns that change. The execution owner collects this contribution rather than acquiring every area's write scope. Under arbitration B/A, the executor writes subject documentation but only reads accompanying documentation; its reviewer-owned content and assigned navigation are updated by their owners and independently checked. Authoritative knowledge destinations remain governed by context.
 
 Use the destination established by the task and applicable repository rules, not a convenient file. If a required contract or update destination is materially unresolved, report the blocker before the affected change.
 

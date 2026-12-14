@@ -17,7 +17,7 @@ Check:
 5. project contracts and accepted decisions;
 6. unintended or out-of-scope changes;
 7. limitations, risks, and unverified claims.
-8. when arbitration applies, the final combined revision and non-author verification of every changed area, including reviewer/secretary-owned documentation, navigation and authored acceptance records; category Б/А for a multi-pass Issue.
+8. when arbitration applies, the final combined revision and non-author verification of every changed area, including reviewer/secretary-owned documentation, navigation and authored acceptance records; category B/A for a multi-pass Issue.
 
 Inspect evidence needed to verify material claims rather than relying only on the handoff summary.
 
@@ -37,7 +37,7 @@ If review passes, report that result. Without explicit acceptance authorization,
 
 After the required review succeeds and acceptance is authorized, use `../templates/accepted-summary.md` for the durable accepted summary.
 
-Reuse prior explicit authorization for its stated execution unit or intermediate acceptance; do not request it again merely because roles, interfaces or internal stages changed. Do not extend it to final acceptance or closure outside its scope. Under arbitration А the secretary records acceptance based on the review and authorization; in Б/В appoint one acceptance owner. That owner records rather than supplies user authority.
+Reuse prior explicit authorization for its stated execution unit or intermediate acceptance; do not request it again merely because roles, interfaces or internal stages changed. Do not extend it to final acceptance or closure outside its scope. Under arbitration A the secretary records acceptance based on the review and authorization; in B/C appoint one acceptance owner. That owner records rather than supplies user authority.
 
 ### Simple Issue
 
