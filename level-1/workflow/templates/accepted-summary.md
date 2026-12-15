@@ -1,4 +1,6 @@
-## <Task | Pass | Project> — accepted summary
+## <Task | Subtask | Pass | Project> — accepted summary
+
+<Unit identifier and link to the governing contract>
 
 ### Problems and causes
 
@@ -6,7 +8,7 @@
 
 ### Corrections and accepted decisions
 
-- <Useful correction or decision; link permanent knowledge at its owner>
+- <Useful correction or decision. Link permanent knowledge at its owner>
 
 ### Rejected approaches
 
@@ -25,4 +27,4 @@
 - boundary carried forward: <Material constraints and unresolved limits>
 - working record: <Operational record and relevant supporting evidence>
 
-<!-- Remove empty or irrelevant fields and sections. Preserve sufficient meaning to continue without replaying the working discussion. Retain that history under the authorized recording arrangement; this summary does not require deletion or duplication of it. -->
+<!-- Render in the user's language. Remove empty or irrelevant fields and sections. Preserve sufficient meaning to continue without replaying the working discussion. Keep the working history. Correct this same record by its verified identifier. -->

@@ -1,4 +1,4 @@
-# <Task title>
+# <Task or subtask title>
 
 ## Goal
 
@@ -22,9 +22,11 @@
 
 ## Records and relationships
 
-- <Existing project, contract, working record or evidence link and its role, where needed>
+- <Project, checkpoint, parent, sources and record roles where relevant>
+- <Contribution to the parent and integration check for a subtask>
+- <Action, required input or decision and release condition, if constrained>
 
-<!-- Omit empty or unnecessary sections. A simple task ends here. Add major passes only when separately accepted parts are useful. No additional status field is required. -->
+<!-- Render in the user's language. Omit empty or unnecessary sections. A simple task ends here. Add major passes only when separately accepted parts are useful. No additional status field is required. -->
 
 ## Pass plan
 
@@ -45,6 +47,10 @@
 
 <Allowed changes and preserved baseline>
 
+### Dependencies
+
+- <Affected action, prerequisite and release condition, if any>
+
 ### Acceptance target
 
 - <Result and sufficient evidence>
@@ -53,4 +59,4 @@
 
 <Reference if the pass has a separate operational record>
 
-<!-- Repeat the pass section as needed. After authorized acceptance, check its major item and replace forecasts with Final decomposition, Accepted result and Boundary carried forward. Link the summary and final revision; do not maintain a parallel acceptance-state field. -->
+<!-- Order implies no dependency. Repeat the pass section as needed. After authorized acceptance, check its major item and replace forecasts with Final decomposition, Accepted result and Boundary carried forward. Link the summary and final revision. Do not maintain a parallel acceptance-state field. -->

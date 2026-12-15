@@ -1,4 +1,4 @@
-## Handoff — <Task | Pass>
+## Handoff — <Task | Subtask | Pass | Contribution>
 
 ### Result
 
@@ -15,10 +15,10 @@
 
 ### Continue
 
-<Decisions, existing permissions, owners, sources and next action needed to resume>
+<Next action and owner, continuing decisions, permissions and sources>
 
 ### Remaining work
 
-- <Unresolved result, check or publication; confirmed effects and unconfirmed writes>
+- <Blocked action, release condition and owner, confirmed effects and unconfirmed writes>
 
-<!-- Omit empty sections. Distinguish readiness from authorized acceptance. Do not describe a check or publication as completed without evidence. -->
+<!-- Render in the user's language. Omit empty sections. Distinguish readiness from authorized acceptance. Do not describe a check or publication as completed without evidence. -->

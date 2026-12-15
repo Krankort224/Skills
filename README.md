@@ -61,20 +61,17 @@ Ordinary graph checks and authorized refresh use the [managed Graphify launcher]
 
 #### workflow
 
-Defines a portable framework for task and project records. The task is primary; its process follows the task and the tools used to record and update it. A project groups tasks around a shared goal and need not correspond to one repository. Optional passes are separately accepted parts of a task.
+[Workflow](level-1/workflow/SKILL.md) starts with the requested result. A task can stand alone, contribute to a parent or have separately accepted passes. A project can span several repositories or have none.
 
-The root skill routes to four operations:
+- [Intake](level-1/workflow/operations/intake.md) relates incoming reports to possible work.
+- [Definition](level-1/workflow/operations/definition.md) establishes the task and assignment.
+- [Execution](level-1/workflow/operations/execution.md) tracks work, evidence and handoffs.
+- [Acceptance](level-1/workflow/operations/acceptance.md) covers review, authorized decisions and corrections to the same summary.
+- [Projects](level-1/workflow/operations/projects.md) covers common goals, checkpoints and membership.
 
-- [definition](level-1/workflow/operations/definition.md) establishes or changes the task contract;
-- [execution](level-1/workflow/operations/execution.md) maintains current work, assignments and handoffs;
-- [acceptance](level-1/workflow/operations/acceptance.md) reviews evidence and records authorized acceptance;
-- [projects](level-1/workflow/operations/projects.md) defines project scope and task membership.
+[Interaction](level-1/workflow/references/interaction.md) defines responsibility, native state changes and action-specific dependencies. [Composition](level-1/workflow/references/composition.md) assigns information to records without duplicating tasks or projects. The [module contract](level-1/workflow/references/modules.md) specifies how profiles map this to available controls. Profiles are separate work.
 
-The [module contract](level-1/workflow/references/modules.md) maps these operations to a tool's actual records and controls. This scaffold supplies the shared contract; tool-specific profiles are introduced separately. Native tool states remain authoritative, without a required extra status or label scheme.
-
-Stable task information, current work, accepted outcomes and evidence have explicit owners when spread across records. Work history is retained. Continuing an existing task preserves prior authorizations and the current cycle; technical completion, review and user acceptance remain distinct.
-
-Canonical forms in `level-1/workflow/templates/` cover tasks, projects, assignments, handoffs and accepted summaries. The operations define their use. The skill is self-contained and does not require a coordination category or invocation of another skill.
+Use the optional forms in `level-1/workflow/templates/` in the user's language. Keep working history and prior grants when resuming.
 
 #### delegation
 

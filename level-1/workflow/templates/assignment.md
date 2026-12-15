@@ -1,4 +1,4 @@
-## <Execution | Correction> — <Task | Pass>
+## <Execution | Correction> — <Task | Subtask | Pass | Contribution>
 
 ### Work
 
@@ -8,13 +8,17 @@
 
 <Permitted changes, preserved baseline and applicable existing authorization>
 
+### Prerequisites
+
+- <Affected action, dependency, release condition and owner>
+
 ### Sources
 
 - <Authoritative input, method or evidence location needed for the work>
 
 ### Responsibility and return
 
-<Responsible writer, publication destination and any required non-author check>
+<Executor, publisher, return destination and required reviewer if applicable>
 
 ### Verification
 
@@ -24,4 +28,4 @@
 
 - <Specific correction, when applicable>
 
-<!-- Use only needed sections. A clear existing instruction need not be duplicated. No role category, session topology, label or extra approval is implied by this form. -->
+<!-- Render in the user's language. Use only needed sections. A clear existing instruction need not be duplicated. No role category, session topology, label or extra approval is implied by this form. -->

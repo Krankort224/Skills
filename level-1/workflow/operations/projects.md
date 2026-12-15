@@ -1,29 +1,19 @@
-# Projects
+# Projects and checkpoints
 
-Record a project's common objective and the relationships needed to understand and continue its tasks. Use the existing project where identified; tasks do not need a project merely to use workflow.
+Find the existing project or checkpoint by identity and scope. A repository, workspace or board alone need not represent the user's project. A checkpoint groups work against a target and can exist without a project record. Inspect the tool's actual ownership and membership rules under [Modules](../references/modules.md).
 
-## Establish or inspect the project
+## Establish scope
 
-Find the project by its verified identity and scope. Read its current objective, boundaries, relevant task links and governing sources. Do not equate a service workspace, repository, product or task board with a project without an established relationship.
+Read the objective, constraints, result boundary, owners, decisions and relevant task links. For a status request, report what the results establish and where evidence is incomplete.
 
-For a status request, report what the relevant tasks and evidence establish about the project's objective, including incomplete or unknown work. Do not silently create missing records or infer readiness from task counts.
+For an authorized creation or amendment, use [project.md](../templates/project.md) as needed. Record the common decisions and defaults for [information ownership](../references/composition.md). Link to permanent knowledge and existing task contracts. Verify identity and material content. A change of tool for a task does not require a second project.
 
-When creation or amendment is authorized, use [project.md](../templates/project.md) where needed. Record the goal, sufficient result boundary, material constraints, responsible owner when assigned, and links to tasks and authoritative project knowledge. Preserve the language and structure of existing sufficient project records.
+## Relate work
 
-Avoid copying full architecture, requirements or task histories into the project overview. Give a useful route to their owners. Verify the saved project identity, destination and material content.
+Verify each intended link and its effect. A native membership, a dependency and a reference serve different purposes. Use a reference where it is sufficient and identify any missing native behavior. Creating a new task requires authorization. Grouping tasks at a checkpoint establishes neither execution order nor pass acceptance.
 
-## Relate tasks and update decisions
+Apply authorized project decisions at their owner. Identify which tasks and exceptions they affect. Reconcile changes at the relevant [task definitions](definition.md) without expanding unrelated work. Keep individual work histories with their tasks.
 
-Use the [tool-module contract](../references/modules.md) to establish supported membership and dependency operations. Link existing verified tasks; creating additional tasks requires its own applicable authorization. Where the tool lacks a native relation, use an authorized explicit reference if it preserves the needed meaning, and state the limitation.
+## Assess results
 
-Distinguish project membership, a dependency and a pass of one task. A native card's type does not decide its semantic role. Record only relationships that the actual work establishes; do not create a universal hierarchy of projects, milestones, passes and subtasks by default.
-
-Apply authorized changes to the project's objective or constraints at their owner. Identify affected tasks and reconcile their material contracts explicitly; do not silently expand every task or replace an accepted task result because a project decision changed.
-
-Track material progress and project decisions using the selected tool's existing fields and discussion. Preserve task-level evidence and current work in their own records. Resume interrupted updates by checking confirmed identities/effects, not by creating a second project.
-
-## Assess the outcome
-
-Compare the combined task results and remaining work with the project's own result boundary. Completed tasks can leave the objective unmet; an accepted change of scope can also alter which work is necessary. State the evidence and unresolved difference rather than imposing an automatic aggregation rule.
-
-Use [acceptance](acceptance.md) for required review, authorized acceptance, a sufficient retained summary and closure. Include project-level decisions and continuation boundaries while linking the underlying task outcomes. Do not accept or close the project merely because its visible cards are closed.
+Compare the combined evidence with the checkpoint target or project objective. Report the remaining difference, including mandatory work outside the visible board. Use [Acceptance](acceptance.md) for review, authorized acceptance and closure. Keep the project decision and continuing boundary distinct from individual task outcomes. A count of closed cards cannot establish either.

@@ -1,41 +1,19 @@
 # Definition
 
-Establish or amend a task's recorded contract and the concrete instruction for its current work. Read-only analysis can finish with a proposal without creating or updating records.
+A proposal can end in the conversation. For incoming signals without a defined result, start with [Intake](intake.md).
 
-## Define the contract
+## Define the unit
 
-1. Identify the requested result, existing task/project records and authoritative sources. Check for an existing record before an authorized creation; do not infer identity from similar titles alone.
-2. Establish the result boundary, sufficient verification, inherited decisions, scope and exclusions. Resolve only missing facts that affect the next action; preserve independently defined work.
-3. Select the recording tool and the roles of its records using the [module contract](../references/modules.md). If the contract, work and outcome use different locations, give each an explicit owner and a usable link.
-4. Use [task.md](../templates/task.md) where a new or incomplete contract needs structure. Keep existing sufficient content. Link the project and sources when relevant; do not manufacture a project, repository or owner.
-5. Perform the authorized creation/update and verify the saved identity, destination and material content. Preserve the confirmed reference for continuation.
+1. Identify the required result, scope, exclusions, inherited decisions and sufficient checks. Find any existing task and project by identity and purpose. A similar title alone is insufficient.
+2. Use one task when one result can be checked together. Add a **pass** for a separately accepted part of this contract. Use a **subtask** for work with its own result and criteria. Identify its contribution to the parent and how to check integration. An assignment alone requires neither.
+3. For each real dependency, specify the affected unit and action, the required input or decision, and what releases it. An acceptance condition may leave research or execution free to proceed. Preserve explicit sequencing. Otherwise choose authorized work by readiness as described in [Interaction](../references/interaction.md).
+4. Resolve records under [Composition](../references/composition.md). Use [task.md](../templates/task.md) as needed in the user's language. For each pass keep its purpose, initial boundary, acceptance target and any working link in the task. A top-level pass checklist, if used, tracks whole-pass acceptance only. Its order alone imposes no dependency.
+5. Check the actual [tool controls](../references/modules.md) and the grant for each record. Verify the saved identity, destination, relationships and material content. Keep the references for continuation.
 
-The common contract records the goal, result boundary, inherited baseline, scope and out-of-scope work. Keep current implementation instructions and discussion on the designated working surface.
+## Amend a contract
 
-## Select the execution unit
+Apply authorized changes at the definition owner. Identify affected units, instructions and checks. Preserve unaffected decisions and correct any stale gates or misleading working references within the grant. Keep an implementation forecast distinct from the agreed boundary. For a previously accepted result follow [Acceptance](acceptance.md#correct-or-reopen).
 
-Use a simple task when its result can be implemented and reviewed as one unit. Add major passes only when coherent parts need sequential acceptance. For each pass record purpose, initial boundary and acceptance target; include a planned decomposition only when useful.
+## Prepare an assignment or correction
 
-For a multipass task, the first unaccepted major pass is the current unit. A top-level checklist contains only major passes; check an item only when that entire pass has been accepted. Keep the accepted summary as the evidence of that decision. Do not add a separate acceptance-state field. A pass may have a separate working card without becoming a second contract for the whole task.
-
-Record dependencies that constrain work. Forecast substeps may evolve within the pass's boundary; do not continually rewrite the stable contract to narrate that evolution. Do not start the next major pass before the current one is accepted.
-
-## Amend an existing contract
-
-Apply a new authorized goal or boundary at the contract's owning location. Record the changed decision, its scope and the affected work or verification. Preserve accepted results that remain valid. Do not silently promote a working comment into a different contract or rewrite the task to fit an implementation.
-
-When related records carry abbreviated descriptions, keep their meaning consistent with the authoritative amendment or link the changed contract explicitly. Recover partial updates under the root continuation rules. Do not require synchronized copies of every field.
-
-## Prepare the current instruction
-
-Before execution or correction, establish:
-
-- the current task/pass and existing active instruction;
-- the concrete work, permitted changes and boundaries to preserve;
-- the responsible writer, publication owner and any required non-author check;
-- the relevant source locations and already granted permissions;
-- sufficient evidence and the place to return the result.
-
-Use [assignment.md](../templates/assignment.md) when the instruction needs a durable record. Resume an active instruction without publishing a duplicate. A correction instruction refers to specific review findings and preserves unaffected accepted work.
-
-Publish an authorized instruction on the designated working surface and use the tool's existing operational state where appropriate. Its publication does not authorize unrelated execution, acceptance or closure. Unsupported tool states do not require inventing labels or another lifecycle.
+Use the live instruction if sufficient. Otherwise specify the result, permitted changes, baseline, responsible writer, checks, publication owner and return destination using [assignment.md](../templates/assignment.md). Include concrete findings for corrections. Record the instruction where work is conducted, keeping its link to the applicable contract. Use [Execution](execution.md) when the work is authorized.

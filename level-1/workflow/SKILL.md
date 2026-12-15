@@ -1,58 +1,53 @@
 ---
 name: workflow
-description: Define, read and update task and project records. Maintain working instructions, review, authorized acceptance and durable outcomes through the selected recording tools.
+description: Triage incoming reports and define, track, review and accept tasks, passes and projects. Use for assignments, status questions, handoffs, corrections and summaries across one or more recording tools.
 ---
 
 # Workflow
 
-Keep a task's requested result, current work and retained outcome identifiable. Derive the procedure from the task, its state and the available means of recording and updating it. Apply these operations when the request concerns a task/project record or asks to create one; ordinary work does not require creating a tracking record.
+Start with the requested result. Derive the procedure from the task, its actual state and the means of recording it. Ordinary work need not create a tracking record.
 
-## Task and records
+## Units and records
 
 | Concept | Meaning |
 | --- | --- |
-| Task | A required result with sufficient boundaries, constraints and verification conditions. |
-| Project | A common objective, scope and constraints connecting tasks. A task may exist without a project; a project need not equal a repository. |
-| Pass | An optional, separately accepted part of one task. Use passes when staged acceptance is useful, rather than turning every plan step into a pass. |
-| Record | A location holding information about a task, project or pass: a card, section, comment or document. Several records can serve one task. |
+| Task | A required result with boundaries, constraints and verification conditions. A subtask is a task with its own result contributing to a parent. |
+| Project | An objective and constraints connecting tasks. A task can stand alone. A project can span repositories or have none. |
+| Pass | A separately accepted part of one task. Its purpose and acceptance criteria belong to that task. |
+| Record | A card, section, comment or document holding information for a particular scope. Several records can serve one task. An incoming report may lead to zero or more tasks. |
 
-Identify the task and the scope represented by each record. A whole-task record and a pass record are not interchangeable. Use existing identifiers and links; do not require a separate universal registry or data schema.
+Identify the unit each record represents. A separate card need not be a separate task. A contribution within an assignment need not have a card at all. Use existing identifiers and links.
 
-## Authority and ownership
+## Authority and language
 
-Create a new task/project or a distinct tracking card for one, accept a result or close a task/project only with direct, unambiguous user authorization for that action. Reuse authorization already granted for the same scope. A request to read, propose or review does not by itself authorize those actions. Creating or updating comments, sections and supporting records needed to execute an authorized task is a routine update within that task's grant; it does not create a new task or authorize acceptance.
+Create a task, project or distinct tracking card, accept a result or close a task or project only under direct, unambiguous user authorization for that action and scope. Preserve existing grants. Necessary working comments and sections within authorized work do not require fresh permission. For a standalone proposal, status check or review, return findings to the requester without external updates, dispatch or other changes unless already authorized.
 
-Name the responsible writer when work is assigned, and keep one active writer per area. Use an independent checker where the task requires one; a subagent may provide that check. Role names and publication ownership grant no additional authority. Do not require a coordination category, a particular session arrangement or another skill as a prerequisite.
+Write task and project titles, descriptions, instructions, comments, reviews and summaries in the user's language of communication unless the user specifies otherwise. Carry that language through passes, subtasks and agent handoffs. Render template headings in it too. Preserve identifiers, native field values, commands, code and exact quotations. Keep reusable instructions and existing project documentation in their established languages. Do not translate history as a side effect.
 
-Write new agent/control instructions and task protocol records in English unless the user or project specifies another language. Preserve the established language of human-facing project knowledge. Retain exact identifiers and quotations without translating unrelated material.
+## Choose the work
 
-## Information and state
+Identify the requested unit, current instructions, accepted boundaries and actual dependencies. A list position, native status or open checkbox alone cannot select the next pass. Preserve explicit sequencing and allow independent authorized work to proceed in parallel. Check which actions a dependency actually gates.
 
-Distinguish the task contract, operational work, retained outcome and supporting evidence. They may share one record. When they are split, identify the owner of each kind of information and link the relevant records; do not create competing contracts or mirror the full working discussion by default.
+Prefer one existing record for the task. Keep its definition, operational work, retained outcome and evidence distinguishable. A new comment cannot silently change the agreed goal. Respect native states and agreed notation. Do not introduce a parallel status field, labels or a mandatory lifecycle. Technical completion, review and authorized acceptance are distinct facts.
 
-Keep the contract stable enough to guide execution. Apply authorized changes to its owning record and identify affected work and checks. A newer comment is not automatically authority to change the goal. Keep durable project knowledge at its established source and refer to it instead of copying it into every task.
+## Select an operation
 
-Use the tool's existing state fields and the task's agreed notation. Do not add a parallel acceptance-status field, a new label system or a universal state sequence by default. Distinguish work performed, evidence checked and user-authorized acceptance without requiring separate fields for each. A native state, successful check or code merge does not establish acceptance authority.
-
-Retain operational history according to the authorized recording arrangement. A summary preserves the useful outcome without requiring deletion of the discussion. Do not introduce mandatory comment cleanup or a cleanup stage before further work.
-
-## Continue and reconcile
-
-Before a task-record operation, read the relevant live contract, working instruction, outcome and outstanding actions. Report inaccessible state rather than reconstructing it as fact. Preserve the task, current pass, active instruction, owners and prior grants when changing interfaces or records; do not repeat dispatch, acceptance or successful writes merely because work resumed.
-
-When an operation's outcome is unknown, inspect the destination before retrying. Distinguish confirmed success, confirmed failure and an unconfirmed result. Complete only the missing authorized changes. Record confirmed effects and remaining reconciliation in the available working record, or in the current conversation if that record is unavailable. Continue independent work; pause only actions whose required facts or effects remain unresolved.
-
-## Choose an operation and tool
-
-Load only the operation needed for the requested action. These are entry points, not a mandatory execution chain.
+Load the operation the request needs. These are independent entry points.
 
 | Request | Operation |
 | --- | --- |
-| Define or amend a task; prepare an execution/correction instruction | [Definition](operations/definition.md) |
-| Read current work; record progress, evidence, handoff or resumed execution | [Execution](operations/execution.md) |
-| Review a result; record authorized acceptance, summary or completion | [Acceptance](operations/acceptance.md) |
-| Define, inspect or update a project and its task relationships | [Projects](operations/projects.md) |
+| Assess incoming information, duplicates or possible work | [Intake](operations/intake.md) |
+| Define or amend a task, assign work or request corrections | [Definition](operations/definition.md) |
+| Inspect progress, execute, report a blocker, hand off or resume | [Execution](operations/execution.md) |
+| Review, record authorized acceptance, correct a summary or complete work | [Acceptance](operations/acceptance.md) |
+| Organize a project, checkpoint or task relationships | [Projects](operations/projects.md) |
 
-Use the [tool-module contract](references/modules.md) to select the actual recording route and compose tools when needed. Load only relevant modules and verify the interface exposed in the current environment. An unavailable operation is a capability gap, not evidence that it succeeded or permission to substitute a different destination.
+- For assignments, status, dependencies or transfer of responsibility, use [Interaction](references/interaction.md).
+- When selecting information owners, resolving conflicting records or combining tools, use [Composition](references/composition.md).
+- For a tool operation, use [Modules](references/modules.md) and only the relevant profile. Verify the interface available here. Templates linked from operations are optional.
 
-Templates are optional forms linked by their operations. Include only information needed for the task; omit empty sections and retain existing sufficient records.
+## Continue and reconcile
+
+Read the relevant live contract, operational instruction, results and outstanding actions. Preserve the unit, writer, history and grants when switching interfaces. Resume without redispatching work. State what remains inaccessible.
+
+For an uncertain write, inspect the destination before retrying. Keep confirmed effects. Complete only missing authorized updates. Record any discrepancy and the next action on the working record or, if unavailable, in the current conversation. An unavailable action does not authorize changing the destination or repeating a successful write.

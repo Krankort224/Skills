@@ -1,46 +1,25 @@
 # Acceptance
 
-Review the current result, record authorized acceptance and finish the relevant unit. Keep review, acceptance and record updates distinguishable without imposing separate state fields.
+## Review
 
-## Review the result
+Read the live contract, amendments, handoff and evidence. Check the fixed result against the agreed scope, inherited constraints and criteria. Inspect omissions, regressions, unintended changes and unsupported claims. For required independent checks, exclude authors of the reviewed area, including any record the checker helped write. Verify the final combined revision.
 
-Read the current contract, authorized amendments, handoff and relevant evidence. Check the fixed result against:
+For a standalone review, return findings to the requester. Within an authorized work cycle, record them at its operations owner. For a defect, identify the correction and recheck. Return the same unit to its writer only within the assignment grant under [Definition](definition.md). A successful check establishes readiness. Report whose decision remains. A merged change, completed field or silence supplies no acceptance authority.
 
-- the task/pass purpose, scope and result boundary;
-- inherited decisions and constraints;
-- the actual changed artifact or revision and sufficient verification;
-- unintended changes, regressions, missing results and unsupported claims;
-- any required non-author checks, including areas authored by a checker or recorder.
+## Record a decision
 
-Give a required independent check to someone who did not author the reviewed area. Preserve the writer through corrections and verify the final combined revision. Do not redefine the task to fit the result or require a new participant merely because a task has passes.
+Use explicit user authorization for this unit and result after the required checks. Keep the decision distinct from its publication. Retain one [accepted summary](../templates/accepted-summary.md) per agreed unit in its [outcome location](../references/composition.md). Include the result, decision, evidence, baseline, remaining limits and any reasoning necessary to continue. Link the working history and canonical knowledge. Preserve intermediate comments.
 
-Publish concrete findings on the designated working surface. For defects, identify the necessary correction and sufficient recheck; return through [definition](definition.md) and [execution](execution.md) as needed. A successful review establishes readiness. Without acceptance authorization, report readiness and leave acceptance and closure unperformed.
+1. Resolve the destination, parent, unit and existing summary identifier or section. Verify identity and read the live content. If necessary, search the complete relevant history with pagination. A similar title or the latest comment is insufficient.
+2. **Correction or repeat.** If the verified record already conveys the intended result, skip the write. Otherwise edit it in place. Preserve unrelated edits and relevant earlier decisions. If missing, ambiguous, inaccessible or immutable, report the gap and required action. Never append a substitute or delete and recreate the summary.
+3. **First publication.** Only when authorized, no earlier summary is expected and absence is verified, create the summary once. Keep its stable reference. On an uncertain write, reconcile before retrying under the [continuation rules](../SKILL.md#continue-and-reconcile).
+4. Verify content and identity against the reviewed result. Check [automatic effects](../references/interaction.md#record-the-facts-that-change) before updating related records or a pass checklist. Reconcile only missing authorized changes. For an accepted pass, mark its existing item if present and replace forecasts with final decomposition, accepted result and boundary carried forward. Link its summary and revision. Preserve other passes.
+5. Verify related changes and required non-author checks of the record. If only some updates succeeded, keep the decision and confirmed effects, identify missing updates and complete those under the existing authorization. Do not infer a decision from an incomplete record.
 
-## Record authorized acceptance
+## Correct or reopen
 
-After the required review succeeds, use the user's existing authorization for this exact unit. A broad implementation request, native Done/Closed state, merge or silence is not acceptance authorization. Reuse prior explicit authorization; do not request it again just to repair an incomplete record update.
+A recording error can be fixed under the applicable grant without repeating acceptance. A changed requirement or result needs an impact check. For authorized rework, identify the affected boundary and retained baseline, reopen the affected work and clear its acceptance check where it no longer applies. Preserve prior evidence and unaffected decisions. Reflect the changed applicability in the same summary when authorized. Require renewed verification and an authorized decision for the changed scope before recording its new result. Reuse the original summary identifier.
 
-Publish one durable summary for the accepted task or pass using [accepted-summary.md](../templates/accepted-summary.md). Retain, when material:
+## Complete work
 
-- problems, causes, corrections and accepted decisions;
-- rejected approaches that should not be casually reintroduced;
-- verification, evidence references and remaining limitations;
-- the finished result and exact revision when applicable;
-- the accepted baseline and boundary carried forward;
-- the operational record and continuing instructions needed to resume.
-
-Omit empty sections and chronological replay. The summary must explain the useful outcome even when the complete discussion remains available. Link durable project knowledge at its owner rather than copying it into the summary.
-
-For a multipass task, update the accepted pass's existing top-level checkbox and replace forecasts with its **Final decomposition**, **Accepted result** and **Boundary carried forward**. Link its summary and final revision. Keep future pass contracts intact. Do not add a separate acceptance-status field or new labels.
-
-For a simple task, reconcile its contract only where the authorized final result requires it. Reflect acceptance in the related working record using the arrangement's existing fields or an outcome entry.
-
-Read back the summary and related updates and compare them with the reviewed result and authorization. Complete any required non-author check of an authored acceptance record. Preserve operational comments; consolidation does not require deletion, transcript mirroring or a subsequent cleanup stage.
-
-If a write fails or its result is unknown, inspect the affected destination before retrying. Keep confirmed acceptance and successful writes; record the missing publication/update and finish it within the existing grant. Do not publish a duplicate summary or treat an unreadable record as proof of completion.
-
-## Complete the task or project
-
-Close only when closure is authorized and the relevant result boundary has been accepted. A multipass task requires every major pass and its overall result boundary. A project's outcome is assessed under [projects](projects.md), rather than inferred solely from the number of closed tasks.
-
-Before closing, verify the material contract, accepted outcomes, evidence links and required related updates. Keep persistent knowledge at its canonical source and report any unresolved reconciliation. A tool's closed state alone is not proof that these conditions were met. Stop only completion actions that depend on an unmet condition; preserve the accepted result and other confirmed effects.
+For successful closure, verify closure authority, accepted scope, required summaries and related updates. For a parent, verify required contributions and their integration. A multipass task requires all required passes and its overall boundary. Assess a [project](projects.md) against its own objective. Report any unresolved discrepancy. A cancellation or other authorized resolution without delivery must retain its actual reason.
