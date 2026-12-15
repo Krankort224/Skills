@@ -20,6 +20,7 @@ Skills/
 │   └── delegation/
 ├── level-2/
 │   ├── architecture/
+│   ├── hvac/
 │   └── methodology/
 └── level-3/
     ├── revit/
@@ -109,6 +110,12 @@ Selected style profiles and authored building analyses add evidence-led classifi
 The user chooses the deliverable and format for each task. A concept may be textual when no artifact is requested; any requested artifact is produced and inspected appropriately. The skill has no automatic SVG default or mandatory SVG/raster pair. Its architectural reasoning can inform drawings, 3D and BIM work alongside other skills and tools when relevant to the task; it does not limit the agent's available workflows.
 
 Four bounded Python tools support preliminary area, apparent-solar geometry, glazing-geometry and homogeneous-layer U-value comparisons. They use explicit inputs/units and make no compliance or full-simulation claim. The source map accounts for both pinned upstream packs, all fourteen calculator decisions and retained MIT notices. Jurisdiction/source applicability, assumptions, numerical results and design judgments stay distinguishable.
+
+#### hvac
+
+[HVAC](level-2/hvac/SKILL.md) provides a framework for designing, revising and assessing heating, ventilation, air conditioning and related building systems. Choose an operation by the result needed and use the subject map to trace the decisions it affects. For example, a fan replacement can affect the distribution network, controls, noise and maintenance access even when the rest of the system stays in place.
+
+The framework covers shared engineering principles, operation procedures and rules for assessing evidence. Detailed calculation methods and a Russian regulatory catalog remain outside its current coverage.
 
 ### Level 3
 
