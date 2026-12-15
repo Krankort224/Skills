@@ -43,7 +43,7 @@ Each skill's root routes to progressively loaded resources. A reference, example
 | External products, projects and standards | Their applicable canonical sources, selected through the owning skill. Project-space requires actual application/store contracts; architecture requires jurisdiction/source applicability; Revit requires an actual runtime profile. | Do not edit external owners or import live project/private data into Skills merely to reconcile this overview. |
 | Provenance and preserved identities | Skill-local source/license records and [migration/adoption](../../../README.md#migration-and-adoption). | Preserve historical pins, notices and local adaptations; changes here do not implicitly migrate other repositories. |
 
-Instructions and task/project artifacts use English under their respective contracts. Human-facing source knowledge retains its assigned language; the architecture Russian normative catalog is scoped knowledge, not evidence that every project uses Russian jurisdiction. See [context language](../SKILL.md#shared-principles) and [architecture applicability](../../../level-2/architecture/references/requirements.md#select-a-jurisdiction-module).
+Reusable instructions and machine protocols normally use English. Task and project records follow the [user's language](../../workflow/SKILL.md#authority-and-language) unless the user directs otherwise. Human-facing source knowledge retains its assigned language. The Russian architectural catalog has its own jurisdictional scope. See [context language](../SKILL.md#shared-principles) and [architecture applicability](../../../level-2/architecture/references/requirements.md#select-a-jurisdiction-module).
 
 ## Reading routes
 
