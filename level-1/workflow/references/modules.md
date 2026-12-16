@@ -2,6 +2,10 @@
 
 Use [Composition](composition.md) to determine which facts belong where and [Interaction](interaction.md) for the intended effect on participants and state. A profile explains how one tool can realize those choices independently of other profiles.
 
+## Available profiles
+
+- [GitHub](github/profile.md) covers repository issues, conversations, milestones and Projects, including links to external work.
+
 ## Select a route
 
 1. Identify the unit, information role, existing destination and requested operation. Preserve the user's choice, scope, visibility and authorization.

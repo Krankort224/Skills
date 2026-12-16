@@ -69,7 +69,7 @@ Ordinary graph checks and authorized refresh use the [managed Graphify launcher]
 - [Acceptance](level-1/workflow/operations/acceptance.md) covers review, authorized decisions and corrections to the same summary.
 - [Projects](level-1/workflow/operations/projects.md) covers common goals, checkpoints and membership.
 
-[Interaction](level-1/workflow/references/interaction.md) defines responsibility, native state changes and action-specific dependencies. [Composition](level-1/workflow/references/composition.md) assigns information to records without duplicating tasks or projects. The [module contract](level-1/workflow/references/modules.md) specifies how profiles map this to available controls. Profiles are separate work.
+[Interaction](level-1/workflow/references/interaction.md) defines responsibility, native state changes and action-specific dependencies. [Composition](level-1/workflow/references/composition.md) assigns information to records without duplicating tasks or projects. The [module contract](level-1/workflow/references/modules.md) specifies how profiles map this to available controls. The [GitHub profile](level-1/workflow/references/github/profile.md) covers issue work, milestones, optional Projects and links to external records.
 
 Use the optional forms in `level-1/workflow/templates/` in the user's language. Keep working history and prior grants when resuming.
 
