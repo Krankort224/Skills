@@ -2,6 +2,8 @@
 
 Resolve a selected arrangement or local change using the baseline, required duties, operating cases, available geometry, equipment data and fixed interfaces.
 
+For a changed connection start with [bounded revision](../references/installation.md#bounded-revision). Reconcile [parallel paths](../references/networks.md#parallel-paths) and [controls](../references/performance.md#control-sequences) before fixing the equipment duty.
+
 1. Establish terminal requirements and trace connected paths to sources and sinks. Allocate flow, temperature and pressure conditions at interfaces. Identify where parallel paths share capacity or control.
 2. Match equipment and network behavior using [analysis](analysis.md). Check limiting and low-demand modes, regulation range, auxiliary services and consequences of changed resistance. A replacement with matching nominal capacity still needs compatible operating conditions and connections.
 3. Fit routes, insulation, supports, access and removal paths using [building interfaces](../references/index.md#building-interfaces). Feed changed geometry back into the duty check. If a fixed boundary fails, test changes inside the permitted scope before seeking a revised interface.

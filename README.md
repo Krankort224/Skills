@@ -115,9 +115,9 @@ Four bounded Python tools support preliminary area, apparent-solar geometry, gla
 
 #### hvac
 
-[HVAC](level-2/hvac/SKILL.md) provides a framework for designing, revising and assessing heating, ventilation, air conditioning and related building systems. Choose an operation by the result needed and use the subject map to trace the decisions it affects. For example, a fan replacement can affect the distribution network, controls, noise and maintenance access even when the rest of the system stays in place.
+[HVAC](level-2/hvac/SKILL.md) provides baseline engineering methods for designing, revising and assessing heating, ventilation, air conditioning and related building systems. Choose the operation by the result needed, then use the [subject map](level-2/hvac/references/index.md) to trace affected decisions. For a fan replacement, check the operating point in the existing network, control response, noise and maintenance access. The [calculator guide](level-2/hvac/references/calculators.md) defines inputs and limits for supported calculations. The [coverage matrix](level-2/hvac/maintenance/coverage.md) records checks and remaining gaps.
 
-The framework covers shared engineering principles, operation procedures and rules for assessing evidence. Detailed calculation methods and a Russian regulatory catalog remain outside its current coverage.
+The engineering methods are independent of jurisdiction. Use the separate [Russian regulatory catalog](level-2/hvac/references/normative/ru/index.md) when project evidence establishes Russian jurisdiction. Register checks document the scope of the catalog. For a specific project, verify the governing provisions, editions, exceptions and any regional or municipal requirements.
 
 ### Level 3
 

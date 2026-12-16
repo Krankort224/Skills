@@ -19,7 +19,7 @@ Establish location, governing authority, project stage and relevant date, use, s
 
 For an established jurisdiction, select the relevant national and, where applicable, regional, municipal and special provisions. Verify each decisive requirement at its authoritative source. Keep document identity, issuer, official locator, provision, edition, amendments, effective period, scope, exclusions, cross-references, applicability rationale, verification date and gaps together. Distinguish binding provisions, contractual adoption and guidance. Record unresolved conflicts or unverified status against the affected claim.
 
-When using a catalog, read each selected record with its conditions and exceptions, then check the governing text before asserting compliance. Keep the verified provision and its applicability in the jurisdiction record. Pass the applicable constraint to the engineering method as an input. This framework contains no jurisdiction catalog.
+Follow [jurisdiction selection](requirements.md) and the [module index](normative/index.md). Read each selected record with its conditions and exceptions, then check the governing text before asserting compliance. Retain the applicable provision and verification evidence with the project decision. Pass the applicable constraint to the engineering method as an input.
 
 ## Method ownership
 

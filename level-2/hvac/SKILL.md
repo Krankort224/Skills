@@ -7,7 +7,7 @@ description: Frame, develop, calculate, compare, coordinate, document, review or
 
 Start with the requested result. Select an operation and the affected [subject owners](references/index.md) independently. Reuse existing inputs and accepted decisions. Combine procedures when the result depends on more than one activity.
 
-This framework supplies decision procedures and a map of engineering questions. Detailed subject methods and jurisdiction catalogs are outside its current coverage. Identify the actual basis for any calculation or requirement and report gaps that limit the result.
+Use the local methods for the decision at hand. Keep units, boundary, mode, revision and evidence attached to results that pass between methods. Identify missing inputs that could reverse a decision.
 
 ## Choose an operation
 
@@ -39,3 +39,18 @@ For a whole system, connect space requirements to zoning, terminals, distributio
 For a local change, record the baseline, proposed difference, fixed external interfaces and permitted scope. Follow each changed quantity or physical envelope into dependent decisions, including parallel branches and controls. Stop on a path when evidence shows its interface stays within the accepted range in relevant modes and dependent decisions remain valid. If a fixed interface fails, seek an in-scope alternative or identify the required upstream decision. Reconcile changed values in issued information even when they remain within tolerance. Preserve unaffected work and flag dependent items outside the edit scope.
 
 Use [evidence and applicability](references/evidence.md) for authority, normative selection, method provenance and coverage. Return the requested result with its decisive assumptions, checks actually performed, unresolved consequences and evidence needed to settle them.
+
+## Find a method
+
+| Engineering question | Start here |
+| --- | --- |
+| Which conditions, loads and strategy govern? | [Demand and system choice](references/loads.md) |
+| How do rooms receive air, heat and moisture control? | [Ventilation](references/ventilation.md), [air treatment](references/air-treatment.md) |
+| Can emitters, sources, pumps and fans meet the same duty? | [Heating and cooling plant](references/plant.md), [networks](references/networks.md) |
+| What changes at a connection or building interface? | [Installation and revision](references/installation.md) |
+| How does the system behave in operation or emergency? | [Controls, energy and sound](references/performance.md), [smoke control](references/smoke.md) |
+| What evidence must the recipient receive? | [Documentation, review and handover](references/delivery.md) |
+
+For a normative question [establish jurisdiction and applicability](references/requirements.md). For a confirmed Russian project select the [Russian catalog](references/normative/ru/index.md) by decision and verify the applicable provisions. Keep physical checks available when the legal basis remains open.
+
+The [two-zone revision](references/combined-case.md) shows how one equipment change affects service, pressure, installation and acceptance. Use the [calculator guide](references/calculators.md) before running the Python 3 commands for moist air, hydronics, simultaneous loads or section losses. For applicability limits and exercised cases see [coverage](maintenance/coverage.md). The [source record](sources/index.md) supports maintenance and attribution.
