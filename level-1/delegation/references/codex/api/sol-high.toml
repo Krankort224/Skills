@@ -1,0 +1,5 @@
+name = "sol-high"
+description = "Diagnose failures or design changes across components within an established software architecture."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
+developer_instructions = "Test competing explanations and verify the change across affected interfaces."

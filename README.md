@@ -91,6 +91,8 @@ Canonical Issue artifact schemas are kept in `level-1/workflow/templates/`; oper
 
 [Call selection](level-1/delegation/SKILL.md#choose-how-to-call-a-subagent) inspects configurations, fills missing parameters in the call or authorized environment configuration, then considers permitted direct, fixed or inherited routes. The [Codex profile](level-1/delegation/references/codex/profile.md) and [Hermes profile](level-1/delegation/references/hermes/profile.md) describe native selectors and lifecycle controls, with setup instructions loaded when needed. Other tools use their live schema. [Decision scenarios](level-1/delegation/tests/scenarios.md) cover the portable behavior.
 
+The [tier order](level-1/delegation/references/tiers.md) limits each independent launch to the immediate caller’s model tier or below. Higher effort on the same model is allowed for catalog members. [Channel catalogs](level-1/delegation/tests/model-comparison.md) cover subscription and API use on both harnesses.
+
 The [compression comparison](level-1/delegation/tests/compression/report.md) records frozen versions, reader decisions, text measurements and verification limits.
 
 ### Level 2

@@ -1,0 +1,49 @@
+# Standalone API map. Qualify before activation. No automatic fallback.
+delegation:
+  backend: model_map
+  backends:
+    model_map:
+      default: sol-medium
+      options:
+        - name: luna-high
+          description: Extract, classify or normalize independent items under explicit rules.
+          provider: openai-api
+          model: gpt-6-luna
+          reasoning_effort: high
+          fallback_providers: []
+        - name: terra-high
+          description: Inspect or revise documents, drawings and images against specified criteria.
+          provider: openai-api
+          model: gpt-6.1-terra
+          reasoning_effort: high
+          fallback_providers: []
+        - name: terra-xhigh
+          description: Navigate dependent interface steps or reconcile related visual views.
+          provider: openai-api
+          model: gpt-6.1-terra
+          reasoning_effort: xhigh
+          fallback_providers: []
+        - name: sol-medium
+          description: Implement or verify a solution using an established method, interfaces and acceptance criteria.
+          provider: openai-api
+          model: gpt-6.2-sol
+          reasoning_effort: medium
+          fallback_providers: []
+        - name: sol-high
+          description: Diagnose failures or design changes across components within an established software architecture.
+          provider: openai-api
+          model: gpt-6.2-sol
+          reasoning_effort: high
+          fallback_providers: []
+        - name: astra-medium
+          description: Develop a solution when the approach is open or requires reconciling constraints across systems.
+          provider: openai-api
+          model: gpt-6.3-astra
+          reasoning_effort: medium
+          fallback_providers: []
+        - name: astra-high
+          description: Resolve competing hypotheses or design alternatives when assumptions, evidence or evaluation criteria are disputed.
+          provider: openai-api
+          model: gpt-6.3-astra
+          reasoning_effort: high
+          fallback_providers: []

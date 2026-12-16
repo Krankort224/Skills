@@ -1,40 +1,43 @@
-# Subscription, no-fallback example, not a deployment policy. See profile.md
-# before adopting, including when API-first or subscription-only is required.
+# Standalone subscription map. Qualify before activation. No automatic fallback.
 delegation:
   backend: model_map
   backends:
     model_map:
-      default: terra-high
-      # These per-option lists disable fallback only for this example. Adapt
-      # them before adoption; do not overwrite the profile-wide child chain.
+      default: sol-medium
       options:
         - name: luna-high
-          description: Extract fields or classify items using clear, repeatable rules.
+          description: Extract, classify or normalize independent items under explicit rules.
           provider: openai-codex
           model: gpt-6-luna
           reasoning_effort: high
           fallback_providers: []
-        - name: luna-max
-          description: Reconcile harder rule interactions across a batch of items.
-          provider: openai-codex
-          model: gpt-6-luna
-          reasoning_effort: max
-          fallback_providers: []
         - name: terra-high
-          description: Interpret visual evidence or inspect and revise documents.
+          description: Inspect or revise documents, drawings and images against specified criteria.
           provider: openai-codex
           model: gpt-6.1-terra
           reasoning_effort: high
           fallback_providers: []
         - name: terra-xhigh
-          description: Carry out multistep work in a graphical interface and verify its state.
+          description: Navigate dependent interface steps or reconcile related visual views.
           provider: openai-codex
           model: gpt-6.1-terra
           reasoning_effort: xhigh
           fallback_providers: []
-        - name: sol-high
-          description: Implement software, debug failures, or make software architecture decisions.
+        - name: sol-medium
+          description: Implement or verify a solution using an established method, interfaces and acceptance criteria.
           provider: openai-codex
           model: gpt-6.2-sol
+          reasoning_effort: medium
+          fallback_providers: []
+        - name: astra-medium
+          description: Develop a solution when the approach is open or requires reconciling constraints across systems.
+          provider: openai-codex
+          model: gpt-6.3-astra
+          reasoning_effort: medium
+          fallback_providers: []
+        - name: astra-high
+          description: Resolve competing hypotheses or design alternatives when assumptions, evidence or evaluation criteria are disputed.
+          provider: openai-codex
+          model: gpt-6.3-astra
           reasoning_effort: high
           fallback_providers: []

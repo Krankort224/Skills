@@ -1,0 +1,5 @@
+name = "astra-medium"
+description = "Develop a solution when the approach is open or requires reconciling constraints across systems."
+model = "gpt-6.3-astra"
+model_reasoning_effort = "medium"
+developer_instructions = "Compare viable approaches and verify the chosen solution against the combined constraints."

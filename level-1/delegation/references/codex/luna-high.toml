@@ -1,8 +1,5 @@
 name = "luna-high"
-description = "Extract data or classify many items under clear, repeatable rules."
+description = "Extract, classify or normalize independent items under explicit rules."
 model = "gpt-6-luna"
 model_reasoning_effort = "high"
-developer_instructions = """
-Apply the specified rules consistently across the assigned inputs. Check
-coverage and flag missing or ambiguous input.
-"""
+developer_instructions = "Check coverage. Return ambiguous items to the owner without inventing rules."

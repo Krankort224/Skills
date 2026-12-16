@@ -15,7 +15,11 @@ Handle children of the current session. Stop and report any delegation requiring
 
 ## Choose how to call a subagent
 
-Use the matching [environment profile](references/); otherwise use the live schema. Routes below are child calls.
+Use the matching [environment profile](references/) or, if none applies, the live schema.
+
+At every depth, including the root, compare each proposed child with the **immediate caller’s current model**. Never independently select a higher model tier. Higher effort on the same model is allowed subject to the applicable pool and task limits. Effort and depth do not determine tier. Use the [catalog order](references/tiers.md) or an explicit order for other models. When the order is unknown, proceed only if the route guarantees the same model or enforces the caller’s ceiling.
+
+Apply this check before dispatch to every reachable route, including defaults, retries, continuations and automatic fallbacks. If any leg exceeds the ceiling, do not start the chain. A general grant to delegate does not authorize an upgrade. If a higher tier is needed, return the need to the parent, who applies the same rule to its own launch. At the root report the unmet need. Only an explicit user instruction for that higher-tier call overrides this ceiling.
 
 1. Inspect environment configurations and applicable skill presets. Select a fitting, permitted configuration if available; verify its live selector.
 2. Supply missing parameters needed for the contribution in the current call when supported.
@@ -31,7 +35,7 @@ Give each child a **task package**:
 
 - Result and acceptance check; owner, scope and dependencies.
 - Sources, versions, access paths and settled decisions.
-- Role, permitted tools and effects, write area or read-only scope.
+- Role, permitted tools and effects, write area or read-only scope. For delegated launch authority, include the active catalog and tier order.
 - Required shared methods and resources to read and apply on current `main`.
 - Return destination, artifact or finding, version, evidence and checks.
 

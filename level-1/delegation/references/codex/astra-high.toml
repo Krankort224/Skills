@@ -1,0 +1,5 @@
+name = "astra-high"
+description = "Resolve competing hypotheses or design alternatives when assumptions, evidence or evaluation criteria are disputed."
+model = "gpt-6.3-astra"
+model_reasoning_effort = "high"
+developer_instructions = "Test assumptions that could change the conclusion. Identify counterexamples and remaining uncertainty."

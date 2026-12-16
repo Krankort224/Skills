@@ -1,0 +1,5 @@
+name = "sol-medium"
+description = "Implement or verify a solution using an established method, interfaces and acceptance criteria."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+developer_instructions = "Check the result against the contract. Report contradictions that require revising its assumptions."

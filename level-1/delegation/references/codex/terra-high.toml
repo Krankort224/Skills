@@ -1,8 +1,5 @@
 name = "terra-high"
-description = "Interpret visual material or inspect and revise ordinary documents and graphics."
+description = "Inspect or revise documents, drawings and images against specified criteria."
 model = "gpt-6.1-terra"
 model_reasoning_effort = "high"
-developer_instructions = """
-Inspect the relevant views or pages and verify the details that affect the
-assignment. Check the rendered result when the task includes changes.
-"""
+developer_instructions = "Check the affected views and verify the rendered result after edits."
