@@ -16,7 +16,7 @@ Start with the requested result. Derive the procedure from the task, its actual 
 | Pass | A separately accepted part of one task. Its purpose and acceptance criteria belong to that task. |
 | Record | A card, section, comment or document holding information for a particular scope. Several records can serve one task. An incoming report may lead to zero or more tasks. |
 
-Identify the unit each record represents. A separate card need not be a separate task. A contribution within an assignment need not have a card at all. Use existing identifiers and links.
+Identify the unit each record represents. A separate card need not be a separate task. A contribution within an assignment need not have a card at all. Keep existing identifiers and links. For tasks in a numbered project stage, use the [local task ID](operations/definition.md#local-task-ids) alongside the tool's own identifier.
 
 ## Authority and language
 

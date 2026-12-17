@@ -10,6 +10,14 @@ A proposal can end in the conversation. For incoming signals without a defined r
 4. Resolve records under [Composition](../references/composition.md). Use [task.md](../templates/task.md) as needed. Keep each pass's purpose, initial boundary and acceptance criteria in the task or in an explicitly linked, verified definition. Preserve that route when shortening a record. A working link alone cannot replace the criteria. A pass checklist is optional and marks whole-pass acceptance only.
 5. Check the actual [tool controls](../references/modules.md) and the grant for each record. Verify the saved identity, destination, relationships and material content. Keep the references for continuation.
 
+## Local task IDs
+
+Within a project, use `M.<stage>-<task>` for a task and `M.<stage>-<task>.<letter>` for its subtask. Use the literal Latin `M` and the stage number from the project plan. Number tasks from 1 within each stage. Assign lowercase Latin letters in sibling order under each task (`a`, `b`, `c`, …, `z`, `aa`, `ab`, …).
+
+For example, the third task in stage 2 is `M.2-3`. Its first two subtasks are `M.2-3.a` and `M.2-3.b`. The first subtask of the next task is `M.2-4.a`. A separately accepted pass keeps its own key.
+
+Check the project plan for existing IDs. For new work, continue after the highest assigned number in the stage or letter sequence under the parent. Reuse the same local ID for the same unit across records. Preserve assigned IDs through renames and reordering. Do not infer dependencies from numbering or use a local ID as a service object ID. If the stage is unknown, keep existing references and leave the local ID unset.
+
 ## Amend a contract
 
 Apply authorized changes at the definition owner. Identify affected units, instructions and checks. Preserve unaffected decisions and correct any stale gates or misleading working references within the grant. Keep an implementation forecast distinct from the agreed boundary. For a previously accepted result follow [Acceptance](acceptance.md#correct-or-reopen).

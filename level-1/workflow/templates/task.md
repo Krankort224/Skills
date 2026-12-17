@@ -22,6 +22,7 @@
 
 ## Records and relationships
 
+- <Local task or subtask ID when the project stage is numbered>
 - <Project, checkpoint, parent, sources and record roles where relevant>
 - <Contribution to the parent and integration check for a subtask>
 - <Action, required input or decision and release condition, if constrained>

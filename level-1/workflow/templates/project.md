@@ -19,7 +19,7 @@
 
 ## Tasks and sources
 
-- <Task/source reference and its role>
+- <Task or source reference and its role. Include the local task ID for a numbered stage>
 
 ## Responsibility
 
