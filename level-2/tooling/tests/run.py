@@ -6,11 +6,38 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import unittest
 from pathlib import Path
 
 
+SUITES = {
+    "api_cli": ("test_records.Interfaces", {"test_api", "test_cli", "test_contention_and_restart"}),
+    "mcp": ("test_records.Protocol", {"test_read_only_consumer", "test_real_stdio",
+                                     "test_reject_bad_pages", "test_reject_incompatible_catalogue"}),
+    "pdf": ("test_effects.Delivery", {"test_visible_change"}),
+}
+
+
+def run_group(name, *args):
+    if name == "archive":
+        from test_archive import check
+        check(Path(args[0]))
+        completed = ["test_archive.check"]
+    else:
+        selector, required = SUITES[name]
+        suite = unittest.defaultTestLoader.loadTestsFromName(selector)
+        discovered = [case.id().rsplit(".", 1)[-1] for case in suite]
+        result = unittest.TextTestRunner(verbosity=2).run(suite)
+        if (not result.wasSuccessful() or result.skipped or result.expectedFailures
+                or result.testsRun != len(discovered) or not required.issubset(discovered)):
+            return 1
+        completed = discovered
+    print("COMPLETED " + json.dumps(completed))
+    return 0
+
+
 def execute(python, root, test, *args):
-    command = [python, "-B", "-X", "utf8", str(root / "tests" / test), *args]
+    command = [python, "-B", "-X", "utf8", str(root / "tests" / "run.py"), "--group", test, *args]
     try:
         result = subprocess.run(command, cwd=root.parent, capture_output=True, timeout=160,
                                 stdin=subprocess.DEVNULL, encoding="utf8", errors="replace")
@@ -20,7 +47,14 @@ def execute(python, root, test, *args):
     for path, alias in ((root.parent, "<trial>"), (Path.home(), "<home>"),
                         (Path(tempfile.gettempdir()), "<tmp>")):
         output = output.replace(repr(str(path))[1:-1], alias).replace(str(path), alias)
-    return {"test": test, "status": "passed" if result.returncode == 0 else "failed",
+    last = result.stdout.strip().splitlines()[-1:] or [""]
+    try:
+        completed = json.loads(last[0][10:]) if last[0].startswith("COMPLETED ") else []
+    except ValueError:
+        completed = []
+    required = {"test_archive.check"} if test == "archive" else SUITES[test][1]
+    passed = result.returncode == 0 and isinstance(completed, list) and required.issubset(completed)
+    return {"test": test, "status": "passed" if passed else "failed", "completed": completed,
             "exit": result.returncode, "output": output[-4000:]}
 
 
@@ -41,17 +75,19 @@ def main():
                 shutil.copyfile(path, root / part / path.name)
         hashes = {f.relative_to(root).as_posix(): hashlib.sha256(f.read_bytes()).hexdigest()
                   for f in sorted(root.rglob("*.py"))}
-        checks = {"api_cli": execute(sys.executable, root, "test_records.py", "Interfaces", "-v")}
-        for name, selected, python, test, args in [
-            ("mcp", options.mcp_python, options.mcp_python, "test_records.py", ["Protocol", "-v"]),
-            ("archive", options.seven_zip, sys.executable, "test_archive.py", [options.seven_zip]),
-            ("pdf", options.pdf_python, options.pdf_python, "test_effects.py", ["-v"]),
+        checks = {"api_cli": execute(sys.executable, root, "api_cli")}
+        for name, selected, python, args in [
+            ("mcp", options.mcp_python, options.mcp_python, []),
+            ("archive", options.seven_zip, sys.executable, [options.seven_zip]),
+            ("pdf", options.pdf_python, options.pdf_python, []),
         ]:
-            checks[name] = (execute(python, root, test, *args) if selected
+            checks[name] = (execute(python, root, name, *args) if selected
                             else {"status": "omitted", "reason": "not selected"})
         print(json.dumps({"sources": hashes, "checks": checks}, indent=2))
         return int(any(item["status"] == "failed" for item in checks.values()))
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--group"]:
+        sys.exit(run_group(*sys.argv[2:]))
     sys.exit(main())

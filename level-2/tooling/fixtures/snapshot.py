@@ -7,28 +7,25 @@ from pathlib import Path
 import anyio
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
-from pydantic import BaseModel, ConfigDict, Field
+
+from contracts import Page, Scan
 
 
-class Row(BaseModel):
-    model_config = ConfigDict(strict=True, extra="forbid")
-    id: int = Field(gt=0)
-    name: str = Field(min_length=1, max_length=80)
-    quantity: int = Field(ge=0, le=1_000_000)
-
-
-class Page(BaseModel):
-    model_config = ConfigDict(strict=True, extra="forbid")
-    items: list[Row] = Field(max_length=50)
-    next: int | None
+def check_catalogue(catalogue):
+    # This dedicated consumer supports exactly one discovery page and a known contract.
+    if catalogue.nextCursor is not None:
+        raise ValueError("catalogue pagination unsupported")
+    matches = [tool for tool in catalogue.tools if tool.name == "scan"]
+    if len(matches) != 1:
+        raise ValueError("missing or ambiguous scan")
+    tool = matches[0]
+    if tool.inputSchema != Scan.model_json_schema() or tool.outputSchema != Page.model_json_schema():
+        raise ValueError("incompatible scan")
 
 
 async def collect(session, limit: int):
-    # The sample server advertises its two tools on one page.
     catalogue = await session.list_tools()
-    tool = next((t for t in catalogue.tools if t.name == "scan"), None)
-    if not tool or set(tool.inputSchema.get("properties", {})) != {"after", "limit"}:
-        raise ValueError("incompatible scan")
+    check_catalogue(catalogue)
     after = 0
     rows = []
     for _ in range(100):

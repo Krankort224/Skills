@@ -125,9 +125,11 @@ class Protocol(unittest.IsolatedAsyncioTestCase):
         from unittest.mock import AsyncMock
         from snapshot import collect
 
-        scan = SimpleNamespace(name="scan", inputSchema={"properties": {"after": {}, "limit": {}}})
+        from contracts import Page, Scan
+        scan = SimpleNamespace(name="scan", inputSchema=Scan.model_json_schema(),
+                               outputSchema=Page.model_json_schema())
         session = AsyncMock()
-        session.list_tools.return_value = SimpleNamespace(tools=[scan])
+        session.list_tools.return_value = SimpleNamespace(tools=[scan], nextCursor=None)
         first = SimpleNamespace(isError=False, structuredContent={"items": [A], "next": 1})
         for bad in [first, SimpleNamespace(isError=True),
                     SimpleNamespace(isError=False, structuredContent={"items": [], "next": 1}),
@@ -135,6 +137,25 @@ class Protocol(unittest.IsolatedAsyncioTestCase):
             session.call_tool.side_effect = [first, bad]
             with self.assertRaises(ValueError):
                 await collect(session, 1)
+
+    async def test_reject_incompatible_catalogue(self):
+        from types import SimpleNamespace
+        from unittest.mock import AsyncMock
+        from contracts import Page, Scan
+        from snapshot import collect
+
+        session = AsyncMock()
+        good = SimpleNamespace(name="scan", inputSchema=Scan.model_json_schema(),
+                               outputSchema=Page.model_json_schema())
+        bad = SimpleNamespace(name="scan", inputSchema=Scan.model_json_schema(),
+                              outputSchema=Page.model_json_schema())
+        bad.inputSchema["properties"]["after"]["type"] = "string"
+        missing = SimpleNamespace(name="scan", inputSchema=Scan.model_json_schema(), outputSchema=None)
+        for tools, cursor in (([bad], None), ([missing], None), ([good], "more"), ([], None), ([good, good], None)):
+            session.list_tools.return_value = SimpleNamespace(tools=tools, nextCursor=cursor)
+            with self.assertRaises(ValueError):
+                await collect(session, 1)
+            session.call_tool.assert_not_called()
 
     async def test_real_stdio(self):
         import anyio
@@ -152,7 +173,11 @@ class Protocol(unittest.IsolatedAsyncioTestCase):
                 async with stdio_client(launch) as streams, ClientSession(*streams) as session:
                     hello = await session.initialize()
                     print("MCP", hello.protocolVersion, "writable", writable)
-                    schemas = {t.name: t.inputSchema for t in (await session.list_tools()).tools}
+                    tools = (await session.list_tools()).tools
+                    outputs = {t.name: t.outputSchema for t in tools}
+                    self.assertEqual(set(outputs["put"]["required"]), {"id", "name", "quantity"})
+                    self.assertEqual(set(outputs["scan"]["required"]), {"items", "next"})
+                    schemas = {t.name: t.inputSchema for t in tools}
                     self.assertEqual(set(schemas), {"scan", "put"})
                     self.assertEqual(set(schemas["put"]["properties"]), {"name", "quantity"})
                     self.assertEqual(set(schemas["scan"]["properties"]), {"after", "limit"})

@@ -8,25 +8,10 @@ import anyio
 from mcp.server.lowlevel import Server
 from mcp.server.stdio import stdio_server
 from mcp.types import CallToolResult, TextContent, Tool
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import ValidationError
 
+from contracts import Page, Put, Row, Scan
 from records import Records, Rejected
-
-
-class Arguments(BaseModel):
-    model_config = ConfigDict(extra="forbid", strict=True)
-
-
-class Scan(Arguments):
-    """Read items by ascending ID. Pass next as after until next is null."""
-    after: int = Field(0, ge=0, le=2**63 - 1)
-    limit: int = Field(10, ge=1, le=50)
-
-
-class Put(Arguments):
-    """Set absolute quantity by name. Requires operator-enabled writes."""
-    name: str
-    quantity: int = Field(ge=0, le=1_000_000)
 
 
 def reply(data, *, failed=False) -> CallToolResult:
@@ -36,12 +21,13 @@ def reply(data, *, failed=False) -> CallToolResult:
 
 async def serve(api: Records):
     server = Server("local-records")
-    routes = {"scan": (Scan, api.scan), "put": (Put, api.put)}
+    routes = {"scan": (Scan, api.scan, Page), "put": (Put, api.put, Row)}
 
     @server.list_tools()
     async def tools():
-        return [Tool(name=name, description=model.__doc__, inputSchema=model.model_json_schema())
-                for name, (model, _) in routes.items()]
+        return [Tool(name=name, description=model.__doc__, inputSchema=model.model_json_schema(),
+                     outputSchema=output.model_json_schema())
+                for name, (model, _, output) in routes.items()]
 
     # Validate the full raw object with the advertised model before binding arguments.
     # This preserves unsupported options and keeps errors structured and redacted.
@@ -49,7 +35,7 @@ async def serve(api: Records):
     async def dispatch(name, arguments):
         if name not in routes:
             return reply({"error": "unknown_tool"}, failed=True)
-        model, operation = routes[name]
+        model, operation, output = routes[name]
         try:
             params = model.model_validate(arguments)
         except ValidationError as exc:
@@ -58,7 +44,10 @@ async def serve(api: Records):
             code = "invalid_integer" if kinds <= bounds else "invalid_arguments"
             return reply({"error": code}, failed=True)
         try:
-            return reply(operation(**params.model_dump()))
+            result = operation(**params.model_dump())
+            return reply(output.model_validate(result).model_dump())
+        except ValidationError:
+            return reply({"error": "invalid_backend_result"}, failed=True)
         except Rejected as exc:
             return reply({"error": str(exc)}, failed=True)
         except sqlite3.Error:

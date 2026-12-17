@@ -37,9 +37,11 @@ Use `python tests/run.py` for the standard-library checks. Add `--mcp-python PAT
 | --- | --- | --- |
 | API and CLI | Interfaces — identical IDs, quantities, cursor and restart state read in SQL | Refused write, invalid quantity, missing store and conflicting writer followed by recovery |
 | Server | Protocol.test_real_stdio — initialize, inspect schemas, call both tools and reopen | Unknown options including `dry_run`, wrong types, missing field and restricted launch. Check every rejected put against SQL. |
-| Existing MCP backend | Protocol.test_read_only_consumer — two pages to one JSON result, unchanged database bytes | Missing database via real child. Simulated invalid continuations and failed second page in test_reject_bad_pages. |
+| Existing MCP backend | Protocol.test_read_only_consumer — two pages to one JSON result, unchanged database bytes | Missing database via real child. Reject changed input/output schemas and additional catalogue pages, malformed continuations and failed second page. |
 | Stateful delivery | test_archive.py — plan and native ZIP, independent member and content check | Inert backend during planning, missing backend, existing destination and repeat on a new path |
 | Final effect | [test_effects.py](test_effects.py) — issue synthetic PDF, render at two scales with PDFium and check new, old and fixed positions | Swap in a valid stale page after preview and detect the lost edit |
+
+The [shared fixture contracts](../fixtures/contracts.py) bind both ends of this example. The consumer intentionally requires exact schema agreement, even for descriptions. For other hosts choose a documented version or compatibility policy. The runner checks completion of named cases and rejects skipped, missing or empty suites. When adding a required case include it in the runner's inventory.
 
 For an independent transfer, give another executor only the task and ordinary help or handoff. Withhold the tests and expected transcript. Example: ask for a small local CLI comparing two text deliveries with the host's file comparison utility. Specify destination and host. Distinguish identical, different and indeterminate. Check byte identity, non-ASCII paths, space-containing names, empty inputs, line endings and missing files. Then ask another consumer to add optional ASCII case folding and rerun the unchanged baseline and a mixed sequence. Keep the default byte comparison. A new version can preserve behavior while reporting a new build.
 
