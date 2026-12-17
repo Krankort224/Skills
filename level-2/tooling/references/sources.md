@@ -1,0 +1,35 @@
+# Source and adaptation record
+
+This skill contains original procedures and examples. The source snapshots below identify evidence consulted for design, not dependencies. The method works offline. Match protocol and host documentation to the target release. Recheck file-level terms, vendored material, notices and runtime dependencies before any future redistribution.
+
+## Primary method
+
+[CLI-Anything HARNESS.md](https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/cli-anything-plugin/HARNESS.md) and [plugin license](https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/cli-anything-plugin/LICENSE) at `34f519533bc175d2fe287ab8316b0dd99bb9cc43` (Apache-2.0). Adapted the research sequence, real-backend boundary, representative end-to-end jobs and verification of outputs. The local method selects an interface per task. It does not import the generator, its command templates, Python packaging conventions, REPL skin or publication flow.
+
+[CLI-Hub registry code](https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/cli-hub/cli_hub/registry.py), [catalogue](https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/registry.json) and [analytics](https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/cli-hub/cli_hub/analytics.py) at the same revision illustrate candidate discovery, caching and network effects. The hub uses remote catalogues and includes opt-out analytics. Inspect data handling before sending search terms. No installation or live catalogue is needed here.
+
+### Backend comparison
+
+Read the command modules, sibling `tests/test_full_e2e.py` and each package's `agent-harness/setup.py` at that revision. These observations concern code and test intent. No upstream suite was run. The [root license](https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/LICENSE) is Apache-2.0. Package signals below are recorded separately. No third-party code, data, notices or assets were bundled.
+
+| Example | Useful distinction and local decision | Package evidence |
+| --- | --- | --- |
+| [freecad](https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/freecad/agent-harness/cli_anything/freecad/freecad_cli.py) | Separate session/intermediate geometry checks from real native rendering and CLI subprocess tests. Adopt layered checks. | Apache-2.0 declared. Native backend still required for its operations. |
+| [inkscape](https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/inkscape/agent-harness/cli_anything/inkscape/inkscape_cli.py) | Inspect project state and SVG validity separately. A JSON project open is insufficient evidence for arbitrary SVG round trips. Check conditional image-test skips. | MIT classifier differs from root. Resolve before copying. |
+| [libreoffice](https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/libreoffice/agent-harness/cli_anything/libreoffice/libreoffice_cli.py) | Separate Writer, Calc and Impress behavior. Inspect ODF archive members independently from conversion by the office binary. | MIT classifier differs from root. Resolve before copying. |
+| [drawio](https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/drawio/agent-harness/cli_anything/drawio/drawio_cli.py) | Check shapes, pages and connectors in round trips separately from actual renderer export. | MIT classifier differs from root. Resolve before copying. |
+| [openrefine](https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/openrefine/agent-harness/cli_anything/openrefine/openrefine_cli.py) | Distinguish saved operation recipes and session state from a live HTTP backend. Probe version, import and read actual rows. | Click, requests and prompt-toolkit declared. No package license field found. |
+
+## Additional design evidence
+
+| Source snapshot | Decision and limits |
+| --- | --- |
+| [Anthropic mcp-builder](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/mcp-builder/SKILL.md) · [local Apache-2.0](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/mcp-builder/LICENSE.txt) | Use task-oriented evaluation after real calls. Omit bundled scripts, scoring infrastructure and host-specific setup. |
+| [ECC mcp-server-patterns](https://github.com/affaan-m/ECC/blob/212717e508c9a0f30032cda16d192cc5c3fa976b/skills/mcp-server-patterns/SKILL.md) · [MIT](https://github.com/affaan-m/ECC/blob/212717e508c9a0f30032cda16d192cc5c3fa976b/LICENSE) | Take schema, transport, rate and error checks. Replace historical import examples with versioned guidance. |
+| [Addy api-and-interface-design](https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/api-and-interface-design/SKILL.md) · [MIT](https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/LICENSE) | Apply compatibility, validation and idempotency principles to actual workflows. No REST-only requirement. |
+| [MCP tools](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/5f5440bb26a62e2cf3440b92da5a667efa03b267/docs/specification/2026-07-28/server/tools.mdx) · [terms](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/5f5440bb26a62e2cf3440b92da5a667efa03b267/LICENSE) | Reference for tools, schemas and errors. Check the negotiated edition. The [2025-11-25 edition](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) applies to the Python example. |
+| [Python SDK v1.30.0](https://github.com/modelcontextprotocol/python-sdk/blob/8c2fa6eabacde869d75568e33b9d466b58c2f512/README.md) · [MIT](https://github.com/modelcontextprotocol/python-sdk/blob/8c2fa6eabacde869d75568e33b9d466b58c2f512/LICENSE) | External test dependency. Reproduce the pinned v1 example separately from v2. |
+| [TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk/blob/abf757e9914778291a167837c919cee97a7db75b/README.md) · [terms](https://github.com/modelcontextprotocol/typescript-sdk/blob/abf757e9914778291a167837c919cee97a7db75b/LICENSE) | Reference only for package split and version selection. As with the newer specification snapshot, the license file describes the Apache-2.0 transition, retained MIT contributions and CC-BY-4.0 documentation terms. |
+| [Executor composition case](https://github.com/Krankort224/Operations-hub/blob/b48c989974494d89eec986dbd065abffbf48a2a3/docs/architecture/overview.md) | Study of direct upstream reuse, explicit adaptations and host-owned authorization. Internal reference only. No reuse grant assumed. No operational settings or source imported. |
+
+Runtime manuals linked in individual profiles guide matching implementations. The bundled examples use a separately installed SDK and an optional operator-provided executable. They do not distribute either product. No catalogue availability, account or specific project checkout is required for the method.

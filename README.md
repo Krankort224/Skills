@@ -21,7 +21,8 @@ Skills/
 ├── level-2/
 │   ├── architecture/
 │   ├── hvac/
-│   └── methodology/
+│   ├── methodology/
+│   └── tooling/
 └── level-3/
     ├── revit/
     ├── word/
@@ -103,6 +104,10 @@ The [compression comparison](level-1/delegation/tests/compression/report.md) rec
 
 For detailed investigations, the [model](level-2/methodology/references/models.md) and [experiment](level-2/methodology/references/experiments.md) references cover verification and reproducible evidence. Method evaluation can use observations from ordinary work, including a pending proposal or memory. A request to list those records needs only the list. Maintainers can use the [discovery and execution checks](level-2/methodology/tests/method-review.md) to compare revisions.
 
+#### tooling
+
+[Tooling](level-2/tooling/SKILL.md) investigates unfamiliar software and builds, adapts, verifies or diagnoses integrations. [Discovery](level-2/tooling/operations/discover.md) and [design](level-2/tooling/operations/design.md) start from a complete user workflow. The assignment selects the destination and execution environment. CLI, MCP, API and native routes are optional. [Qualification](level-2/tooling/tests/README.md) covers local examples, reproducible checks and evidence limits.
+
 #### architecture
 
 [architecture](level-2/architecture/SKILL.md) develops, revises, compares, presents and reviews architectural design. A compact root routes to eight selectable operations: brief, concept, development, analysis, optimization, presentation, documentation and review. Local knowledge covers activity-based programming and shared-resource timelines, room/plan/section families, multi-building public-space/phase relationships, selected learning/library/short-stay and shared-domestic methods, site and outdoor relationships, massing and facade composition, envelope systems/junctions, environmental and structural/services interfaces, and critique through concrete spatial revision. Conditional strategies and worked progressions support design without retrieving the upstream skill collections; their exact provenance stays in the source map. Comparison methods and visual delivery support those architectural decisions. An optional question/coverage map groups quarter/urban context, site, building, spaces and systems/assemblies, with shared owners and explicit partial knowledge; direct common-question routes remain available without reading the whole map. A selectively loaded Russian normative catalog adds federal/work-stage, territory/local/special-condition, typology, fire/accessibility and sanitary/environmental/interface routes. Records retain official evidence, applicability triggers, edition/status observations and explicit verification gaps; document discovery does not establish design compliance.
@@ -176,6 +181,10 @@ Issue #9 Pass A migrated the source hierarchy from baseline `c11000bae812d9a87b3
 | `level-2/project-space/` | `level-3/project-space/` | `project-space` unchanged |
 
 The former `level-1/learning` was retired. Its [last Level-1 contract](https://github.com/Krankort224/Skills/blob/dc835ea066f8907df62ca6e519dc31231f2778b4/level-1/learning/SKILL.md) remains available for historical pins. Method evaluation now has a [direct entry in methodology](level-2/methodology/operations/investigate.md#design-or-evaluate-a-working-method).
+
+#### Adopting tooling
+
+Use the [shared entry](level-2/tooling/SKILL.md) directly or preserve the complete skill directory in an explicitly selected local installation. The method has no mandatory external catalogue, generator or runtime. Optional fixtures have their own prerequisites. Keep production adapters and deployment settings in the destination chosen for each assignment.
 
 #### Adopting methodology
 
