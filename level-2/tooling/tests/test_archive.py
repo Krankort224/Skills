@@ -13,8 +13,8 @@ def check(program):
         work = Path(folder)
         target = work / "схема A.zip"
 
-        def invoke(exe, output, code):
-            process = subprocess.run([sys.executable, "-B", str(adapter), str(exe), str(output)],
+        def invoke(exe, output, code, *options):
+            process = subprocess.run([sys.executable, "-B", str(adapter), str(exe), str(output), *options],
                                      capture_output=True, timeout=100, cwd=work)
             if process.returncode != code:
                 raise RuntimeError((process.stdout, process.stderr))
@@ -26,6 +26,17 @@ def check(program):
         invoke(work / "missing", target, 1)
         if target.exists():
             raise ValueError("created output without backend")
+        plan = invoke(work / "missing", target, 1, "--dry-run")
+        if "error" not in plan:
+            raise ValueError("missing prerequisite not reported")
+        # An ordinary text file would fail if the plan tried to start a backend.
+        stub = work / "inert.txt"
+        stub.write_bytes(b"not an executable")
+        plan = invoke(stub, target, 0, "--dry-run")
+        if plan["verified"] or plan["mode"] != "plan" or set(work.iterdir()) != {stub}:
+            raise ValueError("plan claimed verification or changed the output directory")
+        if stub.read_bytes() != b"not an executable":
+            raise ValueError("changed input")
         for name in (target, work / "repeat.zip"):
             print(invoke(program, name, 0))
             with ZipFile(name) as archive:
@@ -34,6 +45,7 @@ def check(program):
                 if archive.read("схема A.txt").decode() != "Проверка 1\n":
                     raise ValueError("incorrect payload")
         before = target.read_bytes()
+        invoke(program, target, 1, "--dry-run")
         invoke(program, target, 1)
         if target.read_bytes() != before:
             raise ValueError("overwritten")

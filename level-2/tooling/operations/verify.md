@@ -11,3 +11,9 @@ Test the interface the next consumer will actually use. Separate contract tests,
 Return the artifact location and tested host, a short command or client example for the typical workflow, required versions and permissions, input and expected output, evidence of actual effects, and limitations. Distinguish code written, installed, registered, invoked, persisted and published where relevant. Include recovery for stateful work. [Deployment](../references/deployment.md) covers target-specific choices.
 
 If the real backend is unavailable, deliver independently useful work with a precise missing prerequisite, unverified operations and a reproducible check to run on a capable host. Never substitute mock success for software verification.
+
+## Reconcile before delivery
+
+Return to the [operation map](../references/coverage.md). Match each promised capability and effect to a repeatable assertion or explicit gap. Exercise each advertised export path against [the delivered result](../references/output.md), with a stale or omitted-effect control where applicable. Check [plans and persistent edits](../references/state-and-lifecycle.md) separately. A partial result stays partial even if the rest passes.
+
+Keep focused regression cases with the implementation and a short run record with the evidence. Prefer a single rerun command. When changes to the destination are outside scope, provide the reproducible checks in the handoff. For an extension compare the old consumer on the original and final versions and demonstrate the added step in a mixed workflow. For reusable delivery attempt a [fresh-consumer trial](../references/deployment.md) where feasible. Record actual coverage, failures and limits without requiring a particular test framework or document format.

@@ -1,6 +1,6 @@
 ---
 name: tooling
-description: Discover, evaluate, design, build, adapt, integrate, verify and diagnose tools that connect agents and applications to software or services. Investigate unfamiliar software and deliver a working workflow through CLI, MCP, an API or a native interface. Select for a missing capability, adapter or integration problem. Routine use of a ready tool belongs to the task itself.
+description: Investigate unfamiliar software and discover, design, build, adapt, test or diagnose integrations for agents and applications. Use for missing capabilities, CLI wrappers, MCP clients and servers, APIs and native automation. Routine use of a ready command belongs to the task itself.
 ---
 
 # Tooling
@@ -28,5 +28,7 @@ Recover the software and version, user's workflow, representative input and expe
 | A call fails, hangs or gives the wrong result | [Diagnose](operations/diagnose.md) |
 
 For a complete build, discover, choose, implement or adapt, verify and deliver. Reuse evidence already obtained. Default to the connected group of operations needed for a **typical complete workflow**. Respect a narrower explicit scope. Choose the technique autonomously within the assignment. Revisit the user for unresolved material choices or missing authority, never just to ratify each step.
+
+Carry one [operation map](references/coverage.md) from discovery to handoff. For each claimed effect keep a repeatable check and its observed outcome with the tool. For a small job the test cases and a short run note suffice. Load [session handling](references/state-and-lifecycle.md), [export and preview](references/output.md) or [an existing MCP backend](profiles/mcp.md#use-an-existing-server) when applicable.
 
 Domain knowledge supplies correct units, meaning and acceptance criteria. Software-specific knowledge supplies native operations and limitations. This skill supplies the integration method. Keep implementation and deployment decisions with the selected target. Open [sources](references/sources.md) only for provenance or method maintenance. [Qualification](tests/README.md) describes local examples and limits.

@@ -81,8 +81,61 @@ class Interfaces(unittest.TestCase):
         self.assertEqual(self.cli("put", "B", "0", code=1), DENIED[2])
         self.assertEqual(readback(self.db), EXPECTED)
 
+    def test_contention_and_restart(self):
+        initialize(self.db)
+        self.cli("--write", "put", "sample", "7")
+        with closing(sqlite3.connect(self.db)) as owner:
+            owner.execute("BEGIN IMMEDIATE")
+            blocked = self.cli("--write", "put", "sample", "5", code=1)
+            self.assertEqual(blocked, {"error": "storage_error"})
+            self.assertEqual(readback(self.db), [(1, "sample", 7)])
+            owner.rollback()
+        self.cli("--write", "put", "sample", "5")
+        self.assertEqual(self.cli("scan")["items"][0]["quantity"], 5)
+        self.assertEqual(readback(self.db), [(1, "sample", 5)])
+
 
 class Protocol(unittest.IsolatedAsyncioTestCase):
+    def test_read_only_consumer(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp).resolve() / "records.db"
+
+            def run():
+                return subprocess.run([sys.executable, "-B", str(FIX / "snapshot.py"),
+                                       str(path), "--page-size", "1"], cwd=tmp,
+                                      capture_output=True, timeout=45)
+
+            absent = run()
+            self.assertEqual(absent.returncode, 1)
+            self.assertEqual(json.loads(absent.stdout)["error"], "snapshot_failed")
+            self.assertFalse(path.exists())
+            initialize(path)
+            writer = Records(path, writable=True)
+            for row in (A, B):
+                writer.put(row["name"], row["quantity"])
+            before = path.read_bytes()
+            result = run()
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(result.stdout), {"items": [A, B], "count": 2})
+            self.assertEqual(before, path.read_bytes())
+            self.assertEqual(readback(path), EXPECTED)
+
+    async def test_reject_bad_pages(self):
+        from types import SimpleNamespace
+        from unittest.mock import AsyncMock
+        from snapshot import collect
+
+        scan = SimpleNamespace(name="scan", inputSchema={"properties": {"after": {}, "limit": {}}})
+        session = AsyncMock()
+        session.list_tools.return_value = SimpleNamespace(tools=[scan])
+        first = SimpleNamespace(isError=False, structuredContent={"items": [A], "next": 1})
+        for bad in [first, SimpleNamespace(isError=True),
+                    SimpleNamespace(isError=False, structuredContent={"items": [], "next": 1}),
+                    SimpleNamespace(isError=False, structuredContent={"items": [B], "next": 3})]:
+            session.call_tool.side_effect = [first, bad]
+            with self.assertRaises(ValueError):
+                await collect(session, 1)
+
     async def test_real_stdio(self):
         import anyio
         from mcp import ClientSession, StdioServerParameters
@@ -103,15 +156,24 @@ class Protocol(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual(set(schemas), {"scan", "put"})
                     self.assertEqual(set(schemas["put"]["properties"]), {"name", "quantity"})
                     self.assertEqual(set(schemas["scan"]["properties"]), {"after", "limit"})
+                    for schema in schemas.values():
+                        self.assertIs(schema["additionalProperties"], False)
                     for op, params, expected in STEPS if writable else [DENIED]:
                         result = await session.call_tool(op, params)
                         self.assertEqual(result.isError, "error" in expected, result)
                         self.assertEqual(result.structuredContent, expected)
                         self.assertEqual(json.loads(result.content[0].text), expected)
-                    bad = await session.call_tool("put", {"name": "B"})
-                    self.assertTrue(bad.isError)
-                    invalid = await session.call_tool("put", {"name": "B", "quantity": "9"})
-                    self.assertTrue(invalid.isError)
+                    for params in ({"name": "B"}, {"name": "B", "quantity": "9"},
+                                   {"name": "B", "quantity": True},
+                                   {"name": "A", "quantity": 5, "dry_run": True},
+                                   {"name": "A", "quantity": 2, "expected_quantity": 999},
+                                   {"name": "A", "quantity": 4, "unknown_field": 1}):
+                        with self.subTest(writable=writable, params=params):
+                            rejected = await session.call_tool("put", params)
+                            self.assertTrue(rejected.isError)
+                            self.assertEqual(rejected.structuredContent, {"error": "invalid_arguments"})
+                            self.assertEqual(readback(path), EXPECTED)
+                    self.assertTrue((await session.call_tool("scan", {"offset": 5})).isError)
                     self.assertEqual((await session.call_tool("scan", {})).structuredContent,
                                      {"items": [A, B], "next": None})
                 self.assertEqual(readback(path), EXPECTED)

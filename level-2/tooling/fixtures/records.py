@@ -62,12 +62,12 @@ class Records:
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("database", type=Path)
     parser.add_argument("--write", action="store_true", help="operator enables fixture writes")
     commands = parser.add_subparsers(required=True, dest="op")
     commands.add_parser("init")
-    scan = commands.add_parser("scan")
+    scan = commands.add_parser("scan", allow_abbrev=False)
     scan.add_argument("--after", type=int, default=0)
     scan.add_argument("--limit", type=int, default=10)
     put = commands.add_parser("put")
