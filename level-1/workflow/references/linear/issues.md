@@ -17,7 +17,7 @@ Use [relations](https://linear.app/docs/issue-property) deliberately. Referencin
 | A separate queue, assignee or dependency for a pass | Authorized working issue linked to the definition | Identify the pass, current instruction and return destination. Keep one definition. |
 | An independently verifiable result needed by a parent | [Sub-issue](https://linear.app/docs/parent-and-sub-issues) with its own criteria | Verify the parent link, contribution and eventual integration. |
 
-A sub-issue can inherit team, priority, project and sometimes cycle or assignee. Check actual values. Adding an existing child may yield different properties. Inspect [automatic closure](execution.md#automatic-effects) before changing the hierarchy.
+A sub-issue can inherit team, priority, project and sometimes cycle or assignee. Check actual values. Adding an existing child may yield different properties. When creating a task with children, apply the [parent and sub-issue defaults](execution.md#parent-and-sub-issue-defaults). Inspect [automatic closure](execution.md#automatic-effects) before changing the hierarchy.
 
 ## Define or amend
 

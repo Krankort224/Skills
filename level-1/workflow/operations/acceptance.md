@@ -26,4 +26,6 @@ A recording error can be fixed under the applicable grant without repeating acce
 
 ## Complete work
 
-For successful closure, verify closure authority, accepted scope, required summaries and related updates. For a parent, verify required contributions and their integration. A multipass task requires all required passes and its overall boundary. Assess a [project](projects.md) against its own objective. Report any unresolved discrepancy. A cancellation or other authorized resolution without delivery must retain its actual reason.
+For a [subtask covered by a standing completion instruction](../references/interaction.md#subtask-completion), verify the agent's recorded review and any additional required checks. Only that child may close under this rule. Do not report it as user acceptance.
+
+For other successful closure, verify closure authority, accepted scope, required summaries and related updates. For a parent, verify required contributions and their integration. A multipass task requires all required passes and its overall boundary. Assess a [project](projects.md) against its own objective. Report any unresolved discrepancy. A cancellation or other authorized resolution without delivery must retain its actual reason.

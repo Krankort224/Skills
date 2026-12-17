@@ -20,7 +20,7 @@ Identify the unit each record represents. A separate card need not be a separate
 
 ## Authority and language
 
-Create a task, project or distinct tracking card, accept a result or close a task or project only under direct, unambiguous user authorization for that action and scope. Preserve existing grants. Necessary working comments and sections within authorized work do not require fresh permission. For a standalone proposal, status check or review, return findings to the requester without external updates, dispatch or other changes unless already authorized.
+Create a task, project or distinct tracking card, accept a result or close a task or project only under direct, unambiguous user authorization for that action and scope. A standing instruction can cover [review and completion of assigned subtasks](references/interaction.md#subtask-completion) without a new decision per child. Preserve existing grants. Necessary working comments and sections within authorized work do not require fresh permission. For a standalone proposal, status check or review, return findings to the requester without external updates, dispatch or other changes unless already authorized.
 
 Write task and project titles, descriptions, instructions, comments, reviews and summaries in the user's language of communication unless the user specifies otherwise. Carry that language through passes, subtasks and agent handoffs. Render template headings in it too. Preserve identifiers, native field values, commands, code and exact quotations. Keep reusable instructions and existing project documentation in their established languages. Do not translate history as a side effect.
 

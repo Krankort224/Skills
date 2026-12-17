@@ -20,4 +20,4 @@ Inspect the actual result and relevant behavior. Identify checks performed, thei
 
 Contributors return evidence to the designated publisher. That owner checks the combined revision and gives one [handoff](../templates/handoff.md) per result under [Interaction](../references/interaction.md#responsibility-and-transfer). Include the evidence, limits and actual publication outcome when applicable. Use a review state only when it represents the whole unit and all conditions for leaving the current state are met.
 
-Identify the exact review target. A subsequent change requires checking its effect on previous findings. Continue under [Acceptance](acceptance.md) for review and any authorized decision.
+For a subtask, apply the [completion rule](../references/interaction.md#subtask-completion) to the assigned result. Identify the exact review target. A subsequent change requires checking its effect on previous findings. Continue under [Acceptance](acceptance.md) for review and any authorized decision.

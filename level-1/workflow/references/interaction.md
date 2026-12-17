@@ -38,5 +38,13 @@ A blocker can arise at any phase. Reevaluate readiness when it clears. A field c
 ## Across units
 
 - **Passes.** Keep explicit prerequisites, including any required order of acceptance. Distinguish permission to investigate from permission to implement. Select all relevant authorized units whose action-specific conditions hold. Several may be active. Preserve explicit instructions to keep a unit active until all stated conditions are met, even if its deliverable is ready. Accept each against its own criteria. A correction affects other passes only where it changes a relied-on input, decision or check.
-- **Subtasks.** A child's start shows activity on the parent. Check how it affects the parent's next step. One blocked child need not stop siblings. When the required contributions are ready, verify the combined result. Resolve outstanding mandatory work or an authorized scope change before closing the parent. Never copy a child's state onto its parent or cascade a parent transition to every child.
+- **Subtasks.** Track actual activity on the parent. One blocked child need not stop siblings. Apply the tool's scheduling defaults only to real subtasks. Never copy a child's state onto its parent or cascade a parent transition to every child.
 - **Conflicts.** Report observed state and unmet conditions separately. If the user changes a dependency, update its controlling instruction and authorized relations, preserving known work. If the meaning of a change is unclear, keep the observed state and resolve only the disputed action. A new prerequisite cannot undo work already performed.
+
+## Subtask completion
+
+When the user has authorized execution under a standing subtask completion rule, the executing agent reviews the fixed child result against its criteria and intended contribution. Record the outcome, evidence and any limits in the working record. After a successful review, complete that child without asking again. This operational decision needs no separate accepted summary unless explicitly required.
+
+Respect a different instruction for the project, task or child. A required independent check or reserved user decision still applies. If a check fails or evidence is missing, leave the child open, record what remains and recheck corrections. A review-only request never starts this process.
+
+Evaluate the parent's full required set, including parallel work. When the last required child is complete, hand the parent over for review of the combined result. Verify integration before accepting or closing it. Even a nested parent stops at its own review. Automatic completion applies only to leaf subtasks, never to a parent, separately accepted pass, pass card or standalone task.
