@@ -8,13 +8,17 @@ For a standalone review, return findings to the requester. Within an authorized 
 
 ## Record a decision
 
-Use explicit user authorization for this unit and result after the required checks. Keep the decision distinct from its publication. Retain one [accepted summary](../templates/accepted-summary.md) per agreed unit in its [outcome location](../references/composition.md). Include the result, decision, evidence, baseline, remaining limits and any reasoning necessary to continue. Link the working history and canonical knowledge. Preserve intermediate comments.
+Identify the decision, unit, reviewed revision and authority. If the result is declined without a correction order, retain the stated reason and next decision owner in the authorized working history or report them to the requester. Do not start corrections, cancel work, revoke an earlier acceptance or publish an accepted summary on that basis. For a correction request follow [Definition](definition.md#prepare-an-assignment-or-correction).
 
-1. Resolve the destination, parent, unit and existing summary identifier or section. Verify identity and read the live content. If necessary, search the complete relevant history with pagination. A similar title or the latest comment is insufficient.
-2. **Correction or repeat.** If the verified record already conveys the intended result, skip the write. Otherwise edit it in place. Preserve unrelated edits and relevant earlier decisions. If missing, ambiguous, inaccessible or immutable, report the gap and required action. Never append a substitute or delete and recreate the summary.
-3. **First publication.** Only when authorized, no earlier summary is expected and absence is verified, create the summary once. Keep its stable reference. On an uncertain write, reconcile before retrying under the [continuation rules](../SKILL.md#continue-and-reconcile).
-4. Verify content and identity against the reviewed result. Check [automatic effects](../references/interaction.md#record-the-facts-that-change) before updating related records or a pass checklist. Reconcile only missing authorized changes. For an accepted pass, mark its existing item if present and replace forecasts with final decomposition, accepted result and boundary carried forward. Link its summary and revision. Preserve other passes.
-5. Verify related changes and required non-author checks of the record. If only some updates succeeded, keep the decision and confirmed effects, identify missing updates and complete those under the existing authorization. Do not infer a decision from an incomplete record.
+## Retain an accepted outcome
+
+After the required checks and explicit user authorization for this result, keep one [accepted summary](../templates/accepted-summary.md) per agreed unit at its [outcome owner](../references/composition.md#resolve-ownership). Separate the decision from its publication. Include the result, decision, evidence, baseline, limits and reasons needed to continue. Preserve intermediate comments. Share references to the history and canonical sources [within visibility limits](../references/composition.md#work-across-records).
+
+1. **Identify.** Verify destination, parent where applicable, unit and publication rights. For an existing summary, resolve its ID or unique section and verify authorship and edit rights. Search all relevant pages if necessary. A title or the latest comment is insufficient.
+2. **Create once.** For first publication, verify no earlier summary exists or is expected. Retain its ID or stable reference. On an uncertain response use [recovery](../SKILL.md#continue-and-reconcile).
+3. **Correct in place.** If the expected summary is missing, ambiguous or uneditable, report the gap and who can resolve it. Never append a substitute or delete and recreate it. Preserve prior decisions and other edits. Skip a satisfied change. Use the [write checks](../references/modules.md#select-a-route) for every edit.
+4. **Reconcile.** Verify the saved decision before updating related records. For an accepted pass, mark its existing acceptance item if present. Replace forecasts with actual decomposition, accepted result and the continuing boundary. Reference the summary and revision where permitted. Preserve other passes.
+5. **Check completion.** Verify required related updates and independent checks of the record. If publication was partial, retain the decision and complete only missing authorized steps. Never infer acceptance from an incomplete record.
 
 ## Correct or reopen
 

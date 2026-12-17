@@ -6,7 +6,8 @@
 
 ### Revision and evidence
 
-- <Fixed revision/commit/artifact and verification reference>
+- <Fixed revision or artifact and verification reference>
+- <When publication applies, destination, actual outcome and read-back evidence>
 
 ### Checks
 

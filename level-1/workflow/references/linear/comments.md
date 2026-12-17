@@ -8,21 +8,16 @@ Use a new working thread for a distinct instruction when appropriate. Reply to a
 
 ## Handoff and review
 
-Identify the task or pass, result, fixed revision or dated artifact, checks performed, limits, next actor and remaining decision. Check that the intended reviewer can access the evidence. For a non-code result, link the actual deliverable and inspection findings. Use the [handoff form](../../templates/handoff.md) as needed.
-
-Keep findings attached to the reviewed result. Distinguish a correction from a change of scope. A successful review establishes readiness. If the definition is external, return only the agreed information there and preserve the working history here.
+Use the [handoff form](../../templates/handoff.md) as needed. Link a fixed revision or dated artifact the intended reviewer can access. Keep findings in the working thread for that result. For external work, follow the [record owners](../composition.md#work-across-records).
 
 ## Retain a decision
 
-Follow [Acceptance](../../operations/acceptance.md) for authorization, review and closure. In standalone Linear work use the chosen issue comment or a uniquely identified section of the issue or document. Keep one accepted summary per agreed unit. Where another record owns the decision, retain the agreed link here.
+Use [Acceptance](../../operations/acceptance.md#record-a-decision) for the decision and the [shared summary procedure](../../operations/acceptance.md#retain-an-accepted-outcome) for an accepted outcome.
 
-1. **Resolve.** For a first publication verify that no summary exists or is expected. For a correction locate the original by ID or stable section in the correct record. Check its purpose, author, parent, visibility and edit rights. The [issue UI](https://linear.app/docs/comment-on-issues) supports editing your own comments.
-2. **Protect concurrent work.** Reread the content and available revision metadata immediately before writing. Compare against the reviewed text. Preserve other edits and reconcile overlapping changes first. Prefer a conditional edit when available. A reread followed by an unconditional write still permits a race.
-3. **Write once.** Skip an already satisfied edit. Use the same comment ID or change only the designated section. A reply creates another record. If the expected summary is missing, ambiguous, inaccessible or immutable, record the gap and who can resolve it. Never post a substitute.
-4. **Verify.** Reread by identity. Check the decision, evidence, unaffected text, links and intended status separately. Retain the stable URL or ID. Preserve intermediate comments.
+- In Linear alone, retain the summary in the chosen comment or a uniquely identified section of the issue or document. If another record owns the decision, keep only the agreed reference here where permitted.
+- For a comment, verify its ID, parent and author. The [issue UI](https://linear.app/docs/comment-on-issues) supports editing your own comments. Use the [edit operation](access.md#operation-routes) for that ID. A reply creates another record.
+- For a section, verify the containing record and a unique section match. Compare the current text before a narrow edit. Preserve adjacent sections and verify the saved content.
 
 ## Recover partial work
 
-After a timeout or partial response, locate the intended effect before retrying. Check scope, identity, author, time and exact content across relevant pages. If a create cannot be resolved uniquely, stop that write. Keep confirmed effects and complete only missing authorized steps.
-
-For example, a task in another service may already have its accepted summary while the Linear link is missing. Verify the summary ID, pass and decision there. Check the local card and its discussion. Add only the missing link within the grant. If either side is inaccessible, report what is verified, what remains and who can resume it. Never copy the decision to a different destination to bypass lost access.
+Follow [recovery](../../SKILL.md#continue-and-reconcile). For example, if an external decision was saved but the Linear reference is missing, verify the summary ID and pass at the source, then check the local card and thread. Add only the missing authorized reference. If the original cannot be verified, leave the correction pending without a substitute.

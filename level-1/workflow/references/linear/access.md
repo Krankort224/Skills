@@ -2,18 +2,17 @@
 
 ## Establish the route
 
-1. Confirm the signed-in account, workspace, team and resource. Use the UI account switcher when permitted, connector identity tools such as `get_workspace` and `get_user` with `me`, or GraphQL `viewer` and the workspace identity. Different routes can use different principals.
-2. Inspect the live connector or [MCP server](https://linear.app/docs/mcp). Check available actions, argument meanings, grants, visibility and plan before acting. A read-only session may expose only queries. Do not assume the same tools in ChatGPT, Codex, another client or a CLI. For a CLI verify the installed client, identity and exact command first.
-3. Resolve the display key and URL to the issue UUID, team and project. In some connectors `id` is the display key and `uuid` is separate. Request both when available. Distinguish issue, project, milestone, state, comment and thread IDs. Recheck them after a move.
-4. Apply only the authorized change. Check the returned object and read it back at its owner, including affected relations and automatic changes. Never create test issues to discover access.
+Apply the [shared checks](../modules.md#select-a-route). Identify the account and workspace via the UI when permitted, connector tools such as `get_workspace` and `get_user` with `me`, or GraphQL `viewer` and the workspace identity. Inspect the active connector or [MCP server](https://linear.app/docs/mcp). Client toolsets and OAuth grants vary. For a CLI verify the installed client and exact command.
+
+In some connectors issue `id` is a display key and `uuid` is separate. Request both when available. Resolve team and project membership as applicable. Distinguish issue, project, milestone, state, comment and thread IDs. Recheck after a [team move](issues.md#define-or-amend).
 
 ## Operation routes
 
-These are examples from a connector schema. Verify the actual arguments and required IDs in the current session. For a missing operation, use an authorized native UI control or the corresponding operation in the live GraphQL schema. Otherwise report the specific gap.
+The examples below use one connector schema. Verify the live arguments before use. The native UI and GraphQL schema offer alternatives where authorized.
 
 | Operation | Locate and inspect | Authorized change and verification |
 | --- | --- | --- |
-| Intake and definition | Team inbox or issue search, `list_issues`, then `get_issue` with the required fields | Use the issue editor or `save_issue`. An update needs `id`. Omitting it requests creation. For creation supply team and title or a supported template. Verify the returned issue, team, defaults and criteria. |
+| Intake and definition | Team inbox or issue search, `list_issues`, then `get_issue` with the required fields | Use the issue editor or `save_issue`. An update needs `id`. Omitting it requests creation. Creation requires a team and either a title or a supported template. Verify the returned issue, team, defaults and criteria. |
 | Assignment, review and closure | Check team members, agent access, `list_issue_statuses`, current assignee, delegate and exact state | Use the assignment or status control, or `save_issue` with `id` and the intended `assignee`, `delegate` or `state`. Verify actual values and [side effects](execution.md#automatic-effects). |
 | Hierarchy and relations | Read the child's `parentId` and use `list_issues` with `parentId` for children. Request relations on both issues. A nonempty `get_issue.fields` overrides `includeRelations`, so include `relations` and `parentId` explicitly. | Use issue relations or `save_issue` on the child for `parentId`, on the dependent issue for `blockedBy` or `removeBlockedBy`, or use `relatedTo` for context. Check the inverse and unchanged links. For `duplicateOf` verify the surviving issue and status effect first. |
 | Project and checkpoint | Project overview, `get_project`, `list_milestones`, `get_milestone` and project issue list | For creation use `save_project` with `name` and at least one team via `addTeams` or `setTeams`. Check `leadTeam` for `state` resolution. Use `save_milestone` with `project` and, for creation, `name`. Supply the existing object's ID for edits. Set issue `project` and `milestone` via the issue editor or `save_issue`. Verify both membership and target. |
@@ -31,10 +30,10 @@ Check HTTP status, GraphQL `errors` even on HTTP 200, and incomplete fields. For
 
 ## Limits and visibility
 
-- Check [current pricing](https://linear.app/pricing) and the actual workspace. The published Free allowance is two teams and [250 issues excluding archived issues](https://linear.app/startups). A closed issue can still count until [automatic archival](https://linear.app/docs/delete-archive-issues). Check team timing and pending archival. Never delete history to free capacity.
+- Check [current pricing](https://linear.app/pricing) and the actual workspace. The published Free allowance is two teams and [250 issues excluding archived issues](https://linear.app/startups). Closed issues can still count until [automatic archival](https://linear.app/docs/delete-archive-issues). Never delete history to free capacity.
 - Check team access, project visibility across teams, document sharing, notifications and integration destinations separately. A link can reveal a restricted title or ID. Ability to read an issue does not establish permission to edit a comment, change project settings or delegate work.
 - The profile requires no paid automation. Use ordinary issue fields, sections, links and manual checks when optional features are unavailable.
 
 ## Evidence boundary
 
-Connector checks covered identity, team statuses, paged issue and comment reads, project membership, relations, a targeted dependency removal, description update and working comment creation with read-back. Other routes describe documented behaviors or exposed controls. No live quota exhaustion, team transfer, forced outage, automated closure, synchronized reply or concurrent overwrite was required. Recheck capabilities for the current workspace.
+Observed connector operations include identity and status lookup, paged reads, membership and relation checks, targeted blocker removal, issue description edits and working comment creation with read-back. Recheck capabilities in each workspace. Treat the other routes as documented features or exposed controls until verified. Keep run-specific evidence with the task.

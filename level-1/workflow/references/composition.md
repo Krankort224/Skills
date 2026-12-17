@@ -16,8 +16,14 @@ Select by the question being answered or the fact being changed. A role describe
 1. Identify the project, task, pass or contribution in question. Start from the user's instructions and existing identifiers. Inspect related records before proposing another one.
 2. Use project agreements as defaults. Apply a task exception, then a pass exception, only for the information and scope they cover. Direct user instructions prevail. A pass's working arrangement cannot redefine the whole task.
 3. Keep one authoritative location for each decision or mutable fact at that scope. Many sources and pieces of evidence can support it. Prefer the existing task record for any unassigned work or outcome, if suitable. A project or intake source may be external. Record only the distinctions that affect routing.
-4. For a split, link the specific records and describe their roles sufficiently to resume from either side. Respect visibility and write permissions. Link to the authoritative wording instead of maintaining a second copy. Keep operational history where it was made. Do not mirror discussions, require synchronization or create a second project.
-5. Use the [module contract](modules.md) to check how to read, write and verify the chosen destination. Changing interfaces preserves ownership. Report disagreement or inaccessible state without silently relocating the record.
+4. Apply [cross-record checks](#work-across-records) when facts are split. Changing interfaces preserves ownership. Report conflicting or inaccessible state without silently relocating the record.
+
+## Work across records
+
+- Identify each record by its current location and object identity. For a service, confirm the host or workspace and container. Confirm the unit, pass and role on each side. After a move or redirect, resolve the destination and recheck scope, visibility and permissions. Pause the affected write if the match is uncertain.
+- Prefer direct references to the authoritative record. Make resumption possible from either side where permitted. If a backlink would expose restricted information, keep the mapping only on the restricted side. An authorized public disposition can omit private identifiers and links.
+- Keep work history at its owner. A split needs neither mirrored discussions nor a second project. Links alone suffice when the project calls for manual handoffs. Follow project rules on automation. For existing integrations check direction, affected fields, recipients and automatic creation or closure under [Modules](modules.md#select-a-route).
+- After a change verify each affected side by identity within available access. Check for propagated changes before writing again. Report inaccessible checks and reconcile only the missing authorized effects.
 
 ## Distinguish relationships
 

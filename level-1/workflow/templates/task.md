@@ -59,4 +59,4 @@
 
 <Reference if the pass has a separate operational record>
 
-<!-- Order implies no dependency. Repeat the pass section as needed. After authorized acceptance, check its major item and replace forecasts with Final decomposition, Accepted result and Boundary carried forward. Link the summary and final revision. Do not maintain a parallel acceptance-state field. -->
+<!-- The checklist is optional. Order implies no dependency. Repeat the pass section as needed. After acceptance, follow the shared acceptance procedure for this pass. -->

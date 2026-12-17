@@ -28,7 +28,7 @@ Write task and project titles, descriptions, instructions, comments, reviews and
 
 Identify the requested unit, current instructions, accepted boundaries and actual dependencies. A list position, native status or open checkbox alone cannot select the next pass. Preserve explicit sequencing and allow independent authorized work to proceed in parallel. Check which actions a dependency actually gates.
 
-Prefer one existing record for the task. Keep its definition, operational work, retained outcome and evidence distinguishable. A new comment cannot silently change the agreed goal. Respect native states and agreed notation. Do not introduce a parallel status field, labels or a mandatory lifecycle. Technical completion, review and authorized acceptance are distinct facts.
+Prefer one existing record for the task. Distinguish its definition, current work, retained outcome and evidence. A comment cannot silently change the goal. Use native states. Allow agreed labels for filtering without requiring them, duplicating status or granting authority. Distinguish technical completion, review and authorized acceptance.
 
 ## Select an operation
 
@@ -44,10 +44,10 @@ Load the operation the request needs. These are independent entry points.
 
 - For assignments, status, dependencies or transfer of responsibility, use [Interaction](references/interaction.md).
 - When selecting information owners, resolving conflicting records or combining tools, use [Composition](references/composition.md).
-- For a tool operation, use [Modules](references/modules.md) and only the relevant profile. Verify the interface available here. Templates linked from operations are optional.
+- For a tool operation, use [Modules](references/modules.md) and the profile for each tool actually involved. Templates are optional.
 
 ## Continue and reconcile
 
 Read the relevant live contract, operational instruction, results and outstanding actions. Preserve the unit, writer, history and grants when switching interfaces. Resume without redispatching work. State what remains inaccessible.
 
-For an uncertain write, inspect the destination before retrying. Keep confirmed effects. Complete only missing authorized updates. Record any discrepancy and the next action on the working record or, if unavailable, in the current conversation. An unavailable action does not authorize changing the destination or repeating a successful write.
+After an uncertain write, inspect the destination before retrying. Match the unit, author, time and content across relevant pages. If identity or success remains unclear, stop that write. Keep confirmed effects and complete only missing authorized steps. Record gaps and the next owner on the working record or, if inaccessible, in this conversation. Never relocate a decision to bypass lost access.

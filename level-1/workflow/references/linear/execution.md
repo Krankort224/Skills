@@ -8,15 +8,9 @@ Identify the [assignee and delegate](https://linear.app/docs/assigning-issues) s
 
 ## Apply a change
 
-| Event | Action within the grant |
-| --- | --- |
-| Work begins | Use the existing team state that represents active execution. Keep the unit, criteria, writer and return destination clear. |
-| Work is handed over | Identify the outgoing and incoming writer, last verified result and remaining actions. Confirm the transfer under [Interaction](../interaction.md#responsibility-and-transfer) before the new writer edits the same area. |
-| Review requested | Link the fixed result and checks. Use a review state when available and appropriate to the whole issue. Otherwise record the request in the working thread. |
-| Correction requested | Return the finding to the same unit. Record resumed work when it starts, then repeat affected checks. Preserve unrelated active passes. |
-| Decision received | Follow [decision recording](comments.md#retain-a-decision). Verify closure authority separately before moving to a terminal state. |
+Apply [Interaction](../interaction.md#record-the-facts-that-change) to the current unit. Choose a team state that matches actual activity. Check [handoff conditions](../../operations/execution.md#verify-and-hand-off) before moving to review. Use the working thread when the team lacks a suitable state or the change would misrepresent other passes.
 
-If one card holds multiple passes, keep the overall state representative of all current work. For example, returning the framework for correction can leave independent research active. Recheck only research findings that used a changed premise.
+For example, returning a framework for correction need not stop independent research. Keep the research active and recheck only findings affected by the changed premise. On a decision, use the [designated record](comments.md#retain-a-decision).
 
 ## Dependencies
 
@@ -26,6 +20,8 @@ For two children awaiting different inputs, continue the eligible child. Verify 
 
 ## Automatic effects
 
-Inspect team settings and integrations before a write. [Parent and sub-issue rules](https://linear.app/docs/parent-and-sub-issues) can complete the parent after the last child or complete remaining children when the parent is done. [Code integrations](https://linear.app/docs/github) can change status and trigger the same rules. Check stale-issue [auto-close](https://linear.app/docs/delete-archive-issues), cycle assignment and sync where relevant.
+Inspect team rules before a transition. [Parent and sub-issue automation](https://linear.app/docs/parent-and-sub-issues) can complete a parent after the last child or complete remaining children when the parent is done. Check stale-issue [auto-close](https://linear.app/docs/delete-archive-issues), cycle assignment and status changes from linked code.
 
-If the write would unavoidably close work outside the grant, withhold it. Record the intended change, affected units and required decision. After a transition reread the issue, related units and any synced destination. Report unexpected effects. Restore only within authority. Never infer acceptance from an automatic transition.
+[GitHub Issues Sync](https://linear.app/docs/github) is optional and separate from linking code. If configured, check the team and repository mapping and direction. New issues can create copies. Titles, descriptions, status, assignees, labels, priority and hierarchy can propagate. Transfers can change the linked team. A [local comment thread](comments.md#choose-the-conversation) does not protect shared fields.
+
+Apply [cross-record checks](../composition.md#work-across-records). If the intended edit would expose restricted data or close unrelated work, use an agreed safe route or withhold that edit. Do not change integration settings to bypass the constraint.

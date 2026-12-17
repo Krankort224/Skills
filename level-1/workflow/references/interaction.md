@@ -28,12 +28,12 @@ Use only applicable rows. Change a field only for the unit it represents. When o
 | Work starts or resumes | Executor records actual activity. Reuse the active instruction across sessions. |
 | Work stops on a dependency | Executor records the affected action, cause, release condition and who can resolve it. Keep the underlying phase identifiable. Continue unaffected work. |
 | Result presented | Executor identifies the fixed result, checks, limitations and reviewer or next decision maker. |
-| Changes requested | Reviewer or requester identifies the defect or revised requirement. Return the same unit to its executor. Mark active work when correction starts. Recheck affected results. |
-| Check passes | Reviewer records readiness and the exact revision. If acceptance is outstanding, identify whose decision is needed. A review state may remain in place. |
-| Acceptance or closure authorized | Record the applicable decision under [Acceptance](../operations/acceptance.md). Move to a state that closes work only with closure authority. |
+| Changes requested | Identify the defect or revised requirement. Return the same unit to its executor within the grant. Mark active work when correction starts. Recheck affected results. |
+| Check passes | Report readiness for the exact revision and who decides next. A review state may remain in place. |
+| Decision received | Follow [Acceptance](../operations/acceptance.md#record-a-decision) for a refusal or authorized acceptance. Enter a closing state only with closure authority. |
 | Cancellation | Record the authorized decision, affected scope and consequences for dependent work. Do not report successful delivery. |
 
-A blocker can arise at any phase. When it clears, reevaluate readiness. Do not automatically start, accept, close or cancel anything based on a field change. Before writing, check whether automation would cause an unauthorized effect, including closing related work. Withhold that write and record the gap if the effect cannot be avoided. If automation already changed another unit, verify the impact. The executor may restore its state within the grant for that unit. Otherwise report the discrepancy to its authorized owner.
+A blocker can arise at any phase. Reevaluate readiness when it clears. A field change alone never authorizes starting, accepting, closing or canceling work. Apply [write checks](modules.md#select-a-route) before a transition. If automation changed another unit, verify the impact and restore only within the grant for that unit. Otherwise report the discrepancy to its authorized owner.
 
 ## Across units
 

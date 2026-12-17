@@ -7,12 +7,15 @@ Use [Composition](composition.md) to determine which facts belong where and [Int
 - [GitHub](github/profile.md) covers repository issues, conversations, milestones and Projects, including links to external work.
 - [Linear](linear/profile.md) covers team issues, assignments, projects, checkpoints and decisions with or without a repository.
 
+Each profile works with the shared framework alone. For a partial installation retain only the entries for included profiles above.
+
 ## Select a route
 
-1. Identify the unit, information role, existing destination and requested operation. Preserve the user's choice, scope, visibility and authorization.
-2. Inspect the relevant profile and live interface. Distinguish a documented service feature, an exposed action and a verified result. Check access, permissions, free-use constraints and possible automatic effects for this action. Withhold a write whose unavoidable effects exceed the grant.
-3. Choose a supported interface that preserves the meaning and destination. If a profile is absent, a verified, sufficiently understood route can still serve the authorized request. Expose any gap, its effect and what remains possible.
-4. Verify the returned identity, parent or scope and material changes at the destination. Keep the identifiers needed to resume. For partial writes apply the [continuation rules](../SKILL.md#continue-and-reconcile).
+1. Resolve the requested operation, unit, information owner and destination. Identify the active account on each route. A connector, browser and CLI can use different credentials.
+2. Inspect the actual controls, rights, plan, visibility and automatic effects. Distinguish documented support, an exposed command and a verified result. Do not create test records to discover access. Withhold a write whose unavoidable effects exceed the grant.
+3. Choose an authorized interface preserving the intended effect. An absent profile or command can leave another verified route available. Report unresolved gaps and what can continue.
+4. Before editing, reread the target by identity and compare current content and revision metadata with the reviewed version. Preserve unrelated changes. Resolve overlap before writing. Skip a change already present. Prefer a conditional update if available. A reread followed by an unconditional write can still race.
+5. Read back the target and affected relations. Verify parent, content, retained fields and side effects. Keep the identifiers for continuation. For [split records](composition.md#work-across-records) check each affected destination. For partial or uncertain writes apply [recovery](../SKILL.md#continue-and-reconcile).
 
 ## Profile contract
 

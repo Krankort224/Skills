@@ -2,10 +2,9 @@
 
 ## Check the live route
 
-1. Identify the host, signed-in principal and repository or Project owner. Use the UI account, the connector's identity operation where exposed, or the selected host's authenticated viewer (`gh auth status`, `gh api user` for a user token). Keep credentials out of records. Do not assume a connector, shell and browser share credentials.
-2. Inspect actual commands, token permissions, repository role, organization restrictions, feature availability and automation. Separate documented support, an exposed command and a verified effect on this resource. Read access alone proves no write access. Never create a test record to discover permissions.
-3. Choose the available authorized route for that operation. Before a write, verify the target by stable ID and read its current state. Follow [pagination](https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api) via the next link, GraphQL cursor or equivalent interface. A capped search is a discovery aid. Check the resource directly before concluding absence.
-4. Confirm effects by rereading the target and affected relationships. Inspect returned values and errors, including partial GraphQL responses. If a write is uncertain, reconcile before retrying. An inaccessible object or an interface rejecting a route does not prove the object is absent.
+Use the [shared route checks](../modules.md#select-a-route). Confirm the GitHub account and repository or Project owner through the UI when permitted, connector identity controls or the selected host's authenticated viewer (`gh auth status`, `gh api user` for a user token). Keep credentials out of records.
+
+Follow [pagination](https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api) via the next link or GraphQL cursor. Search results can be capped. Read the resource directly and check returned fields and GraphQL errors even on HTTP 200.
 
 Check [REST](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) and [GraphQL limits](https://docs.github.com/en/graphql/overview/rate-limits-and-query-limits-for-the-graphql-api) for the active credential. Inspect REST 403 or 429 responses for throttling and GraphQL errors even on HTTP 200. Honor `Retry-After` and, if `X-RateLimit-Remaining` is zero, wait until `X-RateLimit-Reset`. Back off on secondary limits. Resolve permission failures before retrying.
 
@@ -35,4 +34,4 @@ Use [Planning](planning.md) for ownership and automatic effects. Inspect the own
 
 ## Interface limitations
 
-A connector may expose issue reads and edits but omit status, relation or Project mutations. A milestone number field can assign an existing milestone without supporting its creation. A comment tool described only for PR conversations is insufficient evidence for ordinary issue edits. Inspect alternate authorized interfaces for the same target. If none can perform the operation, identify the missing capability, the confirmed effects and the specific action remaining. Keep environment-specific observations with the task.
+A connector may omit status, relation or Project mutations. A milestone number field can assign an existing milestone without supporting creation. A comment tool described only for PR conversations does not establish ordinary issue edit support. Keep environment-specific observations with the task.

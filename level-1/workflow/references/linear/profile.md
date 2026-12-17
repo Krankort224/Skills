@@ -1,6 +1,6 @@
 # Linear
 
-Use Linear for a task with or without a repository. Start with the [requested result and authorization](../../SKILL.md#authority-and-language). Resolve the workspace, team, issue and requested unit. Follow the current definition, working instruction and retained decision even when they live in different places. Check [access](access.md) before acting.
+Start with the [requested result and authorization](../../SKILL.md#authority-and-language). Identify the workspace and the object needed for this operation. For a project or milestone, resolve its project context directly. For issue work, resolve the team, issue and requested unit. Neither a repository nor a placeholder issue is required. Check [access](access.md) before acting.
 
 ## Find the right record
 
@@ -10,15 +10,13 @@ Use Linear for a task with or without a repository. Start with the [requested re
 | Project and checkpoints | Project overview, milestones and actual issue membership | [Which work counts toward the goal?](planning.md) |
 | Definition | Issue description, agreed section or linked specification | [Does the work need its own issue?](issues.md#choose-the-unit) |
 | Execution | Team status, assignment, relations and working thread | [Who acts next and what can proceed?](execution.md) |
-| Retained outcome | Designated comment or section for the task or pass | [Which decision may be recorded or corrected?](comments.md#retain-a-decision) |
+| Retained outcome | Designated comment or section for the unit | [Which decision may be recorded or corrected?](comments.md#retain-a-decision) |
 | Evidence | Linked artifact, document, test result or fixed revision | [Can the intended reviewer verify it?](comments.md#handoff-and-review) |
 
 ## Resume from either side
 
-- **Linear alone.** Keep the goal, criteria and any pass list in one issue. Use comments for work and review. Retain each authorized outcome in the chosen Linear record. A project is optional.
-- **Linear owns the task.** For work performed elsewhere, link the specific assignment to its working record. For example, an existing GitHub issue can carry implementation and verification. Return the revision and findings to the relevant Linear section. Assess the combined result there.
-- **Linear holds a contribution.** Follow the link to the exact task or pass, read its criteria and return to the Linear thread for the latest instruction. Keep execution here. Send only the agreed evidence or outcome to the designated destination within the grant.
+- **Linear alone.** Keep the task and any pass list in one issue. Use comments for work and review. A project is optional.
+- **Linear owns the task.** Link an external working record to the specific assignment where permitted. Return the agreed evidence to Linear for assessment.
+- **Linear holds a contribution.** Follow the authoritative task or pass for criteria and the Linear thread for current instructions. Return only the agreed result or evidence.
 
-For either split, match the Linear workspace and issue UUID to the external record's stable identifier (for GitHub, host and `owner/repo#number`). Verify the pass and the assigned role of each record. After a write reread both sides by identity. Reconcile only missing authorized effects.
-
-Apply [Composition](../composition.md) per fact. A link can be sufficient in either direction. Check visibility before adding it. No second project, synchronized copy, integration, agent subscription or source repository is required.
+Apply [Composition](../composition.md#work-across-records) to a split. For issue work, match the UUID and current team to the external record and unit. Check [integration effects](execution.md#automatic-effects) if enabled. Both arrangements work with ordinary links alone.
