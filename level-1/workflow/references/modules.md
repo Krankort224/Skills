@@ -5,6 +5,7 @@ Use [Composition](composition.md) to determine which facts belong where and [Int
 ## Available profiles
 
 - [GitHub](github/profile.md) covers repository issues, conversations, milestones and Projects, including links to external work.
+- [Linear](linear/profile.md) covers team issues, assignments, projects, checkpoints and decisions with or without a repository.
 
 ## Select a route
 
