@@ -46,10 +46,10 @@ Select the active harness module. [Codex](level-0/arbitration/references/codex/p
 Every agent reads these root contracts. They complement one another without requiring or invoking each other; load their supporting procedures only for applicable operations:
 
 - [context](level-1/context/SKILL.md) owns source authority and sufficient repository understanding;
-- [workflow](level-1/workflow/SKILL.md) owns the Issue contract, cycle lifecycle, and acceptance;
+- [workflow](level-1/workflow/SKILL.md) owns task contracts, current work records, acceptance and project organization;
 - [delegation](level-1/delegation/SKILL.md) owns selection, assignment, recovery and verification of internal subagents.
 
-They compose through data: source-backed inputs, task requirements and acceptance criteria, assignments, and results with evidence. The cycle owner turns participant results into the overall handoff. Pass plans define acceptance units; agent trees distribute work within the current task. No fixed skill-call sequence is required.
+They compose through data: source-backed inputs, task requirements and acceptance criteria, assignments, and results with evidence. The task owner turns participant results into the overall handoff. Pass plans define acceptance units; agent trees distribute work within the current task. No fixed skill-call sequence is required.
 
 #### context
 
@@ -63,28 +63,17 @@ Ordinary graph checks and authorized refresh use the [managed Graphify launcher]
 
 #### workflow
 
-Defines the shared GitHub Issue lifecycle by operation, independently of Chat, Work, or Codex. Applies to work on a specific Issue or a direct request to create one; ordinary work without an Issue does not use this lifecycle.
+[Workflow](level-1/workflow/SKILL.md) starts with the requested result. A task can stand alone, contribute to a parent or have separately accepted passes. A project can span several repositories or have none.
 
-It supports:
+- [Intake](level-1/workflow/operations/intake.md) relates incoming reports to possible work.
+- [Definition](level-1/workflow/operations/definition.md) establishes the task and assignment.
+- [Execution](level-1/workflow/operations/execution.md) tracks work, evidence and handoffs.
+- [Acceptance](level-1/workflow/operations/acceptance.md) covers review, authorized decisions and corrections to the same summary.
+- [Projects](level-1/workflow/operations/projects.md) covers common goals, checkpoints and membership.
 
-- simple Issues, where the whole Issue is one execution/review unit;
-- multi-pass Issues, where major passes are implemented and accepted sequentially.
+[Interaction](level-1/workflow/references/interaction.md) defines responsibility, native state changes and action-specific dependencies. [Composition](level-1/workflow/references/composition.md) assigns information to records without duplicating tasks or projects. The [module contract](level-1/workflow/references/modules.md) specifies how profiles map this to available controls. The [GitHub profile](level-1/workflow/references/github/profile.md) covers issue work, milestones, optional Projects and links to external records. The [Linear profile](level-1/workflow/references/linear/profile.md) covers team workflows, projects, milestones and decisions with or without a repository. Either profile can stand alone.
 
-The root skill acts as a lightweight router:
-
-- definition loads `references/definition.md`;
-- execution loads `references/execution.md`;
-- acceptance, including result review, loads `references/acceptance.md`.
-
-Issue bodies are stable contracts. Active implementation instructions, handoffs, review findings, and correction cycles live in comments. Creation, acceptance, and closure require direct, unambiguous user instruction; review alone does not authorize acceptance. Continuing in another interface preserves the task and prior authorizations without restarting an active cycle.
-
-Status flow:
-
-```text
-codex-ready → codex-active → codex-review
-```
-
-Canonical Issue artifact schemas are kept in `level-1/workflow/templates/`; operation references define their use. Definition establishes inherited contracts and change boundaries; execution uses established canonical destinations; accepted summaries record task outcomes and point to project-wide knowledge at its owner.
+Use the optional forms in `level-1/workflow/templates/` in the user's language. Keep working history and prior grants when resuming.
 
 #### delegation
 
@@ -222,6 +211,15 @@ The arbitration and delegation reorganization starts at `e43d96842c1a11e134d1b77
 | Delegation | `references/model-selection.md`, `references/models/` | [Portable call selection](level-1/delegation/SKILL.md#choose-how-to-call-a-subagent) and the configuration packaged with each supported tool. |
 | Delegation | `references/runtimes/` | [Codex](level-1/delegation/references/codex/profile.md) and [Hermes](level-1/delegation/references/hermes/profile.md) keep profiles and machine-readable configurations together. Use the exposed schema for other tools. |
 
+Workflow's task/project scaffold replaces its earlier GitHub-specific layout:
+
+| Previous entry under `level-1/workflow/` | Current destination |
+| --- | --- |
+| `references/definition.md`, `references/execution.md`, `references/acceptance.md` | [Definition](level-1/workflow/operations/definition.md), [execution](level-1/workflow/operations/execution.md), [acceptance](level-1/workflow/operations/acceptance.md) under `operations/` |
+| `templates/issue.md` | [Task](level-1/workflow/templates/task.md) |
+| `templates/execution-comment.md` | [Assignment](level-1/workflow/templates/assignment.md) |
+| `templates/handoff-comment.md` | [Handoff](level-1/workflow/templates/handoff.md) |
+
 The 2026-11-12 Revit consolidation started from shared revision `9ff140d622f93f2a7b23356cbc4ebab878259467` and the local `revit-mcp` skill. Five C# blocks were imported with their implementation hashes. The [native evidence guide](level-3/revit/references/native-smoke.md#evidence-boundaries) distinguishes those records from current tests. Project logs remain local.
 
 For the 2026-12-14 recomposition, migrate calls by behavior using the [catalog](level-3/revit/assets/blocks/catalog.md). The old combined entry points were removed. Select only the steps required by the caller.
@@ -238,7 +236,7 @@ At the time of the source-level migration, `architecture`, `research` and `restr
 
 For an explicitly chosen local-copy installation, place skills directly under the destination `skills/` (without the source `level-*` hierarchy). Shared use instead follows the source and project-reference routes below. Update active paths and Revit invocation names, preserve local customizations and original source revision/provenance, and keep already-published historical pins unchanged. Do not implicitly migrate downstream repositories. Original `*.template.*` files stay in this shared source; the adopted project keeps completed local versions.
 
-Selection checks distinguish ordinary roots from assigned arbitration, workers from delegated operations, Level-2 domain work from established Level-3 software operations, combined architecture/Revit work, an incidental software mention from an actual software task, and Issue-free work from an Issue lifecycle. The reviewed examples and execution evidence remain in [Issue #9](https://github.com/Krankort224/Skills/issues/9); they are static contract checks, not model-behavior or native-host tests.
+At that migration, selection checks distinguished ordinary roots from assigned arbitration, workers from delegated operations, Level-2 domain work from established Level-3 software operations, combined architecture/Revit work, an incidental software mention from an actual software task, and Issue-free work from the then-current Issue lifecycle. The reviewed examples and execution evidence remain in [Issue #9](https://github.com/Krankort224/Skills/issues/9); they are static contract checks, not model-behavior or native-host tests.
 
 ## Shared use across projects
 
