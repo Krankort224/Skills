@@ -9,8 +9,7 @@ on:
       - .github/scripts/context_graph_portability.ps1
       - nexus/context/**
       - nexus/AGENTS.md
-      - docs/graph-policy.json
-      - docs/repository.md
+      - '!nexus/context/references/graphify/**'
 
 permissions:
   contents: read

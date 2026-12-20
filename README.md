@@ -2,7 +2,7 @@
 
 Reusable agent skills for conversations, projects and repositories.
 
-This repository maintains shared methods and tools. Projects can read them directly and keep their own sources and adaptations in place. The [Skills project map](docs/repository.md) explains how this repository works and where to verify its decisions. For a different project, start with its own instructions and sources.
+This repository maintains shared methods and tools. Projects can read them directly and keep their own sources and adaptations in place. The [Skills project map](nexus/context/references/repository.md) explains how this repository works and where to verify its decisions. For a different project, start with its own instructions and sources.
 
 ## License
 
@@ -18,7 +18,7 @@ Start at [AGENTS.md](AGENTS.md#usage). Follow the relevant zone instructions eve
 | [Praxis](praxis/AGENTS.md) | The result requires subject expertise | `architecture`, `hvac`, `tooling` |
 | [Forma](forma/AGENTS.md) | The task specifies or establishes an operation in an application or format | `revit`, `word`, `project-space` |
 
-Praxis and Forma can apply independently or together. Sizing a ventilation system in a Revit model calls for both. Each skill owns one `SKILL.md` and its supporting resources. Open procedures only for the operations at hand. The [migration and adoption map](#migration-and-adoption) lists previous locations and temporary routes.
+Praxis and Forma can apply independently or together. Sizing a ventilation system in a Revit model calls for both. Each skill owns one `SKILL.md` and its supporting resources. Open procedures only for the operations at hand. The [migration and adoption map](#migration-and-adoption) maps former paths to their current owners.
 
 ## Repository skills
 
@@ -154,25 +154,9 @@ The Ponytail plugin bundles `ponytail`, `ponytail-review`, `ponytail-audit`, `po
 | `level-2/` | `praxis/` | `architecture`, `hvac`, `tooling` |
 | `level-3/` | `forma/` | `revit`, `word`, `project-space` |
 
-[Issue #28](https://github.com/Krankort224/Skills/issues/28) separates the Skills project map, graph policy and generated graph from the reusable Context resources. They moved from `nexus/context/references/` to [docs/](docs/). See [shared use](#shared-use-across-projects) for the current paths. Each downstream project keeps its own locations until an authorized migration.
+Use the current paths directly in instructions, saved commands and integrations. The old directories have been removed.
 
-#### Temporary routes
-
-The following dependencies remain during adoption. Paths in the second column are relative to the previous skill directory.
-
-| Consumer | Temporary paths | How to migrate |
-| --- | --- | --- |
-| Project instructions, saved links and skill readers | `SKILL.md` for all eleven skills | Follow the pointer to the canonical entry before resolving resources. Old entries lack frontmatter. Register or install only canonical directories. |
-| Graph readers and launch commands | `context` → `tools/graphify-read.md`, `tools/graphify_run.py` | Use the [reading guide](nexus/context/tools/graphify-read.md) and [launcher](nexus/context/tools/graphify_run.py) with the intended target root. |
-| Coordination checks | `arbitration` → `scripts/read_skill.py`, `scripts/review_assignment.py` | Update command paths and configured entries following the [tool contracts](nexus/arbitration/references/tools.md). |
-| Engineering commands | `architecture` and `hvac` → `scripts/calculators.py` | Select the [architecture](praxis/architecture/scripts/calculators.py) or [HVAC](praxis/hvac/scripts/calculators.py) implementation. |
-| Direct method references | `methodology` → `operations/investigate.md`, `references/models.md`, `references/experiments.md` | Update links to [investigate](nexus/methodology/operations/investigate.md), [models](nexus/methodology/references/models.md) and [experiments](nexus/methodology/references/experiments.md), including needed fragments. |
-
-Markdown pointers require a reader to follow the link. Script wrappers forward calls to the current implementation. Consumers that parse frontmatter, read other files directly or install a complete directory must switch their paths. Keep historical revision links intact.
-
-**Removal.** The [stage 2 owner in #28](https://github.com/Krankort224/Skills/issues/28) coordinates updates with project owners. Track individual consumers and evidence in their authorized records. Remove a temporary route only after all known consumers have switched, a search finds no active dependency on the old path, and a fresh read or command test succeeds through the canonical path. Keep unresolved routes and report their status without publishing private project details.
-
-**Recovery.** If removal breaks a consumer, restore the affected pointer or wrapper and verify both routes. For a failure of the migration itself, revert the migration on `main` through a new commit, using `c8af1dfc366e9282836fad401da875b1b3c1c2a3` as the pre-move baseline. Preserve unrelated changes. Restore matching instructions, tools and graph artifacts together, coordinate any downstream path reversals, then recheck selection, links, commands and graph consistency.
+Under [issue #28](https://github.com/Krankort224/Skills/issues/28), Context maintains the [Skills map](nexus/context/references/repository.md), policy and graph in its own references. See [shared use](#shared-use-across-projects) for how to integrate Context with another project's documentation.
 
 ### Earlier migrations
 
@@ -255,7 +239,7 @@ During #9, selection checks distinguished ordinary roots from assigned arbitrati
 
 ## Shared use across projects
 
-A project's `AGENTS.md` can point directly to [Skills instructions](https://github.com/Krankort224/Skills/blob/main/AGENTS.md) and name its own sources, adaptations and access restrictions. Follow [Nexus](nexus/AGENTS.md) and the applicable zone instructions. Keep the project's constraints and the user's explicit directions. A local Context `SKILL.md` is optional.
+A project's `AGENTS.md` can point directly to [Skills instructions](https://github.com/Krankort224/Skills/blob/main/AGENTS.md) and name its own sources, adaptations and access restrictions. Follow [Nexus](nexus/AGENTS.md) and the applicable zone instructions. Keep the project's constraints and the user's explicit directions. Shared use needs no local `SKILL.md`.
 
 Read shared files directly from current `main` with an already authorized GitHub connector or a verified local checkout refreshed from that branch. Keep `main` in active URLs, manifests and read requests, including dependent operations and configurations. Do not turn a branch lookup, adoption record or previous receipt into a fixed read target. Recheck at each new task and before a required turn-start read; reload affected material if `main` changes during related reads. Observed commits may identify the evidence actually read. Historical skill reads require an explicit user request for that task; pins for reviewed project artifacts retain their separate purpose.
 
@@ -263,11 +247,11 @@ A shared skill's relative links refer to its source directory on `main`. Resolve
 
 | Purpose | Skills location |
 | --- | --- |
-| Project map and routes to owners | [docs/repository.md](docs/repository.md) |
-| Input selection, exclusions and authority sources | [docs/graph-policy.json](docs/graph-policy.json) |
-| Generated JSON, HTML and coverage report | [docs/graphify/](docs/graphify/) |
+| Project map and routes to owners | [nexus/context/references/repository.md](nexus/context/references/repository.md) |
+| Input selection, exclusions and authority sources | [nexus/context/references/graph-policy.json](nexus/context/references/graph-policy.json) |
+| Generated JSON, HTML and coverage report | [nexus/context/references/graphify/](nexus/context/references/graphify/) |
 
-Other projects choose locations that fit their documentation. Use the [instructions template](nexus/context/references/AGENTS.template.md) and [map template](nexus/context/references/repository.template.md) when useful. Keep the templates in Skills. For a configured graph, verify the [shared launcher](nexus/context/tools/graphify_run.py) separately from the target root (`--root`), that project's policy (`--policy`) and its artifact directory (`--trio`). Exclude generated files from the project's inputs.
+For another project, [locate its documentation and configure its own references](nexus/context/operations/maintain.md#adopt-or-move-project-references). Use the [instructions template](nexus/context/references/AGENTS.template.md) and [map template](nexus/context/references/repository.template.md) when useful. Keep the templates in Skills. For a configured graph, verify the [shared launcher](nexus/context/tools/graphify_run.py) separately from the target root (`--root`), that project's policy (`--policy`) and its artifact directory (`--trio`). Exclude generated files from the project's inputs.
 
 For tools, identify a compatible shared tool directory and pass the target root separately. Reading a script via a connector does not prove it is executable on that host. Respect each project's access restrictions, including an established no-network route; report missing required access instead of claiming the transition works. No native skill registration, user-wide instruction installation, plugin, background update or new service is implied by these links.
 
@@ -275,7 +259,7 @@ For tools, identify a compatible shared tool directory and pass the target root 
 
 Shared skills may be copied into a repository-local skill directory when project-specific adaptation is useful. Keep them directly under the destination `skills/`, without the source zone directories. Retain provenance and local adaptations.
 
-For `context`, preserve the destination's map, policy, graph and adaptations during updates. Keep Skills' own project files here. When migrating existing references, update relative links and callers, rebuild any configured graph from the destination's sources, then verify the route to a known decision and its owner from a fresh session. Retire a local adapter only after its dependencies and local rules have been accounted for. See [temporary routes](#temporary-routes) for shared compatibility paths.
+For `context`, preserve the destination's map, policy, graph and adaptations during updates. Keep Skills' own project files here. When migrating existing references, update relative links and callers, rebuild any configured graph from the destination's sources, then verify the route to a known decision and its owner from a fresh session. Retire a local adapter only after its dependencies and local rules have been accounted for.
 
 For `workflow`, use the common reconciliation procedure across projects. Keep local status exceptions and any automatic reminders with their project or host. The procedure works without a hook.
 

@@ -1,6 +1,6 @@
 # Project context — `<project name>`
 
-This is an adaptation starting point in Skills, not factual project context. Replace prompts with source-backed project content; remove irrelevant sections/rows. The adopted project keeps the completed `repository.md`, not this template. Use the project's established language for human-facing knowledge.
+This is an adaptation starting point in Skills, not factual project context. Replace prompts with source-backed project content; remove irrelevant sections/rows. Save the completed map under the project's chosen name (for example, `repository.md`). Leave the template in Skills. Use the project's established language for human-facing knowledge.
 
 **Project/root:** `<repository or verified project identity; how to locate its root>`
 **Path convention:** `<plain source paths relative to project root; Markdown links relative to this map, or state the project's actual convention>`
@@ -53,7 +53,7 @@ Include only stable recurring questions/tasks. For each, state the entry point, 
 
 ## Reference evidence and material gaps
 
-`<Locate the project-owned graph directory and the current policy defining scope, authorities, eligible sources and exclusions. The policy may be in this map or a project-owned file beside it. Name significant unsupported areas, the source for those areas and one representative question the graph should answer. Record an unavailable generation as an open maintenance item. Keep dynamic counts, receipts and input hashes in the generation itself.>`
+`<Locate the project-owned graph directory and the current policy defining scope, authorities, eligible sources and exclusions. For the shared launcher, identify the project-specific JSON file supplied to `--policy`. If the map itself defines the policy, explain how to materialize that JSON in a temporary directory outside the inputs. Name significant unsupported areas, the source for those areas and one representative question the graph should answer. Record an unavailable generation as an open maintenance item. Keep dynamic counts, receipts and input hashes in the generation itself.>`
 
 ## Sufficient context
 

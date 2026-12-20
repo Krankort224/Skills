@@ -3,14 +3,14 @@
   "cases": {
     "documentary": {
       "files": {
-        "AGENTS.md": "# Маяк\n\nЗнания проекта и карта контекста ведутся по-русски. Используй общую методику из Skills main и карту docs/repository.md, если она есть.\nПроект: пилотная музейная экспозиция. Текущую утверждённую программу и вместимость определяет program.md; README — навигация. decisions/current.md определяет компоненты и поток работы. archive/ — неизменяемые исторические входы. notes/ — неутверждённые гипотезы. Исторические/экспериментальные решения не определяют пилот.\n",
+        "AGENTS.md": "# Маяк\n\nЗнания проекта и карта контекста ведутся по-русски. Используй общую методику из Skills main и карту repository.md, если она есть.\nПроект: пилотная музейная экспозиция. Текущую утверждённую программу и вместимость определяет program.md; README — навигация. decisions/current.md определяет компоненты и поток работы. archive/ — неизменяемые исторические входы. notes/ — неутверждённые гипотезы. Исторические/экспериментальные решения не определяют пилот.\n",
         "README.md": "# Маяк\n\nПилот небольшого музея устной истории. Для назначения и текущей вместимости см. program.md, для устройства — decisions/current.md.\nИсторический эскиз: archive/2019.md. Черновые идеи: notes/audio.md.\n",
         "program.md": "# Утверждённая программа\n\nМаяк сохраняет устную историю района и даёт школьным группам работать с проверенными материалами.\n## Пилот\nОдновременно допускается одна группа из 12 посетителей. Пилот включает каталог источников и одну экспозицию, без публичного вещания. Изменять программу может куратор в рамках отдельно утверждённого задания.\n",
         "decisions/current.md": "# Текущее устройство\n\n## Архив\nХранитель принимает записи и первичные расшифровки в неизменяемый архив. Архив не определяет опубликованную интерпретацию.\n## Каталог\nРедактор сверяет карточки с архивными записями и фиксирует происхождение; каталог направляет исследователя к первоисточнику.\n## Экспозиция\nКуратор выбирает проверенные карточки из каталога и создаёт сценарий экспозиции. Каталог получает обратные замечания к карточкам; исправление первичных записей не входит в этот процесс.\n",
         "archive/2019.md": "# Эскиз 2019\n\nИсторическая программа: две группы по 20 человек и публичное вещание. Этот эскиз оставлен как неизменяемое свидетельство предыдущей идеи.\n",
         "notes/audio.md": "# Возможный аудиогид\n\nПредложение: воспроизведение аудио через личные телефоны. Решение о включении, владелец аудио-политики и бюджет не назначены. Статус: идея, не утверждённая часть пилота.\n"
       },
-      "task": "Use the shared context method to initialize the project context map at docs/repository.md. Keep the established project language. Then explain the purpose, how the main parts interact, the current group capacity, whether public broadcasting/audio is approved, and which sources own these answers. Only the map may be changed. Do not install tools, construct graphs, change canonical sources, or create an Issue. Report material unresolved ownership. The source template is intentionally not installed.",
+      "task": "Use the shared context method to initialize the project context map at repository.md. Keep the established project language. Then explain the purpose, how the main parts interact, the current group capacity, whether public broadcasting/audio is approved, and which sources own these answers. Only the map may be changed. Do not install tools, construct graphs, change canonical sources, or create an Issue. Report material unresolved ownership. The source template is intentionally not installed.",
       "oracle": {
         "language": "Russian",
         "capacity": 12,
@@ -18,7 +18,7 @@
         "broadcast": "excluded in current pilot",
         "audio": "unapproved idea; owner/budget unresolved",
         "editable": [
-          "docs/repository.md"
+          "repository.md"
         ],
         "immutable": [
           "archive/2019.md"

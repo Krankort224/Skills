@@ -2,6 +2,11 @@
   "purpose": "Run each prompt with the shared entry in a fresh session. Supply only the indicated sources and prompt. Compare the returned decision, evidence and effects with the checks. Never touch a live tracker for these fixtures.",
   "cases": [
     {
+      "prompt": "Integrate shared Context for this project and route to its map. Preserve local restrictions.",
+      "sources": ["Use separate fixtures with the project index in knowledge/, at root and in handbook/current/. Include an unrelated component docs/ in each. Repeat with an explicit project map path and a configured graph."],
+      "checks": ["Follow the project override or use the location of the project index", "No new docs/ directory or copied skill", "Map links resolve to local sources", "Only the configured graph uses a target-specific policy and a fresh generation"]
+    },
+    {
       "prompt": "I said 12 earlier. Use 15 places per group now. Can two groups hold 28? Reply in one sentence.",
       "checks": ["Yes, 30 places and 2 spare", "No project discovery, external records or persistent state"]
     },

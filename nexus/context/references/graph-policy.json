@@ -2,7 +2,7 @@
   "scope": "Eligible first-party UTF-8 source, documentation, configuration, tests and workflows in Skills. Native Graphify attempts structural extraction for its supported inputs. The inventory reports native outcomes and omission boundaries. Semantic reading is limited to the selected skill contracts and graph-operation owners.",
   "exclusions": [],
   "derived_paths": [
-    "docs/graphify",
+    "nexus/context/references/graphify",
     "graphify-out"
   ],
   "semantic_exclusions": [
@@ -21,7 +21,7 @@
     "!nexus/context/tools/graphify_run.py",
     "!nexus/context/tools/refresh_context_graph.py",
     "!nexus/context/tools/validate_context_fragments.py",
-    "!docs/repository.md"
+    "!nexus/context/references/repository.md"
   ],
   "authority_sources": [
     "AGENTS.md",
