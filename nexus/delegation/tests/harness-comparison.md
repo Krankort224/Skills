@@ -6,7 +6,7 @@ The baseline was the [published delegation method at eabc9a7](https://github.com
 
 ## Configuration
 
-Run `python -m unittest discover -s level-1/delegation/tests` with Python 3.11+ and PyYAML. These checks parse each native file, match each pair to its expected name and verify the default and fallback settings. They do not contact a provider.
+Run `python -m unittest discover -s nexus/delegation/tests` with Python 3.11+ and PyYAML. These checks parse each native file, match each pair to its expected name and verify the default and fallback settings. They do not contact a provider.
 
 With Hermes core `0e389af6` and OpenAI SDK `2.54.0` on the Python path, the optional transport test also runs the real Responses builder and inspects each serialized HTTP body through a local mock. The adoption checks used the official `advanced-delegation` plugin at `610da681`: its loader advertised all six options, the default stayed inside the pool and unknown options were refused. Without the direct API route, a fresh Codex-sign-in-only profile advertised five options and refused an explicit `terra-max` request. The scoped override preserved `max` for that route in both streaming and ordinary requests. A control using the ordinary direct provider serialized `xhigh`.
 

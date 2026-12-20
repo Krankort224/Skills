@@ -7,8 +7,9 @@ on:
     paths:
       - .github/workflows/context-portability.yml
       - .github/scripts/context_graph_portability.ps1
-      - level-1/context/**
-      - '!level-1/context/references/graphify/**'
+      - nexus/context/**
+      - nexus/AGENTS.md
+      - '!nexus/context/references/graphify/**'
 
 permissions:
   contents: read
@@ -34,7 +35,7 @@ jobs:
       - name: Cold native build and warm recorded-fixture assembly
         shell: pwsh
         run: |
-          & ./.github/scripts/context_graph_portability.ps1 level-1/context/tools/check_graphify_portability.py `
+          & ./.github/scripts/context_graph_portability.ps1 nexus/context/tools/check_graphify_portability.py `
             build (Join-Path $env:RUNNER_TEMP 'gp') (Join-Path $env:RUNNER_TEMP 'gp-build')
       - name: Verify text identity and legacy envelope regression controls
         shell: pwsh
@@ -43,7 +44,7 @@ jobs:
           $records = @(Get-Item -Path (Join-Path $cache '*/ready.json'))
           if ($records.Count -ne 1) { throw 'Expected exactly one managed ready record.' }
           $runtime = Get-Content -Raw -LiteralPath $records[0].FullName | ConvertFrom-Json
-          & $runtime.verified.interpreter.executable -E -s -B -X utf8 level-1/context/tools/test_graphify_portability.py `
+          & $runtime.verified.interpreter.executable -E -s -B -X utf8 nexus/context/tools/test_graphify_portability.py `
             (Join-Path $env:RUNNER_TEMP 'gp-build/trio')
           exit $LASTEXITCODE
       - name: Upload the platform build and raw command receipts
@@ -89,7 +90,7 @@ jobs:
       - name: Compare native evidence and read the same foreign generation
         shell: pwsh
         run: |
-          & ./.github/scripts/context_graph_portability.ps1 level-1/context/tools/check_graphify_portability.py `
+          & ./.github/scripts/context_graph_portability.ps1 nexus/context/tools/check_graphify_portability.py `
             verify (Join-Path $env:RUNNER_TEMP 'gp') (Join-Path $env:RUNNER_TEMP 'gp-exchange') `
             --local (Join-Path $env:RUNNER_TEMP 'gp-local') --peer (Join-Path $env:RUNNER_TEMP 'gp-peer')
       - name: Upload exchange command receipts

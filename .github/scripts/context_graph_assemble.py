@@ -12,9 +12,9 @@ import sys
 import tempfile
 
 
-POLICY = "level-1/context/references/graph-policy.json"
+POLICY = "nexus/context/references/graph-policy.json"
 GENERATED_POLICY = "generated-policy.json"
-TOOLS = "level-1/context/tools"
+TOOLS = "nexus/context/tools"
 TRIO = ("graph.json", "graph.html", "GRAPH_REPORT.md")
 BASELINE_FILES = ("structural-read.json", *(f"structural/artifacts/{name}" for name in TRIO))
 SCHEMA = "context-actions-v2"

@@ -254,7 +254,7 @@ def structural_binding(root, snapshot, profile, data, validator):
 def external_output(path, *protected):
     tools = Path(__file__).resolve().parent
     skills = next((path for path in tools.parents if (path / ".git").exists()),
-                  tools.parents[2] if tools.parent.parent.name == "level-1" else tools.parent)
+                  tools.parents[2] if tools.parent.parent.name == "nexus" else tools.parent)
     if path.is_symlink() or path.exists():
         raise ValueError("Use a fresh external output directory")
     output = path.resolve()

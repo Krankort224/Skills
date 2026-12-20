@@ -510,7 +510,7 @@ def check_publication_targets(base, case):
     work = base / 'explicit-publication-targets'
     work.mkdir()
     results = {}
-    for index, target in enumerate((TARGET, 'level-1/context/references/graphify',
+    for index, target in enumerate((TARGET, 'nexus/context/references/graphify',
                                     'project-knowledge/derived graph')):
         current = copy.deepcopy(case)
         current['exclusions'] = [*current['exclusions'], target + '/']

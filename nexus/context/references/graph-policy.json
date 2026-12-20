@@ -1,0 +1,40 @@
+{
+  "scope": "Eligible first-party UTF-8 source, documentation, configuration, tests and workflows in Skills. Native Graphify attempts structural extraction for its supported inputs. The inventory reports native outcomes and omission boundaries. Semantic reading is limited to the selected skill contracts and graph-operation owners.",
+  "exclusions": [],
+  "derived_paths": [
+    "nexus/context/references/graphify",
+    "graphify-out"
+  ],
+  "semantic_exclusions": [
+    "*",
+    "!*/",
+    "!AGENTS.md",
+    "!/README.md",
+    "!nexus/*/SKILL.md",
+    "!praxis/*/SKILL.md",
+    "!forma/*/SKILL.md",
+    "!nexus/context/operations/*.md",
+    "!nexus/context/operations/graphify/*.md",
+    "!nexus/context/tools/graphify*.md",
+    "!nexus/context/tools/context_graph.py",
+    "!nexus/context/tools/context_text.py",
+    "!nexus/context/tools/graphify_run.py",
+    "!nexus/context/tools/refresh_context_graph.py",
+    "!nexus/context/tools/validate_context_fragments.py",
+    "!nexus/context/references/repository.md"
+  ],
+  "authority_sources": [
+    "AGENTS.md",
+    "nexus/AGENTS.md",
+    "praxis/AGENTS.md",
+    "forma/AGENTS.md",
+    "nexus/methodology/SKILL.md",
+    "nexus/arbitration/SKILL.md",
+    "README.md",
+    "nexus/context/SKILL.md",
+    "nexus/context/tools/graphify-maintenance.md",
+    "nexus/delegation/SKILL.md",
+    "nexus/workflow/SKILL.md",
+    "praxis/architecture/maintenance/coverage-and-verification.md"
+  ]
+}

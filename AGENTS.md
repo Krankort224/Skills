@@ -2,13 +2,14 @@
 
 ## Usage
 
-- Apply `level-0/arbitration/` to the agent assigned to coordinate an objective, including choosing, creating and managing its working-chat owners. A standing user instruction can assign an arbiter at the start of each turn. The same chat may report upstream as a minion. An ordinary root has no automatic arbitration mandate.
-- Every agent, including root and workers, reads and follows the `SKILL.md` contracts in `level-1/`. Load their operation references progressively; always-applicable contracts do not automatically start an Issue lifecycle, spawn agents, or execute unrelated procedures.
-- Select general and domain skills in `level-2/` when the requested task is semantically identifiable with their expertise. The user need not name the skill. Incidental vocabulary alone is not sufficient evidence of applicability.
-- Select software-specific skills in `level-3/` when the program/format context and requested operation are established by the task or authoritative project sources. Mere presence of a program in a project does not make every task a software operation.
-- Combine compatible skills when the task benefits from them. For material ambiguity, establish the missing scope rather than guessing; continue independently defined work.
-- Read selected `SKILL.md` files and load supporting resources according to their instructions. Selection supplies knowledge, not new authorization to install tools, modify data, publish, or broaden the task.
-- Keep contracts in the skills themselves; do not duplicate them in user or project instructions.
+Start here even when reading individual files through a connector. Read the linked zone instructions explicitly unless already loaded for this task.
+
+1. Every agent reads [Nexus](nexus/AGENTS.md) and its required contracts. Check the assigned role there.
+2. Select [Praxis](praxis/AGENTS.md) for subject expertise such as design, engineering or building integrations.
+3. Select [Forma](forma/AGENTS.md) for an operation in an established application or format.
+4. Use both selected zones when the work requires both. Follow the linked skills from each applicable zone, then open only relevant operations and resources.
+
+Selection grants no new authority to install, edit, publish or expand a task. Resolve material ambiguity while continuing independently defined work. Keep the contracts in the skills and local selection rules in each zone. During the [transition](README.md#migration-and-adoption), follow legacy pointers to the canonical directory before resolving its resources. Pointers are not extra skill definitions.
 
 ## Skill composition
 
@@ -28,9 +29,9 @@
 - Keep project instructions, supported adaptations, the completed context map and graph in the target project. A short project context entry may link this shared method and its own references without copying the universal procedure. Preserve local activation and permission constraints.
 - Resolve shared relative links against the skill's source directory on current `main`; resolve project-reference paths under their declared target root. Tools execute from the verified current shared tool directory with the target root supplied separately. Preserve access restrictions, including local-only routes. If current `main` cannot be verified through the permitted route, report that gap and continue independent work without presenting an older copy as current.
 - The transfer rules below apply when an explicitly chosen local-copy installation is still needed; shared use does not require transferring skills or the source hierarchy.
-- Do not transfer the `level-0/`, `level-1/`, `level-2/`, or `level-3/` directory hierarchy to destination repositories. Place selected skills directly in the destination skills directory.
+- Do not transfer the `nexus/`, `praxis/` or `forma/` directory hierarchy to destination repositories. Place selected skills directly in the destination skills directory.
 - Transfer required reusable resources, preserving each skill's internal structure and updating relative links affected by relocation, subject to the template exception. Exclude the source project's completed context map and generated graph artifacts; initialize destination knowledge from its own sources through the context maintain operation. Preserve existing destination maps and graphs when updating skill resources.
-- Specify skill locations and level requirements in the destination `AGENTS.md`.
+- Specify skill locations and selection rules in the destination `AGENTS.md`.
 - Record transferred revisions as historical provenance. They do not select the version for subsequent shared reads.
 - Place project-specific instructions in supported adaptation points or project instructions, preserving shared contracts.
 - Preserve local adaptations when updating. Use the [migration and adoption map](README.md#migration-and-adoption) when adopting changed source paths; do not bulk-update other repositories implicitly.

@@ -7,8 +7,9 @@ on:
     paths:
       - .github/workflows/context-windows.yml
       - .github/scripts/context_graph_evidence.py
-      - level-1/context/**
-      - '!level-1/context/references/graphify/**'
+      - nexus/context/**
+      - nexus/AGENTS.md
+      - '!nexus/context/references/graphify/**'
 
 permissions:
   contents: read
@@ -41,7 +42,7 @@ jobs:
           }
           $basePython = Join-Path $base.FullName 'x64/python.exe'
           $otherPython = Join-Path $other.FullName 'x64/python.exe'
-          & $basePython -I -B -X utf8 level-1/context/tools/check_graphify_windows.py $basePython $otherPython $evidence
+          & $basePython -I -B -X utf8 nexus/context/tools/check_graphify_windows.py $basePython $otherPython $evidence
           exit $LASTEXITCODE
       - name: Verify polyglot coverage and graph scale
         shell: pwsh
@@ -51,7 +52,7 @@ jobs:
           $python = $runtime.verified.interpreter.executable
           $stdout = Join-Path $evidence 'polyglot-coverage.stdout.log'
           $stderr = Join-Path $evidence 'polyglot-coverage.stderr.log'
-          & $python -I -B -X utf8 level-1/context/tools/probe_graphify_coverage.py 1> $stdout 2> $stderr
+          & $python -I -B -X utf8 nexus/context/tools/probe_graphify_coverage.py 1> $stdout 2> $stderr
           exit $LASTEXITCODE
       - name: Build the Skills structural baseline from exact Git objects
         shell: pwsh

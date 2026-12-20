@@ -9,8 +9,8 @@ import tempfile
 import traceback
 
 
-POLICY = "level-1/context/references/graph-policy.json"
-TOOLS = Path("level-1/context/tools")
+POLICY = "nexus/context/references/graph-policy.json"
+TOOLS = Path("nexus/context/tools")
 PROFILE_RECEIPT = """
 import json, os, sys
 from pathlib import Path
@@ -23,7 +23,7 @@ import validate_context_fragments as validator
 root = Path(os.environ["CONTEXT_ROOT"])
 source, snapshot, profile = verify_build(root, Path(os.environ["CONTEXT_TOOLS"]), validator)
 try:
-    prior = read_trio(root / "level-1/context/references/graphify")
+    prior = read_trio(root / "nexus/context/references/graphify")
     if prior is None:
         previous = {"status": "missing"}
     else:

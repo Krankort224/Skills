@@ -285,7 +285,7 @@ class ManagedCacheTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             work = Path(directory)
             shared = work / "shared"
-            tools = shared / "level-1/context/tools"
+            tools = shared / "nexus/context/tools"
             args = SimpleNamespace(root=work / "target", trio=work / "target/trio")
             with patch.object(runner, "TOOLS", tools), \
                     patch.dict(os.environ, LOCALAPPDATA=str(shared), XDG_CACHE_HOME=str(shared)):

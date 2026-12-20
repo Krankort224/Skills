@@ -23,4 +23,4 @@ The table summarizes Artificial Analysis Intelligence Index v5.0.2 at Standard s
 
 ## Verification boundary
 
-Run `python -B -m unittest discover -s level-1/delegation/tests` for catalog parity, tier ordering and an optional mock transport check. Use [D21–D26](scenario-inputs.md#d21) and the [decision criteria](scenarios.md) for route decisions. Static checks cannot enforce model behavior, qualify a provider or prove that a live switch preserves effort.
+Run `python -B -m unittest discover -s nexus/delegation/tests` for catalog parity, tier ordering and an optional mock transport check. Use [D21–D26](scenario-inputs.md#d21) and the [decision criteria](scenarios.md) for route decisions. Static checks cannot enforce model behavior, qualify a provider or prove that a live switch preserves effort.

@@ -50,7 +50,7 @@ Keep authoritative sources in the semantic selection. Use the [shared inventory 
 Set these Bash variables to actual absolute paths. `GRAPH_TASK` is a task-owned directory outside the target and shared tools; `GRAPH_TASK/work` must not exist for a fresh build. `CONTEXT_TRIO` is the target's previous trio directory or the intended missing location. `CONTEXT_POLICY` is the reviewed policy file, inside or outside the target as authorized.
 
 ```sh
-CONTEXT_TOOLS=/absolute/Skills/level-1/context/tools
+CONTEXT_TOOLS=/absolute/Skills/nexus/context/tools
 CONTEXT_ROOT=/absolute/target
 CONTEXT_POLICY=/absolute/task/graph-policy.json
 CONTEXT_TRIO=/absolute/target/context/graphify
