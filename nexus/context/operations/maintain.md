@@ -1,6 +1,6 @@
 # Maintain project references
 
-Use when initializing or maintaining references, and for the graph portion of an authorized project change that affects its inputs. Resolve scope and check the current generation at intake. Reassess after edits, including uncommitted inputs. Follow the [root contract](../SKILL.md#project-graph-in-everyday-work) for explicit file limits and publication authority.
+Use when initializing or maintaining references, and for the graph portion of an authorized project change that affects its inputs. Resolve scope and check the current generation at intake. Reassess after edits, including uncommitted inputs. Respect explicit file limits. Check [publication authority and evidence](graphify/maintain.md#seal-publish-and-recover) separately.
 
 ## 1. Establish the authorized change
 
@@ -10,15 +10,23 @@ Determine which references the task authorizes changing. A request to update the
 
 Resolve material destination or authority gaps before the dependent edit. Continue independent supported changes; preserve unresolved facts as explicit gaps rather than filling them with a guess. Existing authorization does not require another approval for ordinary scoped reference maintenance.
 
+## Adopt or move project references
+
+1. Identify the current entry, documentation, immutable inputs, active links, callers, local adaptations, source configuration and owners. Record a recoverable revision or snapshot. Preserve historical provenance and the project's language. Shared operations and templates stay in Skills.
+2. Use the project's own documentation layout. For example, put the map at `docs/repository.md` and an existing graph at `docs/graphify/` with `docs/graph-policy.json`. Use the [entry example](../references/AGENTS.template.md) to route directly to the chosen paths. Keep local-only access local. Projects without a graph need no policy or artifacts.
+3. Rebase relative links from the new map. Transfer adapter-only rules to the appropriate project owner. Update callers, CI, active manifests, policy inclusions and authorities. Exclude the actual output directory and staging files. Do not import the Skills map or copy a generation from another target.
+4. Test the new route with the old adapter unavailable in an isolated candidate. Locate a known decision and verify its owner. For a configured graph, check the final source inventory, rebuild as required and verify a relationship. Repeat from a different root for portable projects. Retire the adapter only after the independent entry works. Keep compatibility routes required by unverified consumers.
+5. Verify the published revision or receiving copy, including links, restrictions and graph inputs. Record evidence and unresolved dependencies in the authorized work record. On failure retain the previous working set. If restoration is authorized, restore the affected files together in a forward change, preserve intervening edits and recheck graph currency before reuse.
+
 ## 2. Initialize a meaningful map
 
-If the target project's map does not exist:
+Only when the task includes map initialization and the target has no map, follow these steps. For graph-only work skip to [graph validation](#5-validate-the-graph-against-the-final-inputs).
 
 1. Identify the project's purpose and material scope from its authoritative instructions/current sources. Inspect the main entry points and enough of each relevant component to establish roles and actual interactions.
 2. Sketch its system/component hierarchy. Explain what each major part does, what it consumes/produces, and how the parts cooperate. Include meaningful boundaries (for example, experiment versus supported product) only when sources establish them.
 3. Identify current knowledge owners, authority rules by subject, material constraints, immutable inputs and authorized destinations. Support important overview claims with source paths/sections or other verifiable locators.
 4. Add stable routes for the project's real recurring questions, including when direct implementation/data/tests are necessary and when history is relevant. Retain only categories that help this project.
-5. Use the shared `repository.template.md` as an adaptation starting point when available, filling it from the target project's verified sources rather than copying the Skills map. During adoption, either reference the shared resources through the selected access route or use an explicitly chosen local-copy installation. In either case exclude the source project's completed map and generated graph trio; create only the destination-owned references authorized by the task. If the template is absent from an installed skill, the criteria above are sufficient: do not block, fetch/install a template or copy placeholders into project knowledge. Source templates stay in Skills; the adopted project gets the completed `repository.md` without the `.template.` marker.
+5. Use the shared [map template](../references/repository.template.md) as an adaptation starting point when available, filling it from the target project's verified sources rather than copying the Skills map. During adoption, either reference the shared resources through the selected access route or use an explicitly chosen local-copy installation. In either case exclude the source project's completed map and generated graph trio; create only the destination-owned references authorized by the task. If the template is absent from an installed skill, the criteria above are sufficient: do not block, fetch/install a template or copy placeholders into project knowledge. Source templates stay in Skills; the adopted project gets the completed `repository.md` without the `.template.` marker.
 
 A useful opening tells a new agent what the project is and how it works. A tree/list of files, a table of source links or copied canonical prose alone is insufficient. Keep the overview compact enough to route reading while explaining the relationships that would otherwise have to be rediscovered.
 
@@ -57,6 +65,8 @@ Prepare the complete intended edit before writing, preserve the last good map if
 Use ordinary existing publication/versioning instructions when publication is part of the task. The context operation does not add its own branch/PR/acceptance lifecycle or authorize unrelated writes.
 
 ## 5. Validate the graph against the final inputs
+
+If there is no configured graph and initialization was not requested, finish after checking the direct reading route. For a configured graph, resolve the verified [shared tools](../tools/graphify.md), target root, policy and trio independently. The artifact directory contains only `graph.json`, `graph.html` and `GRAPH_REPORT.md`. Keep verified unchanged generations byte-for-byte.
 
 Locate the project-owned scope policy, including authoritative inputs, selection and exclusions. Make it repeatable for future readers. On adoption, derive the policy from the target and keep it outside the three generated artifacts. Include new eligible files according to that policy. If the user restricted writes to the map, record any remaining graph maintenance.
 

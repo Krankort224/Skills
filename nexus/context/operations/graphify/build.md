@@ -1,6 +1,6 @@
 # Build graph evidence
 
-Use for first construction, recovery from unusable state or a full refresh. Build against the selected project sources in a fresh stage. For an existing graph start with the [reuse assessment](maintain.md). Respect explicit read-only and publication limits in the [root contract](../../SKILL.md#project-graph-in-everyday-work).
+Use for first construction, recovery from unusable state or a full refresh. Build against the selected project sources in a fresh stage. For an existing graph start with the [reuse assessment](maintain.md). Respect read-only limits. Preparing a private stage grants no [publication authority](maintain.md#seal-publish-and-recover).
 
 ## Select and prepare the corpus
 

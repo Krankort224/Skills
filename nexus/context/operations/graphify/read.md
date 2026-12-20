@@ -1,6 +1,6 @@
 # Read graph evidence
 
-Use for every substantive project task. Select one question with a useful source-level consequence and resolve the project's worktree, generation and fact owner. On a missing, stale or invalid graph follow the [root recovery and permissions rule](../../SKILL.md#project-graph-in-everyday-work).
+Use for substantive work on a project with a configured graph. Select one question with a useful source-level consequence and resolve the project's worktree, generation and fact owner. On a missing, stale or invalid graph follow the [recovery and access rules](../read.md#4-resolve-contradictions-and-derived-evidence).
 
 ## Select a verified input
 

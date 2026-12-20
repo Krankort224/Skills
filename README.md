@@ -1,8 +1,8 @@
 # Skills
 
-Reusable agent skills for repository work.
+Reusable agent skills for conversations, projects and repositories.
 
-This repository is the source of truth for shared skills. Projects can read its universal methods and resources directly while keeping their context and valid adaptations locally. Existing repository-local copies remain supported where explicitly chosen. The [Skills project map](nexus/context/references/repository.md) explains this repository's components, knowledge owners and reading routes; it is project knowledge, separate from the reusable [context template](nexus/context/references/repository.template.md).
+This repository maintains shared methods and tools. Projects can read them directly and keep their own sources and adaptations in place. The [Skills project map](docs/repository.md) explains how this repository works and where to verify its decisions. For a different project, start with its own instructions and sources.
 
 ## License
 
@@ -34,17 +34,17 @@ Select the active harness module. [Codex](nexus/arbitration/references/codex/pro
 
 #### context
 
-Reads project purpose, component relationships and authoritative sources, and maintains or reviews project context references when requested. The sole [context entry point](nexus/context/SKILL.md) routes to read, maintain and review; project work checks the target graph, queries a relevant relationship and verifies the answer at its owner. Read-only requests preserve project files.
+[Context](nexus/context/SKILL.md) identifies which missing facts could change the answer. In a conversation, use the request, corrections, supplied material and any necessary external evidence. When resuming, recover the original instructions, checked results and open questions. Recheck changeable facts at their sources before relying on a summary.
 
-An adopted project uses a completed project map (conventionally `skills/context/references/repository.md`) explaining its purpose, scopes, component roles/interactions, knowledge owners, constraints and reading routes. Create it from the shared source template when available; preserve local adaptations and keep source templates in Skills. The map routes to canonical owners without duplicating their whole documents. If the graph is unusable, refresh within the task’s permissions or identify the outstanding maintenance while investigating direct sources.
+For project work, [read](nexus/context/operations/read.md) the local instructions and follow the project's map when available. Where a graph is configured, check its currency, query a relevant relationship and verify the result at the source. If the map or graph is unavailable, use direct sources and explain any consequential gap. A project can work without Git, a map or a graph.
 
-Map-based initialization/refresh and read-only review are supported. The artifact-only `references/graphify/` skeleton reserves the derived JSON/HTML/report location without fabricated output. The required graph cycle uses supporting [build](nexus/context/operations/graphify/build.md), [maintenance](nexus/context/operations/graphify/maintain.md), [read](nexus/context/operations/graphify/read.md) and [export](nexus/context/operations/graphify/export.md) methods. Their [technical profile and references](nexus/context/tools/graphify.md) own preparation, native recipes, schemas, APIs and compatibility evidence.
-
-Ordinary graph checks and authorized refresh use the [managed Graphify launcher](nexus/context/tools/graphify.md#managed-entry-point), with the same command on first use and reuse. Changed inputs require a fresh structural baseline; unchanged inputs/profile can retain exact output bytes. Optional presentation/interchange/cross-repository views retain their separate recipes and scope. The technical profile distinguishes evidence for the launcher from the earlier native Linux CPython 3.12 recipes and [Issue #9](https://github.com/Krankort224/Skills/issues/9) gates. Graph operations can run independently of a task tracker.
+Use [maintain](nexus/context/operations/maintain.md) to initialize or update project references within the assignment and [review](nexus/context/operations/review.md) to assess them. The [managed Graphify launcher](nexus/context/tools/graphify.md#managed-entry-point) supports [reading](nexus/context/operations/graphify/read.md), [building](nexus/context/operations/graphify/build.md), [maintenance](nexus/context/operations/graphify/maintain.md) and optional [export](nexus/context/operations/graphify/export.md). See [shared use](#shared-use-across-projects) for how to locate project inputs and outputs.
 
 #### workflow
 
-[Workflow](nexus/workflow/SKILL.md) starts with the requested result. A task can stand alone, contribute to a parent or have separately accepted passes. A project can span several repositories or have none.
+[Workflow](nexus/workflow/SKILL.md) follows an assignment from the request through delivery. A short answer may need only a check against the question. A longer assignment can span tasks, passes and sessions, with or without a tracker.
+
+[Reconcile](nexus/workflow/operations/reconcile.md) compares the request and amendments with verified results and any affected records. Use it when starting or resuming, when conditions change, on a substantial result, contribution or blocker, and before handoff. Continue available work within the grant. At handoff identify what is complete, what remains, who acts next and what enables that action.
 
 - [Intake](nexus/workflow/operations/intake.md) relates incoming reports to possible work.
 - [Definition](nexus/workflow/operations/definition.md) establishes the task and assignment.
@@ -52,7 +52,7 @@ Ordinary graph checks and authorized refresh use the [managed Graphify launcher]
 - [Acceptance](nexus/workflow/operations/acceptance.md) covers review, authorized decisions and corrections to the same summary.
 - [Projects](nexus/workflow/operations/projects.md) covers common goals, checkpoints and membership.
 
-[Interaction](nexus/workflow/references/interaction.md) defines responsibility, native state changes and action-specific dependencies. [Composition](nexus/workflow/references/composition.md) assigns information to records without duplicating tasks or projects. The [module contract](nexus/workflow/references/modules.md) specifies how profiles map this to available controls. The [GitHub profile](nexus/workflow/references/github/profile.md) covers issue work, milestones, optional Projects and links to external records. The [Linear profile](nexus/workflow/references/linear/profile.md) covers team workflows, projects, milestones and decisions with or without a repository. Either profile can stand alone.
+[Interaction](nexus/workflow/references/interaction.md) defines responsibility, state changes and dependencies. [Composition](nexus/workflow/references/composition.md) identifies which record owns each fact. The [module contract](nexus/workflow/references/modules.md) maps these responsibilities to available controls. Use [GitHub](nexus/workflow/references/github/profile.md) and [Linear](nexus/workflow/references/linear/profile.md) independently or through linked records. Verify authorized updates at their destination. In read-only work, report discrepancies.
 
 Use the optional forms in `nexus/workflow/templates/` in the user's language. Keep working history and prior grants when resuming.
 
@@ -144,7 +144,7 @@ The Ponytail plugin bundles `ponytail`, `ponytail-review`, `ponytail-audit`, `po
 
 ### Transition to zones
 
-[Issue #27](https://github.com/Krankort224/Skills/issues/27) moves each skill with its resources and preserves all eleven identifiers. Replace the directory prefix for the named skill and keep the remaining path. For example, `level-2/methodology/SKILL.md` moves to [nexus/methodology/SKILL.md](nexus/methodology/SKILL.md).
+[Issue #27](https://github.com/Krankort224/Skills/issues/27) moved each skill with its resources and preserved all eleven identifiers. For shared methods, replace the directory prefix for the named skill and keep the remaining path. For example, `level-2/methodology/SKILL.md` became [nexus/methodology/SKILL.md](nexus/methodology/SKILL.md).
 
 | Previous prefix | Current prefix | Skills |
 | --- | --- | --- |
@@ -153,6 +153,8 @@ The Ponytail plugin bundles `ponytail`, `ponytail-review`, `ponytail-audit`, `po
 | `level-2/` | `nexus/` | `methodology` |
 | `level-2/` | `praxis/` | `architecture`, `hvac`, `tooling` |
 | `level-3/` | `forma/` | `revit`, `word`, `project-space` |
+
+[Issue #28](https://github.com/Krankort224/Skills/issues/28) separates the Skills project map, graph policy and generated graph from the reusable Context resources. They moved from `nexus/context/references/` to [docs/](docs/). See [shared use](#shared-use-across-projects) for the current paths. Each downstream project keeps its own locations until an authorized migration.
 
 #### Temporary routes
 
@@ -253,11 +255,19 @@ During #9, selection checks distinguished ordinary roots from assigned arbitrati
 
 ## Shared use across projects
 
-A project's `AGENTS.md` identifies this repository, the applicable skill paths, its local context entry/map and any project-owned adaptations. Follow [AGENTS.md](AGENTS.md#usage), [Nexus](nexus/AGENTS.md) and the applicable zone instructions. Delegation owns model selection. A project constraint or explicit user instruction is not erased by switching the source of a method.
+A project's `AGENTS.md` can point directly to [Skills instructions](https://github.com/Krankort224/Skills/blob/main/AGENTS.md) and name its own sources, adaptations and access restrictions. Follow [Nexus](nexus/AGENTS.md) and the applicable zone instructions. Keep the project's constraints and the user's explicit directions. A local Context `SKILL.md` is optional.
 
 Read shared files directly from current `main` with an already authorized GitHub connector or a verified local checkout refreshed from that branch. Keep `main` in active URLs, manifests and read requests, including dependent operations and configurations. Do not turn a branch lookup, adoption record or previous receipt into a fixed read target. Recheck at each new task and before a required turn-start read; reload affected material if `main` changes during related reads. Observed commits may identify the evidence actually read. Historical skill reads require an explicit user request for that task; pins for reviewed project artifacts retain their separate purpose.
 
-A remote skill's relative links refer to its source directory on `main`. The target map and its links remain target-owned. A local context `SKILL.md` can be a short router to the shared context method plus its own `references/repository.md`; it adds project facts/adaptations rather than another implementation of context. Keep other valid adaptations at existing project owners and explicitly route to them before using a generic procedure. Source templates remain here; adapt them to completed project files.
+A shared skill's relative links refer to its source directory on `main`. Resolve project paths from the declared target root and links in the map from the map's own directory. Skills uses these locations for its own project.
+
+| Purpose | Skills location |
+| --- | --- |
+| Project map and routes to owners | [docs/repository.md](docs/repository.md) |
+| Input selection, exclusions and authority sources | [docs/graph-policy.json](docs/graph-policy.json) |
+| Generated JSON, HTML and coverage report | [docs/graphify/](docs/graphify/) |
+
+Other projects choose locations that fit their documentation. Use the [instructions template](nexus/context/references/AGENTS.template.md) and [map template](nexus/context/references/repository.template.md) when useful. Keep the templates in Skills. For a configured graph, verify the [shared launcher](nexus/context/tools/graphify_run.py) separately from the target root (`--root`), that project's policy (`--policy`) and its artifact directory (`--trio`). Exclude generated files from the project's inputs.
 
 For tools, identify a compatible shared tool directory and pass the target root separately. Reading a script via a connector does not prove it is executable on that host. Respect each project's access restrictions, including an established no-network route; report missing required access instead of claiming the transition works. No native skill registration, user-wide instruction installation, plugin, background update or new service is implied by these links.
 
@@ -265,9 +275,9 @@ For tools, identify a compatible shared tool directory and pass the target root 
 
 Shared skills may be copied into a repository-local skill directory when project-specific adaptation is useful. Keep them directly under the destination `skills/`, without the source zone directories. Retain provenance and local adaptations.
 
-For `context`, preserve the shared `SKILL.md` where possible. Use the source `references/repository.template.md` to create the destination's `references/repository.md` from that project's authoritative sources. Keep the template in Skills; exclude the populated Skills map and generated `references/graphify/` artifacts from transfer. Existing destination maps and graphs are project-owned: preserve them during skill updates, then reassess against the destination worktree and maintain affected evidence within the task’s authority. Each graph build selects that repository's own sources and scope; copying the Skills graph does not initialize a destination graph. A shared skill used from outside the target repository must locate the target's map rather than defaulting to its own adjacent map.
+For `context`, preserve the destination's map, policy, graph and adaptations during updates. Keep Skills' own project files here. When migrating existing references, update relative links and callers, rebuild any configured graph from the destination's sources, then verify the route to a known decision and its owner from a fresh session. Retire a local adapter only after its dependencies and local rules have been accounted for. See [temporary routes](#temporary-routes) for shared compatibility paths.
 
-For `workflow`, the intent is to keep one common workflow across repositories rather than maintain project-specific variants.
+For `workflow`, use the common reconciliation procedure across projects. Keep local status exceptions and any automatic reminders with their project or host. The procedure works without a hook.
 
 For `methodology`, keep project-specific conventions, agreed directory structures and evidence at their project owners. When adopting a local copy, preserve the shared procedures, adapt optional forms into completed project documents, and update the skill's optional-form links to those documents or describe the local evidence location.
 

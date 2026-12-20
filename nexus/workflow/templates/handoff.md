@@ -16,7 +16,7 @@
 
 ### Continue
 
-<Next action and owner, continuing decisions, permissions and sources>
+<Specific next action, actor, condition for resumption, continuing decisions, permissions and sources>
 
 ### Remaining work
 

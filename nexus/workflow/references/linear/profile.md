@@ -9,7 +9,7 @@ Start with the [requested result and authorization](../../SKILL.md#authority-and
 | Intake | Team inbox if enabled, existing issue, linked report | [Which reports describe the same work?](issues.md#intake) |
 | Project and checkpoints | Project overview, milestones and actual issue membership | [Which work counts toward the goal?](planning.md) |
 | Definition | Issue description, agreed section or linked specification | [Does the work need its own issue?](issues.md#choose-the-unit) |
-| Execution | Team status, assignment, relations and working thread | [Who acts next and what can proceed?](execution.md) |
+| Execution | Team status, assignment, relations and working thread | [Who acts next and what can proceed?](execution.md) · [Owner handoff](execution.md#when-the-owner-must-act) |
 | Retained outcome | Designated comment or section for the unit | [Which decision may be recorded or corrected?](comments.md#retain-a-decision) |
 | Evidence | Linked artifact, document, test result or fixed revision | [Can the intended reviewer verify it?](comments.md#handoff-and-review) |
 

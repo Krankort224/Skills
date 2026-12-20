@@ -15,7 +15,7 @@ Keep one active writer per area. Specify who publishes the combined result if se
 
 Interpret the user's requested effect. Drafting, creating a card, starting work, checking, accepting and closing can be requested together or separately. Apply only the effects covered. Carry existing grants across participants without enlarging them.
 
-On assignment, identify the unit, result, scope, current baseline, checks, permissions, executor and return destination. A clear existing instruction suffices. On handoff, leave enough to tell **what is done, what remains, who acts next and what blocks that action**. Name the next action's owner separately from the author. The current writer or someone authorized to reassign the area can transfer it explicitly. Before another writer takes over, confirm the previous one has stopped or can no longer write there. Do not count dispatch as work started.
+On assignment, identify the unit, result, scope, current baseline, checks, permissions, executor and return destination. A clear existing instruction suffices. On [handoff](../operations/execution.md#verify-and-hand-off), leave enough to tell **what is done, what remains, who acts next and what blocks that action**. Name the next action's owner separately from the author. The current writer or someone authorized to reassign the area can transfer it explicitly. Before another writer takes over, confirm the previous one has stopped or can no longer write there. Do not count dispatch as work started.
 
 ## Record the facts that change
 
@@ -33,7 +33,7 @@ Use only applicable rows. Change a field only for the unit it represents. When o
 | Decision received | Follow [Acceptance](../operations/acceptance.md#record-a-decision) for a refusal or authorized acceptance. Enter a closing state only with closure authority. |
 | Cancellation | Record the authorized decision, affected scope and consequences for dependent work. Do not report successful delivery. |
 
-A blocker can arise at any phase. Reevaluate readiness when it clears. A field change alone never authorizes starting, accepting, closing or canceling work. Apply [write checks](modules.md#select-a-route) before a transition. If automation changed another unit, verify the impact and restore only within the grant for that unit. Otherwise report the discrepancy to its authorized owner.
+A blocker can arise at any phase. [Reconcile](../operations/reconcile.md) the evidence on return and verify that the affected action can proceed. A field change alone never authorizes starting, accepting, closing or canceling work. Use agreed labels for filtering only. They neither replace native state nor confer authority. Apply [write checks](modules.md#select-a-route) before a transition. If automation changed another unit, verify the impact and restore only within the grant for that unit. Otherwise report the discrepancy to its authorized owner.
 
 ## Across units
 

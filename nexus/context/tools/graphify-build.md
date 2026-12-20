@@ -32,7 +32,7 @@ Inputs: `CONTEXT_ROOT` is a quiescent source tree; `CONTEXT_TOOLS` is this revie
 Example exclusion input:
 
 ```sh
-export CONTEXT_EXCLUDES='["skills/context/references/graphify/","graphify-out/","generated/","vendor/","third_party/","**/*.docx","**/*.xlsx","**/*.xlsm","**/*.pdf","**/*.gdoc","**/*.gsheet","**/*.gslides"]'
+export CONTEXT_EXCLUDES='["docs/graphify/","graphify-out/","generated/","vendor/","third_party/","**/*.docx","**/*.xlsx","**/*.xlsm","**/*.pdf","**/*.gdoc","**/*.gsheet","**/*.gslides"]'
 ```
 
 The block performs native inventory, structural extraction and explicit JSON/HTML/report staging. It has no semantic/model step. It rechecks selected bytes, inventory and in-scope native configuration before/after extraction; these checks are not an atomic filesystem snapshot or protection against change-and-revert races.

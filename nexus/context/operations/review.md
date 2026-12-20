@@ -27,7 +27,7 @@ For each material claim sampled, inspect its cited owner and enough surrounding 
 
 ## 3. Review graph currency, coverage and a representative answer
 
-Check the full generation against the current scope and working sources. Query a relationship relevant to the review, then compare the returned direction, locator and claim to the independent source answer. Report an absent, invalid or stale generation as a maintenance finding. Report an intact graph with insufficient coverage as a separate limitation. Continue the review from authoritative sources and preserve read-only boundaries.
+If there is no graph by design, check the direct route and stop this part of the review. For a configured graph, check the full generation against the current scope and working sources. Query a relationship relevant to the review, then compare the returned direction, locator and claim to the independent source answer. Report an absent, invalid or stale generation as a maintenance finding. Report an intact graph with insufficient coverage as a separate limitation. Continue the review from authoritative sources and preserve read-only boundaries.
 
 For mixed evidence, use the [build method](graphify/build.md#semantic-reading-and-reconciliation) as the reading/evidence criterion: sample semantic claims, authority/confidence, complete expected coverage, zero findings and uncertainty against actual source ranges. Receipts, checksums and successful validation do not establish understanding. Distinguish fresh agent reading from replay and preserve unknown usage.
 

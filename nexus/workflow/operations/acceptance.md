@@ -2,7 +2,7 @@
 
 ## Review
 
-Read the live contract, amendments, handoff and evidence. Check the fixed result against the agreed scope, inherited constraints and criteria. Inspect omissions, regressions, unintended changes and unsupported claims. For required independent checks, exclude authors of the reviewed area, including any record the checker helped write. Verify the final combined revision.
+Use [reconciliation](reconcile.md) to compare the live contract, amendments, handoff and evidence. Check the fixed result against the agreed scope, inherited constraints and criteria. Inspect omissions, regressions, unintended changes and unsupported claims. For required independent checks, exclude authors of the reviewed area, including any record the checker helped write. Verify the final combined revision.
 
 For a standalone review, return findings to the requester. Within an authorized work cycle, record them at its operations owner. For a defect, identify the correction and recheck. Return the same unit to its writer only within the assignment grant under [Definition](definition.md). A successful check establishes readiness. Report whose decision remains. A merged change, completed field or silence supplies no acceptance authority.
 
@@ -29,3 +29,5 @@ A recording error can be fixed under the applicable grant without repeating acce
 For a [subtask covered by a standing completion instruction](../references/interaction.md#subtask-completion), verify the agent's recorded review and any additional required checks. Only that child may close under this rule. Do not report it as user acceptance.
 
 For other successful closure, verify closure authority, accepted scope, required summaries and related updates. For a parent, verify required contributions and their integration. A multipass task requires all required passes and its overall boundary. Assess a [project](projects.md) against its own objective. Report any unresolved discrepancy. A cancellation or other authorized resolution without delivery must retain its actual reason.
+
+An owner may explicitly accept a bounded result and authorize closure with known limitations. Record the actual scope, decision, evidence and unresolved limits. Leave unsupported criteria unchecked and distinguish excluded items from verified ones. Confirm that the decision covers the remaining obligations and required checks. Do not reopen an authorized closure solely because the original checklist still shows those gaps.

@@ -9,7 +9,8 @@ on:
       - .github/scripts/context_graph_evidence.py
       - nexus/context/**
       - nexus/AGENTS.md
-      - '!nexus/context/references/graphify/**'
+      - docs/graph-policy.json
+      - docs/repository.md
 
 permissions:
   contents: read

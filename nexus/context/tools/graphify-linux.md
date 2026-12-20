@@ -39,7 +39,7 @@ This example inventories a project's eligible first-party text and excludes vend
   "scope": "First-party code, documentation and configuration",
   "exclusions": ["vendor/", ".cache/"],
   "authority_sources": ["README.md"],
-  "derived_paths": ["context/graphify"]
+  "derived_paths": ["docs/graphify"]
 }
 ```
 
@@ -52,8 +52,8 @@ Set these Bash variables to actual absolute paths. `GRAPH_TASK` is a task-owned 
 ```sh
 CONTEXT_TOOLS=/absolute/Skills/nexus/context/tools
 CONTEXT_ROOT=/absolute/target
-CONTEXT_POLICY=/absolute/task/graph-policy.json
-CONTEXT_TRIO=/absolute/target/context/graphify
+CONTEXT_POLICY=/absolute/target/docs/graph-policy.json
+CONTEXT_TRIO=/absolute/target/docs/graphify
 GRAPH_TASK=/absolute/task/graph-build
 GRAPH_PYTHON=/absolute/path/to/python3
 

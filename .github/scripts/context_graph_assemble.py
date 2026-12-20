@@ -12,7 +12,7 @@ import sys
 import tempfile
 
 
-POLICY = "nexus/context/references/graph-policy.json"
+POLICY = "docs/graph-policy.json"
 GENERATED_POLICY = "generated-policy.json"
 TOOLS = "nexus/context/tools"
 TRIO = ("graph.json", "graph.html", "GRAPH_REPORT.md")

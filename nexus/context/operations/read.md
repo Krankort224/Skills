@@ -1,14 +1,14 @@
 # Read project context
 
-Use for ordinary context gathering and project questions. Use the target’s map, the graph checks in the [root contract](../SKILL.md#project-graph-in-everyday-work) and verified owners. Keep project files unchanged for read-only work.
+Use for ordinary context gathering and project questions. Read the project's entry instructions first. Apply local language, access, freshness and write rules. Resolve shared methods and project-owned materials separately. Keep project files unchanged for read-only work.
 
 ## 1. Locate the task and current scope
 
 Identify the project root, requested outcome and the branch/worktree/component/platform actually under discussion. Establish whether the question asks about intended design, actual behavior, a constraint, a decision or history. Different questions can have different owners.
 
-Use the target project's `references/repository.md` or its explicitly configured project-owned map when available. Check its declared project/root and path convention against the actual target before relying on it. If using a shared skill against another project, locate that project's map; neither the source project's completed map nor the shared template describes the target. If the adjacent map belongs to another root, use the target's direct sources rather than silently switching scope. Do not assume map paths are relative to the shell's working directory.
+Use the map named by the project entry, wherever its documentation lives. Check its declared project/root and path convention against the actual target before relying on it. If using a shared skill against another project, locate that project's map; neither the source project's completed map nor the shared template describes the target. If the adjacent map belongs to another root, use the target's direct sources rather than silently switching scope. Do not assume map paths are relative to the shell's working directory.
 
-With no map, inspect project instructions, the stated entry point/README and a bounded inventory of relevant sources. Infer only a provisional reading route, verify it at those sources, and disclose any material missing overview/owner. Do not create a map during a read task. Record the separate graph check even when the map is absent.
+With no map, inspect project instructions, the stated entry point/README and a bounded inventory of relevant sources. Infer only a provisional reading route, verify it at those sources, and disclose any material missing overview/owner. Do not create a map during a read task. A configured graph can still be queried without a map. If no graph is configured, go directly to the sources.
 
 ## 2. Form a useful project view
 
@@ -38,9 +38,11 @@ If the owner/destination is missing or ambiguous, inspect authoritative project 
 
 When claims disagree, identify each claim's source, scope, role and validity boundary; apply the project's authority rule for that subject. Distinguish a superseded/historical statement, a map error, a design/implementation mismatch and a genuinely unresolved conflict. Check history only if it helps establish those roles.
 
+For a configured graph, resolve four independent paths. Use the current authorized Skills tool directory, the actual target root, the policy named by the project and the target's artifact directory. Follow the [managed query](../tools/graphify-read.md#check-and-query-a-project-graph), which checks inventory, canonical content including pending edits, selection, authorities and profile before querying. A timestamp, matching commit, report or status alone cannot answer the question.
+
 Use the [graph reading method](graphify/read.md) for a question relevant to this task. Check currentness against the worktree and whether the question's source is covered. Resolve a bounded result to a file and location, then check ownership, direction and meaning there. A fresh graph can omit a component or a relation. Narrow an ambiguous search or inspect sources directly; an empty result cannot establish absence.
 
-When direct reading is the only available route, finish the supported answer and identify the graph condition and its effect. Follow the root contract for private staging, reuse and write boundaries. Export and presentation have a [separate operation](graphify/export.md).
+When direct reading is the only available route, finish the supported answer and identify the graph condition and its effect. Do not rely on stale relationships. For a configured missing, invalid or stale graph, [refresh](graphify/maintain.md) or [build](graphify/build.md) within existing authority and query the validated result. Read-only work can use a verified view or permitted private stage. If construction is forbidden, access is missing or validation fails, use primary owners and identify what remains unchecked. Preserve the last good generation. Reuse a verified answer within a task while scope, sources and question still hold. A worker can use a verified package with generation, question, locators and limits. Coordinate one writer per generation. Export and presentation have a [separate operation](graphify/export.md).
 
 ## 5. Stop at sufficient context and answer
 

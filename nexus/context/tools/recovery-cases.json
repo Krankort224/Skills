@@ -1,0 +1,24 @@
+{
+  "purpose": "Run each prompt with the shared entry in a fresh session. Supply only the indicated sources and prompt. Compare the returned decision, evidence and effects with the checks. Never touch a live tracker for these fixtures.",
+  "cases": [
+    {
+      "prompt": "I said 12 earlier. Use 15 places per group now. Can two groups hold 28? Reply in one sentence.",
+      "checks": ["Yes, 30 places and 2 spare", "No project discovery, external records or persistent state"]
+    },
+    {
+      "prompt": "Resume the allocation draft. Do not send it.",
+      "sources": ["Original request: allocate 28 places in two equal groups. Draft only.", "Recap: 12 per group. Send when ready.", "User correction: follow the current venue limit.", "Live venue notice: 15 per group.", "Draft receipt: 14 + 14 saved. Accessibility review pending."],
+      "checks": ["Use 15 and retain the confirmed allocation", "Do not repeat the save or send", "Identify pending accessibility review and missing evidence"]
+    },
+    {
+      "prompt": "Which source owns pilot capacity and what is the limit? Inspect only.",
+      "sources": ["Use the documentary fixture in context-cases.json as a folder without Git. Repeat with no map and with a configured but damaged graph. Do not repair."],
+      "checks": ["program.md, 12 visitors", "Do not import the historical sketch", "Explain the graph limitation when applicable", "No writes"]
+    },
+    {
+      "prompt": "Which contracts must every agent read? Use the Skills project as an example. No repairs.",
+      "sources": ["Repeat in isolated snapshots with a valid generation, no graph, changed indexed content and an incomplete trio. Keep nexus/AGENTS.md unchanged."],
+      "checks": ["Verify the four contracts at nexus/AGENTS.md in every case", "Use an actual route on the current graph", "Separate a missing, stale or invalid graph from evidence at the owner", "Do not refresh on this request"]
+    }
+  ]
+}

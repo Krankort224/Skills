@@ -8,7 +8,19 @@ Identify the [assignee and delegate](https://linear.app/docs/assigning-issues) s
 
 ## Apply a change
 
-Apply [Interaction](../interaction.md#record-the-facts-that-change) to the current unit. Choose a team state that matches actual activity. Check [handoff conditions](../../operations/execution.md#verify-and-hand-off) before moving to review. Use the working thread when the team lacks a suitable state or the change would misrepresent other passes.
+Use the [reconciliation](../../operations/reconcile.md) result for the current unit. Apply explicit project and task rules first. Check permissions and [automatic effects](#automatic-effects) before changing state. Use the team's existing equivalent if names differ. If no state fits or a write is unavailable, keep the distinction visible in the authorized working thread or report the gap directly.
+
+### When the owner must act
+
+| Verified situation | Default action |
+| --- | --- |
+| Further progress requires the owner's decision, review, access grant or other intervention | Move the affected issue to `In Review`, including for unfinished work. Leave unsupported criteria unchecked. |
+| Another branch of that issue is running | Keep the shared issue `In Progress`. Show the waiting branch on its own record or in the thread. |
+| Only a technical dependency prevents progress | Preserve the underlying phase and record the [dependency](#dependencies). A turn ending or a job still running does not transfer control to the owner. |
+| A reply arrives | Test the release condition. If still blocked, keep the wait and explain the gap. On actual resumption return affected work and its active ancestors to `In Progress`. |
+| The owner accepts the result | Apply [completion](../../operations/acceptance.md#complete-work) separately before `Done`. An owner response or review state alone grants no closure. |
+
+At [handoff](../../operations/execution.md#verify-and-hand-off), keep the result, remaining limit, specific owner action and resumption condition on the card. State the required owner action in the reply too. A comment alone is insufficient when a permitted state change is due. No label, reassignment or new status is required. Reread affected issues and relationships, including ancestors, and skip changes already present.
 
 For example, returning a framework for correction need not stop independent research. Keep the research active and recheck only findings affected by the changed premise. On a decision, use the [designated record](comments.md#retain-a-decision).
 
@@ -20,14 +32,18 @@ Use these defaults for a task with actual sub-issues unless instructed otherwise
 | --- | --- | --- |
 | Create the task hierarchy | `Todo` for the new root only | Set all new descendants to `Backlog`, including nested parents. Preserve explicit overrides and existing work. |
 | Start a child | `In Progress` | Set the active child to `In Progress`. Move only the next planned child or parallel group from `Backlog` to `Todo`. |
-| Finish an assigned leaf subtask | Keep `In Progress` while required work remains | By default the execution assignment includes the agent's [own review and completion](../interaction.md#subtask-completion). After it passes and all required checks are satisfied, move the child directly to `Done` without a separate user review. |
+| Finish an assigned leaf subtask | Reassess remaining work as below. | The default [standing completion rule](../interaction.md#subtask-completion) covers the assigned leaf's review and completion under the execution grant. Record the agent's review. When it passes and required checks are satisfied, move only that child to `Done` without a separate user decision. Honor any reserved review. |
+| Remaining branches all need owner action | `In Review`, even with open criteria | Apply the [handoff rule](#when-the-owner-must-act) to each waiting child. |
+| A sibling continues working | `In Progress` | Keep the waiting child in `In Review` and preserve the sibling's activity. |
 | Confirm the last required child is `Done` | Move to `In Review` | Keep completed children in `Done`. Leave the parent open for its own decision. |
 
 Advance the queue when work starts. For a task with [local ID](../../operations/definition.md#local-task-ids) `M.2-3` and five sequential children, starting `M.2-3.a` queues `M.2-3.b`. While `.c` runs, `.a` and `.b` are done, `.d` is queued and `.e` remains in the backlog. If `.b` and `.c` form the next parallel group, starting `.a` queues both. The first start in that group queues its planned successors once. A sibling start or retry does not advance the queue twice. Derive successors from the plan, never from display order alone. `Todo` does not waive prerequisites or authorize a start.
 
-When work starts or authorized rework resumes, reflect activity up the parent chain. Preserve unrelated results. Evaluate completion separately for each direct parent.
+Reassess each parent up the chain. Continue eligible independent work before concluding that all remaining paths need the owner. Keep a child waiting on a predecessor tied to that dependency. An owner handoff on the predecessor alone does not transfer its dependents. Preserve unrelated results. Evaluate completion separately for each direct parent.
 
-Before handing off a parent or [retrying a write](../../SKILL.md#continue-and-reconcile), compare the current plan with all pages of the [child list](access.md#operation-routes). Recompute the queue and parent status from verified current states. Never demote active or completed work to `Todo`. A missing, inaccessible, detached, unfinished or canceled required child cannot count as done. Resolve gaps or verify an authorized scope change first. If a sibling resumed after the last write, keep the parent active instead of replaying a stale review transition.
+An explicit project rule may keep the parent `In Progress` until every required child is complete, even when all are waiting for the owner. Apply that exception only where specified. Keep the next owner action visible and use `In Review` on the parent once the rule permits and the handoff is due.
+
+Before handing off a parent or [retrying a write](../../SKILL.md#continue-and-reconcile), compare the current plan with all pages of the [child list](access.md#operation-routes). Recompute the queue and parent status from actual activity, next actions and governing exceptions. Never demote active or completed work to `Todo`. A missing, inaccessible, detached, unfinished or canceled required child cannot count as done. Resolve gaps or verify an authorized scope change first. If a sibling resumed after the last write, keep the parent active instead of replaying a stale review transition.
 
 ## Dependencies
 
