@@ -14,7 +14,7 @@ Start at [AGENTS.md](AGENTS.md#usage). Follow the relevant zone instructions eve
 
 | Zone instructions | When to read | Skills |
 | --- | --- | --- |
-| [Nexus](nexus/AGENTS.md) | Every agent, including workers | `context`, `delegation`, `workflow`, `methodology` and, for assigned coordinators, `arbitration` |
+| [Nexus](nexus/AGENTS.md) | Every agent, including workers | `context`, `orchestration`, `workflow`, `methodology` |
 | [Praxis](praxis/AGENTS.md) | The result requires subject expertise | `architecture`, `hvac`, `tooling` |
 | [Forma](forma/AGENTS.md) | The task specifies or establishes an operation in an application or format | `revit`, `word`, `project-space` |
 
@@ -24,14 +24,15 @@ Praxis and Forma can apply independently or together. Sizing a ventilation syste
 
 ### Nexus
 
-Every agent reads [context](nexus/context/SKILL.md), [delegation](nexus/delegation/SKILL.md), [workflow](nexus/workflow/SKILL.md) and [methodology](nexus/methodology/SKILL.md). They share source evidence, requirements, assignments and results without a fixed call sequence. The task owner combines contributions into the overall handoff. Pass plans define acceptance units. Agent trees distribute work within a task.
+Every agent reads [context](nexus/context/SKILL.md), [orchestration](nexus/orchestration/SKILL.md), [workflow](nexus/workflow/SKILL.md) and [methodology](nexus/methodology/SKILL.md). These skills share evidence, requirements, assignments and results without a fixed call sequence.
 
-#### arbitration
+#### orchestration
 
-[Arbitration](nexus/arbitration/SKILL.md) gives the arbiter one portable procedure for keeping the user's goal and route, creating or reusing a minion, reviewing the outgoing order, following the same owner through corrections, and checking the combined result. The arbiter keeps compact evidence and assigns subject execution to an executor, including for small work. [Dispatch](nexus/arbitration/operations/dispatch.md) owns the boundary between a local contribution and a separately accountable working chat. The [two checks](nexus/arbitration/references/tools.md) verify current-branch skill reads and bind work orders to the original request.
+[Orchestration](nexus/orchestration/SKILL.md) covers execution within one session and across working chats. [Delegation](nexus/orchestration/operations/delegation.md) selects direct work, a local subagent or an independently reachable minion. [Dispatch](nexus/orchestration/operations/dispatch.md) checks the assignment and launches it. [Control](nexus/orchestration/operations/control.md) follows dependencies, owners, corrections and verification through integration.
 
-Select the active harness module. [Codex](nexus/arbitration/references/codex/profile.md) covers dot's working threads, area roles and C/B/A organization. [Hermes](nexus/arbitration/references/hermes/profile.md) covers a specialist's Bot Chat, independent working sessions in its own profile and contacts with existing specialist bots. Each module describes full-directory installation and how to identify the actual available controls and return route.
+Only an explicit user appointment activates [arbitration](nexus/orchestration/operations/arbitration.md). Each appointed arbiter can create up to three minion chats per original assignment within the grant. [Additional chats](nexus/orchestration/operations/arbitration.md#count-new-working-chats) require approval. Workflow governs any planning requirement.
 
+The [model policy](nexus/orchestration/references/models.md) applies to each launch and fallback. [Codex](nexus/orchestration/references/codex/profile.md) and [Hermes](nexus/orchestration/references/hermes/profile.md) keep their own channel catalogs, local child controls and independent session routes. [Scenarios](nexus/orchestration/tests/scenarios.md) separate the inputs from observable criteria.
 #### context
 
 [Context](nexus/context/SKILL.md) identifies which missing facts could change the answer. In a conversation, use the request, corrections, supplied material and any necessary external evidence. When resuming, recover the original instructions, checked results and open questions. Recheck changeable facts at their sources before relying on a summary.
@@ -55,16 +56,6 @@ Use [maintain](nexus/context/operations/maintain.md) to initialize or update pro
 [Interaction](nexus/workflow/references/interaction.md) defines responsibility, state changes and dependencies. [Composition](nexus/workflow/references/composition.md) identifies which record owns each fact. The [module contract](nexus/workflow/references/modules.md) maps these responsibilities to available controls. Use [GitHub](nexus/workflow/references/github/profile.md) and [Linear](nexus/workflow/references/linear/profile.md) independently or through linked records. Verify authorized updates at their destination. In read-only work, report discrepancies.
 
 Use the optional forms in `nexus/workflow/templates/` in the user's language. Keep working history and prior grants when resuming.
-
-#### delegation
-
-[Delegation](nexus/delegation/SKILL.md) helps a parent decide whether to perform work directly or assign bounded contributions to internal children. The parent owns integration and the promised result. Its task package defines inputs, authority and expected evidence; [Dispatch](nexus/delegation/operations/dispatch.md) resolves incomplete packages, uncertain controls and partial launches. [Collect](nexus/delegation/operations/collect.md) resolves incomplete or conflicting returns and verifies that prior writers can no longer affect a transferred area.
-
-[Call selection](nexus/delegation/SKILL.md#choose-how-to-call-a-subagent) inspects configurations, fills missing parameters in the call or authorized environment configuration, then considers permitted direct, fixed or inherited routes. The [Codex profile](nexus/delegation/references/codex/profile.md) and [Hermes profile](nexus/delegation/references/hermes/profile.md) describe native selectors and lifecycle controls, with setup instructions loaded when needed. Other tools use their live schema. [Decision scenarios](nexus/delegation/tests/scenarios.md) cover the portable behavior.
-
-The [tier order](nexus/delegation/references/tiers.md) limits each independent launch to the immediate caller’s model tier or below. Higher effort on the same model is allowed for catalog members. [Channel catalogs](nexus/delegation/tests/model-comparison.md) cover subscription and API use on both harnesses.
-
-The [compression comparison](nexus/delegation/tests/compression/report.md) records frozen versions, reader decisions, text measurements and verification limits.
 
 #### methodology
 
@@ -144,12 +135,12 @@ The Ponytail plugin bundles `ponytail`, `ponytail-review`, `ponytail-audit`, `po
 
 ### Transition to zones
 
-[Issue #27](https://github.com/Krankort224/Skills/issues/27) moved each skill with its resources and preserved all eleven identifiers. For shared methods, replace the directory prefix for the named skill and keep the remaining path. For example, `level-2/methodology/SKILL.md` became [nexus/methodology/SKILL.md](nexus/methodology/SKILL.md).
+[Issue #27](https://github.com/Krankort224/Skills/issues/27) moved the original eleven identifiers with their resources. [Issue #29](https://github.com/Krankort224/Skills/issues/29) subsequently consolidated two Nexus entries. Apply the [orchestration migration](#adopting-orchestration) when updating either of those paths.
 
 | Previous prefix | Current prefix | Skills |
 | --- | --- | --- |
-| `level-0/` | `nexus/` | `arbitration` |
-| `level-1/` | `nexus/` | `context`, `delegation`, `workflow` |
+| `level-0/arbitration/`, `level-1/delegation/` | `nexus/orchestration/` | `orchestration` |
+| `level-1/` | `nexus/` | `context`, `workflow` |
 | `level-2/` | `nexus/` | `methodology` |
 | `level-2/` | `praxis/` | `architecture`, `hvac`, `tooling` |
 | `level-3/` | `forma/` | `revit`, `word`, `project-space` |
@@ -192,24 +183,21 @@ The Level-2 `research` and `restructure` identifiers are retired. Their last sep
 
 The three optional forms retain their names under `methodology/templates/`. The [evidence record](nexus/methodology/references/experiments.md#evidence-record) now owns the status vocabulary. Preserve existing records, completed forms, local adaptations and revision provenance during adoption.
 
+#### Adopting orchestration
+
+Replace references to either former Nexus entry with [orchestration](nexus/orchestration/SKILL.md) on current `main`. Keep explicit user appointments and project restrictions. Remove assumptions that a root, dot, named role or bot profile automatically coordinates others. For a local installation, move customizations to the matching resources, verify discovery and retire both old directories. Keep the Hermes `delegation` configuration key and native model names.
+
+| Former resource in either skill | Current destination under `nexus/orchestration/` |
+| --- | --- |
+| Intake, organization, coordination, adjudication | [Arbitration](nexus/orchestration/operations/arbitration.md) for the appointed role, limits and findings. Workflow owns assignment and acceptance. |
+| Child selection, plan, chat boundary | [Delegation](nexus/orchestration/operations/delegation.md) |
+| Both dispatch procedures and separate order review | [Dispatch](nexus/orchestration/operations/dispatch.md) |
+| Context retention, control, collect, recover, integrate, completion | [Control](nexus/orchestration/operations/control.md) |
+| Tiers, model selection and environment resources | [Models](nexus/orchestration/references/models.md), [Codex](nexus/orchestration/references/codex/profile.md) and [Hermes](nexus/orchestration/references/hermes/profile.md) |
+
+Remove installed commands for the retired reader and assignment reviewer. Use the current branch through the [shared integration route](AGENTS.md#integration) and check each order directly. Historical experiments and the previous migration map remain at the [pre-merge revision](https://github.com/Krankort224/Skills/tree/3b3250088e2a2d3f28adb495c7ba28ebd9304224).
+
 #### Other source migrations
-
-The arbitration and delegation reorganization starts at `e43d96842c1a11e134d1b77da92d78f595d2bbb6`. Apply the following paths relative to the named skill in either the source hierarchy or a flattened installation. Preserve the original pin for historical observations.
-
-| Skill | Previous entry | Current destination |
-| --- | --- | --- |
-| Arbitration | `references/coordination.md` | [Shared assignments and return](nexus/arbitration/SKILL.md), [area ownership](nexus/arbitration/references/organization.md), [readiness checks](nexus/arbitration/operations/completion.md) |
-| Arbitration | `references/adjudication.md` | [Adjudicate](nexus/arbitration/operations/adjudicate.md) |
-| Arbitration | `references/codex-dot.md`, `references/hermes.md`; C/B/A formerly in `references/organization.md` | [Codex module and dot categories](nexus/arbitration/references/codex/profile.md), [Hermes module](nexus/arbitration/references/hermes/profile.md), [shared ownership](nexus/arbitration/references/organization.md) |
-| Arbitration | `references/adjudicate.md`, `references/assess-readiness.md`, `operations/assess-readiness.md` | [Adjudicate](nexus/arbitration/operations/adjudicate.md), [completion](nexus/arbitration/operations/completion.md). Refresh the complete directory from current `main`. |
-| Arbitration | Reader's implicit source and entry, frozen `--connector-head`/revision reads; reviewer's free-text comparison | Configure source and entry, read current `main` directly; observed commits are reading evidence. Supply the [four assessed questions](nexus/arbitration/references/tools.md). |
-| Arbitration | `tests/scenarios.md` | [Common cases](nexus/arbitration/tests/common.md), [Codex dot](nexus/arbitration/tests/codex-dot.md), [Hermes](nexus/arbitration/tests/hermes.md) |
-| Delegation | `operations/plan.md` | [Direct work or child](nexus/delegation/SKILL.md), [selection](nexus/delegation/SKILL.md#choose-how-to-call-a-subagent), [assignment and tree limits](nexus/delegation/operations/dispatch.md) |
-| Delegation | `operations/recover.md`, `operations/integrate.md` | [Collect, recover and verify](nexus/delegation/operations/collect.md). The [dispatch package anchor](nexus/delegation/operations/dispatch.md#prepare-an-accessible-task-package) remains available. |
-| Delegation | `references/runtimes/openai-collaboration.md` | [Historical evidence at its original revision](https://github.com/Krankort224/Skills/blob/e43d96842c1a11e134d1b77da92d78f595d2bbb6/level-1/delegation/references/runtimes/openai-collaboration.md). Use the [current Codex profile](nexus/delegation/references/codex/profile.md) when its documented surface applies. |
-| Delegation | `references/model-selection.md`, `references/models/` | [Portable call selection](nexus/delegation/SKILL.md#choose-how-to-call-a-subagent) and the configuration packaged with each supported tool. |
-| Delegation | `references/runtimes/` | [Codex](nexus/delegation/references/codex/profile.md) and [Hermes](nexus/delegation/references/hermes/profile.md) keep profiles and machine-readable configurations together. Use the exposed schema for other tools. |
-
 Workflow's task/project scaffold replaces its earlier GitHub-specific layout:
 
 | Previous entry under `level-1/workflow/` | Current destination |

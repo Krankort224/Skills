@@ -4,7 +4,7 @@
 
 [Reconcile](reconcile.md) the request, current evidence and any working records. For a status request, report observed facts, uncertainty and the next owner without starting work or changing a record.
 
-For each action, check authorization, inputs and [actual dependencies](../references/interaction.md#across-units). Compare available methods for access, side effects and the checks they support. Work directly when sufficient. If assigning contributions, leave local executor selection to delegation and coordination of independent agents to arbitration. Keep one writer per area and one publisher for the combined result. Continue an existing assignment without issuing it again. For corrections retain the same unit and findings.
+For each action, check authorization, inputs and [actual dependencies](../references/interaction.md#across-units). Compare available methods for access, side effects and the checks they support. Work directly when sufficient. For contributions within a session or across working chats, use orchestration for owner selection, dispatch and control. Preserve the user’s explicit arbitration appointments. Keep one writer per area and one publisher for the combined result. Continue an existing assignment without issuing it again. For corrections retain the same unit and findings.
 
 ## Maintain the working record
 

@@ -29,11 +29,10 @@
     "praxis/AGENTS.md",
     "forma/AGENTS.md",
     "nexus/methodology/SKILL.md",
-    "nexus/arbitration/SKILL.md",
     "README.md",
     "nexus/context/SKILL.md",
     "nexus/context/tools/graphify-maintenance.md",
-    "nexus/delegation/SKILL.md",
+    "nexus/orchestration/SKILL.md",
     "nexus/workflow/SKILL.md",
     "praxis/architecture/maintenance/coverage-and-verification.md"
   ]
