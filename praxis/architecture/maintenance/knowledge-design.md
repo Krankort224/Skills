@@ -1,8 +1,6 @@
-# Architecture knowledge design — Issue 10, Stage B
+# Architecture knowledge design
 
-Status: A+B design accepted at `4ad750b7733bd828fb1d99d753e48444387f17e3`; C accepted at `92018736fa4688d2f390d0bd308069f0a810d5cc`; D accepted at `d602ef835d3cc11a3e10343100a3cd85f859fb63`. E accepted at `e144f230165ac3b2668932a154542145327f1454`. F implements three prioritized depth increments in this tree, pending independent review; the current [coverage and verification boundary](coverage-and-verification.md) distinguishes actual local mechanisms from remaining gaps. This document builds directly on [Stage A evidence](knowledge-inventory.md). The complete disposition and section maps are in [migration-map.md](migration-map.md).
-
-Scope remains `level-2/architecture/**`. A+B added maintenance evidence only. Runtime reading follows the actual skill links, never this maintenance proposal; the calculators and normative authority remain unchanged.
+Use these criteria to maintain the architecture methods. Runtime questions start at [the skill entry](../SKILL.md). See [coverage and limits](coverage-and-verification.md) for method boundaries.
 
 ## Contents
 
@@ -15,7 +13,6 @@ Scope remains `level-2/architecture/**`. A+B added maintenance evidence only. Ru
 - [Migration and verification design](#migration-and-verification-design)
 - [Cross-domain acceptance scenarios](#cross-domain-acceptance-scenarios)
 - [Depth increments](#depth-increments)
-- [Trade-offs and review decisions](#trade-offs-and-review-decisions)
 
 ## Design decisions
 
@@ -23,12 +20,12 @@ Scope remains `level-2/architecture/**`. A+B added maintenance evidence only. Ru
 2. **Hierarchy locates knowledge; links express dependencies.** Every reusable method has one canonical home. Typologies, styles, cases and operations connect to it. The hierarchy does not constrain cross-branch links, and a link does not require loading its entire target subtree.
 3. **Decompose by independently answerable questions, not length.** Preserve causal explanation, conditions, alternatives, calculations and corrections. A file containing a coherent mechanism may remain long; a short file consisting only of pointers is not automatically a knowledge node.
 4. **Prefer complete local explanation to repeated outside reading.** Retain traceable source evidence without making the source ledger a runtime prerequisite. Removing a URL or replacing it with a source ID does not by itself increase autonomy.
-5. **No second graph authority.** Authored Markdown and case data own content and relationships. Any future graph JSON, HTML or report is reproducible derived output, excluded from its own indexing corpus. This issue requires no graph server, external inference, Graphify installation or repository-wide context changes.
+5. **No second graph authority.** Authored Markdown and case data own content and relationships. Generated graph resources are reproducible outputs and stay outside their own input corpus.
 6. **Preserve knowledge limits, not capability prohibitions.** A geometric check may not establish glare or capacity, but that does not prohibit using a suitable additional method. Keep method-specific validity and actual missing evidence explicit.
 
 ## Subject hierarchy and ownership
 
-The target has eight populated subject branches under `references/`, plus the existing normative module. The proposed names follow actual baseline content. Create a deeper directory only when several independently useful children justify it; do not precreate an empty universal taxonomy.
+Eight subject branches organize `references/` alongside the normative module. Create a deeper directory only when several independently useful children justify it; do not precreate an empty universal taxonomy.
 
 ```text
 architecture/
@@ -170,21 +167,17 @@ sources/
 
 The actual content may warrant later splitting by source family; use selective headings before another level. Existing source-only and excluded records remain provenance, not hidden claims of knowledge coverage. The normative module retains its own primary-document URLs and version/applicability contract.
 
-Each record preserves source identity, issuer/author where established, edition/revision/date, stable URL when necessary, exact inspected locator, treatment, local method recipients, rights, and unverified/rejected portions. A pinned upstream repository URL plus an exact path and line range is a useful consolidated locator. The audit still counts distinct cited documents, not merely clickable URLs. Preserve both MIT notices unchanged.
+Each record preserves source identity, issuer/author where established, edition/revision/date, stable URL when necessary, exact inspected locator, treatment, local method recipients, rights, and unverified/rejected portions. A pinned upstream repository URL plus an exact path and line range is a useful consolidated locator. Preserve both MIT notices unchanged.
 
 A method points internally to its source record. A case owns its observed/reported/inferred distinctions and the limits of inspected images; the source record owns bibliographic identity and original location. Cross-links replace repeated identity paragraphs. Licenses and notices retain any required attribution even when a URL also exists in the source registry.
 
-Retain necessary external access for current law, changeable product or site data, original visual/archival evidence, and material that cannot be faithfully or lawfully represented locally. Local prose must not pretend that the original has been inspected when it has not. Original explanations of ideas are preferred to copying source prose or images. No new source media is imported under this issue merely to reduce link counts.
+Retain necessary external access for current law, changeable product or site data, original visual/archival evidence, and material that cannot be faithfully or lawfully represented locally. Local prose must not pretend that the original has been inspected when it has not. Original explanations of ideas are preferred to copying source prose or images.
 
 Localize a missing method by reading a relevant source within permissions, extracting mechanism/conditions, writing an original complete method, adding an original test/counterexample, recording support and exclusions, and testing without obligatory source retrieval. Do not summarize an entire textbook into superficial bullet points and call the topic complete.
 
-For the six PDFs use Stage A's individual dispositions. In particular, distinguish Barbican's site-management guidance from general architectural method, and treat the CUNY-hosted CMN leaflet as an unresolved hosting/provenance issue until an equivalent primary publication is verified. Removing the mirror without preserving the supported observation is not a successful fix.
-
-Pass E reports before/after values for textual occurrences, clickable occurrences, exact URLs, normalized documents, cited works/source families and genuinely necessary external runtime retrievals. It also reports local-only test outcomes. No arbitrary URL quota or reduction percentage is adopted in B.
+Classify the Barbican guidance as site-specific management guidance. Retain the Villa Savoye leaflet’s documented mirror and reading limits until an equivalent primary source is identified. When assessing locality, distinguish cited works from links and from outside material that the method actually needs.
 
 ## Migration and verification design
-
-Pass C implements only the three-pilot decomposition and necessary inbound-link/checker changes. Other files remain at their baseline homes except exact link rewrites and a narrowly justified shared-owner merge. Pass D implements the approved remaining disposition and graph/navigation checks. Pass E localizes missing knowledge and consolidates provenance. Pass F deepens prioritized actual gaps. Each has its normal review gate after the combined A+B gate.
 
 Preservation is section-level, not just word-count equality. For every moved unit verify its question, definitions, input conditions, equations, units, assumptions, alternatives, failure/correction, example state, provenance and limits. Record deliberate merges with source spans and the resulting owner. Differences in wording are reviewable; unexplained disappearance is not. Negative and conditional results survive alongside positive ones.
 
@@ -198,13 +191,13 @@ Mechanical verification should cover:
 - unchanged calculator interfaces and numerical regressions; unchanged source notices and normative record semantics;
 - changed-path scope and no caches, downloaded source bodies or unrelated commits.
 
-The current checker hardcodes flat reference names. Update those expectations alongside the pilot, not in advance, and add positive/negative fixtures for the changed behavior. Prefer expected root/operation/domain links and concrete mapped content checks to a permanent giant hardcoded file list. The existing four tools do not become simulations through a navigation refactor.
+When link targets or checker behavior change, update the affected expectations and keep positive and negative cases. Check the entry, operations, subject routes and moved sections without duplicating the full file manifest.
 
 A graph export is optional. If produced, distinguish literal authored links from inferred relations, preserve source revision/scope, exclude maintenance reports from active knowledge metrics, and make regeneration deterministic. Do not claim that an inferred relationship is an authored prerequisite. No graph tooling is required to review this design.
 
 ## Cross-domain acceptance scenarios
 
-These are proposed reproducible evaluation specifications, not completed architectural simulations. All numeric values below are hypothetical study inputs inherited from or constructed for the local examples; none is a legal minimum. Run a scenario using the selected local methods, record the exact loaded paths/sections, reasoning, calculations, unresolved claims and requested result. An evaluator checks the causal result, not merely the presence of keywords.
+Use these reproducible scenarios to evaluate the stated design decisions. All numeric values below are hypothetical study inputs inherited from or constructed for the local examples; none is a legal minimum. Run a scenario using the selected local methods, record the exact loaded paths/sections, reasoning, calculations, unresolved claims and requested result. An evaluator checks the causal result, not merely the presence of keywords.
 
 ### K1 — Demand, changeover, room fit and support
 
@@ -278,11 +271,3 @@ Choose each increment by a named unsolved design question or failed scenario, no
 | Following evidence | Underrepresented styles, typologies and specialist subjects | A substantive local method with an original counterexample and verified provenance exists; a new heading or bibliography entry is insufficient |
 
 For every increment, require substantive explanation, applicable inputs, competing choices, a negative case, changed-condition reasoning, cross-domain consequence checks and retained source limits. The review states which question is now covered and what breadth remains unestablished. There is no universal claim of a fully qualified architect, and no forced artificial stopping point based only on token/file count.
-
-## Trade-offs and review decisions
-
-The proposed decision is to migrate the three pilots first, preserve existing identified-case/data paths, centralize duplicated subject discovery, and consolidate provenance only after the content-preserving migration proves useful. This avoids mixing organizational change, source removal and new technical claims in one opaque diff.
-
-The main risks are overfragmentation, loss of parent conditions when extracting a child, duplicated canonical methods, hidden external prerequisites, excessive prerequisite traversal, and creating a source-ID system that merely hides URLs. The section map, conditional relations, local-only scenarios and separate counting metrics address those risks.
-
-A+B requires review of this topology, the pilot destinations/merges and the source-locality contract before C. Later discoveries may justify a revised leaf boundary; record a material deviation before moving dependent content. No required design choice is deferred to an unspecified executor: exact pilot destinations and nonpilot dispositions are provided. Granularity beyond those mapped groups can be refined in a separately reviewed depth increment, not guessed during a mechanical move.

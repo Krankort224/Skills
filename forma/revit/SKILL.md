@@ -1,6 +1,6 @@
 ---
 name: revit
-description: Inspect and modify Revit models, develop and diagnose automation, and reuse verified methods for model data, geometry, MEP connections, views and annotations.
+description: Inspect and modify Revit models, develop and diagnose automation, and reuse methods for model data, geometry, MEP connections, views and annotations.
 ---
 
 # Revit
@@ -40,12 +40,12 @@ Choose the operation that fits the requested result. Load technical methods and 
 
 ## Reuse the block library
 
-Select by purpose, result, runtime, transaction requirements and evidence in the [catalog](assets/blocks/catalog.md). Read each selected block and its declared dependencies in full. The implementation fence is canonical. See [C# composition](references/native-smoke.md#reusing-c-blocks) for compiler imports and assemblies.
+Select by purpose, result, runtime, transaction requirements and check coverage in the [catalog](assets/blocks/catalog.md). Read each selected block and its declared dependencies in full. The implementation fence is canonical. See [C# composition](references/native-smoke.md#reusing-c-blocks) for compiler imports and assemblies.
 
-| Verification | Evidence |
+| Checks | Coverage |
 | --- | --- |
 | `static` | Source and contract checks |
-| `offline` | Executed logic tests or mocks outside Revit |
-| `runtime` | Linked native run of the implementation in a recorded Revit, host and model profile |
+| `offline` | Logic tests or mocks outside Revit |
+| `runtime` | Linked C# fixture for an explicit Revit, host and model profile |
 
-A block's `draft` status calls for review before use. `reviewed` refers to the recorded checks. Carry evidence forward within the verified implementation and profile. For library maintenance and validation commands, follow [Borrowing](operations/borrowing.md).
+Review the selected block's limits and run the checks relevant to the target host and model before relying on its behavior. For library maintenance and validation commands, follow [Borrowing](operations/borrowing.md).

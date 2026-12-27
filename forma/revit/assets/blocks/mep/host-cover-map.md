@@ -7,7 +7,7 @@
 - [Inputs and outputs](#inputs-and-outputs)
 - [Implementation](#implementation)
 - [Adaptation and limits](#adaptation-and-limits)
-- [Verification](#verification)
+- [Check coverage](#check-coverage)
 - [Provenance](#provenance)
 
 ## Contract
@@ -16,9 +16,8 @@
 |---|---|
 | id | host-cover-map |
 | group | mep |
-| status | reviewed |
 | runtime | Revit 2022 / Dynamo 2.12 / IronPython 2.7; pure helpers Python 2.7 or 3 |
-| verification | offline |
+| checks | offline |
 | dependencies | none |
 | mutation | read-only |
 | purpose | Map actual insulation and lining |
@@ -110,9 +109,9 @@ def collect_host_covers(doc, hosts, cover_elements=None, references=None):
 
 Use physical `HostElementId` as authority, not a host's insulation/lining type-name or thickness reference. Explicit partial cover scopes cannot prove absence. A failed cover resolution conservatively prevents absence claims. Does not inspect linked documents or infer covers from solids. No selection, view, pinned state, parameters or document changes.
 
-## Verification
+## Check coverage
 
-Executed `python scripts/test_mep_blocks.py`: 31 tests passed across the five exact Markdown implementation fences (2026-10-08, CPython 3.12). Tests cover pure algorithms and mocked API success/error/rollback; they do not establish native Revit behavior or source runtime inheritance. IronPython 2.7 syntax compatibility is intentional but not executed in this environment.
+[Offline tests](../../../scripts/test_mep_blocks.py) load the canonical fence and check mapping and scope for insulation and lining with native mocks. Live host/cover lookup and IronPython 2.7 execution require a host check.
 
 ## Provenance
 

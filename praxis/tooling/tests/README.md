@@ -31,7 +31,7 @@ Append `--dry-run` to the archive command **before** creating the archive to che
 
 ## Repeatable coverage
 
-Use `python tests/run.py` for the standard-library checks. Add `--mcp-python PATH`, `--seven-zip PATH` and/or `--pdf-python PATH` for the corresponding installed prerequisites. Give absolute executable paths. Save stdout as a JSON run record. The runner checks a separate copy, reports omitted groups and exits nonzero if an explicitly selected group fails. Keep runtime versions, revision and any limitations with the report.
+Use `python tests/run.py` for the standard-library checks. Add `--mcp-python PATH`, `--seven-zip PATH` and/or `--pdf-python PATH` for the corresponding installed prerequisites. Give absolute executable paths. Use JSON stdout for the task report. The runner checks a separate copy, reports omitted groups and exits nonzero if an explicitly selected group fails. Keep runtime versions, revision and any limitations with the report.
 
 | Claim | Check and independent observation | Negative control |
 | --- | --- | --- |
@@ -45,12 +45,15 @@ The [shared fixture contracts](../fixtures/contracts.py) bind both ends of this 
 
 For an independent transfer, give another executor only the task and ordinary help or handoff. Withhold the tests and expected transcript. Example: ask for a small local CLI comparing two text deliveries with the host's file comparison utility. Specify destination and host. Distinguish identical, different and indeterminate. Check byte identity, non-ASCII paths, space-containing names, empty inputs, line endings and missing files. Then ask another consumer to add optional ASCII case folding and rerun the unchanged baseline and a mixed sequence. Keep the default byte comparison. A new version can preserve behavior while reporting a new build.
 
-## Evidence and limits
+## Compatibility and limits
 
-- Windows x64, Python 3.13.16, SQLite 3.50.4, Python MCP 1.30.0 negotiating 2025-11-25. [Interface tests](test_records.py) used separate stores, expected records, restart and direct SQL readback. The API, CLI and actual MCP calls passed creation, update, repeated assignment, pagination, invalid values and denied writes. The protocol check also exercised discovery and missing and mistyped arguments.
-- [Archive test](test_archive.py) exercised the installed 7-Zip 24.07 console on synthetic UTF-8 text and CSV. Two independent processes produced readable ZIPs. A missing backend left no artifact. Refusing reuse of a destination preserved its bytes. The lesson is to preserve the working native program and add just orchestration and readback.
-- The PDF control ran on Python 3.12.16, ReportLab 4.4.10, pypdfium2 5.13.0 and Pillow 13.0.0. The two positive render checks passed and the valid stale substitute was detected. This establishes the tested positions only.
-- TypeScript, .NET and Rust are reference profiles. No remote deployments, real user accounts, FreeCAD, live BIM edits, general graphic fidelity, interruption recovery or host registration were qualified by these trials. No host-wide network isolation is claimed.
+| Fixture | Reference environment | Scope |
+| --- | --- | --- |
+| [Records](test_records.py) | Windows x64, Python 3.13.16, SQLite 3.50.4, Python MCP 1.30.0, protocol 2025-11-25 | Separate stores, API, CLI, stdio discovery and calls, pagination, denied writes, restart and SQL readback |
+| [Archive](test_archive.py) | 7-Zip 24.07 console | Synthetic UTF-8 text and CSV, independent processes, missing backend, existing destination and byte preservation |
+| [PDF](test_effects.py) | Python 3.12.16, ReportLab 4.4.10, pypdfium2 5.13.0, Pillow 13.0.0 | Two render scales, fixed positions and a valid stale substitute |
+
+TypeScript, .NET and Rust are reference profiles. Remote deployments, real accounts, FreeCAD, live BIM edits, general graphic fidelity, interruption recovery, host registration and host-wide network isolation need separate checks.
 
 ## Selection and transfer review
 

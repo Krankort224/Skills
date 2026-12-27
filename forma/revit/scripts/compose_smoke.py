@@ -10,12 +10,12 @@ from pathlib import Path
 from check_library import BLOCK_ID, block_contract, block_paths, sections
 
 ROOT = Path(__file__).resolve().parents[1]
+MANIFEST = "tests/native-source-sha256.json"
 
 
 @dataclass(frozen=True)
 class Scenario:
     harness: str
-    evidence: str
     string_keys: tuple[str, ...]
     path_keys: tuple[tuple[str, str], ...]
     number_keys: tuple[str, ...] = ()
@@ -23,19 +23,19 @@ class Scenario:
 
 SCENARIOS = {
     "baseline": Scenario(
-        "tests/native-smoke.cs", "evidence/revit-2022-mcp-smoke.json",
+        "tests/native-smoke.cs",
         ("DuctTemplate", "AccessoryProject", "FamilyName", "OldType", "NewType",
          "WidthParameter", "HeightParameter"),
         (("DuctTemplate", ".rte"), ("AccessoryProject", ".rvt")),
         ("WidthMm", "HeightMm"),
     ),
     "air-terminals": Scenario(
-        "tests/native-air-terminals-smoke.cs", "evidence/revit-2022-mcp-air-terminals.json",
+        "tests/native-air-terminals-smoke.cs",
         ("TerminalFamily", "TerminalType", "WidthParameter", "HeightParameter", "TapParameter", "TapDepthParameter"),
         (("TerminalFamily", ".rfa"),),
     ),
     "r47": Scenario(
-        "tests/native-r47.cs", "evidence/revit-2022-mcp-r47.json",
+        "tests/native-r47.cs",
         ("DuctTemplate",), (("DuctTemplate", ".rte"),),
     ),
 }
@@ -167,23 +167,24 @@ def main(argv=None):
             print(json.dumps(source_hashes(sources), indent=2) if args.hashes else args.output)
             return 0
 
-        scenario = SCENARIOS[args.scenario or "baseline"]
+        name = args.scenario or "baseline"
+        scenario = SCENARIOS[name]
         sources, harness = read_smoke_sources(ROOT, scenario.harness)
         hashes = source_hashes({**sources, scenario.harness: harness})
         if args.hashes:
             print(json.dumps(hashes, indent=2))
             return 0
         if not args.candidate:
-            evidence = json.loads((ROOT / scenario.evidence).read_text(encoding="utf-8-sig"))
-            if not isinstance(evidence, dict) or evidence.get("source_sha256") != hashes:
-                raise ValueError("C# sources differ from the recorded native run")
+            manifest = json.loads((ROOT / MANIFEST).read_text(encoding="utf-8-sig"))
+            if not isinstance(manifest, dict) or manifest.get(name) != hashes:
+                raise ValueError("C# sources differ from the integrity manifest")
         if args.config:
             config = json.loads(args.config.read_text(encoding="utf-8-sig"))
             fixture = fixture_class(config, scenario)
             write_script(args.output, (IMPORTS, *sources.values(), fixture, harness))
             print(args.output)
         else:
-            print(f"Verified {len(sources)} blocks and the smoke harness against the recorded hashes.")
+            print(f"Verified {len(sources)} blocks and the smoke harness against the integrity manifest.")
         return 0
     except (OSError, ValueError) as exc:
         print(exc, file=sys.stderr)

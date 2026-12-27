@@ -51,7 +51,8 @@ Loading can invalidate the previous `Family` object and change its ID. Save iden
 
 Verify type IDs separately from the family ID, along with instance type assignments, instance `UniqueId` values, parameter values and connector pairs. Compare every identity change with the allowed effects of the operation. On verification failure, apply the planned rollback and check its status. After an error or partial result, reread the document independently to establish what applied and what was restored before choosing a retry or recovery. Record both the native receipt and the model readback.
 
-In a Revit 2022.1 / rvt-mcp 1.2.1 field case on 2026-11-13, reloading changed the family ID and preserved the type and instance IDs, `UniqueId` values, assignments, parameter values and physical connections. Verification by the original ID failed and the gateway returned a partial result. A subsequent read confirmed the new tables and expected calculated values in the model. Why the changes persisted through that error path remains unknown. This case supports verifying actual model state. Its rollback behavior is specific to the observed run.
+For Revit 2022.1 with rvt-mcp 1.2.1, account for a stale family ID even when a reload may have persisted. Reacquire the family and independently check tables, calculated values and retained instance state after a partial response. Determine rollback from the actual document and native status.
+
 
 ## In-flight operations
 

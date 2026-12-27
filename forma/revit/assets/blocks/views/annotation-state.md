@@ -1,6 +1,6 @@
 # Dependent annotation state
 
-[Contract](#contract) · [Purpose](#purpose) · [Inputs and outputs](#inputs-and-outputs) · [Implementation](#implementation) · [Adaptation and limits](#adaptation-and-limits) · [Verification](#verification) · [Provenance](#provenance)
+[Contract](#contract) · [Purpose](#purpose) · [Inputs and outputs](#inputs-and-outputs) · [Implementation](#implementation) · [Adaptation and limits](#adaptation-and-limits) · [Check coverage](#check-coverage) · [Provenance](#provenance)
 
 ## Contract
 
@@ -8,10 +8,9 @@
 | --- | --- |
 | id | annotation-state |
 | group | views |
-| status | reviewed |
 | language | csharp |
 | runtime | Revit 2022.1 / C# |
-| verification | runtime |
+| checks | runtime |
 | dependencies | none |
 | mutation | read-only |
 | purpose | Detect lost tags, shifted heads and changed dimension references |
@@ -76,9 +75,9 @@ public sealed class AnnotationState
 
 For exact preservation. Use explicit annotation sets if dependency discovery is incomplete. For remapped targets or layout acceptance verify target references, values, leaders and rendered placement separately.
 
-## Verification
+## Check coverage
 
-Detected deletion of a three-reference dimension and confirmed rollback. Tag changes and linked references still require separate native tests. [Native evidence](../../../evidence/revit-2022-mcp-r47.json)
+The [three-joint scenario](../../../tests/native-r47.cs) checks deletion detection for a three-reference dimension and rollback. Tag changes and linked references require separate native checks.
 
 ## Provenance
 

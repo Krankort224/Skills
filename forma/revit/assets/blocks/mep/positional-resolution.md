@@ -7,7 +7,7 @@
 - [Inputs and outputs](#inputs-and-outputs)
 - [Implementation](#implementation)
 - [Adaptation and limits](#adaptation-and-limits)
-- [Verification](#verification)
+- [Check coverage](#check-coverage)
 - [Provenance](#provenance)
 
 ## Contract
@@ -16,9 +16,8 @@
 |---|---|
 | id | positional-resolution |
 | group | mep |
-| status | reviewed |
 | runtime | Python 2.7 or 3; Revit record extraction caller-owned |
-| verification | offline |
+| checks | offline |
 | dependencies | none |
 | mutation | read-only |
 | purpose | Match compatible candidates |
@@ -123,9 +122,9 @@ def resolve_positions(targets, candidates, occupied=None, **options):
 
 Use the same host-coordinate datum and unit for targets/candidates. Identity/system normalization belongs to the caller and must be symmetric. Round diameter versus rectangle dimensions must use compatible explicit size signatures. Any malformed candidate makes the entire supplied index unsafe and returns INVALID_CANDIDATES, even if another record matches. This conservative rule prevents false uniqueness claims from partial data. Ambiguity is rejected even if one candidate is slightly nearer; do not silently choose it. IDs identify current candidates and occupancy only; target ElementId/provenance fields are ignored. This block performs distance matching only: no solid intersection, bounding box cube or native identity checks are implied. Does not write Revit or mutate caller records.
 
-## Verification
+## Check coverage
 
-Executed `python scripts/test_mep_blocks.py`: 31 tests passed across the five exact Markdown implementation fences (2026-10-08, CPython 3.12). Tests cover pure algorithms and mocked API success/error/rollback; they do not establish native Revit behavior or source runtime inheritance. IronPython 2.7 syntax compatibility is intentional but not executed in this environment.
+[Offline tests](../../../scripts/test_mep_blocks.py) load the canonical fence and check one-to-one selection, ambiguity, occupancy and incomplete candidates. Revit record extraction and IronPython 2.7 execution require separate checks.
 
 ## Provenance
 

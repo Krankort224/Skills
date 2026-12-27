@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
 """Validate blocks offline, without running snippets or accessing Revit.
-Runtime evidence may be a contained local file or an explicit HTTPS artifact URL.
-Remote evidence content and authenticity are not fetched or attested.
 C# snippets are not compiled or syntax-checked offline.
 """
 import argparse
@@ -12,10 +10,10 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-FIELDS = ('id', 'group', 'status', 'runtime', 'verification', 'dependencies', 'mutation',
+FIELDS = ('id', 'group', 'runtime', 'checks', 'dependencies', 'mutation',
           'purpose', 'result', 'transaction')
 HEADINGS = ('Contract', 'Purpose', 'Inputs and outputs', 'Implementation',
-            'Adaptation and limits', 'Verification', 'Provenance')
+            'Adaptation and limits', 'Check coverage', 'Provenance')
 GROUPS = ('core', 'mep', 'views')
 BLOCK_ID = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
 LANGUAGES = ('python', 'csharp')
@@ -65,11 +63,14 @@ def metadata(sec):
         if key in data:
             errors.append('duplicate Contract field: ' + key)
         data[key] = value
-    for key in FIELDS:
+    fields = FIELDS
+    if 'checks' not in data and ('status' in data or 'verification' in data):
+        fields = tuple(key for key in FIELDS if key != 'checks') + ('status', 'verification')
+    for key in fields:
         if not data.get(key):
             errors.append('missing or empty Contract field: ' + key)
     for key in data:
-        if key not in FIELDS and key != 'language':
+        if key not in fields and key != 'language':
             errors.append('unknown Contract field: ' + key)
     return data, errors
 
@@ -132,8 +133,39 @@ def evidence_target(target, path, root):
         return False
 
 
+def native_check_ids(target, path, root):
+    """Read the declared blocks of a local C# scenario."""
+    try:
+        uri = urlsplit(target.strip('<>'))
+        if uri.scheme or uri.netloc or not uri.path:
+            return []
+        local = (path.parent / unquote(uri.path)).resolve()
+        if local.is_relative_to((root / 'tests').resolve()) and local.suffix == '.cs' and local.is_file():
+            with local.open(encoding='utf-8-sig') as stream:
+                header = stream.readline()
+            if header.startswith('// blocks:'):
+                return header[len('// blocks:'):].split()
+        return []
+    except (ValueError, OSError):
+        return []
+
+
+def scenario_includes(requested, ident, blocks):
+    checked = set()
+    remaining = list(requested)
+    while remaining:
+        block = blocks.get(remaining.pop())
+        if block is None or block.get('language') != 'csharp' or block['id'] in checked:
+            continue
+        if block['id'] == ident:
+            return True
+        checked.add(block['id'])
+        remaining.extend(block['dependencies'])
+    return False
+
+
 def block_contract(path, sec):
-    """Read the shared Contract fields and canonical implementation without checking evidence."""
+    """Read the shared Contract fields and canonical implementation."""
     data, errors = metadata(sec)
     if not BLOCK_ID.fullmatch(data.get('id', '')):
         errors.append('id must be kebab-case')
@@ -141,8 +173,10 @@ def block_contract(path, sec):
         errors.append('id must match filename stem')
     if data.get('group') not in GROUPS or data.get('group') != path.parent.name:
         errors.append('group must be core, mep or views and match parent folder')
-    for key, allowed in [('status', ('draft', 'reviewed')),
-                         ('verification', ('static', 'offline', 'runtime')),
+    check_field = 'verification' if 'checks' not in data and 'verification' in data else 'checks'
+    if 'status' in data and data['status'] not in ('draft', 'reviewed'):
+        errors.append('status must be one of: draft, reviewed')
+    for key, allowed in [(check_field, ('static', 'offline', 'runtime')),
                          ('mutation', ('read-only', 'document-write', 'view-write', 'file-write'))]:
         if data.get(key) not in allowed:
             errors.append(key + ' must be one of: ' + ', '.join(allowed))
@@ -178,10 +212,13 @@ def check_block(path, root):
     text = path.read_text(encoding='utf-8-sig')
     sec = sections(text)
     data, code, errors = block_contract(path, sec)
+    legacy = 'verification' in data and 'checks' not in data
+    coverage_heading = 'Verification' if legacy else 'Check coverage'
     for heading in HEADINGS:
+        heading = coverage_heading if heading == 'Check coverage' else heading
         if len(sec.get(heading, [])) != 1 or not sec[heading][0]:
             errors.append('requires one nonempty ## ' + heading)
-    for heading in ('Verification', 'Provenance'):
+    for heading in (coverage_heading, 'Provenance'):
         if PLACEHOLDER.search('\n'.join(sec.get(heading, []))):
             errors.append(heading + ' contains an unfinished placeholder')
     if data.get('language') == 'python' and code:
@@ -203,13 +240,16 @@ def check_block(path, root):
                         break
         except SyntaxError as exc:
             errors.append('Python syntax error at line {}: {}'.format(exc.lineno, exc.msg))
-    verification = '\n'.join(sec.get('Verification', []))
-    evidence = LINK.findall(verification) + DEFINITION.findall(verification)
-    if data.get('verification') == 'runtime' and not any(
-            evidence_target(t, path, root) for t in evidence):
-        errors.append('runtime verification requires a linked evidence artifact in ## Verification (contained local file or valid HTTPS artifact URL)')
+    coverage = '\n'.join(sec.get(coverage_heading, []))
+    targets = LINK.findall(coverage) + DEFINITION.findall(coverage)
+    scenario_ids = []
+    if legacy and data.get('verification') == 'runtime':
+        if not any(evidence_target(target, path, root) for target in targets):
+            errors.append('runtime verification requires a linked evidence artifact in ## Verification (contained local file or valid HTTPS artifact URL)')
+    elif data.get('checks') == 'runtime':
+        scenario_ids = [native_check_ids(target, path, root) for target in targets]
     errors.extend(link_errors(path, text, root))
-    return data, errors
+    return data, errors, scenario_ids
 
 
 def block_paths(root):
@@ -218,7 +258,7 @@ def block_paths(root):
 
 def validate(root, catalog_mode=False):
     root = Path(root).resolve()
-    errors, blocks = [], []
+    errors, blocks, native_checks = [], [], {}
     for name in REQUIRED:
         if catalog_mode and name == 'assets/blocks/catalog.md':
             continue
@@ -237,9 +277,11 @@ def validate(root, catalog_mode=False):
     if not paths:
         errors.append({'path': 'assets/blocks', 'error': 'library contains no blocks'})
     for path in paths:
-        data, found = check_block(path, root)
+        data, found, scenario_ids = check_block(path, root)
         data['path'] = path.relative_to(root).as_posix()
         blocks.append(data)
+        if data.get('checks') == 'runtime':
+            native_checks[data['path']] = scenario_ids
         errors.extend({'path': data['path'], 'error': error} for error in found)
     by_id = {}
     for block in blocks:
@@ -248,6 +290,10 @@ def validate(root, catalog_mode=False):
             errors.append({'path': block['path'], 'error': 'duplicate block id: ' + ident})
         by_id[ident] = block
     for block in blocks:
+        if block['path'] in native_checks and not any(
+                scenario_includes(ids, block['id'], by_id) for ids in native_checks[block['path']]):
+            errors.append({'path': block['path'],
+                           'error': 'runtime checks require a linked C# scenario under tests/ that includes this block'})
         for dep in block['dependencies']:
             dependency = by_id.get(dep)
             if dependency is None:
@@ -280,14 +326,14 @@ def catalog(blocks):
     lines = ['# Block catalog', '', 'Derived from block contracts by `scripts/check_library.py --catalog`.',
              'C# snippets are not compiled or syntax-checked offline.', '']
     columns = ('Block', 'Language', 'Purpose', 'Result', 'Mutation', 'Transaction',
-               'Dependencies', 'Runtime', 'Verification', 'Status')
+               'Dependencies', 'Runtime', 'Checks')
     for group in GROUPS:
         lines += ['## ' + group, '', '| ' + ' | '.join(columns) + ' |',
                   '| ' + ' | '.join(['---'] * len(columns)) + ' |']
         for b in sorted((b for b in blocks if b['group'] == group), key=lambda b: b['id']):
             values = ['[{}]({}/{}.md)'.format(b['id'], group, b['id']), b['language'], b['purpose'], b['result'],
                       b['mutation'], b['transaction'], ', '.join(b['dependencies']) or 'none',
-                      b['runtime'], b['verification'], b['status']]
+                      b['runtime'], b.get('checks', b.get('verification', ''))]
             lines.append('| ' + ' | '.join(v.replace('|', '\\|') for v in values) + ' |')
         lines.append('')
     return '\n'.join(lines)
@@ -313,7 +359,7 @@ def main(argv=None):
             return 0
         result = validate(root, catalog_mode=args.catalog)
         if args.catalog and result['valid']:
-            print(catalog(result['blocks']))
+            print(catalog(result['blocks']), end='')
         else:
             print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
         return 0 if result['valid'] else 1

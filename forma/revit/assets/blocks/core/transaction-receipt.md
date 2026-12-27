@@ -7,7 +7,7 @@
 - [Inputs and outputs](#inputs-and-outputs)
 - [Implementation](#implementation)
 - [Adaptation and limits](#adaptation-and-limits)
-- [Verification](#verification)
+- [Check coverage](#check-coverage)
 - [Provenance](#provenance)
 
 ## Contract
@@ -16,9 +16,8 @@
 |---|---|
 | id | transaction-receipt |
 | group | core |
-| status | reviewed |
 | runtime | Revit 2022 / Dynamo 2.12 / IronPython 2.7; Python 3 with compatible Revit host |
-| verification | offline |
+| checks | offline |
 | dependencies | none |
 | mutation | document-write |
 | purpose | Track native write and failures |
@@ -140,9 +139,9 @@ def transaction_receipt(doc, name, preflight, write, verify,
 
 Preflight must be read-only; the wrapper cannot sandbox arbitrary callbacks. Consumers must verify actual written values and treat only `committed` as confirmed success; other statuses require inspection of native statuses before assuming rollback. A Pending native commit cannot always be synchronously rolled back: `rollback_unconfirmed` explicitly reports that host failure-processing state instead of claiming rollback. The receipt retains `pending_transaction` without RollBack or Dispose; the host owns completion and callers must stop further writes until it resolves. Compare both Commit return status and GetStatus because finalizers can change the current status. Failed or incomplete rollbacks retain `unresolved_transaction` without disposing an active or unknown native state. Result IDs from rolled-back attempts are telemetry, not surviving model elements. Native API mocks do not replace Dynamo transaction ownership checks. No `TransactionManager.ForceCloseTransaction` is used.
 
-## Verification
+## Check coverage
 
-Native validation pending. Offline tests cover dry run with zero write/verify calls, rejected preflight, existing external transaction, successful commit, write failure, readback failure with rollback, commit failure/automatic rollback and pending rollback-unconfirmed status, failed/unfinished rollback retention, native status capture and commit/current status disagreement. Native failure dialog, Pending lifecycle and worksharing behavior need host validation.
+Offline tests cover dry run with zero write/verify calls, rejected preflight, existing external transaction, successful commit, write failure, readback failure with rollback, commit failure/automatic rollback and pending rollback-unconfirmed status, failed/unfinished rollback retention, native status capture and commit/current status disagreement. Native failure dialog, Pending lifecycle and worksharing behavior need host validation.
 
 ## Provenance
 

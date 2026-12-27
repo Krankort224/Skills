@@ -1,6 +1,6 @@
 # Direct duct attachment
 
-[Contract](#contract) · [Purpose](#purpose) · [Inputs and outputs](#inputs-and-outputs) · [Implementation](#implementation) · [Adaptation and limits](#adaptation-and-limits) · [Verification](#verification) · [Provenance](#provenance)
+[Contract](#contract) · [Purpose](#purpose) · [Inputs and outputs](#inputs-and-outputs) · [Implementation](#implementation) · [Adaptation and limits](#adaptation-and-limits) · [Check coverage](#check-coverage) · [Provenance](#provenance)
 
 ## Contract
 
@@ -8,10 +8,9 @@
 | --- | --- |
 | id | terminal-attachment |
 | group | mep |
-| status | reviewed |
 | language | csharp |
 | runtime | Revit 2022.1 / C# |
-| verification | runtime |
+| checks | runtime |
 | dependencies | physical-hvac |
 | mutation | document-write |
 | purpose | Inspect or restore a terminal’s direct physical attachment |
@@ -70,9 +69,9 @@ public static class TerminalAttachment
 
 Use [direct connection checks](../../../references/installation-and-joints.md#direct-air-terminals-on-round-ducts) to confirm position, orientation, flow and editability after commit. Attachment can project the terminal to another side.
 
-## Verification
+## Check coverage
 
-Verified direct attachments on split and standalone round risers and editability after reattachment. [Native evidence](../../../evidence/revit-2022-mcp-air-terminals.json)
+The [air-terminal scenario](../../../tests/native-air-terminals-smoke.cs) checks attachments on split and standalone round risers and editability after reattachment.
 
 ## Provenance
 

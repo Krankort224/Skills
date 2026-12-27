@@ -21,6 +21,10 @@ For changes or questions about this repository, start with its [project map](nex
 - Apply the usage rules above when selecting skills. Once selected, combine their knowledge as appropriate to the user's task and the available tools, without treating missing material in one skill as a prohibition on the agent.
 - Distinguish limitations of a particular method or bundled tool from permissions and capabilities of the agent as a whole.
 
+## Verification material
+
+Keep reusable test inputs, examples, expected outcomes, acceptance criteria, compatibility constraints and reproducible checks with the skills. Report individual runs, measurements, verdicts and review history in the authorized task record or conversation. Preserve source provenance and any input fingerprints needed by the checks.
+
 ## Templates
 
 - Treat `*.template.*` files as adaptation starting points, not active project instructions or factual context.

@@ -7,7 +7,7 @@
 - [Inputs and outputs](#inputs-and-outputs)
 - [Implementation](#implementation)
 - [Adaptation and limits](#adaptation-and-limits)
-- [Verification](#verification)
+- [Check coverage](#check-coverage)
 - [Provenance](#provenance)
 
 ## Contract
@@ -16,9 +16,8 @@
 | --- | --- |
 | id | stable-reference-preflight |
 | group | views |
-| status | reviewed |
 | runtime | Revit 2022 API context; Python 2.7 or 3 syntax |
-| verification | offline |
+| checks | offline |
 | dependencies | none |
 | mutation | read-only |
 | purpose | Check reference ownership |
@@ -93,9 +92,9 @@ def preflight_stable_reference(doc, stable, suitability):
 
 Input must come with the correct document/model identity; parsing cannot detect every cross-model collision. The callback must remain read-only and check intended geometry type, actual referenced geometry, target view, alignment/coplanarity and task tolerances. Retrieve geometry using owner_reference in owner_document and transform linked points/vectors explicitly. Nested linked references require a separate adapter. Native objects are operation-local; reacquire after relevant model changes. No undocumented stable-string construction, suffix repair or dimension creation is included.
 
-## Verification
+## Check coverage
 
-`scripts/test_view_blocks.py` loads this fence with native mocks and checks host/linked resolution, unloaded/missing owners, missing transform, invalid parse, malformed suitability and explicit rejection. Native reference stability, geometry suitability and annotation creation are unverified.
+`scripts/test_view_blocks.py` loads this fence with native mocks and checks host/linked resolution, unloaded/missing owners, missing transform, invalid parse, malformed suitability and explicit rejection. Native reference stability, geometry suitability and annotation creation require a native check.
 
 ## Provenance
 

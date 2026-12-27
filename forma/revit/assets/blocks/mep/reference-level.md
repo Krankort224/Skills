@@ -7,7 +7,7 @@
 - [Inputs and outputs](#inputs-and-outputs)
 - [Implementation](#implementation)
 - [Adaptation and limits](#adaptation-and-limits)
-- [Verification](#verification)
+- [Check coverage](#check-coverage)
 - [Provenance](#provenance)
 
 ## Contract
@@ -16,9 +16,8 @@
 |---|---|
 | id | reference-level |
 | group | mep |
-| status | reviewed |
 | runtime | Revit 2022 / Dynamo 2.12 / IronPython 2.7; pure helpers Python 2.7 or 3 |
-| verification | offline |
+| checks | offline |
 | dependencies | none |
 | mutation | document-write |
 | purpose | Change reference level at fixed Z |
@@ -227,9 +226,9 @@ def execute_reference_level(doc, plan, compatible, execute=False,
 
 The compatibility predicate is mandatory and must establish that this family's actual host/placement supports both writable parameters; parameter availability alone is insufficient. Do not use for face/work-plane/two-level families, curves, linked elements or families where changing the reference rehosts geometry without a tested adapter. Do not unpin. Caller handles worksharing preflight and outer transaction failures. Receipts retain native start/commit/current/rollback statuses. Only confirmed RolledBack state permits ROLLED_BACK. Pending, active or unknown states retain `transaction_handle` without disposal; the owner must resolve them before further document access. ROLLBACK_FAILED and ROLLBACK_UNCONFIRMED never imply restored state. `STAGED_VERIFIED` is not a committed-document receipt; recheck after outer commit. Absolute Z is measured from Location.Point, not merely reconstructed from the parameters being changed. No numbered level-name prefixes or project elevation constants. Selection/view state is untouched.
 
-## Verification
+## Check coverage
 
-Executed `python scripts/test_mep_blocks.py`: 31 tests passed across the five exact Markdown implementation fences (2026-10-08, CPython 3.12). Tests cover pure algorithms and mocked API success/error/rollback; they do not establish native Revit behavior or source runtime inheritance. IronPython 2.7 syntax compatibility is intentional but not executed in this environment.
+[Offline tests](../../../scripts/test_mep_blocks.py) load the canonical fence and exercise plan, edit and rollback with native mocks. Live level and fixed-elevation behavior and IronPython 2.7 execution require a host check.
 
 ## Provenance
 

@@ -7,7 +7,7 @@
 - [Inputs and outputs](#inputs-and-outputs)
 - [Implementation](#implementation)
 - [Adaptation and limits](#adaptation-and-limits)
-- [Verification](#verification)
+- [Check coverage](#check-coverage)
 - [Provenance](#provenance)
 
 ## Contract
@@ -16,9 +16,8 @@
 |---|---|
 | id | parameter-access |
 | group | core |
-| status | reviewed |
 | runtime | Revit 2022 / Dynamo 2.12 / IronPython 2.7; Python 3 with compatible Revit host |
-| verification | offline |
+| checks | offline |
 | dependencies | none |
 | mutation | document-write |
 | purpose | Resolve and convert typed values |
@@ -244,9 +243,9 @@ def apply_parameter_write(plan):
 
 Name lookup rejects duplicate localized names. Prefer BIP or a shared parameter GUID. GUIDs require .NET System. Pass compatible units explicitly and supply numeric values independently of formatted display strings. Type writes affect all instances of that type and require deliberate caller policy. Keep resolution and plan records in memory within the same document and execution context. Treat the records as immutable and resolve again after a stale plan. The caller owns transaction start, commit and rollback. Native worksharing ownership and formula constraints remain host validation concerns.
 
-## Verification
+## Check coverage
 
-Native validation pending. Offline mocks exercise ambiguous name resolution, explicit type scope, read-only/unchanged/planned writes, unit conversions, changed/readback rejection, unsupported storage, missing transaction, exact integer validation, document ownership, 64-bit ID access and nonfinite conversion/readback rejection. They do not validate live Forge type IDs, .NET GUID overload binding or worksharing.
+Offline mocks exercise ambiguous name resolution, explicit type scope, read-only/unchanged/planned writes, unit conversions, changed/readback rejection, unsupported storage, missing transaction, exact integer validation, document ownership, 64-bit ID access and nonfinite conversion/readback rejection. They do not validate live Forge type IDs, .NET GUID overload binding or worksharing.
 
 ## Provenance
 

@@ -7,7 +7,7 @@
 - [Inputs and outputs](#inputs-and-outputs)
 - [Implementation](#implementation)
 - [Adaptation and limits](#adaptation-and-limits)
-- [Verification](#verification)
+- [Check coverage](#check-coverage)
 - [Provenance](#provenance)
 
 ## Contract
@@ -16,9 +16,8 @@
 |---|---|
 | id | coordinate-frames |
 | group | core |
-| status | reviewed |
 | runtime | Python 2.7 or 3; Revit 2022 for link adapter |
-| verification | offline |
+| checks | offline |
 | dependencies | none |
 | mutation | read-only |
 | purpose | Transform points, axes and boxes |
@@ -129,9 +128,9 @@ def linked_bbox_corners(link, bbox, api=None):
 
 All values stay in caller/native length units; this block does not multiply by view scale or convert to millimeters. Projection retains signed normal distance, so callers can apply plane tolerances explicitly. It rejects skew/degenerate frames rather than silently orthogonalizing them. Bbox transformation encloses geometry only as far as the source bbox does; it is not solid intersection. Identity is accepted only when actually supplied by the API, never as an error fallback.
 
-## Verification
+## Check coverage
 
-Offline cases cover rotated and translated frame round trips, vector translation independence, orthogonality rejection, eight-corner bbox transformation order and unavailable/throwing transforms. Native link transform and mirrored-link validation remain pending.
+Offline cases cover rotated and translated frame round trips, vector translation independence, orthogonality rejection, eight-corner bbox transformation order and unavailable/throwing transforms. Native link transform and mirrored-link validation require a native check.
 
 ## Provenance
 

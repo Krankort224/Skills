@@ -13,9 +13,9 @@ Add the caller's entry point and target assembly references separately. The `IMP
 
 ## Fixture checks
 
-Each test file starts with a `// blocks:` declaration. The composer resolves those IDs through the same contract graph as standalone composition. It hashes the canonical block bodies and harness, normalized to LF and stripped of outer whitespace. The submitted script hash in each record additionally identifies that specific assembly of imports, code, local fixture configuration and harness. A different configuration requires its own run to claim the same behavior.
+Each test file starts with a `// blocks:` declaration. The composer resolves those IDs through the same contract graph as standalone composition. It hashes the canonical block bodies and harness, normalized to LF and stripped of outer whitespace. The [integrity manifest](../tests/native-source-sha256.json) pins those source digests per scenario. A change in fixture configuration requires a check in the actual host to establish behavior.
 
-Run each scenario separately with dedicated test inputs. Use new output filenames. Running without a config checks source hashes only. A candidate script has no verified status until the exact source passes a native run.
+Run each scenario separately with dedicated test inputs. Use new output filenames. Running without a config checks source hashes only. Use the assembled script in the target native host to check behavior.
 
 ```bash
 python scripts/compose_smoke.py
@@ -44,7 +44,7 @@ The configuration specifies the absolute path to an MEP template with a rectangu
 
 Run the script only with dedicated fixtures. It creates a document from the template and opens the test RVT in the background. It closes both documents without saving. For the damper, it verifies the two original connections and the cross-section. Swapping B and H must cause rejection before any write. For the duct run, it checks two cross-sections, independent readback after commit, rollback following a verification failure and cancellation.
 
-Record the Revit version, the MCP version when applicable, fixture details, command result and block hashes. After changing the code, run it in Revit again and record the new evidence. Use `--hashes` to print the current hashes.
+After changing callable code or the harness, rerun the relevant scenario in Revit. Use `--hashes` to print the current source digests.
 
 ## Direct round duct air terminal fixture
 
@@ -65,11 +65,11 @@ Select `--scenario air-terminals` to compose the separate smoke test for [direct
 python scripts/compose_smoke.py --scenario air-terminals --config C:/temp/air-terminals.json --output C:/temp/air-terminals-smoke.cs
 ```
 
-The test opens a disposable metric project document in the background and closes it without saving. It covers a two-span merge, a one-terminal standalone riser, preserved boundary joints and terminal positions, the axial quarter-turn, a diameter mismatch, a dry-run rollback and cancellation after native commit. It commits and rolls back width and cut-depth probes while checking the `Curve` connections. The fixture does not carry project tags, spot elevations or a production Dynamo graph. For a new revision use `--candidate`, then record the exact submitted source and result in the [separate evidence record](../evidence/revit-2022-mcp-air-terminals.json).
+The test opens a disposable metric project document in the background and closes it without saving. It checks a two-span merge, a one-terminal standalone riser, retention of the duct and terminal IDs, removal of the second span, preservation of both boundary joints and terminal positions, directions and systems, the axial quarter-turn, rejection of a diameter mismatch, dry-run rollback and cancellation after native commit. It commits and rolls back width and cut-depth probes while checking the `Curve` connections. The fixture does not carry project tags, spot elevations or a production Dynamo graph.
 
 ## Three fixed joints
 
-Select `--scenario r47` and supply a JSON object with only `DuctTemplate`, an absolute path to a metric mechanical RTE. The recorded run used an English metric mechanical template with a floor plan, duct insulation, rectangular elbows, transitions and taps. The test builds a branch and trunk, then changes the route, section and tap position inside the isolated model. It checks the three external joints, unchanged far ports, fitting connections, dimensions and insulation. Missing insulation, an excessive straight length requirement and loss of a reference dimension must lead to rollback. The length thresholds are synthetic test inputs. [Native record](../evidence/revit-2022-mcp-r47.json)
+Select `--scenario r47` and supply a JSON object with only `DuctTemplate`, an absolute path to a metric mechanical RTE. Use an English metric mechanical template with a floor plan, duct insulation, rectangular elbows, transitions and taps. The test builds a branch and trunk, then changes the route, section and tap position inside the isolated model. It checks the three external joints, unchanged far ports, fitting connections, dimensions and insulation. Missing insulation, an excessive straight length requirement and loss of a reference dimension must lead to rollback. The length thresholds are synthetic test inputs.
 
 ## Add a native smoke scenario
 
@@ -81,11 +81,12 @@ python scripts/compose_smoke.py --candidate --config C:/temp/fixture.json --outp
 
 For the baseline takeoff test, the same MEP template must contain round and rectangular duct types with Tap as the preferred junction type. The first rule in the selected rectangular duct type's Junctions group must specify a rectangular takeoff suitable for a round riser. The test creates a separate document from the template, adds the original takeoff and checks that it is preserved. It also checks the branch's far connection, selection of a different type from the same family, rejection of an occupied connector, rollback after a native commit and connectivity through the new takeoff after the write.
 
-Record the result of the exact script submitted to Revit. After updating the evidence, verify that the standard build succeeds without `--candidate`.
+Use `--candidate` to compose edited sources before updating their pins. Review the source changes, run the relevant native checks, update only the matching scenario digests from `--hashes`, and verify the standard composition without `--candidate`.
 
+## Compatibility and scope
 
-## Evidence boundaries
+The three fixtures target Revit 2022.1 build 22.1.70.9 and the rvt-mcp gateway assembly 2.5.1.0. Qualify other Revit builds, gateway versions, templates and families separately. Version 1.2.1 of rvt-mcp is relevant to the [lookup table method](lookup-tables.md#compatibility-and-limits). Check the current gateway contract and dependencies before reusing any fixture through a different interface.
 
-The current [baseline](../evidence/revit-2022-mcp-smoke.json), [terminal](../evidence/revit-2022-mcp-air-terminals.json) and [three-joint](../evidence/revit-2022-mcp-r47.json) records belong to Revit 2022.1 build 22.1.70.9 and gateway 2.5.1. Commit results refer to disposable projects closed without saving. A group rollback can make the gateway change list incomplete. The test assertions check restoration directly.
+The baseline exercises right-angle rectangular runs in one MEP template and one rectangular accessory family with explicit temporary disconnection. The takeoff case uses one rectangular family, a 250 × 180 mm branch and a 400 mm round riser, with an existing Curve connection to preserve. An off-axis existing takeoff needs a separate check. The terminal fixture is limited to vertical round ducts and an unhosted return terminal. The three-joint fixture uses synthetic length limits and its own controlled routing preferences.
 
-The [earlier baseline](../evidence/historical/revit-2022-mcp-smoke.json) and [earlier terminal run](../evidence/historical/revit-2022-mcp-air-terminals.json) identify the retired code only. Neither supplies evidence for revised implementations.
+The fixture documents are disposable and closed without saving. A group rollback can make the gateway change list incomplete, so check restoration through the fixture assertions. The source manifest verifies correspondence of the listed code and harness to the local composition inputs. Native execution is required to assess behavior in the configured host.

@@ -7,7 +7,7 @@
 - [Inputs and outputs](#inputs-and-outputs)
 - [Implementation](#implementation)
 - [Adaptation and limits](#adaptation-and-limits)
-- [Verification](#verification)
+- [Check coverage](#check-coverage)
 - [Provenance](#provenance)
 
 ## Contract
@@ -16,9 +16,8 @@
 | --- | --- |
 | id | view-domain |
 | group | views |
-| status | reviewed |
 | runtime | Python 2.7 or 3; caller supplies view-local coordinates |
-| verification | offline |
+| checks | offline |
 | dependencies | none |
 | mutation | read-only |
 | purpose | Classify a view point |
@@ -108,10 +107,10 @@ def classify_view_domain(point, loops, tolerance, boundary="include",
 
 Caller extracts/tessellates simple native loops and projects them into the explicit view frame. Self-intersections and intersecting/overlapping loops are outside this contract; this is membership, not polygon repair or solid overlap. The even-odd rule handles containment holes independently of winding. Boundary tolerance applies to every loop, including hole boundaries. Z range, visibility, crop activation, paper scale and annotation collision checks are separate.
 
-## Verification
+## Check coverage
 
 `scripts/test_view_blocks.py` loads this fence and checks hole/disjoint membership, winding/order independence, boundary policy, closing vertices, malformed/nonfinite input and vertex limits. Pure offline tests; no native crop extraction or rendered visibility verification.
 
 ## Provenance
 
-Adapted from [Revit automatization Core](https://github.com/Krankort224/revit-automatization/blob/f6b4a4301ef70187780150acf44f6e5140a6c339/src/block_0_core/block_0_core_current.py), functions `point_in_single_poly_2d`, `point_in_room_loops_2d`, `dist_2d_point_segment`. Removed implicit world XYZ, globals and view-range coupling; added explicit frame input, validation, budget and boundary receipt. Original source runtime evidence is not transferred.
+Adapted from [Revit automatization Core](https://github.com/Krankort224/revit-automatization/blob/f6b4a4301ef70187780150acf44f6e5140a6c339/src/block_0_core/block_0_core_current.py), functions `point_in_single_poly_2d`, `point_in_room_loops_2d`, `dist_2d_point_segment`. Removed implicit world XYZ, globals and view-range coupling; added explicit frame input, validation, budget and boundary receipt. Assess compatibility for the adapted implementation and target host.

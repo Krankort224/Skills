@@ -1,4 +1,4 @@
-"""Test offline C# assembly and evidence matching against synthetic block sets."""
+"""Test offline C# assembly and source manifest matching against synthetic block sets."""
 import hashlib
 import io
 import json
@@ -87,7 +87,7 @@ class ComposerTests(unittest.TestCase):
         self.assert_failure("expected C# block, found python", "--blocks", "left", "--hashes")
         self.assert_failure("expected C# block, found python", "--blocks", "right", "--hashes")
 
-    def test_smoke_modes_use_harness_contract_and_candidate_needs_no_evidence(self):
+    def test_smoke_modes_use_harness_contract_and_candidate_needs_no_manifest(self):
         root = self.write_block("root", "dependency")
         dependency = self.write_block("dependency")
         duct_template = str(self.write("fixture.rte", ""))
@@ -102,6 +102,7 @@ class ComposerTests(unittest.TestCase):
                                   TapParameter="Toggle", TapDepthParameter="Depth"),
             "r47": dict(DuctTemplate=duct_template),
         }
+        manifest = {}
         for name, config in configs.items():
             with self.subTest(scenario=name):
                 scenario = composer.SCENARIOS[name]
@@ -122,15 +123,16 @@ class ComposerTests(unittest.TestCase):
                 hashes = json.loads(stdout)
                 self.assertEqual([dependency, root, scenario.harness], list(hashes))
                 self.assertEqual(hashlib.sha256(harness.encode("utf-8")).hexdigest(), hashes[scenario.harness])
-                self.write(scenario.evidence, json.dumps({"source_sha256": hashes}))
+                manifest[name] = hashes
+                self.write(composer.MANIFEST, json.dumps(manifest))
                 status, stdout, stderr = self.run_cli("--scenario", name)
                 self.assertEqual((0, ""), (status, stderr))
                 self.assertIn("Verified 2 blocks", stdout)
 
         path = self.root / dependency
         path.write_text(path.read_text(encoding="utf-8").replace("Dependency", "Changed"), encoding="utf-8")
-        self.assert_failure("C# sources differ from the recorded native run")
-        self.assert_failure("C# sources differ from the recorded native run", "--scenario", "r47",
+        self.assert_failure("C# sources differ from the integrity manifest")
+        self.assert_failure("C# sources differ from the integrity manifest", "--scenario", "r47",
                             "--config", self.config, "--output", self.output)
         self.assertFalse(self.output.exists())
 

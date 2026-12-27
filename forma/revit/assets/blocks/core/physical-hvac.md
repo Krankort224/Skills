@@ -1,6 +1,6 @@
 # Physical HVAC connectors
 
-[Contract](#contract) · [Purpose](#purpose) · [Inputs and outputs](#inputs-and-outputs) · [Implementation](#implementation) · [Adaptation and limits](#adaptation-and-limits) · [Verification](#verification) · [Provenance](#provenance)
+[Contract](#contract) · [Purpose](#purpose) · [Inputs and outputs](#inputs-and-outputs) · [Implementation](#implementation) · [Adaptation and limits](#adaptation-and-limits) · [Check coverage](#check-coverage) · [Provenance](#provenance)
 
 ## Contract
 
@@ -8,10 +8,9 @@
 | --- | --- |
 | id | physical-hvac |
 | group | core |
-| status | reviewed |
 | language | csharp |
 | runtime | Revit 2022.1 / rvt-mcp / C# |
-| verification | runtime |
+| checks | runtime |
 | dependencies | none |
 | mutation | read-only |
 | purpose | Resolve HVAC ports and peers |
@@ -87,11 +86,9 @@ public static class PhysicalHvac
 
 After `Regenerate`, a type change or reconnection, resolve the connector again by owner and connector ID. Record both endpoint identities for topology. `Ports` accepts physical `Curve` connections. For [takeoff position checks](../../../references/installation-and-joints.md#takeoff-alignment-and-attachment), use the fitting’s own ports. The evidence verifies `End` connections and preservation of an existing `Curve` connection in the takeoff scenario.
 
-## Verification
+## Check coverage
 
-Used when creating an elbow and restoring both connections of a damper.
-
-[Native run evidence](../../../evidence/revit-2022-mcp-smoke.json)
+The [baseline scenario](../../../tests/native-smoke.cs) exercises physical port resolution when creating an elbow and restoring both connections of a damper.
 
 ## Provenance
 

@@ -1,6 +1,6 @@
 # HVAC coverage and verification
 
-This matrix identifies the decision each method supports, the worked or executable check and evidence still needed for a project. Synthetic cases exercise the logic of the method under stated conditions. A matched result in this table does not certify a particular installation.
+Use the examples below as expected outcomes for synthetic inputs. The last column identifies evidence needed for an actual installation.
 
 ## Subject decisions
 
@@ -16,7 +16,7 @@ This matrix identifies the decision each method supports, the worked or executab
 | [Cooling supply](../references/plant.md#cooling-and-rejection) | 80 kW evaporator plus 20 kW compression needs 100 kW rejection. Loss of the heat user reopens sink sizing. | Refrigerant properties, ratings, part load and release safeguards. |
 | [Smoke control](../references/smoke.md#scenario-matrix) | Closing leaks at fixed flow raises door force above the example limit. Raising the layer from 8 to 10 m exceeds the example 30 m³/s capacity. | Approved fire, boundary, transient exposure, leakage and integrated tests. |
 | [Thermodynamics and heat and mass transfer](../references/plant.md#hydronic-duty) | Parallel liquid duties sum to 6.30 kW with unequal branch temperature drops. The envelope example checks parallel thermal paths. | Property variation, phase change and multiaxial transfer. |
-| [Psychrometrics](../references/air-treatment.md#moist-air-properties) | Two-stream mass and enthalpy conservation checked. Supersaturation exits the single-phase solver. | Liquid-water approximation limited to 0–40 °C. |
+| [Psychrometrics](../references/air-treatment.md#moist-air-properties) | Require two-stream mass and enthalpy conservation. Supersaturation exits the single-phase solver. | Liquid-water approximation limited to 0–40 °C. |
 | [Fluid mechanics](../references/networks.md#pressure-loss) | Straight and local duct losses sum to 26.65 Pa. The pipe example distinguishes closed circulation and reservoir lift. | Actual roughness, flow regimes and fitting coefficients. |
 | [Engineering calculations](../references/performance.md#model-and-measurement) | The coincident peak changes from 10 to 15 kW. Opposite residuals can give zero bias at 2 K RMSE. | Model calibration needs independent data and decision-specific tolerances. |
 | [Distribution networks](../references/networks.md#flow-sections) | Two equal-resistance paths miss a 60/40 split. Rebalancing changes the fan requirement. | Full loop and transient solutions, leakage and balancing data. |

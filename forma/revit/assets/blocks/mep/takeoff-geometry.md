@@ -1,6 +1,6 @@
 # Takeoff alignment and station
 
-[Contract](#contract) · [Purpose](#purpose) · [Inputs and outputs](#inputs-and-outputs) · [Implementation](#implementation) · [Adaptation and limits](#adaptation-and-limits) · [Verification](#verification) · [Provenance](#provenance)
+[Contract](#contract) · [Purpose](#purpose) · [Inputs and outputs](#inputs-and-outputs) · [Implementation](#implementation) · [Adaptation and limits](#adaptation-and-limits) · [Check coverage](#check-coverage) · [Provenance](#provenance)
 
 ## Contract
 
@@ -8,10 +8,9 @@
 | --- | --- |
 | id | takeoff-geometry |
 | group | mep |
-| status | reviewed |
 | language | csharp |
 | runtime | Revit 2022.1 / C# |
-| verification | runtime |
+| checks | runtime |
 | dependencies | physical-hvac |
 | mutation | read-only |
 | purpose | Locate a perpendicular approach and check the actual takeoff |
@@ -90,9 +89,9 @@ public static class TakeoffGeometry
 
 For perpendicular taps with aligned port stations only. Check system compatibility, routing, full fitting footprint, rectangular orientation and remote ends separately. Use the fitting’s own ports. The host Curve origin may move when the duct length changes.
 
-## Verification
+## Check coverage
 
-Verified a rectangular branch into a round riser, wrong side and occupied port rejection. The R47 fixture covers a rectangular trunk. [Native evidence](../../../evidence/revit-2022-mcp-smoke.json)
+The [baseline scenario](../../../tests/native-smoke.cs) checks a rectangular branch into a round riser and rejection of the wrong side and an occupied port. The [three-joint scenario](../../../tests/native-r47.cs) covers a rectangular trunk.
 
 ## Provenance
 

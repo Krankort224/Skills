@@ -1,6 +1,6 @@
 # Fitting checks
 
-[Contract](#contract) · [Purpose](#purpose) · [Inputs and outputs](#inputs-and-outputs) · [Implementation](#implementation) · [Adaptation and limits](#adaptation-and-limits) · [Verification](#verification) · [Provenance](#provenance)
+[Contract](#contract) · [Purpose](#purpose) · [Inputs and outputs](#inputs-and-outputs) · [Implementation](#implementation) · [Adaptation and limits](#adaptation-and-limits) · [Check coverage](#check-coverage) · [Provenance](#provenance)
 
 ## Contract
 
@@ -8,10 +8,9 @@
 | --- | --- |
 | id | fitting-check |
 | group | mep |
-| status | reviewed |
 | language | csharp |
 | runtime | Revit 2022.1 / C# |
-| verification | runtime |
+| checks | runtime |
 | dependencies | joint-check |
 | mutation | read-only |
 | purpose | Verify a fitting independently of the outer duct ends |
@@ -72,9 +71,9 @@ public static class FittingCheck
 
 For a tee with assigned outlet roles, additionally compare ports by role via [joint-check](../core/joint-check.md). Check outer joints separately, whether free or connected. The host Curve link requires an independent [station check](takeoff-geometry.md).
 
-## Verification
+## Check coverage
 
-Verified four embedded elbows, two transitions and both connections of a side tap. The baseline checks a turn with free ends. [Native evidence](../../../evidence/revit-2022-mcp-r47.json)
+The [three-joint scenario](../../../tests/native-r47.cs) checks four embedded elbows, two transitions and both connections of a side tap. The [baseline](../../../tests/native-smoke.cs) checks a turn with free ends.
 
 ## Provenance
 

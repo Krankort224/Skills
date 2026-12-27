@@ -15,21 +15,25 @@ import inspect_dyn as inspector
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def block(ident='sample', group='core', dependencies='none', verification='static', language='python',
-          code='OUT = IN[0]'):
-    values = dict(id=ident, group=group, status='draft', runtime='Python 2.7 or 3',
-                  verification=verification, dependencies=dependencies, mutation='read-only',
+def block(ident='sample', group='core', dependencies='none', checks='static', language='python',
+          code='OUT = IN[0]', verification=None):
+    values = dict(id=ident, group=group, runtime='Python 2.7 or 3',
+                  checks=checks, dependencies=dependencies, mutation='read-only',
                   purpose='Return the input value', result='Original input', transaction='None')
     if language == 'csharp':
         values.update(runtime='Revit 2022 / C#', purpose='Declare a fixture class', result='Class declaration')
     table = '\n'.join('| {} | {} |'.format(k, values[k]) for k in library.FIELDS)
+    heading = 'Check coverage'
+    if verification is not None:
+        heading = 'Verification'
+        table = table.replace(f'| checks | {checks} |', f'| status | draft |\n| verification | {verification} |')
     return '''# Sample\n\n## Contract\n\n| Field | Value |\n| --- | --- |\n%s\n
 ## Purpose\n\nReturn the input value.\n
 ## Inputs and outputs\n\nIN[0] is any value. OUT is the same value.\n
 ## Implementation\n\n```%s\n%s\n```\n
 ## Adaptation and limits\n\nNo Revit API access.\n
-## Verification\n\nSyntax inspected offline; no runtime claim.\n
-## Provenance\n\nOriginal test fixture authored for structural validation.\n''' % (table, language, code)
+## %s\n\nSyntax inspected offline; no runtime claim.\n
+## Provenance\n\nOriginal test fixture authored for structural validation.\n''' % (table, language, code, heading)
 
 
 class InspectorTests(unittest.TestCase):
@@ -210,7 +214,7 @@ class LibraryTests(unittest.TestCase):
         output = io.StringIO()
         with redirect_stdout(output):
             self.assertEqual(0, library.main([str(self.root), '--catalog']))
-        self.assertEqual(catalog + '\n', output.getvalue())
+        self.assertEqual(catalog, output.getvalue())
 
     def test_show_exact_one_block_without_loading_others(self):
         self.write_block('broken').write_bytes(b'\xff')
@@ -260,7 +264,7 @@ class LibraryTests(unittest.TestCase):
         self.path.write_text(block().replace('## Adaptation', '```python\nOUT = 2\n```\n\n## Adaptation'))
         self.assertTrue(any('exactly one' in e for e in self.errors()))
         self.path.write_text(block().replace('Syntax inspected offline; no runtime claim.', 'TODO verify'))
-        self.assertIn('Verification contains an unfinished placeholder', self.errors())
+        self.assertIn('Check coverage contains an unfinished placeholder', self.errors())
 
     def test_mixed_languages_and_offline_limit(self):
         csharp = self.write_block('native', group='mep')
@@ -308,6 +312,21 @@ class LibraryTests(unittest.TestCase):
         self.assertTrue(any('anchor does not exist' in e for e in errors))
         self.assertTrue(any('escapes skill root' in e for e in errors))
         self.assertTrue(any('referenced-missing.md' in e for e in errors))
+
+    def test_native_check_link_must_include_block(self):
+        native = self.write_block('native', checks='runtime', language='csharp',
+                                  code='class Native { }')
+        original = native.read_text()
+        scenario = self.root / 'tests/fixture.cs'
+        scenario.parent.mkdir()
+        native.write_text(original.replace('no runtime claim.', 'see [scenario](../../../tests/fixture.cs).'))
+        for marker in ('class Irrelevant { }', '// blocks: other'):
+            scenario.write_text(marker + '\nclass Example { }')
+            self.assertTrue(any('includes this block' in e for e in self.errors()))
+        self.write_block('other', dependencies='native', language='csharp', code='class Other { }')
+        self.assertEqual([], self.errors())
+        scenario.write_text('// blocks: native\nclass Example { }')
+        self.assertEqual([], self.errors())
 
     def test_runtime_https_evidence_validation(self):
         valid = 'https://project.example.org/evidence/run-2026-10-08.json?signature=abc'

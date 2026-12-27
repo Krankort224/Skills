@@ -7,7 +7,7 @@
 - [Inputs and outputs](#inputs-and-outputs)
 - [Implementation](#implementation)
 - [Adaptation and limits](#adaptation-and-limits)
-- [Verification](#verification)
+- [Check coverage](#check-coverage)
 - [Provenance](#provenance)
 
 ## Contract
@@ -16,9 +16,8 @@
 |---|---|
 | id | insulation-workset |
 | group | mep |
-| status | reviewed |
 | runtime | Revit 2022 / Dynamo / IronPython 2.7; Python 3 with compatible Revit host |
-| verification | offline |
+| checks | offline |
 | dependencies | none |
 | mutation | document-write |
 | purpose | Correct dependent worksets |
@@ -224,14 +223,14 @@ Preserve the order: create/select explicit covers, inspect actual worksets, swit
 
 This changes hosts temporarily and may refresh other dependents on those hosts. Inventory/check them in the owning pipeline when their original state must be preserved; the helper cannot establish unchanged connectivity, geometry, other covers or warning history. Resolve worksharing/host editability and group constraints for the actual model. The batch is atomic at its SubTransaction; the caller decides whether to abort the outer operation or remove its newly created covers after a confirmed rollback. Pipe insulation is supported by the original DLL scope and this API adapter, but has no native validation here. No linked documents, lining, orphan cleanup, system-name rules, family names, type selection or log paths are inherited from the source.
 
-## Verification
+## Check coverage
 
-The generalized fence has offline verification only. On 2026-10-13, `python scripts/test_insulation_workset.py` passed 22 [targeted tests](../../../scripts/test_insulation_workset.py); full skill discovery passed 93 tests. Tests execute the fence directly with mock native transactions, including the default Mechanical/Plumbing namespace adapter, mismatch-only writes, multiple hosts with one regeneration, original-host restoration, matching covers without writes, readonly/rejected setters, stale/foreign plans, outer-commit gating, postcommit propagation failure, rollback failures and unchanged type/thickness/identity. Library validation and Python 2 grammar checks passed; IronPython and the exact extracted helper still require native execution.
+[Offline tests](../../../scripts/test_insulation_workset.py) load the canonical fence with mock native transactions. Coverage includes the Mechanical/Plumbing namespace adapter, mismatch-only writes, one regeneration for multiple hosts, restoration of original hosts, matching covers without writes, read-only or rejected setters, stale or foreign plans, outer-commit gating, postcommit propagation failure, rollback failures and preservation of type, thickness and identity.
 
-The source integration `Insulate_DP_DV_VZ_v3` ran in Revit 2022 on 2026-10-13. [Native log](https://chatgpt.com/api/library/files/libfile_187d6a80643c81918f7e5d47903f41de/download), filename `Insulate_DP_DV_VZ_20261013_183159_622000.txt`, SHA256 `1369bb84ede56ee2421b184ba14fbf8084101a74c12cddfc4ca08124b58985f8`: 1292 duct-insulation worksets corrected, all hosts restored and all covers read back after `Committed / Committed`; 1052 and 240 hosts in two different original worksets. Thirteen tap-attachment warnings were recorded; connectivity was not verified. The script targets Dynamo/IronPython 2.7, but the log does not record the engine or Dynamo version. This validates the integrated batch mechanism in that profile, not every generalized adapter/pipe/failure path.
+The source integration targets Revit 2022 with Dynamo and IronPython 2.7. The generalized helper requires its own native qualification, including the engine and Dynamo release in use, pipe adapters and failure paths. Check connectivity separately from workset readback, especially around tap attachments.
 
 ## Provenance
 
 [Uploaded FixInsulationCommand.zip](https://chatgpt.com/api/library/files/libfile_ace437b822c88191b4f16b133b624360/download), SHA256 `8d4f6a784feb6b3af869058880f9077c8df4f6d2bc6986f31dc9bf55bd9a91ee`: `Plugins.UtilsHKLS.dll`, versions 1.0.0.0 and 1.0.0.1, `Plugins._Template.FixInsulationCommand.Execute`. Both method bodies have the same IL sequence: host Set to cover workset, Regenerate, host Set to original. DLL references are RevitAPI/RevitAPIUI 22.0.0.0. Removed full-model collectors, orphan deletion, per-cover regeneration and unchecked setters/commit.
 
-[Integrated Python source](https://chatgpt.com/api/library/files/libfile_cb09506b2c3881919fe41846b24429eb/download), Library version 2, SHA256 `fc1335d8ef872eb34b756e34d64a43adc30592df70085554a820ab2a681573af`: `Insulate_DP_DV_VZ.py`, `check_created_batch`, `set_host_workset`, postcommit `verify_insulation`. Extracted the correction only; replaced creation/log schemas with explicit session-bound plans, a caller-owned outer transaction contract, batch SubTransaction and independent postcommit readback. Keep complete sources/logs with their owners; the links/hashes above identify evidence rather than duplicate it.
+[Integrated Python source](https://chatgpt.com/api/library/files/libfile_cb09506b2c3881919fe41846b24429eb/download), Library version 2, SHA256 `fc1335d8ef872eb34b756e34d64a43adc30592df70085554a820ab2a681573af`: `Insulate_DP_DV_VZ.py`, `check_created_batch`, `set_host_workset`, postcommit `verify_insulation`. Extracted the correction only; replaced creation/log schemas with explicit session-bound plans, a caller-owned outer transaction contract, batch SubTransaction and independent postcommit readback. Keep the complete integrated source with its owner.

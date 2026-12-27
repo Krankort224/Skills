@@ -1,29 +1,23 @@
-# Architecture migration map — Issue 10, Stage B
+# Architecture path and section migration map
 
-Status: A+B map accepted at `4ad750b7733bd828fb1d99d753e48444387f17e3`; C accepted at `92018736fa4688d2f390d0bd308069f0a810d5cc`; D accepted at `d602ef835d3cc11a3e10343100a3cd85f859fb63`. E accepted at `e144f230165ac3b2668932a154542145327f1454`. F adds three prioritized depth mechanisms and integrated evaluation, pending independent review; see [current coverage](coverage-and-verification.md). This map accounts for the 67 files at `d260c6cb845734f9fe2e7a86bc1ca97cc1f46e72`. Acceptance of the map does not accept its implementation or authorize later passes automatically.
-
-All paths are relative to `level-2/architecture/`. Final D/E destinations in the complete-file disposition now exist; the pilot ledger records C's intermediate owners where a whole owner subsequently moves in D. Source ranges always refer to the pinned pre-migration files, not current destination line numbers. See [inventory](knowledge-inventory.md) and [target design](knowledge-design.md).
+This map relates earlier architecture paths and section ranges to their current owners. Old paths and ranges refer to `level-2/architecture/` before the move. Use [subject routes](../references/index.md) for current methods and [knowledge design](knowledge-design.md) for maintenance criteria.
 
 ## Contents
 
-- [Actions and stage boundaries](#actions-and-stage-boundaries)
+- [Action meanings](#action-meanings)
 - [Complete file disposition](#complete-file-disposition)
 - [Pilot section map](#pilot-section-map)
 - [Shared owners and content preservation](#shared-owners-and-content-preservation)
-- [Inbound references and atomic changes](#inbound-references-and-atomic-changes)
 - [Source and case migration](#source-and-case-migration)
-- [Execution order and acceptance evidence](#execution-order-and-acceptance-evidence)
-- [Pilot implementation and retained context](#pilot-implementation-and-retained-context)
+- [Pilot context and anchors](#pilot-context-and-anchors)
 - [Remaining migration and family-section preservation](#remaining-migration-and-family-section-preservation)
 - [Source migration and locator preservation](#source-migration-and-locator-preservation)
 
-## Actions and stage boundaries
+## Action meanings
 
-`Keep` preserves the path and method; later exact internal-link rewrites do not imply permission to change its claims. `Move` relocates the complete method with its examples and limits. `Split` maps named substantive sections to owners. `Merge` reconciles overlapping knowledge into an existing owner while preserving unique reasoning. `Replace navigation` replaces a redundant index, not its underlying knowledge. No baseline item has an unexplained deletion or an unresolved destination.
+`Keep` preserves the path and method; later exact internal-link rewrites do not imply permission to change its claims. `Move` relocates the complete method with its examples and limits. `Split` maps named substantive sections to owners. `Merge` reconciles overlapping knowledge into an existing owner while preserving unique reasoning. `Replace navigation` replaces a redundant index, not its underlying knowledge.
 
-C implements the three pilot decompositions and the necessary link-only, shared-owner and checker adjustments. D implements the remaining approved paths and navigation. E consolidates source provenance and addresses demonstrated local-knowledge gaps. F develops reviewed depth increments. A+B changes only the three maintenance documents, none of the 67 baseline files.
-
-Moves of a multi-method document initially preserve section-level nodes. This deliberately avoids pretending that every nonpilot method was deeply re-audited during A. Further splitting requires a demonstrated independent question, preserved conditions and an updated reviewed map; a directory move alone is not counted as increased knowledge depth.
+Keep every section’s essential parent conditions and examples. Split a section further when it answers a distinct question with its own inputs or consequences.
 
 ## Complete file disposition
 
@@ -185,81 +179,6 @@ For each extracted leaf, preserve the method-specific inputs and qualifications 
 
 The source span ledger is the preservation authority for C. A reviewer should be able to select any line range above and find its retained reasoning at the destination. Tables, formulas, negative cases and caveats count as content. Navigation may be regenerated; deleting a caveat as repetitive requires semantic review rather than a mechanical word-count argument.
 
-## Inbound references and atomic changes
-
-The exact inbound sets below were measured at the baseline, excluding each pilot's own TOC. A source file can link to several different pilot sections, so a filename replacement alone is insufficient. Resolve each original target fragment through the section map and make the link relative to its new source location.
-
-### Program inbound set — 20 files
-
-```text
-SKILL.md
-operations/brief.md
-operations/development.md
-operations/documentation.md
-references/building-use-families.md
-references/composition-and-style.md
-references/computational-design.md
-references/design-completion.md
-references/design-development.md
-references/existing-building-adaptation.md
-references/frame-and-core.md
-references/knowledge-map.md
-references/normative/ru/applicability.md
-references/performance-and-coordination.md
-references/planning-and-section.md
-references/quarter-and-public-space.md
-references/requirements.md
-references/sources.md
-references/spatial-composition.md
-references/style-and-precedent-methods.md
-```
-
-### Composition inbound set — 11 files
-
-```text
-SKILL.md
-operations/concept.md
-operations/optimization.md
-operations/presentation.md
-references/knowledge-map.md
-references/normative/ru/applicability.md
-references/performance-and-coordination.md
-references/program-and-space.md
-references/site-and-context.md
-references/sources.md
-references/style-and-precedent-methods.md
-```
-
-### Performance inbound set — 19 files
-
-```text
-SKILL.md
-operations/analysis.md
-operations/concept.md
-operations/development.md
-operations/documentation.md
-references/building-use-families.md
-references/composition-and-style.md
-references/design-development.md
-references/envelope-and-assemblies.md
-references/housing-and-court.md
-references/knowledge-map.md
-references/normative/ru/applicability.md
-references/operation-and-lifecycle.md
-references/program-and-space.md
-references/quarter-and-public-space.md
-references/requirements.md
-references/site-and-context.md
-references/sources.md
-references/wall-floor-and-opening.md
-```
-
-For whole-file links without a fragment, inspect the surrounding question. Replace with the relevant leaf or a useful branch index; do not send every old link to one generic index. For an intentionally multi-question reference, use more than one precise target only when its context needs them.
-
-C must also update the checker's required-reference expectations for the three removed flat pilot files. Do not edit the issue-wide root README to make this happen; the task is skill-scoped. Preserve the fixed normative record count and content except necessary local-link destination strings. A changed fragment is not authorization to refresh legal status or reorder laws.
-
-The final C snapshot is atomic at the repository-tree level: new owners, rewritten inbound links, source-map recipients, affected tests and removal of superseded pilot bodies agree. There is no published intermediate state where both old and new copies claim ownership or references point to absent files. D similarly updates links relative to every newly moved source file, not only links targeting it.
-
 ## Source and case migration
 
 Until E, `references/sources.md` stays the provenance owner; C/D only rewrite its local recipient links. Its upstream pins, inspected ranges, bibliographic metadata, exclusions, unread status and history do not disappear because a method was split.
@@ -279,19 +198,7 @@ Five newly extracted study assets retain all supplied assumptions and revisions,
 
 The five study assets are `corner-community-building.md`, `sloping-library.md`, `reading-pavilions.md`, `street-reading-room.md`, and `hall-services.md`. No image, source PDF or tracing is added. Their names and paths are concrete C targets; domain/index pages should link to them only where they illuminate an actual mechanism.
 
-## Execution order and acceptance evidence
-
-1. After A+B acceptance, confirm the branch head and compare architecture-only changes against the pinned baseline. Preserve unrelated inherited repository content; do not merge other ongoing work merely to update this skill.
-2. For C, extract complete pilot units according to the line ledger, restore essential parent conditions and perform the two named merges: enclosure tracing into the existing assembly owner, and uncertainty communication into the new bounded-revision owner.
-3. Add only indexes needed for these populated leaves. Keep direct known-method entry. Update each inbound fragment, source recipient, moved-study link and checker expectation together; remove superseded pilot bodies once no active dependency remains.
-4. Run structural and unit checks, inspect the exact diff, and reconcile every pilot source span. Recalculate the existing study arithmetic and preserve the negative/conditional results. Exercise selected K1–K5 routes from the design as actual local-only method tests; record what was loaded and why the result is supported.
-5. Hand C off once with section-level evidence. Do not silently begin D. After D acceptance, perform source-localization E and selected depth increments F under their reviewed boundaries.
-
-A successful migration demonstrates content preservation and better question-to-method access. It does not establish improved architectural competence until the substantive tests show it. A successful A+B package supplies this implementable map and its evidence; it does not claim that these future paths, links or method tests already exist or have passed.
-
-## Pilot implementation and retained context
-
-C follows the section destinations above: 23 method files and five complete studies, with three populated selectors at `references/program/index.md`, `references/composition/index.md` and `references/performance/index.md`. All substantive source ranges remain at their declared destinations. The three superseded pilot bodies are removed; existing nonpilot owners stay in place. General compact-root/navigation migration belongs to D.
+## Pilot context and anchors
 
 The source-level exceptions are explicit:
 
@@ -309,13 +216,11 @@ The source-level exceptions are explicit:
 
 Original substantive headings keep their fragments except the mapped uncertainty-communication child above. Extracted leading child headings are promoted one level where needed; their fragments are unchanged. The shared-use method's former “room-envelope method below” now links explicitly to capacity/room demand and the area ledger. The empty former structure/services parent now resolves to the section-budget method, whose conditional support-concept dependency supplies the other question; the source ledger identifies both owners where the inspected source supports both. Whole-file inbounds select a relevant method or the appropriate question selector rather than one global catch-all.
 
-The current links carry conditional prerequisite, consequence, check and study relations. They do not require recursive reading or source-pack loading. Source URLs, inspected ranges, exclusions, legal records and notices have not been rationalized or refreshed in C. Exact scenario outputs and execution evidence belong in the issue handoff, not this routing-independent preservation map.
+Retarget each inbound fragment, using the selected question or method as its destination. Preserve the conditions on links, original source locators and normative source scope.
 
 ## Remaining migration and family-section preservation
 
-D applies all 25 complete-file moves in the disposition table without further splitting their coherent methods, examples or source conditions. Only relative/internal targets and explicit source-recipient filename labels change. Additional conditional links surface the site-to-ground/access, retained-fabric-to-occupied-work and timber-replacement-to-whole-journey dependencies; they do not replace those methods or add engineering conclusions.
-
-The use-family split refers to the 344-line `references/building-use-families.md` at the accepted C revision:
+The ranges below identify sections of the former `references/building-use-families.md`:
 
 | Source lines | Current owner and treatment |
 | --- | --- |
@@ -335,9 +240,9 @@ Integrity diagnostics derive roles and links from the current Markdown: runtime 
 
 ## Source migration and locator preservation
 
-E moves the accepted 483-line source ledger into the four planned source homes without discarding its original reading/adaptation/exclusion records:
+The source ranges below identify sections of the former `references/sources.md`.
 
-| Source lines at accepted D | Current owner and treatment |
+| Former source lines | Current owner and treatment |
 | --- | --- |
 | 1–20 | General source-use policy and regenerated navigation at `sources/index.md`; obsolete whole-ledger self-TOC replaced |
 | 21–188 | `sources/upstream-packs.md`: full pin/reading boundary, five adaptation sections and excluded/unresolved material; file URLs consolidated to explicit pinned IDs with exact usage fragments retained |
@@ -346,5 +251,3 @@ E moves the accepted 483-line source ledger into the four planned source homes w
 | 468–483 | `sources/index.md#russian-normative-evidence`: preserved separate primary-source/jurisdiction authority; normative record text, URLs, dates and selection semantics stay unchanged |
 
 Each former external usage URL resolves through its local source ID to an explicit original document URL; a former `#fragment` is retained as a named source-fragment locator beside that usage. Together they reconstruct the exact original target. The two full MIT notices and their pinned source declarations remain installed, not replaced by links. The fourteen source-script locators made explicit were already identified by pin/prefix/filename in the calculator audit; this does not add retrieval, inspection or execution claims. A/B labels in that audit and A/C labels in the method ledger keep their documented alias relationship.
-
-All retained method/case explanations survive the provenance rewrite. The added finite-canopy subsection is a bounded original geometric derivation inside the existing daylight/control question: supplied angles and a thin rectangle expose the finite-side-edge conflict that a facade-normal section alone cannot decide. It is not a new calculator, source performance table, annual result or F-scale domain expansion. Reasons, numerical task outputs and before/after metrics belong to the issue; sources retain identities, actual extents and evidence limits.

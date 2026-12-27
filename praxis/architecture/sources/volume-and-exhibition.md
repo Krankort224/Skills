@@ -85,6 +85,4 @@ third-party media; no images/tables or extensive text are redistributed.
 External legal metrics, actual conservator/lender acceptance, material behaviour,
 measured light and leakage, spectral effects, accessibility/fire/structural
 evidence and real handling/operating conditions remain project dependencies.
-The new examples do not rescore the historical35-row benchmark or establish a
-complete museum program. [Maintenance evidence](../maintenance/coverage-and-verification.md)
-owns performed checks; source access alone does not establish skill coverage.
+The examples address bounded design decisions. A complete museum program needs project-specific collection, staff, support and operating requirements. See [method coverage and limits](../maintenance/coverage-and-verification.md).

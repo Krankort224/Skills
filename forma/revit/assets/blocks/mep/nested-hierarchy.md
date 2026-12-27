@@ -7,7 +7,7 @@
 - [Inputs and outputs](#inputs-and-outputs)
 - [Implementation](#implementation)
 - [Adaptation and limits](#adaptation-and-limits)
-- [Verification](#verification)
+- [Check coverage](#check-coverage)
 - [Provenance](#provenance)
 
 ## Contract
@@ -16,9 +16,8 @@
 |---|---|
 | id | nested-hierarchy |
 | group | mep |
-| status | reviewed |
 | runtime | Revit 2022 / Dynamo 2.12 / IronPython 2.7; pure helpers Python 2.7 or 3 |
-| verification | offline |
+| checks | offline |
 | dependencies | none |
 | mutation | read-only |
 | purpose | Trace nested families |
@@ -128,9 +127,9 @@ def revit_nested(doc, roots, super_scope=None, max_nodes=1000, max_depth=20):
 
 Only elements reachable from roots are returned. Supplemental parent scanning is explicit and bounded; never collect all FamilyInstances implicitly. Multiple parents describe conflicting evidence, not a valid tree to silently collapse. Cycle edges remain visible. Root/parent IDs are document-local provenance. Does not promote nested devices into independent terminals or change selection/pinned state.
 
-## Verification
+## Check coverage
 
-Executed `python scripts/test_mep_blocks.py`: 31 tests passed across the five exact Markdown implementation fences (2026-10-08, CPython 3.12). Tests cover pure algorithms and mocked API success/error/rollback; they do not establish native Revit behavior or source runtime inheritance. IronPython 2.7 syntax compatibility is intentional but not executed in this environment.
+[Offline tests](../../../scripts/test_mep_blocks.py) load the canonical fence and check nested discovery, cycles and conflicts. Native family traversal and IronPython 2.7 execution require a host check.
 
 ## Provenance
 

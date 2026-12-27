@@ -7,7 +7,7 @@
 - [Inputs and outputs](#inputs-and-outputs)
 - [Implementation](#implementation)
 - [Adaptation and limits](#adaptation-and-limits)
-- [Verification](#verification)
+- [Check coverage](#check-coverage)
 - [Provenance](#provenance)
 
 ## Contract
@@ -16,9 +16,8 @@
 |---|---|
 | id | table-payload |
 | group | core |
-| status | reviewed |
 | runtime | Python 2.7 or 3 |
-| verification | offline |
+| checks | offline |
 | dependencies | none |
 | mutation | read-only |
 | purpose | Check table headers and shape |
@@ -108,9 +107,9 @@ def table_column(table, name):
 
 This strict adapter intentionally accepts Python list/tuple, not arbitrary iterables or DesignScript dictionaries. Convert known host collection types explicitly before calling and retain source shape errors. It preserves values without type coercion, units, model identity resolution or automatic parameter mapping. Validate data cells against the consumer schema before writes. Table metadata is named; positional whole-Core OUT contracts are outside this block.
 
-## Verification
+## Check coverage
 
-Offline cases cover direct and enveloped payloads, header-only empty data, report lines, missing/duplicate/empty headers, string rows, ragged rows, strict extra-header policy and named column extraction. Native Dynamo collection conversion remains pending; no Revit runtime claim.
+Offline cases cover direct and enveloped payloads, header-only empty data, report lines, missing/duplicate/empty headers, string rows, ragged rows, strict extra-header policy and named column extraction. Native Dynamo collection conversion requires a native check.
 
 ## Provenance
 

@@ -7,7 +7,7 @@
 - [Inputs and outputs](#inputs-and-outputs)
 - [Implementation](#implementation)
 - [Adaptation and limits](#adaptation-and-limits)
-- [Verification](#verification)
+- [Check coverage](#check-coverage)
 - [Provenance](#provenance)
 
 ## Contract
@@ -16,9 +16,8 @@
 |---|---|
 | id | element-identity |
 | group | core |
-| status | reviewed |
 | runtime | Revit 2022 / Dynamo 2.12 / IronPython 2.7; Python 3 CLR requires separate verification |
-| verification | offline |
+| checks | offline |
 | dependencies | clr-property-access |
 | mutation | read-only |
 | purpose | Read identity and match a type |
@@ -192,9 +191,9 @@ def resolve_exact_type(doc, types, family_name, type_name, api=None):
 
 Pass candidates from the intended document/category. IDs are document-scoped, not cross-document identities. This reader does not activate symbols or load families. Injecting `api` exists for offline tests; live calls use Revit types. Type names use `SYMBOL_NAME_PARAM` with `api.Element.Name.GetValue` fallback; element names always select the `api.Element` declaration. Family object names take precedence over `FamilyName`, with failed reads retained as warnings. Successful fallback supplies the required family/type metadata; unresolved failures remain in `name_results` and make exact resolution indeterminate.
 
-## Verification
+## Check coverage
 
-Native validation pending; no Python 3 CLR guarantee. Offline cases load the canonical dependency and cover descriptor shadowing, zero dynamic element-name access, BIP precedence, indeterminate lookup on incomplete metadata, actual empty/null names, and exact BIP identity, missing and duplicate family/type pairs, and repeated candidates with the same native type ID, mixed-document rejection and 64-bit IDs without legacy access. They do not prove overload binding in IronPython or live family loading behavior.
+Python 3 CLR behavior requires separate qualification. Offline cases load the canonical dependency and cover descriptor shadowing, zero dynamic element-name access, BIP precedence, indeterminate lookup on incomplete metadata, actual empty/null names, and exact BIP identity, missing and duplicate family/type pairs, and repeated candidates with the same native type ID, mixed-document rejection and 64-bit IDs without legacy access. They do not prove overload binding in IronPython or live family loading behavior.
 
 ## Provenance
 

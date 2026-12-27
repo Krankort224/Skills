@@ -1,6 +1,6 @@
 # Verify a port or a physical pair
 
-[Contract](#contract) · [Purpose](#purpose) · [Inputs and outputs](#inputs-and-outputs) · [Implementation](#implementation) · [Adaptation and limits](#adaptation-and-limits) · [Verification](#verification) · [Provenance](#provenance)
+[Contract](#contract) · [Purpose](#purpose) · [Inputs and outputs](#inputs-and-outputs) · [Implementation](#implementation) · [Adaptation and limits](#adaptation-and-limits) · [Check coverage](#check-coverage) · [Provenance](#provenance)
 
 ## Contract
 
@@ -8,10 +8,9 @@
 | --- | --- |
 | id | joint-check |
 | group | core |
-| status | reviewed |
 | language | csharp |
 | runtime | Revit 2022.1 / C# |
-| verification | runtime |
+| checks | runtime |
 | dependencies | port-snapshot |
 | mutation | read-only |
 | purpose | Compare a port with its expected state and check joint geometry |
@@ -112,9 +111,9 @@ public static class JointCheck
 
 Mate checks two current opposing End ports, including reciprocal links and a specified B minus A gap. For side attachments resolve the host through physical peers and check the fitting itself. A duct Curve origin may move. Compare does not infer replacement identities, decide rollback or equate physical connection with system membership.
 
-## Verification
+## Check coverage
 
-Confirmed fixed joints after replacement, peer substitutions, roll and position rejection. The baseline also exercises free and sliding ends. [Native evidence](../../../evidence/revit-2022-mcp-r47.json)
+The [three-joint scenario](../../../tests/native-r47.cs) checks fixed joints after replacement, peer substitutions, and rejection for roll or position differences. The [baseline](../../../tests/native-smoke.cs) also covers free and sliding ends.
 
 ## Provenance
 

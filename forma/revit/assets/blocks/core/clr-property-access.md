@@ -7,7 +7,7 @@
 - [Inputs and outputs](#inputs-and-outputs)
 - [Implementation](#implementation)
 - [Adaptation and limits](#adaptation-and-limits)
-- [Verification](#verification)
+- [Check coverage](#check-coverage)
 - [Provenance](#provenance)
 
 ## Contract
@@ -16,9 +16,8 @@
 |---|---|
 | id | clr-property-access |
 | group | core |
-| status | reviewed |
 | runtime | Revit 2022 / Dynamo 2.12 / IronPython 2.7; Python 3 CLR requires separate verification |
-| verification | offline |
+| checks | offline |
 | dependencies | none |
 | mutation | read-only |
 | purpose | Resolve a CLR getter |
@@ -124,9 +123,9 @@ The bounded CLR adapter uses `clr.GetClrType` and `BindingFlags.DeclaredOnly | P
 
 Offline tests replace `clr.GetClrType`, `BindingFlags` and property metadata with a scoped Python test model, while executing this exact implementation path. The Python descriptor test model supplies `GetValue(owner)` only to exercise lookup/invocation control flow. It is neither a general Python descriptor contract nor evidence that Python 3 CLR engines implement IronPython's descriptor API. Production calls require CLR metadata and the documented IronPython descriptor API.
 
-## Verification
+## Check coverage
 
-Offline tests execute this fence, exercising shadowing, misleading dynamic names, zero dynamic calls on the explicit path, uncertain direct errors, absence, unavailable getters, metadata/descriptor failures, invocation errors, invalid inputs and falsey/null values. Revit execution is pending. Validate with an actual `ElementType` whose dynamic `Name` raises `AttributeError`, compare `api.Element.Name.GetValue(owner)`, and exercise an unavailable/throwing getter in Revit 2022 / Dynamo 2.12 / IronPython 2.7. Record Python 3 CLR behavior separately. Original source runtime results do not validate this replacement.
+Offline tests execute this fence, exercising shadowing, misleading dynamic names, zero dynamic calls on the explicit path, uncertain direct errors, absence, unavailable getters, metadata/descriptor failures, invocation errors, invalid inputs and falsey/null values. Validate with an actual `ElementType` whose dynamic `Name` raises `AttributeError`, compare `api.Element.Name.GetValue(owner)`, and exercise an unavailable/throwing getter in Revit 2022 / Dynamo 2.12 / IronPython 2.7. Record Python 3 CLR behavior separately.
 
 ## Provenance
 

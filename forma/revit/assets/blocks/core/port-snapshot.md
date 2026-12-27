@@ -1,6 +1,6 @@
 # Physical port snapshot
 
-[Contract](#contract) · [Purpose](#purpose) · [Inputs and outputs](#inputs-and-outputs) · [Implementation](#implementation) · [Adaptation and limits](#adaptation-and-limits) · [Verification](#verification) · [Provenance](#provenance)
+[Contract](#contract) · [Purpose](#purpose) · [Inputs and outputs](#inputs-and-outputs) · [Implementation](#implementation) · [Adaptation and limits](#adaptation-and-limits) · [Check coverage](#check-coverage) · [Provenance](#provenance)
 
 ## Contract
 
@@ -8,10 +8,9 @@
 | --- | --- |
 | id | port-snapshot |
 | group | core |
-| status | reviewed |
 | language | csharp |
 | runtime | Revit 2022.1 / C# |
-| verification | runtime |
+| checks | runtime |
 | dependencies | physical-hvac |
 | mutation | read-only |
 | purpose | Capture a physical HVAC port before regeneration |
@@ -105,9 +104,9 @@ public sealed class PortSnapshot
 
 No live connector, element or document is retained. Treat the returned values and arrays as immutable. Reject incomplete reads for verification. Reacquire ports after regeneration and map replacements explicitly. The key identifies one port in the supplied namespace, not its successor after replacement.
 
-## Verification
+## Check coverage
 
-Verified retained valve ports, replacement neighbor expectations and branch snapshots across regeneration and rollback. [Native evidence](../../../evidence/revit-2022-mcp-smoke.json)
+The [baseline scenario](../../../tests/native-smoke.cs) checks retained valve ports, replacement neighbor expectations and branch snapshots across regeneration and rollback.
 
 ## Provenance
 

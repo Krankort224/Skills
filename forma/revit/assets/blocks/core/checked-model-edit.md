@@ -1,6 +1,6 @@
 # Verified model edits and rollback
 
-[Contract](#contract) · [Purpose](#purpose) · [Inputs and outputs](#inputs-and-outputs) · [Implementation](#implementation) · [Adaptation and limits](#adaptation-and-limits) · [Verification](#verification) · [Provenance](#provenance)
+[Contract](#contract) · [Purpose](#purpose) · [Inputs and outputs](#inputs-and-outputs) · [Implementation](#implementation) · [Adaptation and limits](#adaptation-and-limits) · [Check coverage](#check-coverage) · [Provenance](#provenance)
 
 ## Contract
 
@@ -8,10 +8,9 @@
 | --- | --- |
 | id | checked-model-edit |
 | group | core |
-| status | reviewed |
 | language | csharp |
 | runtime | Revit 2022.1 / rvt-mcp / C# |
-| verification | runtime |
+| checks | runtime |
 | dependencies | none |
 | mutation | document-write |
 | purpose | Verify after native commit |
@@ -111,13 +110,11 @@ public static class CheckedModelEdit
 
 Call with a writable document outside an open transaction. Keep all callbacks scoped to that document. External files, saving and synchronization require separate contracts. Read the document independently after a successful write.
 
-The implementation requires `RvtMcp.Plugin.SafeFailuresPreprocessor`. Its recorded run covers that gateway profile. Adapt and verify failure handling before using another host. Native Pending failure processing requires the host lifecycle described in [transactions](../../../references/transactions.md); the recorded smoke cases do not establish Pending handling.
+The implementation requires `RvtMcp.Plugin.SafeFailuresPreprocessor`. Adapt and verify failure handling before using another host. For native `Pending` processing, follow the host lifecycle described in [transactions](../../../references/transactions.md) and check that path separately. The baseline fixture does not exercise it.
 
-## Verification
+## Check coverage
 
-The native run verified a successful commit, dry-run rollback, rollback after a failed check and cancellation before commit.
-
-[Native run evidence](../../../evidence/revit-2022-mcp-smoke.json)
+The [baseline scenario](../../../tests/native-smoke.cs) checks successful commit, dry-run rollback, rollback after a failed check and cancellation before commit.
 
 ## Provenance
 

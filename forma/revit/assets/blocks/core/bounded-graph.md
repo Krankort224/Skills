@@ -7,7 +7,7 @@
 - [Inputs and outputs](#inputs-and-outputs)
 - [Implementation](#implementation)
 - [Adaptation and limits](#adaptation-and-limits)
-- [Verification](#verification)
+- [Check coverage](#check-coverage)
 - [Provenance](#provenance)
 
 ## Contract
@@ -16,9 +16,8 @@
 |---|---|
 | id | bounded-graph |
 | group | core |
-| status | reviewed |
 | runtime | Python 2.7 or 3 |
-| verification | offline |
+| checks | offline |
 | dependencies | none |
 | mutation | read-only |
 | purpose | Traverse a finite graph |
@@ -127,9 +126,9 @@ def bounded_graph(edges, seeds, boundary=None, max_nodes=1000,
 
 Boundary callbacks must be pure and deterministic; they can be called more than once. Ownership describes completed visits, so nodes admitted immediately before a visit cap may have empty ownership; `truncated=True` requires caller review. Stop nodes are included but not expanded for that owner. Input allocation is not capped: reject oversized source graphs before calling if memory is constrained. Proximity provenance remains proximity, never physical. No Revit dependencies or implied connection inference.
 
-## Verification
+## Check coverage
 
-Offline cases test cycles, shared nodes with multiple owners, stop/exclude policy, directed edges, all three caps, malformed provenance and duplicate IDs. No native Revit run is claimed or needed for this pure traversal; integration with model-specific graph extraction remains pending.
+Offline cases test cycles, shared nodes with multiple owners, stop/exclude policy, directed edges, all three caps, malformed provenance and duplicate IDs. No native Revit run is claimed or needed for this pure traversal; integration with model-specific graph extraction requires a native check.
 
 ## Provenance
 

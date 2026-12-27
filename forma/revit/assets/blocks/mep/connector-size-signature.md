@@ -7,7 +7,7 @@
 - [Inputs and outputs](#inputs-and-outputs)
 - [Implementation](#implementation)
 - [Adaptation and limits](#adaptation-and-limits)
-- [Verification](#verification)
+- [Check coverage](#check-coverage)
 - [Provenance](#provenance)
 
 ## Contract
@@ -16,9 +16,8 @@
 |---|---|
 | id | connector-size-signature |
 | group | mep |
-| status | reviewed |
 | runtime | Revit 2022 / Dynamo 2.12 / IronPython 2.7; pure helpers Python 2.7 or 3 |
-| verification | offline |
+| checks | offline |
 | dependencies | none |
 | mutation | read-only |
 | purpose | Group measured sections |
@@ -118,9 +117,9 @@ def connector_size_records(element):
 
 Default rectangle signature is larger-side/smaller-side, independent of roll; set `preserve_axes=True` when width/height meaning matters. Dimensions remain measured floats, not nominal type labels. Tolerance uses deterministic representative matching, not transitive clustering: A≈B and B≈C need not merge A with C. Oval/undefined shapes are explicitly rejected; adding oval support requires defining major/minor semantics. Logical exclusion defaults on. Configure `allowed_domains=['DomainHvac']` for HVAC only. Reacquire live connectors after regeneration. No connector writes.
 
-## Verification
+## Check coverage
 
-Executed `python scripts/test_mep_blocks.py`: 31 tests passed across the five exact Markdown implementation fences (2026-10-08, CPython 3.12). Tests cover pure algorithms and mocked API success/error/rollback; they do not establish native Revit behavior or source runtime inheritance. IronPython 2.7 syntax compatibility is intentional but not executed in this environment.
+[Offline tests](../../../scripts/test_mep_blocks.py) load the canonical fence and check grouping and rejection for measured connector sections. Native connector access and IronPython 2.7 execution require a host check.
 
 ## Provenance
 

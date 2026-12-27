@@ -7,7 +7,7 @@
 - [Inputs and outputs](#inputs-and-outputs)
 - [Implementation](#implementation)
 - [Adaptation and limits](#adaptation-and-limits)
-- [Verification](#verification)
+- [Check coverage](#check-coverage)
 - [Provenance](#provenance)
 
 ## Contract
@@ -16,9 +16,8 @@
 | --- | --- |
 | id | graphic-overrides |
 | group | views |
-| status | reviewed |
 | runtime | Revit 2022 API context; Python 2.7 or 3 syntax |
-| verification | offline |
+| checks | offline |
 | dependencies | none |
 | mutation | read-only |
 | purpose | Preserve unrelated graphics |
@@ -95,9 +94,9 @@ def prepare_graphic_overrides(doc, view, records):
 
 Call immediately before a caller-owned transaction applies SetElementOverrides; rebuild stale plans so newer settings are preserved. The caller owns transaction/readback/rollback and must verify the three changed surface foreground fields. In-memory OGS setters do not modify the document. No reset or cut/line/background override is implied. Apply only to host elements; linked graphics need a separate contract. The default color-to-category/parameter mapping belongs to the project. Stored override values do not prove rendered appearance.
 
-## Verification
+## Check coverage
 
-`scripts/test_view_blocks.py` runs this fence with explicit Revit mocks, checking drafting/model fill filtering, preservation of line/cut/background settings, invalid colors, duplicate/missing IDs, unsupported views and empty input. Tests verify that the mock document never receives SetElementOverrides. Native drafting fill discovery and actual appearance remain unverified.
+`scripts/test_view_blocks.py` runs this fence with explicit Revit mocks, checking drafting/model fill filtering, preservation of line/cut/background settings, invalid colors, duplicate/missing IDs, unsupported views and empty input. Tests verify that the mock document never receives SetElementOverrides. Native drafting fill discovery and actual appearance require a native check.
 
 ## Provenance
 

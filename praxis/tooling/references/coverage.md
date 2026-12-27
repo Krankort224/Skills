@@ -1,6 +1,6 @@
 # From a request to evidence
 
-Keep one small, evolving record at the destination. Tests with descriptive names and a run note can carry it. A table is useful when several interfaces or effects share an executor. Do not create an administrative project to track a small integration.
+Map each operation to a repeatable check. Tests with descriptive names can carry this mapping. A table is useful when several interfaces or effects share an executor. Do not create an administrative project to track a small integration.
 
 ## Before building
 
@@ -26,6 +26,6 @@ The table is a plan. Never mark a result verified because the row exists. For a 
 
 ## Close the loop
 
-For each claim append a stable operation or test name, interface and build, exact rerun command or client steps, observed result, artifact or readback locator and remaining limit. Use the project's vocabulary for passed, failed, unavailable or untested. Count actual results separately from planned checks, skipped cases and reference-only paths. Keep a sanitized run transcript or durable assertion output with useful failure context. Preserve a reproducible way to regenerate temporary artifacts. Never depend on a path that only existed during development.
+In the task handoff, give each claim a stable operation or test name, interface and build, exact rerun command or client steps, observed result, artifact or readback locator and remaining limit. Use the project's vocabulary for passed, failed, unavailable or untested. Count actual results separately from planned checks, skipped cases and reference-only paths. Include useful failure context in the handoff, sanitizing any transcript or assertion output. Preserve a reproducible way to regenerate temporary artifacts. Never depend on a path that only existed during development.
 
 Review from both directions. Every advertised operation needs a test or explicit gap. Every passing test must establish a named effect. A failing required check leaves the corresponding claim open. For example, a working model edit with a failed PDF check supports editing only. Resolve the failure or restrict the reported coverage. [Handoff](deployment.md) includes enough information to rerun the supported subset without the developer's session.

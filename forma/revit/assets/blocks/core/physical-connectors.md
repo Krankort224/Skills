@@ -7,7 +7,7 @@
 - [Inputs and outputs](#inputs-and-outputs)
 - [Implementation](#implementation)
 - [Adaptation and limits](#adaptation-and-limits)
-- [Verification](#verification)
+- [Check coverage](#check-coverage)
 - [Provenance](#provenance)
 
 ## Contract
@@ -16,9 +16,8 @@
 |---|---|
 | id | physical-connectors |
 | group | core |
-| status | reviewed |
 | runtime | Revit 2022 / Dynamo 2.12 / IronPython 2.7; Python 3 with compatible Revit host |
-| verification | offline |
+| checks | offline |
 | dependencies | none |
 | mutation | read-only |
 | purpose | Extract HVAC contacts and join passages |
@@ -313,9 +312,9 @@ def compare_physical_pairs(before, after):
 
 Preserve document namespaces when merging outputs and reacquire native ports after regeneration. A system ID records membership separately from physical edges and internal passages. An absent passage leaves reachability through the owner unknown unless the caller can establish a complete passage policy for its scope. Review the snapshot's completeness before interpreting missing pairs or reachable ports. For rectangular matching, convert feet at the signature boundary, preserve width/height order and use the captured frames to check axis correspondence. Similar sizes and proximity supply candidates for matching. Live API checks and explicit endpoint identity establish a joint.
 
-## Verification
+## Check coverage
 
-Offline mocks cover MEPCurve and family managers, HVAC physical filtering, reciprocal joints, 64-bit identities, local axes, profile dimensions, system IDs, external reference ports and incomplete reads. Composition cases exercise an explicit straight-duct passage, isolated circuits on one owner, invalid declarations and a branch swap with equal reachability. Native connector enumeration, membership and regenerated connection states remain pending native checks.
+Offline mocks cover MEPCurve and family managers, HVAC physical filtering, reciprocal joints, 64-bit identities, local axes, profile dimensions, system IDs, external reference ports and incomplete reads. Composition cases exercise an explicit straight-duct passage, isolated circuits on one owner, invalid declarations and a branch swap with equal reachability. Native connector enumeration, membership and regenerated connection states require a native check.
 
 ## Provenance
 

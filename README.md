@@ -105,7 +105,7 @@ Markdown content interpretation is retained inside the creation operation. Tools
 
 [revit](forma/revit/SKILL.md) inspects and modifies models, creates/adapts/diagnoses automation and extracts reusable logical blocks. Five task-based procedures load only relevant knowledge. [Execution](forma/revit/references/execution.md) distinguishes language, runtime, host and invocation through MCP, Dynamo or add-ins. [API contracts](forma/revit/references/api.md) routes exact versioned questions to target documentation/SDK and assemblies. Engineering requirements can come from project sources or complementary domain skills.
 
-Each independent block owns one implementation in Markdown. Select by purpose, result, runtime, transaction ownership and verification in the [generated catalog](forma/revit/assets/blocks/catalog.md). Use typed operations directly where sufficient. [C# composition](forma/revit/references/native-smoke.md) resolves dependencies by ID. Python tests load the same canonical fences. Three native fixtures exercise combinations in disposable Revit 2022.1 projects. Historical evidence is kept separately.
+Each independent block owns one implementation in Markdown. Select by purpose, result, runtime, transaction ownership and check coverage in the [generated catalog](forma/revit/assets/blocks/catalog.md). Use typed operations directly where sufficient. [C# composition](forma/revit/references/native-smoke.md) resolves dependencies by ID. Python tests load the same canonical fences. Three native fixtures exercise combinations in disposable Revit 2022.1 projects.
 
 Standard-library Python 3 tools inspect `.dyn`/ZIP metadata, validate block contracts/dependencies/links and Python syntax, and verify or compose C# smoke sources. The library validator does not compile C#. Native runs require the documented host, transaction ownership, fixtures and readback. The skill's methods remain usable beyond the current block inventory.
 
@@ -207,7 +207,7 @@ Workflow's task/project scaffold replaces its earlier GitHub-specific layout:
 | `templates/execution-comment.md` | [Assignment](nexus/workflow/templates/assignment.md) |
 | `templates/handoff-comment.md` | [Handoff](nexus/workflow/templates/handoff.md) |
 
-The 2026-11-12 Revit consolidation started from shared revision `9ff140d622f93f2a7b23356cbc4ebab878259467` and the local `revit-mcp` skill. Five C# blocks were imported with their implementation hashes. The [native evidence guide](forma/revit/references/native-smoke.md#evidence-boundaries) distinguishes those records from current tests. Project logs remain local.
+The 2026-11-12 Revit consolidation started from shared revision `9ff140d622f93f2a7b23356cbc4ebab878259467` and the local `revit-mcp` skill. Five C# blocks were imported with their implementation hashes. See [native scenarios and compatibility](forma/revit/references/native-smoke.md#compatibility-and-scope) for the current fixtures and runtime requirements.
 
 For the 2026-12-14 recomposition, migrate calls by behavior using the [catalog](forma/revit/assets/blocks/catalog.md). The old combined entry points were removed. Select only the steps required by the caller.
 
@@ -223,7 +223,7 @@ At the time of the #9 migration, `architecture`, `research` and `restructure` st
 
 For an explicitly chosen local-copy installation, place skills directly under the destination `skills/` (without the source zone directories). Shared use instead follows the source and project-reference routes below. Update active paths and Revit invocation names, preserve local customizations and original source revision/provenance, and keep already-published historical pins unchanged. Do not implicitly migrate downstream repositories. Original `*.template.*` files stay in this shared source; the adopted project keeps completed local versions.
 
-During #9, selection checks distinguished ordinary roots from assigned arbitration, workers from delegated operations, Level-2 domain work from established Level-3 software operations, combined architecture/Revit work, an incidental software mention from an actual software task, and Issue-free work from the then-current Issue lifecycle. The reviewed examples and execution evidence remain in [Issue #9](https://github.com/Krankort224/Skills/issues/9); they are static contract checks, not model-behavior or native-host tests.
+For selection checks, distinguish ordinary work from appointed arbitration, workers from delegated operations and software mentions from actual software tasks. Include combined architecture/Revit work and requests with and without a tracker.
 
 ## Shared use across projects
 
