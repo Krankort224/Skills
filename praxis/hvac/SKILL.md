@@ -51,6 +51,6 @@ Use [evidence and applicability](references/evidence.md) for authority, normativ
 | How does the system behave in operation or emergency? | [Controls, energy and sound](references/performance.md), [smoke control](references/smoke.md) |
 | What evidence must the recipient receive? | [Documentation, review and handover](references/delivery.md) |
 
-For a normative question [establish jurisdiction and applicability](references/requirements.md). For a confirmed Russian project select the [Russian catalog](references/normative/ru/index.md) by decision and verify the applicable provisions. Keep physical checks available when the legal basis remains open.
+For a normative question [establish jurisdiction and applicability](references/requirements.md). Use [Statutum MCP](references/requirements.md#statutum-for-hvac-decisions) first to read covered texts and preserve revision warnings. For a confirmed Russian project select the [Russian catalog](references/normative/ru/index.md) by decision and verify the applicable provisions. Keep physical checks available when the legal basis remains open.
 
 The [two-zone revision](references/combined-case.md) shows how one equipment change affects service, pressure, installation and acceptance. Use the [calculator guide](references/calculators.md) before running the Python 3 commands for moist air, hydronics, simultaneous loads or section losses. For applicability limits and exercised cases see [coverage](maintenance/coverage.md). The [source record](sources/index.md) supports maintenance and attribution.

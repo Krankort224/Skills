@@ -15,6 +15,7 @@ Eurocode or any other code as a default.
 - [Select a jurisdiction module](#select-a-jurisdiction-module)
 - [Selection outcomes](#selection-outcomes)
 - [Complete selective reading](#complete-selective-reading)
+- [Statutum for architectural decisions](#statutum-for-architectural-decisions)
 - [Deliver the open issues](#deliver-the-open-issues)
 
 ## Establish applicability
@@ -171,6 +172,40 @@ When reporting source selection, identify the records/provisions actually read
 and any incomplete retrieval that limits the result. Distinguish complete
 reading of a local catalog record from checking its cited external texts and
 from establishing its application to the project.
+
+## Statutum for architectural decisions
+
+After [jurisdiction selection](#select-a-jurisdiction-module), use Statutum first for locating the applicable text within its coverage. Keep the [official catalog links](#primary-normative-sources) and [complete record reading](#complete-selective-reading). Statutum provides revision and passage access. The issuing authority and the project's governing basis determine what applies. For a named-document inquiry without project facts, identify the text and leave project selection open.
+
+### Choose the text
+
+1. Use the host's read-only `statutum-mcp` when available. Discover its actual tools. Credentials and connection settings stay with the host. Do not pass secrets, upload project data, publish source copies or make catalog access a prerequisite for independent design.
+2. Resolve a project only from the supplied or confirmed project identity. Use `list_projects` to disambiguate and `get_project(project)` to check the matching ID, start, version and relevant pins, paging as necessary. There is no implicit active project. An only result, directory name or similar label is insufficient. If an assigned project is inaccessible (`project_not_found`), report the missing project basis. A separate general lookup cannot establish its selection.
+3. Use `search_catalog(q)` with the designation including year or a distinctive title and, when known, the project ID. Distinguish similar numbers by issuer, date and title. Read `get_edition(edition)` for identity, sources, related editions and limitations. A record may lack text. Follow replacements only after checking the applicable transition.
+4. Call `select_revision` with the returned edition ID and **one** basis. For the assigned project pass `project` and check its pin or selection basis. For an independent as-of inquiry pass `date` (prefer YYYY-MM-DD from evidence). Never combine project and date. With neither, latest is for discovery. To compare a project pin with a historical date, run separate selections and explain any difference. Follow an explicitly requested revision for reading without treating it as governing by default.
+5. Inspect `basis`, `warning`, `state` and the returned revision independently. For `manual`, null revision, `no_rank`, `unavailable`, `no_effective_revision`, uncertain dates or a conflict, inspect options and `list_revisions(edition)`. Check amendments, effective intervals (exclusive end), adopting acts and project evidence. A scheduled, candidate or latest result cannot settle applicability on its own. Preserve uncertainty even when the warning is empty. If unresolved, keep alternatives conditional and identify what would decide between them.
+
+### Read and cite
+
+Use the returned opaque IDs unchanged. Inspect `get_revision(edition, revision)` for source and block information. Locate the clause with `search_revision(edition, revision, q)`. Match the exact number, parent section and subject. A mention inside another paragraph is a lead. Use `read_fragment(edition, revision, fragment)`, exhaust its continuations, then walk adjacent blocks, definitions, referenced clauses and notes to the decision boundary. A page of hits, one paragraph or the end of one cursor does not establish that boundary.
+
+For paged calls keep the same arguments and follow `next_cursor` as `cursor`. Check tool errors and structured errors. Restart the affected query after `stale_cursor` or a release change. For `reduce_limit` restart with a smaller supported page or batch. If access, indexing or a tool fails, try the available exact-address route, the primary publication or an authorized project copy. Report any missing text and affected decision. An empty search cannot prove an exemption.
+
+A `verified` fragment describes that text only. For `unverified`, `image_only`, missing text, damaged notation or uncertain boundaries, check the corresponding original before relying on the claim. Preserve the authoritative citation separately from the returned Statutum `url`. Give the designation, edition and revision, selection basis and date or project context, exact clause or table location, applicable qualifications, warnings and link to the read passage. Use the returned fragment URL for an exact block. A batch URL may point to the provision start. Keep project-specific decisions in project records. Share only permitted references and the necessary findings.
+
+### Extended reading when available
+
+Use only operations advertised by the connected server. The preceding route also works with the basic nine tools.
+
+- For a topic spanning documents, `search_concepts` takes one to six phrases and optional project. Check coverage, remaining hits and selection warnings. Validate each edition against the actual basis, especially for a date query. Use `read_provisions` with one to four exact triples of edition, revision and fragment, passing the assigned project when applicable. On `revision_mismatch` refresh the project selection and search again.
+- Use `get_toc` for headings, `read_provision` for surrounding blocks and `get_links` for references. Treat boundaries as suggestions. Check truncation, remaining blocks, links and graphics separately. Inspect unresolved links. For `page_only` verify logical boundaries against the original. For an oversized block use `read_fragment`.
+- Page through `read_markup` on the relevant block. Check header scope, spans, units, footnotes, variables and graphic warnings. Missing markup, restrictions or incomplete images require original inspection. For PDF regions or sheets use the original PDF SHA-256 from the revision or binding, `list_drawings` to resolve the page and area, then `read_drawing` with that hash and area. Verify caption, adjacent context and legend. Inspect embedded assets in the authorized reader. A media hash cannot substitute for the PDF hash.
+
+### Check an accessible route
+
+For a confirmed Russian project, establish building use, work type, route and the relevant catalog record. A search such as `search_catalog(q="СП 59.13330.2020")` can locate an edition. In the selected revision try `search_revision` for `6.1.1` and distinguish the clause from references to it. Read scope, exceptions and applicable figures before assigning any dimension. Record which entrance, door, landing or segment it governs and the reference surfaces used in plan and section. Do not infer a dimension by scaling an illustration.
+
+**Change test.** A project pin and a later catalog result disagree. Keep the pin visible, check the transition and record both readings separately. If an exception is on the next page or the figure legend is missing, withhold the dependent clearance verdict. Continue the geometric comparison. Where a duct, grille or pressure-controlled door affects clear passage, hand the verified location, measurement basis, revision and open assumptions to HVAC and recheck the returned design.
 
 ## Deliver the open issues
 

@@ -83,6 +83,8 @@ Four bounded Python tools support preliminary area, apparent-solar geometry, gla
 
 [HVAC](praxis/hvac/SKILL.md) provides engineering methods and [worked design and retrofit decisions](praxis/hvac/references/field-cases.md) for designing, revising and assessing heating, ventilation, air conditioning and related building systems. Choose the operation by the result needed, then use the [subject map](praxis/hvac/references/index.md) to trace affected decisions. For a fan replacement, check the operating point in the existing network, control response, noise and maintenance access. The [calculator guide](praxis/hvac/references/calculators.md) defines inputs and limits for supported calculations. The [coverage matrix](praxis/hvac/maintenance/coverage.md) records checks and remaining gaps.
 
+Both [HVAC](praxis/hvac/references/requirements.md#statutum-for-hvac-decisions) and [architecture](praxis/architecture/references/requirements.md#statutum-for-architectural-decisions) prefer Statutum MCP for covered normative texts. Use the actual tool set, check project pins or governing dates, then read and cite exact provisions alongside authoritative sources. Without the service, use the relevant primary publication or authorized material and flag remaining evidence gaps.
+
 The engineering methods are independent of jurisdiction. Use the separate [Russian regulatory catalog](praxis/hvac/references/normative/ru/index.md) when project evidence establishes Russian jurisdiction. Register checks document the scope of the catalog. For a specific project, verify the governing provisions, editions, exceptions and any regional or municipal requirements.
 
 ### Forma

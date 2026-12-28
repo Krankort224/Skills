@@ -50,6 +50,8 @@ Open a known local method or section directly. Otherwise select the relevant sub
 
 Operations select the requested activity; subject methods supply architectural knowledge. Typologies, styles and cases reuse those methods. Neither every ancestor nor the complete source ledger is a prerequisite. For a whole-design request, synthesize the relevant program, geometry, form, construction and occupied conditions; a local request stays bounded by its affected interfaces.
 
+For covered provisions, use [Statutum MCP](references/requirements.md#statutum-for-architectural-decisions) as the preferred reading route. Keep the primary authority and the project selection basis separate.
+
 For normative work, establish the actual jurisdiction through [requirements](references/requirements.md#select-a-jurisdiction-module), then select individual record anchors. Apply [complete selective reading](references/requirements.md#complete-selective-reading): read each chosen record to its boundary and recover truncated output before relying on it. Do not default an unknown jurisdiction to Russia or print entire thematic files as the default retrieval step.
 
 ## Tools

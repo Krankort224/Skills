@@ -27,6 +27,8 @@ The catalog's Russian adaptation target does
 not assign Russia to every future task. Do not read every record for a local
 decision.
 
+Read selected provisions with [Statutum](../../requirements.md#statutum-for-architectural-decisions) when available. Keep the official record and check the governing edition separately.
+
 1. Establish the actual subject: address/municipality and parcel, host and
    embedded uses, users, work classification, height/depth/scale, existing
    conditions, design stage and relevant project dates. Distinguish premises
