@@ -1,6 +1,6 @@
 # HVAC coverage and verification
 
-Use the examples below as expected outcomes for synthetic inputs. The last column identifies evidence needed for an actual installation.
+Use the examples below as expected outcomes for synthetic inputs. The last column identifies evidence needed for an actual installation. Use the [applied verification matrix](verification.md) for extension cases, remaining evidence and transfer checks.
 
 ## Subject decisions
 

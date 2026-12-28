@@ -1,6 +1,6 @@
 # Review
 
-Assess suitability for a stated use from the design revision, applicable criteria and available calculations, representations or observations.
+Assess suitability for a stated use from the design revision, applicable criteria and available calculations, representations or observations. Use the [decision checks](../maintenance/verification.md) and test [changes of use or jurisdiction](../references/field-cases.md#jurisdiction-changes) when applicable.
 
 Choose [document coverage](../references/delivery.md#review-and-revision), [measured performance](../references/delivery.md#commissioning-and-handover) or [model verification](../references/performance.md#model-and-measurement) according to the claim. Use the [jurisdiction procedure](../references/requirements.md) for compliance findings.
 

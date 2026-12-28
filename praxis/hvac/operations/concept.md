@@ -1,6 +1,6 @@
 # Concept
 
-Choose a service strategy from the brief, site and building constraints, available sources and permitted system choices.
+Choose a service strategy from the brief, site and building constraints, available sources and permitted system choices. Compare [capture and replacement](../references/ventilation.md#capture-and-replacement-air) and [outdoor rejection](../references/installation.md#outdoor-equipment-revision) in unavailable-service modes.
 
 Test [service arrangements](../references/loads.md#choose-the-service-arrangement) against [actual air paths](../references/ventilation.md#zones-and-air-paths), [source availability](../references/plant.md#source-and-standby) and space for replacement.
 

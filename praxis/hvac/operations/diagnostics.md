@@ -1,6 +1,6 @@
 # Diagnostics
 
-Explain a discrepancy using the expected behavior, observed symptom, measurement context, system configuration and recent changes.
+Explain a discrepancy using the expected behavior, observed symptom, measurement context, system configuration and recent changes. For competing causes use the [retrofit checks](../references/field-cases.md#retrofit-with-fixed-interfaces) or [pressure reversal](../references/smoke.md#coupled-levels-and-relief).
 
 For low flow trace [pressure compatibility](../references/networks.md#parallel-paths) and [control sequences](../references/performance.md#control-sequences). For excess humidity compare [coil and part-load conditions](../references/air-treatment.md#part-load-humidity) before changing the temperature setpoint.
 

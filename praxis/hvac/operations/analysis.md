@@ -1,6 +1,6 @@
 # Analysis
 
-Determine a quantity or test a performance claim from a defined boundary, operating cases, input data and decision criterion.
+Determine a quantity or test a performance claim from a defined boundary, operating cases, input data and decision criterion. For a coupled calculation use the [hourly ledger](../references/loads.md#hourly-load-ledger), [valve iteration](../references/networks.md#valve-and-pump-iteration), [junction and machine](../references/networks.md#junction-and-machine-duty) or [coupled smoke paths](../references/smoke.md#coupled-levels-and-relief).
 
 Select the [subject method](../references/index.md). Use [preliminary calculators](../references/calculators.md) for supported balances and [model checks](../references/performance.md#model-and-measurement) when the conclusion depends on numerical or measured evidence.
 

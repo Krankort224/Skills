@@ -1,6 +1,6 @@
 # Heating, heat supply and cooling plant
 
-[Emitters](#room-heating) · [Heat source and standby](#source-and-standby) · [Water distribution](#hydronic-duty) · [Storage](#active-volume-and-recovery) · [Cooling plant](#cooling-and-rejection). Numerical inputs illustrate a decision. Use project criteria and matched product data for selections.
+[Emitters](#room-heating) · [Heat source and standby](#source-and-standby) · [Water distribution](#hydronic-duty) · [Storage](#active-volume-and-recovery) · [Cooling plant](#cooling-and-rejection). Numerical inputs illustrate a decision. Use project criteria and matched product data for selections. Carry the liquid rate into [valve and pump selection](networks.md#valve-and-pump-iteration) and sink duty into [outdoor placement](installation.md#outdoor-equipment-revision).
 
 ## Room heating
 

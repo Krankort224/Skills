@@ -1,6 +1,6 @@
 # Comparison and optimization
 
-Choose among alternatives given a common service requirement, fixed constraints, controllable variables and stated objectives.
+Choose among alternatives given a common service requirement, fixed constraints, controllable variables and stated objectives. Compare [outlet choices](../references/ventilation.md#outlet-selection-across-modes) at matched conditions and [valve options](../references/networks.md#valve-and-pump-iteration) over the operating range.
 
 Use [system selection](../references/loads.md#choose-the-service-arrangement) for alternatives and [energy comparison](../references/performance.md#energy-and-comparison) to test a proposed saving against a matched baseline.
 

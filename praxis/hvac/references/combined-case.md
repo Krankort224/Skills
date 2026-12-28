@@ -1,6 +1,6 @@
 # Changing an air handler serving two zones
 
-Use this synthetic case to trace one decision through the [air paths](ventilation.md#zones-and-air-paths), [balanced network](networks.md#parallel-paths), [plant](plant.md), controls and [issued records](delivery.md). Values are assumptions for this example. Its checks establish a design screen for the stated arrangement.
+Use this synthetic case to trace one decision through the [air paths](ventilation.md#zones-and-air-paths), [balanced network](networks.md#parallel-paths), [plant](plant.md), controls and [issued records](delivery.md). Values are assumptions for this example. Its checks establish a design screen for the stated arrangement. Continue with [part-load pressure, water and zone isolation](field-cases.md#occupied-wing-and-evening-kitchen).
 
 ## Service and baseline
 

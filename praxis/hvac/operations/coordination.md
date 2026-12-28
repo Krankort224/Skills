@@ -1,6 +1,6 @@
 # Coordination
 
-Reconcile an interface using the participating designs, their revisions, common datums, required states and limits each side can provide.
+Reconcile an interface using the participating designs, their revisions, common datums, required states and limits each side can provide. Trace [rooftop loads and access](../references/installation.md#outdoor-equipment-revision) and [opening revisions](../references/delivery.md#two-revision-release).
 
 Check [openings and construction sequence](../references/installation.md#coordination-and-openings) and send the [interface assignment](../references/delivery.md#interface-assignments) with its controlling condition. For shared emergency functions trace the [scenario matrix](../references/smoke.md#scenario-matrix).
 

@@ -1,6 +1,6 @@
 # Detailed development and revision
 
-Resolve a selected arrangement or local change using the baseline, required duties, operating cases, available geometry, equipment data and fixed interfaces.
+Resolve a selected arrangement or local change using the baseline, required duties, operating cases, available geometry, equipment data and fixed interfaces. Connect [cold surfaces and drainage](../references/air-treatment.md#surface-cooling-and-moisture-control), [outlets](../references/ventilation.md#outlet-selection-across-modes) and [noise](../references/performance.md#outlet-noise-budget) to an actual selection.
 
 For a changed connection start with [bounded revision](../references/installation.md#bounded-revision). Reconcile [parallel paths](../references/networks.md#parallel-paths) and [controls](../references/performance.md#control-sequences) before fixing the equipment duty.
 

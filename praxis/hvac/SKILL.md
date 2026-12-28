@@ -5,7 +5,7 @@ description: Frame, develop, calculate, compare, coordinate, document, review or
 
 # HVAC
 
-Start with the requested result. Select an operation and the affected [subject owners](references/index.md) independently. Reuse existing inputs and accepted decisions. Combine procedures when the result depends on more than one activity.
+Start with the requested result. Select an operation and the affected [subject owners](references/index.md) independently. Reuse existing inputs and accepted decisions. Combine procedures when the result depends on more than one activity. For coupled changes see the [worked decisions](references/field-cases.md) and [verification cases](maintenance/verification.md).
 
 Use the local methods for the decision at hand. Keep units, boundary, mode, revision and evidence attached to results that pass between methods. Identify missing inputs that could reverse a decision.
 

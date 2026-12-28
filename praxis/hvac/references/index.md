@@ -2,7 +2,7 @@
 
 Choose a linked owner for the engineering decision and an [operation](../SKILL.md#choose-an-operation) for the requested activity. Read the selected section with its prerequisites. Follow a dependency when it can change the result. For a known decision go directly to the method.
 
-For cross-cutting questions use [system selection](loads.md#choose-the-service-arrangement), [coincident loads](loads.md#coincident-demand), [bounded revision](installation.md#bounded-revision), [drawing content](delivery.md#drawings-and-annotations), [commissioning](delivery.md#commissioning-and-handover) or [jurisdiction selection](requirements.md). For reproducible SI checks see [calculators](calculators.md).
+For cross-cutting questions use [system selection](loads.md#choose-the-service-arrangement), [coincident loads](loads.md#coincident-demand), [bounded revision](installation.md#bounded-revision), [drawing content](delivery.md#drawings-and-annotations), [commissioning](delivery.md#commissioning-and-handover) or [jurisdiction selection](requirements.md). For reproducible SI checks see [calculators](calculators.md). For [applied methods by decision](../maintenance/verification.md#decision-coverage) choose the row affected by the change. The [occupied wing and retrofit](field-cases.md) show how to combine them.
 
 - [Demand and use](#demand-and-use) establishes the service.
 - [Systems](#systems) assigns delivery and supply functions.

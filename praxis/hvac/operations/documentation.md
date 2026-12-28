@@ -1,6 +1,6 @@
 # Documentation
 
-Communicate the supported design in the requested form using the governing revision, intended audience, design evidence and delivery requirements.
+Communicate the supported design in the requested form using the governing revision, intended audience, design evidence and delivery requirements. Follow the [two-revision release](../references/delivery.md#two-revision-release) when labels or manual schedules can drift.
 
 Choose the relevant [calculation, drawing, schedule or handover record](../references/delivery.md) and follow a changed value through its dependent representations.
 

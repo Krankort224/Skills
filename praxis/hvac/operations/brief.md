@@ -1,6 +1,6 @@
 # Task definition
 
-Establish a design basis from the intended use, available building and process information, agreed decisions and requested deliverable.
+Establish a design basis from the intended use, available building and process information, agreed decisions and requested deliverable. Check the [occupied wing brief](../references/field-cases.md#occupied-wing-and-evening-kitchen) for missing night operation and air paths.
 
 For the design basis use [use and availability](../references/loads.md#use-and-availability), then select [governing requirements](../references/requirements.md) for claims that need them.
 

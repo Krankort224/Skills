@@ -25,3 +25,17 @@ The following revision links identify public comparison material inspected on 15
 ## Evidence limits
 
 The distinction between a calculation, a proposed product and a verified installation governs every example. Numeric cases with assumed inputs test the decision and its sensitivity. The [coverage matrix](../maintenance/coverage.md) identifies supported use and remaining gaps. The [jurisdiction procedure](../references/requirements.md) governs legal claims independently of the design precedents.
+
+## Applied methods and evidence boundaries
+
+Use the [decision coverage and transfer checks](../maintenance/verification.md) to test an adaptation. The additional investigation considered textbooks, historical design aids, teaching experiments, calculation sheets, manufacturer diagrams, checking practice and handoff requirements. Exact restricted references remain in the authorized local source ledger. The examples use independent synthetic inputs. No internal forms, tables or product curves are needed to run them.
+
+| Public technical anchor | Decision informed and boundary |
+|---|---|
+| [Industrial local exhaust, Applications 2023, ch. 33](https://handbook.ashrae.org/handbooks/A23/IP/a23_ch33/a23_ch33_ip.aspx) | Interception at the source and interference from surrounding air. The residual balance needs case-specific capture data. |
+| [Cooling loads, Fundamentals 2025, ch. 18](https://handbook.ashrae.org/Handbooks/F25/IP/F25_Ch18/F25_Ch18_ip.aspx) and [radiant systems, Applications 2023, ch. 55](https://handbook.ashrae.org/handbooks/A23/SI/a23_ch55/a23_ch55_si.aspx) | Separate radiant delay, actual delivery and cold-surface protection. No response weights or regulatory thresholds adopted. |
+| [Valves, Systems and Equipment 2024, ch. 46](https://handbook.ashrae.org/handbooks/S24/IP/S24_ch46/S24_Ch46_ip.aspx) and [fans, 2016, ch. 21](https://handbook.ashrae.org/Handbooks/S16/IP/s16_ch21/s16_ch21_ip.aspx) | Distinguish rated behavior from the working circuit and installed airflow. Product limits depend on actual selection. |
+| [Room air distribution, Applications 2019, ch. 58](https://handbook.ashrae.org/Handbooks/A19/IP/A19_Ch58/a19_ch58_ip.aspx) and [noise, Applications 2023, ch. 49](https://handbook.ashrae.org/handbooks/A23/SI/a23_ch49/a23_ch49_si.aspx) | Approach geometry and sound transfer affect terminal choice. Diffuse-field approximation needs a suitable room. |
+| [Fire and smoke control, Applications 2019, ch. 54](https://handbook.ashrae.org/handbooks/A19/SI/A19_Ch54/a19_ch54_si.aspx) | Compare relief and supply modulation. The synthetic pressure example is a continuity check and does not prescribe a fire scenario. |
+
+References identify topics for further verification. Indexed passages support qualitative comparisons only. For licensed material consult the authorized source and verify its scope before transferring a number. Use project-confirmed documents for jurisdiction, geometry, control limits and operating evidence.
