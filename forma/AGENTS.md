@@ -1,6 +1,6 @@
 # Forma
 
-Follow the [root instructions](../AGENTS.md) and [Nexus](../nexus/AGENTS.md). Select when the request or an authoritative project source establishes both the target application or format and the operation.
+Follow the [root selection and reuse rules](../AGENTS.md#usage). Select when the request or an authoritative project source establishes both the target application or format and the operation.
 
 - [project-space](project-space/SKILL.md) for operations in a Project-space store
 - [revit](revit/SKILL.md) for Revit models, automation and diagnostics

@@ -10,11 +10,11 @@ Original repository materials, including skills, documentation, templates and co
 
 ## Structure
 
-Start at [AGENTS.md](AGENTS.md#usage). Follow the relevant zone instructions even when opening individual files through a connector. The three zones group skills by when they apply.
+[AGENTS.md](AGENTS.md#usage) owns skill selection and [reuse](AGENTS.md#reuse-and-freshness). This overview is optional. A short question about a project's current design counts as project work. A general question in the same chat can stand alone.
 
-| Zone instructions | When to read | Skills |
+| Zone instructions | When to apply | Skills |
 | --- | --- | --- |
-| [Nexus](nexus/AGENTS.md) | Every agent, including workers | `context`, `orchestration`, `workflow`, `methodology` |
+| [Nexus](nexus/AGENTS.md) | All four for project participants, individual skills as needed outside projects | `context`, `orchestration`, `workflow`, `methodology` |
 | [Praxis](praxis/AGENTS.md) | The result requires subject expertise | `architecture`, `hvac`, `tooling` |
 | [Forma](forma/AGENTS.md) | The task specifies or establishes an operation in an application or format | `revit`, `docx`, `xlsx`, `pdf`, `pptx`, `project-space` |
 
@@ -24,7 +24,7 @@ Praxis and Forma can apply independently or together. Sizing a ventilation syste
 
 ### Nexus
 
-Every agent reads [context](nexus/context/SKILL.md), [orchestration](nexus/orchestration/SKILL.md), [workflow](nexus/workflow/SKILL.md) and [methodology](nexus/methodology/SKILL.md). These skills share evidence, requirements, assignments and results without a fixed call sequence.
+The four entries are [context](nexus/context/SKILL.md), [orchestration](nexus/orchestration/SKILL.md), [workflow](nexus/workflow/SKILL.md) and [methodology](nexus/methodology/SKILL.md). These skills share evidence, requirements, assignments and results without a fixed call sequence.
 
 #### orchestration
 
@@ -246,13 +246,13 @@ At the time of the #9 migration, `architecture`, `research` and `restructure` st
 
 For an explicitly chosen local-copy installation, place skills directly under the destination `skills/` (without the source zone directories). Shared use instead follows the source and project-reference routes below. Update active paths and Revit invocation names, preserve local customizations and original source revision/provenance, and keep already-published historical pins unchanged. Do not implicitly migrate downstream repositories. Original `*.template.*` files stay in this shared source; the adopted project keeps completed local versions.
 
-For selection checks, distinguish ordinary work from appointed arbitration, workers from delegated operations and software mentions from actual software tasks. Include combined architecture/Revit work and requests with and without a tracker.
+Check selection with a general question, a standalone PDF conversion and a short question about a project in the same chat. Expect no required skill, Forma alone and all four Nexus entries respectively. Check combined architecture/Revit work and explicit arbitration separately. Repeat with current, changed and missing instructions to verify reuse.
 
 ## Shared use across projects
 
 A project's `AGENTS.md` can point directly to [Skills instructions](https://github.com/Krankort224/Skills/blob/main/AGENTS.md) and name its own sources, adaptations and access restrictions. Follow [Nexus](nexus/AGENTS.md) and the applicable zone instructions. Keep the project's constraints and the user's explicit directions. Shared use needs no local `SKILL.md`.
 
-Read shared files directly from current `main` with an already authorized GitHub connector or a verified local checkout refreshed from that branch. Keep `main` in active URLs, manifests and read requests, including dependent operations and configurations. Do not turn a branch lookup, adoption record or previous receipt into a fixed read target. Recheck at each new task and before a required turn-start read; reload affected material if `main` changes during related reads. Observed commits may identify the evidence actually read. Historical skill reads require an explicit user request for that task; pins for reviewed project artifacts retain their separate purpose.
+Follow the [shared version and reuse rules](AGENTS.md#reuse-and-freshness) and [integration instructions](AGENTS.md#integration). The project owns its local rules and sources. User preferences and publication permissions remain with the user.
 
 A shared skill's relative links refer to its source directory on `main`. Resolve project paths from the declared target root and links in the map from the map's own directory. Skills uses these locations for its own project.
 

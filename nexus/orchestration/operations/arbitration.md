@@ -1,6 +1,6 @@
 # Arbitration
 
-Use this role only for the objective and duration the user assigned. The user must explicitly appoint the arbiter. A root thread, dot, host profile or incoming order alone carries no mandate. Under a standing appointment, read the shared entry from current `main` at the start of each turn, including status turns. Recheck the branch immediately before reading and reload affected resources if it advances. If live access is unavailable, identify that gap and continue independent work.
+Use this role only for the objective and duration the user assigned. The user must explicitly appoint the arbiter. A root thread, dot, host profile or incoming order alone carries no mandate. Under a standing appointment, verify the shared entry against current `main` at the start of each turn, including status turns. Apply [reuse and freshness](../../../AGENTS.md#reuse-and-freshness). Read the entry again when explicitly required, changed or missing from context. If live access is unavailable, identify that gap and continue independent work.
 
 Recover the assignment, amendments, existing owners and creation history before acting.
 

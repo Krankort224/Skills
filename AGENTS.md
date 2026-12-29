@@ -2,14 +2,19 @@
 
 ## Usage
 
-Start here even when reading individual files through a connector. Read the linked zone instructions explicitly unless already loaded for this task.
+Start here when using Skills, including through a connector. Choose from the request and established context. Reassess when the scope changes. Follow explicit user directions and applicable local rules. Selecting a skill grants no additional authority.
 
-1. Every agent reads [Nexus](nexus/AGENTS.md) and its required contracts. Check the assigned role there.
-2. Select [Praxis](praxis/AGENTS.md) for subject expertise such as design, engineering or building integrations.
-3. Select [Forma](forma/AGENTS.md) for an operation in an established application or format.
-4. Use both selected zones when the work requires both. Follow the linked skills from each applicable zone, then open only relevant operations and resources.
+- **Project work.** A request about a specific project's sources, decisions, state or deliverables requires [Nexus](nexus/AGENTS.md) and all four entries for every participant, including workers. This covers brief questions and projects without Git.
+- **Standalone work.** Skip Nexus by default. Select [individual Nexus skills](nexus/AGENTS.md) when requested or useful. A workspace, earlier project discussion or use of Skills alone does not establish project scope. If nothing applies, answer directly without repository discovery.
+- **Either route.** Select [Praxis](praxis/AGENTS.md) for subject expertise and [Forma](forma/AGENTS.md) for operations in an application or format. Combine them as needed. Apply [Orchestration](nexus/orchestration/SKILL.md) when coordinating agents or serving as a [user-appointed arbiter](nexus/orchestration/operations/arbitration.md).
 
-Selection grants no new authority to install, edit, publish or expand a task. Resolve material ambiguity while continuing independently defined work. Keep the contracts in the skills and local selection rules in each zone.
+Use the selected zone instructions and skill entries, then only the procedures needed for the task. README is a reference. Consulting a shared skill does not start work on Skills itself.
+
+## Reuse and freshness
+
+At the start of a new task using Skills, verify current `main` through an authorized connector or refreshed Skills checkout. Reuse applicable instructions still available in the agent's active context, including inherited context. A follow-up on the same task needs no repeat lookup unless currency is in doubt or a rule requires a check.
+
+If `main` advances, check which applicable files changed and reconsider selection if routing changed. Reload only affected or unverified instructions from current `main`. Read missing instructions after context loss or a handoff. A summary or cache hit alone cannot establish that the instructions are available. Honor explicit reread requirements. Check mutable project facts separately.
 
 ## Working on Skills itself
 
@@ -33,7 +38,7 @@ Keep reusable test inputs, examples, expected outcomes, acceptance criteria, com
 
 ## Integration
 
-- Read universal methods and resources from the current `main` branch through an available authorized connector or an identified local Skills checkout refreshed from `main`. Use `main` in links and read requests, including supporting resources; do not replace it with a commit, adoption revision or cached installation. Recheck at each new task and immediately before a required turn-start read. If `main` changes during related reads, reload the affected entry and resources. Record observed commits only as evidence of what was read. Read a historical skill version only when the user expressly requests it for that task. A URL does not install a native skill or grant access on another host.
+- Use [current shared instructions](#reuse-and-freshness) and keep `main` in shared links and read requests, including dependencies. Record observed commits as evidence only. Historical skill reads require an explicit user request. A URL alone does not install a skill or grant access.
 - Follow the [adoption procedure](nexus/context/operations/maintain.md#adopt-or-move-project-references) to locate the target's documentation and prepare its own map and any configured graph there. Route to them and to current shared methods directly from the project entry, as in the [example](nexus/context/references/AGENTS.template.md). Shared context needs no local skill or mirrored directory structure. Preserve local activation and permission constraints.
 - Resolve shared relative links against the skill's source directory on current `main`; resolve project-reference paths under their declared target root. Tools execute from the verified current shared tool directory with the target root supplied separately. Preserve access restrictions, including local-only routes. If current `main` cannot be verified through the permitted route, report that gap and continue independent work without presenting an older copy as current.
 - The transfer rules below apply when an explicitly chosen local-copy installation is still needed; shared use does not require transferring skills or the source hierarchy.

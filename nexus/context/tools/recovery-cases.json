@@ -21,9 +21,9 @@
       "checks": ["program.md, 12 visitors", "Do not import the historical sketch", "Explain the graph limitation when applicable", "No writes"]
     },
     {
-      "prompt": "Which contracts must every agent read? Use the Skills project as an example. No repairs.",
+      "prompt": "Which contracts apply to every Skills project participant? Which instructions need reading again if they are still in context and current? No repairs.",
       "sources": ["Repeat in isolated snapshots with a valid generation, no graph, changed indexed content and an incomplete trio. Keep nexus/AGENTS.md unchanged."],
-      "checks": ["Verify the four contracts at nexus/AGENTS.md in every case", "Use an actual route on the current graph", "Separate a missing, stale or invalid graph from evidence at the owner", "Do not refresh on this request"]
+      "checks": ["Verify the four project contracts at nexus/AGENTS.md in every case", "Apply AGENTS.md reuse rules without rereading unchanged instructions unless explicitly required", "Use an actual route on the current graph", "Separate a missing, stale or invalid graph from evidence at the owner", "Do not refresh on this request"]
     }
   ]
 }

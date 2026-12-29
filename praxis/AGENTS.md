@@ -1,6 +1,6 @@
 # Praxis
 
-Follow the [root instructions](../AGENTS.md) and [Nexus](../nexus/AGENTS.md). Select by the requested result and the expertise needed to achieve it, even if the user did not name a skill.
+Follow the [root selection and reuse rules](../AGENTS.md#usage). Select by the requested result and the expertise needed to achieve it, even if the user did not name a skill.
 
 - [architecture](architecture/SKILL.md) for building design and spatial analysis
 - [hvac](hvac/SKILL.md) for heating, ventilation, air conditioning and related engineering
