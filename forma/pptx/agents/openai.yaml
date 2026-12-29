@@ -1,0 +1,4 @@
+interface:
+  display_name: "PowerPoint"
+  short_description: "Build, edit and verify editable PowerPoint slides"
+  default_prompt: "Use $pptx to create or revise an editable deck, preserve protected content and verify the result."

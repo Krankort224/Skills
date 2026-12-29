@@ -1,0 +1,4 @@
+interface:
+  display_name: "PDF"
+  short_description: "Extract, edit and verify PDFs, forms and drawings"
+  default_prompt: "Use $pdf to inspect these files, perform the requested PDF operation and check the result after reopening."

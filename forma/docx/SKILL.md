@@ -1,9 +1,9 @@
 ---
-name: word
-description: Capture Word DOCX formatting as a reusable Markdown preset, restyle an existing Word document, or create an editable Word document. Use for borrowing visual examples, extending the preset library, and producing verified reports, portfolios, proposals or academic documents.
+name: docx
+description: Inspect, extract, edit, review or compare Word DOCX files. Create editable documents, capture reusable Markdown presets, restyle content, fill templates, check comments, tracked revisions, fidelity and layout.
 ---
 
-# Word
+# DOCX
 
 Common principles live here; procedures in `operations/`, implementation references in `references/`, and single-file presets in `assets/presets/`.
 
@@ -11,11 +11,15 @@ Common principles live here; procedures in `operations/`, implementation referen
 
 | Result | Procedure |
 | --- | --- |
+| Read a document, extract a story, table, picture or equation | [Inspect and extract](operations/review.md#inspect-and-extract) |
+| Make a local change, annotate or record a revision | [Edit or review](operations/review.md#edit-or-review) |
+| Compare versions, check redlines or validate a delivered change | [Compare](operations/review.md#compare-versions) |
+| Fill the slots of a structural template | [Map editable regions](operations/adaptation.md#fill-a-structural-template) |
 | Save an existing Word document's formatting | [Borrowing](operations/borrowing.md) |
 | Restyle an existing Word document | [Adaptation](operations/adaptation.md); borrow first if no reusable preset exists |
 | Build Word from supplied content | [Creation](operations/creation.md) |
 
-Read the selected procedure and applicable reference sections; chain operations only as needed. Reuse unchanged material already loaded. Keep operations within this skill.
+Read the selected procedure and applicable reference sections; chain operations only as needed. Reuse unchanged material already loaded. Use this skill for the DOCX part. A request to draft prose alone does not establish a Word operation. Check a requested PDF export separately against the approved source. For read-only analysis, return the requested evidence without creating a new Word document.
 
 Choose [technical](assets/presets/technical.md), [corporate](assets/presets/corporate.md), [minimal](assets/presets/minimal.md), [academic](assets/presets/academic.md), or a captured preset. View candidate previews only when comparing appearance. Run `scripts/document_tool.py show-preset NAME_OR_MD` to read **all narrative rules**, including dependencies, provenance and limitations. It validates the entire MD but omits the parameter table from output. After reviewing those rules, use `--section HEADING` or `--parameter PATH` for exact details. Execution loads all parameters from that same MD; there is no second stored representation.
 

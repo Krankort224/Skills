@@ -1,0 +1,8 @@
+# Verify the reopened artifact
+
+Read the saved path independently. Check the original fingerprint and compare the entire protected inventory with the authorized change list. An unexplained difference requires investigation before claiming preservation.
+
+- **Content.** Match page map, text, case, units, symbols, links, values, uncertain readings and revision identifiers. For DOCX exports check headers, footnotes, lists, tables and final pagination against the intended source view. For XLSX check printed ranges, repeated headings, scales, rounding and totals against verified recalculated values. Distinguish source errors from conversion errors.
+- **Structure.** Inspect parse diagnostics, page tree, labels, resources, font mappings, text selectability, vectors and images, clips, navigation, layers, attachments, tags, fields and signatures as applicable. Compare [sheet geometry and scales](sheets.md) even when images match. Exercise interactive features in a capable viewer where required.
+- **Appearance.** Render every page of a new set and every changed page, including affected neighbors. Inspect actual images for legibility, clipping, missing borders, overlapping objects, faint strokes and alignment. Zoom at critical details. Check unchanged pages for drift. Use a second renderer for disputed results and print proof for physical output where required.
+- **Delivery.** Identify the output, source revisions, intended changes, verified pages and objects, tools and conditions, remaining differences and checks not run. Keep evidence private to the authorized destination. Separate observed behavior from untested viewer compatibility.

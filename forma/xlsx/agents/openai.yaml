@@ -1,0 +1,4 @@
+interface:
+  display_name: "XLSX"
+  short_description: "Create, edit and verify Excel calculations and charts"
+  default_prompt: "Use $xlsx to inspect or build an editable Excel workbook and verify the formulas, preserved objects and print view."

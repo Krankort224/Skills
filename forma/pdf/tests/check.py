@@ -1,0 +1,230 @@
+"""Build synthetic cases in a new directory. Run without Python optimization."""
+import argparse
+import json
+import math
+import sys
+from hashlib import sha256
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont, ImageChops
+from pypdf import PdfReader, PdfWriter
+from pypdf.generic import (ArrayObject, DictionaryObject, FloatObject, NameObject,
+                           RectangleObject, TextStringObject)
+from reportlab.lib.units import mm
+from reportlab.lib.utils import ImageReader
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.pdfgen.canvas import Canvas
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from modify import assemble, fields, fill, preflight, save
+from sheets import compare, survey
+
+
+def pdf_dict(**kwargs):
+    return DictionaryObject({NameObject("/"+k): v for k, v in kwargs.items()})
+
+
+def viewport(x, scale):
+    def units(label, conversion):
+        return ArrayObject([pdf_dict(U=TextStringObject(label), C=FloatObject(conversion))])
+
+    measure = pdf_dict(Type=NameObject("/Measure"), Subtype=NameObject("/RL"),
+                       R=TextStringObject(f"1:{scale}"), X=units("m", scale/mm/1000),
+                       D=units("m", 1), A=units("m²", 1))
+    return pdf_dict(Type=NameObject("/Viewport"), Measure=measure,
+                    BBox=RectangleObject([x-10, 480, x+110*mm, 650]))
+
+
+def album(folder, font):
+    raw = folder / "raw.pdf"
+    width, height = 841*mm, 594*mm
+    c = Canvas(str(raw), pagesize=(width, height), pdfVersion=(1, 7), invariant=1)
+    for i in (1, 2):
+        scan = Image.new("RGB", (2384, 1684), "white")
+        pen = ImageDraw.Draw(scan)
+        pen.rectangle((40, 40, 2344, 1644), outline="#243541", width=3)
+        pen.text((120, 120), f"DUCT PLAN A{i}", "#152330", font=ImageFont.truetype(font, 66))
+        pen.text((120, 230), "TOTAL 1250 mm", "#152330", font=ImageFont.truetype(font, 56))
+        pen.line([(300, 920), (1150, 920), (1150, 650), (2050, 650)], "#18656b", 46)
+        c.drawImage(ImageReader(scan), 0, 0, width, height)
+        if i == 2:
+            c.setFont("Helvetica", 48)
+            c.drawString(2050, 120, "02")
+        c.showPage()
+    pdfmetrics.registerFont(TTFont("TestFace", font))
+    c.setFont("TestFace", 46)
+    c.rect(40, 40, width-80, height-80)
+    c.drawString(200, 1450, "Приток №3 ±2 °C")
+    c.drawString(200, 1360, "Расход 1 250 м³/ч")
+    for y in (1200, 1050, 900):
+        c.line(200, y, 1700, y)
+    for x in (200, 1700):
+        c.line(x, 900, x, 1200)
+    c.line(950, 900, 950, 1050)
+    c.drawString(230, 1110, "Участок")
+    c.drawString(230, 960, "А")
+    c.drawString(980, 960, "Б")
+    for x, scale in ((200, 50), (1200, 100)):
+        c.drawString(x, 575, f"1:{scale}")
+        c.setLineWidth(2)
+        c.line(x, 500, x+100*mm, 500)
+    c.showPage()
+    c.setLineWidth(3)
+    c.rect(40, 40, width-80, height-80)
+    for x in (500, 1200, 1900):
+        c.circle(x, 830, 220)
+        c.line(x-280, 830, x+280, 830)
+        c.line(x, 550, x, 1110)
+    c.showPage()
+    c.save()
+    writer = PdfWriter(clone_from=raw)
+    writer.pages[2][NameObject("/VP")] = ArrayObject([viewport(200, 50), viewport(1200, 100)])
+    target = folder / "album.pdf"
+    save(writer, target)
+    return target
+
+
+def geometry(page):
+    assert page["rotation"] == 0 and page["user_unit"] == 1
+    lines = [v["path"] for v in page["vectors"] if v["object_type"] == "line"]
+    assert len(page["viewports"]) == 2
+    for vp, scale in zip(page["viewports"], (50, 100)):
+        x, y, r, t = vp["/BBox"]
+        height = page["boxes"]["mediabox"][3]
+        inside = [[(a,b) for _, (a,b) in path] for path in lines
+                  if all(x < a < r and y < height-b < t for _, (a,b) in path)]
+        ((start, end),) = inside
+        length = math.dist(start, end)
+        assert abs(length/mm-100) < 0.001
+        m = vp["/Measure"]
+        assert m["/R"] == f"1:{scale}" and m["/Subtype"] == "/RL"
+        assert m["/X"][0]["/U"] == "m" and m["/D"] == [{"/C": 1, "/U": "m"}]
+        assert abs(length*m["/X"][0]["/C"]-scale/10) < 1e-4
+
+
+def forms(folder):
+    source, result = folder / "form.pdf", folder / "filled.pdf"
+    c = Canvas(str(source), pagesize=(450, 280), invariant=1)
+    for y, key, text in [(180, "revision", "A"), (75, "system", "P-2")]:
+        c.drawString(40, y+37, key)
+        c.acroForm.textfield(name=key, x=40, y=y, value=text, width=180, height=24)
+    c.showPage()
+    c.save()
+    fill(source, result, {"revision": "B"})
+    before = fields(PdfReader(source))
+    after = fields(PdfReader(result))
+    assert {k:w["/V"] for k,w in after.items()} == {"revision":"B", "system":"P-2"}
+    for k, w in before.items():
+        for attr in ("/Rect", "/T", "/FT", "/Ff", "/Subtype", "/F", "/DV", "/DA"):
+            assert w.get(attr) == after[k].get(attr)
+        same = w["/AP"]["/N"].get_data() == after[k]["/AP"]["/N"].get_data()
+        assert same == (k == "system")
+    fill(result, folder / "second-edit.pdf", {"system":"P-3"})
+    assert fields(PdfReader(folder / "second-edit.pdf"))["system"]["/V"] == "P-3"
+    for path in (source, result):
+        proofs = folder / path.stem
+        proofs.mkdir()
+        survey(path, renders=proofs)
+    with Image.open(folder / "form/page-1.png") as a, Image.open(folder / "filled/page-1.png") as b:
+        x0, y0, x1, y1 = ImageChops.difference(a, b).getbbox()
+        left, bottom, right, top = before["revision"]["/Rect"]
+        assert left <= x0 < x1 <= right and a.height-top <= y0 < y1 <= a.height-bottom
+    try:
+        preflight(source)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Static assembly should reject forms")
+
+
+def check(folder, font, skip_ocr):
+    folder.mkdir()
+    source = album(folder, font)
+    digest = sha256(source.read_bytes()).hexdigest()
+    rows = survey(source, renders=folder)
+    assert [p["kinds"] for p in rows] == [["raster"], ["raster", "text"], ["text", "vector"], ["vector"]]
+    for p in rows:
+        assert all(abs(d/mm-expected) < 0.01 for d, expected in
+                   zip(p["boxes"]["mediabox"], [0,0,841,594]))
+    assert [w["text"] for w in rows[1]["words"]] == ["02"]
+    assert " ".join(w["text"] for w in rows[2]["words"]) == "Приток №3 ±2 °C Расход 1 250 м³/ч Участок А Б 1:50 1:100"
+    table, = rows[2]["tables"]
+    assert table["rows"] == [["Участок", None], ["А", "Б"]]
+    assert len(table["cells"]) == 3 and (200, rows[2]["visible"][3]-1200, 1700,
+                                         rows[2]["visible"][3]-1050) in table["cells"]
+    geometry(rows[2])
+    if not skip_ocr:
+        selected = survey(source, ocr={i: ("eng", [[90, 90, 980, 350], [2010, 1460, 2200, 1590]])
+                                      for i in (1, 2)})
+        for i, p in enumerate(selected[:2], 1):
+            tokens = [w["text"] for w in p["ocr"]]
+            assert tokens[:2] == ["DUCT", "PLAN"] and tokens[3:] == ["TOTAL", "1250", "mm"], p
+            if tokens[2] != f"A{i}":
+                print("Manual verification required for sheet ID", i, p["ocr"][2])
+        assert [w["text"] for w in selected[1]["collisions"]] == ["02"]
+    else:
+        selected = rows
+    (folder / "survey.json").write_text(json.dumps(selected, ensure_ascii=False), encoding="utf-8")
+    # Deliberately incorrect composition onto blank pages.
+    writer = PdfWriter()
+    for page in PdfReader(source).pages:
+        blank = writer.add_blank_page(page.mediabox.width, page.mediabox.height)
+        blank.merge_page(page)
+    lost = folder / "lost.pdf"
+    save(writer, lost)
+    assert compare(rows, survey(lost))["changes"] == [(3, 3, ["viewports"])]
+    writer = PdfWriter(clone_from=source)
+    del writer.pages[2]["/VP"][1]["/Measure"]
+    save(writer, folder / "partial.pdf")
+    assert compare(rows, survey(folder / "partial.pdf"))["changes"] == [(3, 3, ["viewports"])]
+    revision = folder / "revision.pdf"
+    def step(n, **kw):
+        return dict(source=source, page=n, **kw)
+    assemble([step(1), step(4, rotate=90, crop=[50,50,2200,1600], note=([80,80,120,120],"Review")),
+              step(2), step(3), step(4)], revision)
+    (folder / "revision").mkdir()
+    revised = survey(revision, renders=folder / "revision")
+    assert revised[1]["rotation"] == 90 and revised[1]["boxes"]["cropbox"] == [50,50,2200,1600]
+    assert PdfReader(revision).pages[1]["/Annots"][0].get_object()["/Contents"] == "Review"
+    geometry(revised[3])
+    delta = compare(rows, revised)
+    assert delta["pairs"] == [(1,1),(2,3),(3,4),(4,5)] and delta["unmatched_new"] == [2]
+    assert not delta["reordered"] and not delta["changes"]
+    assert compare(revised, rows)["unmatched_old"] == [2]
+    assert compare(rows, rows[::-1])["reordered"]
+    assert compare(rows, revised[:4], "ABCD", "ADBC")["reordered"]
+    try:
+        compare(rows, rows, "ABCD", "AABD")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Duplicate sheet number accepted")
+    for kind in ("text", "line"):
+        writer = PdfWriter(clone_from=source)
+        page = writer.pages[2]
+        stream = page.get_contents()
+        if kind == "text":
+            assert b"1:50" in stream.get_data()
+            stream.set_data(stream.get_data().replace(b"1:50", b"1:60"))
+        else:
+            stream.set_data(stream.get_data()+b"\n50 50 m 80 80 l S\n")
+        page.replace_contents(stream)
+        changed = folder / f"{kind}.pdf"
+        save(writer, changed)
+        delta_fields = compare(rows, survey(changed), "ABCD", "ABCD")["changes"]
+        expected = "words" if kind == "text" else "vectors"
+        assert delta_fields == [(3,3, ["rgb_sha256", expected])], delta_fields
+    forms(folder)
+    assert sha256(source.read_bytes()).hexdigest() == digest
+    print("Passed", digest, delta, "OCR skipped" if skip_ocr else "eng OCR tested")
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Requires assertions")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("font", help="DejaVuSans.ttf")
+    parser.add_argument("--skip-ocr", action="store_true")
+    check(**vars(parser.parse_args()))

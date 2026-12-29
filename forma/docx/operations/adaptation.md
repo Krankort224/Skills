@@ -21,3 +21,11 @@ This changes named paragraph styles and shared section geometry only. For differ
 ## Verify and deliver
 
 Compare source order, coverage/counts, inline markup, media, links, anchors, equations and protected regions; explain material pagination changes. Complete the root verification gate and [visual QA](../references/visual-qa.md), repairing and rerendering as needed. Deliver requested formats and report the applied preset, overrides and specific limitations.
+
+## Fill a structural template
+
+Start from an untouched copy of the selected file. Identify editable regions by control tag and ID, named bookmark or verified table coordinates and surrounding label. List the expected old text, destination, data owner and occurrence count for each replacement. Check repeating sections, linked headers, first/even pages and hidden sample data separately. If one slot has two plausible owners or its cardinality changed, resolve that slot before writing.
+
+Preserve outer controls, table grid, merge spans, section breaks, run properties and relationships. In a bound control, use an editor that updates the custom XML data source and the displayed value together. Otherwise the next refresh may restore the old value. For repeated rows preserve header rows, regenerate unique IDs, remap references, and check pagination and totals. Do not duplicate a row with embedded relationships blindly. Handle missing optional values according to the template contract. Never substitute invented facts.
+
+Reopen the result. Reconcile every source item and remaining placeholder with the map, including text boxes, document properties and footer boilerplate. Compare the protected regions and rendered pages with the template. If the request was only to borrow the visual system, create a separate preset and leave all sample content behind.

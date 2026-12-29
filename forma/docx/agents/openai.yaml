@@ -1,0 +1,4 @@
+interface:
+  display_name: "Word (DOCX)"
+  short_description: "Edit, style, review and compare Word documents"
+  default_prompt: "Use $docx to inspect my document, make the requested edits and check the result against the source."

@@ -1,0 +1,109 @@
+"""Real package fixtures. Run directly with -B or use unittest discovery."""
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from lxml import etree as ET
+
+SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
+sys.path.insert(0, str(SCRIPTS))
+import deck
+
+
+class DeckTest(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.path = Path(temp.name)
+        self.original = self.path / "source.pptx"
+        subprocess.run(["node", "-e",
+                        "require(process.argv[1])(process.argv[2],[145,325,1040],1510,1,'technical',true)",
+                        SCRIPTS / "flow.cjs", self.original], check=True, cwd=self.path)
+        self.parts = deck.read(self.original)
+        self.info = deck.inventory(self.parts)
+        self.a, self.b = self.info["slides"]
+
+    def saved(self, parts):
+        out = self.path / "result.pptx"
+        deck.write(parts, out)
+        self.assertEqual(deck.read(self.original), self.parts)
+        return deck.read(out)
+
+    def test_isolated_run(self):
+        item = [self.a, 3, 1, "1510", "1610"]
+        edited = self.saved(deck.edit(self.parts, {"runs": [item]}))
+        self.assertEqual(deck.diff(self.parts, edited), [self.a])
+        shape = deck.inventory(edited)["objects"][self.a][1]
+        self.assertEqual(shape["placeholder"], ["body", "101"])
+        self.assertEqual(shape["runs"], ["Всего ", "1610", " м³/ч"])
+        self.assertEqual(self.info["links"][self.a][shape["links"][0]]["target"], "https://example.org/unit")
+        root = deck.parse(edited[self.a])
+        para = root.findall(".//p:sp/p:txBody/a:p", deck.NS)[1]
+        self.assertEqual(para.find("a:r/a:rPr", deck.NS).get("b"), "1")
+        self.assertIsNotNone(para.find("a:r[3]/a:rPr/a:hlinkClick", deck.NS))
+        para.find("a:r[2]/a:t", deck.NS).text = "1510"
+        self.assertEqual(ET.tostring(root), ET.tostring(deck.parse(self.parts[self.a])))
+        with self.assertRaisesRegex(ValueError, "stale"):
+            deck.edit(edited, {"runs": [item]})
+
+    def test_two_layouts(self):
+        layouts = {link["target"] for name in [self.a, self.b]
+                   for link in self.info["links"][name].values() if link["kind"] == "slideLayout"}
+        self.assertEqual(len(layouts), 2)
+        self.assertTrue(any(s["table"] for s in self.info["objects"][self.a]))
+        plan = {"runs": [[self.a, 2, 0, "Расход воздуха в системе П1", "Вентиляция П1"],
+                         [self.b, 2, 0, "Наибольший расход у ветви 3", "Сравнение ветвей П1"]]}
+        result = self.saved(deck.edit(self.parts, plan))
+        self.assertEqual(deck.diff(self.parts, result), [self.a, self.b])
+        for name, _, _, _, title in plan["runs"]:
+            self.assertEqual(deck.inventory(result)["objects"][name][0]["runs"], [title])
+        self.assertEqual(deck.audit(result), deck.audit(self.parts))
+
+    def test_reorder(self):
+        order = [self.b, self.a]
+        result = self.saved(deck.edit(self.parts, {"order": order}))
+        self.assertEqual(deck.diff(self.parts, result), [deck.MAIN])
+        self.assertEqual(deck.audit(result)["slides"], order)
+        self.assertEqual(self.info["links"], deck.inventory(result)["links"])
+        with self.assertRaises(ValueError):
+            deck.edit(self.parts, {"order": [self.a, self.a]})
+
+    def test_duplicate_shape(self):
+        duplicate = self.parts[self.a].replace(b'<p:cNvPr id="5"', b'<p:cNvPr id="2"')
+        with self.assertRaisesRegex(ValueError, "duplicate shape ID"):
+            deck.audit(self.parts | {self.a: duplicate})
+
+    def test_internally_consistent_truncation(self):
+        # A shortened series can agree with every cell it still references.
+        chart, = deck.audit(self.parts)["charts"]
+        root = deck.parse(self.parts[chart])
+        ref = root.find(".//c:val/c:numRef", deck.NS)
+        ref.find("c:f", deck.NS).text = "Sheet1!$B$2:$B$4"
+        cache = ref.find("c:numCache", deck.NS)
+        cache.find("c:ptCount", deck.NS).set("val", "3")
+        cache.remove(cache.find("c:pt[@idx='3']", deck.NS))
+        damaged = self.saved(self.parts | {chart: ET.tostring(root)})
+        with self.assertRaisesRegex(ValueError, "category/value count"):
+            deck.audit(damaged)
+
+    def test_corrupt_cache_and_range(self):
+        chart, = deck.audit(self.parts)["charts"]
+        payload = self.parts[chart]
+        bad = self.saved(self.parts | {chart: payload.replace(b">1510<", b">1610<")})
+        with self.assertRaisesRegex(ValueError, "B5: workbook=1510 cache='1610'"):
+            deck.audit(bad)
+        bad[chart] = payload.replace(b":$B$5", b":$B$6")
+        with self.assertRaisesRegex(ValueError, "invalid series range"):
+            deck.audit(bad)
+        bad[chart] = payload
+        series = deck.audit(bad)["charts"][chart]["series"][0]
+        self.assertEqual(series[-1]["values"], ["145", "325", "1040", "1510"])
+        del bad[deck.audit(bad)["charts"][chart]["workbook"]]
+        with self.assertRaisesRegex(ValueError, "missing"):
+            deck.audit(bad)
+
+
+if __name__ == "__main__":
+    unittest.main()

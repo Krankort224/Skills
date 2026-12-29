@@ -16,7 +16,7 @@ Start at [AGENTS.md](AGENTS.md#usage). Follow the relevant zone instructions eve
 | --- | --- | --- |
 | [Nexus](nexus/AGENTS.md) | Every agent, including workers | `context`, `orchestration`, `workflow`, `methodology` |
 | [Praxis](praxis/AGENTS.md) | The result requires subject expertise | `architecture`, `hvac`, `tooling` |
-| [Forma](forma/AGENTS.md) | The task specifies or establishes an operation in an application or format | `revit`, `word`, `project-space` |
+| [Forma](forma/AGENTS.md) | The task specifies or establishes an operation in an application or format | `revit`, `docx`, `xlsx`, `pdf`, `pptx`, `project-space` |
 
 Praxis and Forma can apply independently or together. Sizing a ventilation system in a Revit model calls for both. Each skill owns one `SKILL.md` and its supporting resources. Open procedures only for the operations at hand. The [migration and adoption map](#migration-and-adoption) maps former paths to their current owners.
 
@@ -89,15 +89,29 @@ The engineering methods are independent of jurisdiction. Use the separate [Russi
 
 ### Forma
 
-#### Word
+#### DOCX
 
-[Word](forma/word/SKILL.md) combines the Word lifecycle and a reusable formatting library. Common principles live in `SKILL.md`; three procedures stay together in `operations/`: borrow formatting from a Word example, adapt an existing Word document, and create a new one. Detailed design, composition, DOCX mechanics, toolkit and validation materials remain in `references/` and load as needed.
+[DOCX](forma/docx/SKILL.md) combines document creation, formatting capture, restyling and structural template filling. [Review](forma/docx/operations/review.md) covers extraction, local changes, comments and two-way verification of a tracked replacement. Use the editor required by the objects in the source.
 
 Each preset is one Markdown file in `assets/presets/` containing all exact parameters and reusable rules. The starting library preserves technical, corporate, minimal and academic designs with their visual examples in `assets/examples/`. There is no parallel JSON preset representation. The Python toolkit reads the typed Markdown table and can extract a bounded draft from a DOCX. Captured drafts identify observed properties and base defaults and require review and visual reproduction before application.
 
 `document_tool.py show-preset` validates the complete preset and prints all narrative rules without the parameter table; repeatable `--section` and `--parameter` options provide exact views after initial review. Execution loads all parameters from the same MD. References load by applicable section, and script sources need reading only for debugging or modification.
 
 Markdown content interpretation is retained inside the creation operation. Tools provide supported building blocks; preserving arbitrary Word layouts, applying narrative composition rules and rendering still require the documented operation and environment capabilities. The former `document-creation` and `markdown-to-word` folders are consolidated into this one autonomous skill.
+
+#### XLSX
+
+[XLSX](forma/xlsx/SKILL.md) connects a workbook's inputs, dependencies, names, formatting, charts and print layout. Check stored formulas, recalculate a disposable copy and compare results against an independent calculation. [Examples](forma/xlsx/tests/README.md) include stale cached values and an incomplete sum.
+
+#### PDF
+
+[PDF](forma/pdf/SKILL.md) covers reading by region, selective OCR, conversion, page operations, annotation, forms and release checks. For [scaled drawings](forma/pdf/operations/sheets.md), check each view's measurement data and compare sheet identities across editions.
+
+#### PPTX
+
+[PPTX](forma/pptx/SKILL.md) covers native decks, reference design, template adaptation, run-level editing and comparison. Verify chart references against the embedded workbook and check notes, layout inheritance and slide order. See the [checks](forma/pptx/tests/README.md).
+
+Use the [office examples](forma/tests/office.md) to qualify an end-to-end release or a new runtime. The workbook, document and presentation each provide technical, corporate, minimal and academic Markdown presets. PDF checks the exported representation.
 
 #### project-space
 
@@ -145,7 +159,8 @@ The Ponytail plugin bundles `ponytail`, `ponytail-review`, `ponytail-audit`, `po
 | `level-1/` | `nexus/` | `context`, `workflow` |
 | `level-2/` | `nexus/` | `methodology` |
 | `level-2/` | `praxis/` | `architecture`, `hvac`, `tooling` |
-| `level-3/` | `forma/` | `revit`, `word`, `project-space` |
+| `level-3/` | `forma/` | `revit`, `project-space` |
+| `level-3/word/`, `forma/word/` | `forma/docx/` | `word` → `docx` |
 
 Use the current paths directly in instructions, saved commands and integrations. The old directories have been removed.
 
@@ -158,10 +173,16 @@ Issue #9 Pass A migrated the source hierarchy from baseline `c11000bae812d9a87b3
 | Previous source | Current source | Skill identifier |
 | --- | --- | --- |
 | `level-2/revit-scripting/` | `forma/revit/` | `revit-scripting` → `revit` |
-| `level-2/word/` | `forma/word/` | `style-transfer` → `word` |
+| `level-2/word/` | `forma/docx/` | `style-transfer` → `word` → `docx` |
 | `level-2/project-space/` | `forma/project-space/` | `project-space` unchanged |
 
 The former `level-1/learning` was retired. Its [last Level-1 contract](https://github.com/Krankort224/Skills/blob/dc835ea066f8907df62ca6e519dc31231f2778b4/level-1/learning/SKILL.md) remains available for historical pins. Method evaluation now has a [direct entry in methodology](nexus/methodology/operations/investigate.md#design-or-evaluate-a-working-method).
+
+#### Adopting office formats
+
+The original plan used `level-3/word/` → `level-3/docx/`. Under the zone layout the source move is `forma/word/` → `forma/docx/`. Change the activation from `$word` to `$docx`, including saved prompts, and update paths to the same toolkit filenames. On an explicitly requested local migration, reconcile local presets and their dependencies before retiring the old entry. Test discovery with one active DOCX entry. No compatibility directory is needed.
+
+Use [Forma](forma/AGENTS.md) from current main or transfer the complete selected skill folder directly to the requested skills directory. Preserve relative asset paths and the Python or Node dependencies in its profile. Test from outside the directory. The cross-format exercise is optional and lives outside the individual folders.
 
 #### Adopting tooling
 
