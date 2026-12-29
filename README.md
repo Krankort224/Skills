@@ -91,7 +91,7 @@ The engineering methods are independent of jurisdiction. Use the separate [Russi
 
 For DOCX, XLSX and PPTX choose the required operation at the format entry. Inspect, extract, edit and compare without loading a design. Borrow a reference into a reusable preset, adapt an existing file within its constraints, or create from approved content. Verify after every write. Template filling retains the supplied design unless a change is requested.
 
-Each editable format has four local presets (technical, corporate, minimal and academic). One Markdown file per preset contains the purpose, roles, composition, adaptation, dependencies, provenance, preview and parameters. Use `show-preset` for guidance or `--parameter` for exact values, `extract-preset` for a draft and `apply-preset` for a reviewed style on a copy. Reproduce and review a neutral example before marking a draft ready. Tools and parameters stay local to the format. Use [office checks](forma/tests/office.md) to qualify the combination.
+Each editable format has four local presets (technical, corporate, minimal and academic). One Markdown file per preset contains the purpose, roles, composition, adaptation, dependencies, provenance, preview and parameters. Use `show-preset` for guidance or `--parameter` for exact values, `extract-preset` for a draft and `apply-preset` for a reviewed style on a copy. Reproduce and review a neutral example before marking a draft ready. Tools and parameters stay local to the format.
 
 #### DOCX
 
@@ -186,7 +186,7 @@ The former `level-1/learning` was retired. Its [last Level-1 contract](https://g
 
 The original plan used `level-3/word/` → `level-3/docx/`. Under the zone layout the source move is `forma/word/` → `forma/docx/`. Change the activation from `$word` to `$docx`, including saved prompts, and update paths to the same toolkit filenames. On an explicitly requested local migration, reconcile local presets and their dependencies before retiring the old entry. Test discovery with one active DOCX entry. No compatibility directory is needed.
 
-Use [Forma](forma/AGENTS.md) from current main or transfer the complete selected skill folder directly to the requested skills directory. Include an unchanged copy of the repository [LICENSE](LICENSE) inside each standalone folder and retain third-party notices. Preserve relative asset paths and the Python or Node dependencies in its profile. [Test from outside the directory](forma/tests/office.md#shared-source-and-standalone-copies). The cross-format exercise is optional and lives outside the individual folders.
+Use [Forma](forma/AGENTS.md) from current main or transfer the complete selected skill folder directly to the requested skills directory. Include an unchanged copy of the repository [LICENSE](LICENSE) inside each standalone folder and retain third-party notices. Preserve relative asset paths and the Python or Node dependencies in its profile. Test each installed format from an unrelated working directory, using its own checks and dependency profile.
 
 #### Adopting tooling
 

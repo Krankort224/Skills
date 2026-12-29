@@ -11,4 +11,4 @@ Follow the [root selection and reuse rules](../AGENTS.md#usage). Select when the
 
 The mere presence of software in a project is insufficient. Preserve local activation rules. Combine with [Praxis](../praxis/AGENTS.md) for subject work, for example when sizing ventilation systems in Revit. Formatting an existing document alone needs no domain skill.
 
-For a multi-format release, verify the canonical data first. Each source format owns its native objects and the PDF route checks exported pages against that version. See [office checks](tests/office.md) when qualifying the combination. Use a ready tool directly. A request to develop a new integration also selects [Praxis](../praxis/AGENTS.md).
+For a multi-format release, verify the canonical data first. Each source format owns its native objects and the PDF route checks exported pages against that version. Use a ready tool directly. A request to develop a new integration also selects [Praxis](../praxis/AGENTS.md).
