@@ -5,6 +5,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from zipfile import ZipFile
 
 from docx import Document
 from docx.enum.section import WD_SECTION
@@ -108,6 +109,19 @@ class ReviewTests(unittest.TestCase):
         self.cli('validate', report, '--expected-text', facts, '--exact-counts', code=1)
         self.assertEqual(json.loads(report.read_text(encoding='utf-8'))['coverage']['extra_occurrences'],
                          {'В': 1})
+
+    def test_unreadable_body_with_expected_text(self):
+        facts = self.base / 'expected.txt'
+        facts.write_text('5 мВт', encoding='utf-8')
+        self.source = self.base / 'damaged.docx'
+        with ZipFile(self.source, 'x') as z:
+            for name, data in self.parts.items():
+                z.writestr(name, data[:-16] if name == r.MAIN else data)
+        report = self.base / 'report.json'
+        self.cli('validate', report, '--expected-text', facts, code=1)
+        result = json.loads(report.read_text(encoding='utf-8'))
+        self.assertIsNone(result['coverage'])
+        self.assertTrue(any(r.MAIN in error for error in result['errors']))
 
     def test_generated_properties(self):
         doc = dt.new_document()

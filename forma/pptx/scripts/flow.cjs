@@ -6,7 +6,7 @@ const JSZip = require('jszip')
 
 // Only for the single, known A1:B5 fixture emitted by pptxgenjs 4.0.1.
 // The default export can contain a detached table with a trailing apostrophe.
-async function normalizeWorkbook(zip) {
+async function normalizeWorkbook(zip, values) {
   const [file] = zip.file(/^ppt\/embeddings\/[^/]+\.xlsx$/)
   const book = await JSZip.loadAsync(await file.async('nodebuffer'))
   const text = name => book.file(name).async('string')
@@ -14,17 +14,25 @@ async function normalizeWorkbook(zip) {
   const sheet = 'xl/worksheets/sheet1.xml'
   const strings = 'xl/sharedStrings.xml'
   const styles = 'xl/styles.xml'
-  const xml = await text(sheet)
+  let xml = await text(sheet)
   const rels = await text('xl/worksheets/_rels/sheet1.xml.rels')
   if (!xml.includes('<dimension ref="A1:B5"') || !rels.includes('Id="rId1"') ||
       !rels.includes('Target="../tables/table1.xml"')) throw Error('Unexpected chart workbook')
   book.file(table, (await text(table)).replace(`ref="A1:B5'"`, 'ref="A1:B5"')
     .replace('name="Column1"', 'name="Участок"'))
   book.file(strings, (await text(strings)).replace('<t xml:space="preserve"></t>', '<t>Участок</t>'))
+  // pptxgenjs can serialize a zero as an empty cell while the chart cache retains 0.
+  values.forEach((value, i) => {
+    if (value !== 0) return
+    const start = '<c r="B' + (i + 2) + '"><v>'
+    xml = xml.replace(start + '</v>', start + '0</v>')
+    if (!xml.includes(start + '0</v>')) throw Error('Unexpected zero cell in chart workbook')
+  })
   if (!xml.includes('<tableParts')) {
-    book.file(sheet, xml.replace('</worksheet>',
-      '<tableParts count="1"><tablePart r:id="rId1"/></tableParts></worksheet>'))
+    xml = xml.replace('</worksheet>',
+      '<tableParts count="1"><tablePart r:id="rId1"/></tableParts></worksheet>')
   }
+  book.file(sheet, xml)
   const style = await text(styles)
   if (!style.includes('<cellXfs')) {
     const xf = 'numFmtId="0" fontId="0" fillId="0" borderId="0"'
@@ -106,7 +114,7 @@ async function flow(file, values, total, revision, preset = 'technical', testLin
   footer(chart)
   // Normalize exporter quirks in these generated parts only.
   const zip = await JSZip.loadAsync(await ppt.write({outputType: 'nodebuffer'}))
-  await normalizeWorkbook(zip)
+  await normalizeWorkbook(zip, values)
   // The two layouts share one master. Remove only the exporter's unused declaration.
   if (!zip.file('ppt/slideMasters/slideMaster2.xml')) {
     const types = '[Content_Types].xml'

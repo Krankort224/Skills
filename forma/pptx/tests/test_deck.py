@@ -86,6 +86,10 @@ class DeckTest(unittest.TestCase):
 
     def test_bar_axes(self):
         chart, = deck.audit(self.parts)["charts"]
+        root = deck.parse(self.parts[chart])
+        root.find(".//c:catAx/c:crossAx", deck.NS).set("val", "99")
+        with self.assertRaisesRegex(ValueError, "crossAx"):
+            deck.audit(self.parts | {chart: ET.tostring(root)})
         for fault in ("extra", "duplicate", "dangling", "missing"):
             with self.subTest(fault=fault):
                 root = deck.parse(self.parts[chart])
@@ -99,6 +103,19 @@ class DeckTest(unittest.TestCase):
                     second.set("val", first.get("val") if fault == "duplicate" else "123")
                 with self.assertRaisesRegex(ValueError, "2D bar chart axes"):
                     deck.audit(self.parts | {chart: ET.tostring(root)})
+
+    def test_zero_branches(self):
+        for i, values in enumerate(([490, 490, 0], [0, 325, 0], [145, 0, 1040])):
+            with self.subTest(values=values):
+                path = self.path / f"zero-{i}.pptx"
+                points = [*values, sum(values)]
+                subprocess.run(["node", SCRIPTS / "flow.cjs", path, *map(str, points), "7"],
+                               check=True, cwd=self.path)
+                parts = deck.read(path)
+                chart, = deck.audit(parts)["charts"].values()
+                self.assertEqual(chart["series"][0][-1]["values"], list(map(str, points)))
+                if i == 0:
+                    self.assertIn("Сравнение расходов по ветвям", deck.inventory(parts)["objects"][self.b][0]["runs"])
 
     def test_embedded_table(self):
         from io import BytesIO

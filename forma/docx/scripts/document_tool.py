@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from docx import Document
-from document_tools import apply_preset, load_preset, new_document, package_report, source_coverage
+from document_tools import apply_preset, load_preset, new_document, package_report, text_coverage
 
 
 def main():
@@ -62,10 +62,17 @@ def main():
     else:
         report = package_report(args.input)
         if args.command == "validate" and args.expected_text:
-            coverage = source_coverage(args.input, args.expected_text.read_text(encoding="utf-8").splitlines())
-            report["coverage"] = coverage
-            if coverage["missing"]: report["errors"].append("Missing source blocks")
-            if args.exact_counts and coverage["extra_occurrences"]: report["errors"].append("Unexpected source block repetitions")
+            paragraphs = report["stories"].get("word/document.xml")
+            if paragraphs is None:
+                report["coverage"] = None
+                report["errors"].append("Cannot check source text without a readable document body")
+            else:
+                expected = args.expected_text.read_text(encoding="utf-8").splitlines()
+                report["coverage"] = coverage = text_coverage(paragraphs, expected)
+                if coverage["missing"]:
+                    report["errors"].append("Missing source blocks")
+                if args.exact_counts and coverage["extra_occurrences"]:
+                    report["errors"].append("Unexpected source block repetitions")
     rendered = json.dumps(report, ensure_ascii=False, indent=2)
     if args.command in ("inspect", "validate") and args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)

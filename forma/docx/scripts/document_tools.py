@@ -332,10 +332,14 @@ def normalize_text(text):
 
 
 def source_coverage(path, expected_lines):
+    return text_coverage(body_text(path), expected_lines)
+
+
+def text_coverage(paragraphs, expected_lines):
     def counts(blocks):
         return collections.Counter(normalize_text(line) for block in blocks
                                    for line in block.splitlines() if line.strip())
-    actual = counts(body_text(path))
+    actual = counts(paragraphs)
     expected = counts(expected_lines)
     missing = {text: count - actual[text] for text, count in expected.items() if actual[text] < count}
     extra = {text: actual[text] - count for text, count in expected.items() if actual[text] > count}

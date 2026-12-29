@@ -181,12 +181,18 @@ def check_tables(payload):
 
 def check_axes(root, name):
     for plot in root.findall(".//c:plotArea", NS):
-        defined = plot.xpath("./c:catAx/c:axId/@val | ./c:dateAx/c:axId/@val | ./c:valAx/c:axId/@val",
-                             namespaces=NS)
+        axes = plot.xpath("./c:catAx | ./c:dateAx | ./c:valAx", namespaces=NS)
+        defined = [value for axis in axes for value in axis.xpath("./c:axId/@val", namespaces=NS)]
         for chart in plot.findall("c:barChart", NS):
             refs = [n.get("val") for n in chart.findall("c:axId", NS)]
             require(len(refs) == len(set(refs)) == 2 and all(defined.count(i) == 1 for i in refs),
                     f"invalid 2D bar chart axes in {name}")
+            for axis in axes:
+                ids = axis.xpath("./c:axId/@val", namespaces=NS)
+                if ids and ids[0] in refs:
+                    cross = axis.xpath("./c:crossAx/@val", namespaces=NS)
+                    require(len(cross) == 1 and cross[0] != ids[0] and defined.count(cross[0]) == 1,
+                            f"invalid crossAx in {name}")
 
 
 def audit(parts):
