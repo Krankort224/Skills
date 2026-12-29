@@ -146,6 +146,31 @@ def check_range(book, ref):
     return {"formula": formula, "values": [indexed[i] for i in range(count)]}
 
 
+def check_tables(payload):
+    """Check range syntax and ownership even for table parts ignored by a cell reader."""
+    from openpyxl.utils import range_boundaries
+
+    data = read(BytesIO(payload))
+    prefix = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+    tables = {name for name in data if name.startswith("xl/tables/") and name.endswith(".xml")}
+    for name in tables:
+        table = parse(data[name])
+        ref = table.get("ref", "")
+        require(re.fullmatch(r"[A-Z]{1,3}[1-9]\d*:[A-Z]{1,3}[1-9]\d*", ref),
+                f"invalid table range {name} {ref!r}")
+        x, y, xx, yy = range_boundaries(ref)
+        width = len(table.findall(f"{prefix}tableColumns/{prefix}tableColumn"))
+        require(1 <= x <= xx <= 16384 and 1 <= y <= yy <= 1048576 and width == xx-x+1,
+                f"inconsistent table dimensions {name} {ref!r}")
+    edges = relations(data)
+    attached = []
+    for name, buf in data.items():
+        if name.startswith("xl/worksheets/") and name.endswith(".xml"):
+            for node in parse(buf).iter(prefix+"tablePart"):
+                attached.append(resolve(edges, name, node.get(RID), "table"))
+    require(tables == set(attached) and len(tables) == len(attached), "detached or repeated table")
+
+
 def audit(parts):
     from openpyxl import load_workbook
 
@@ -167,6 +192,7 @@ def audit(parts):
         ext = root.find("c:externalData", NS)
         require(ext is not None, f"missing embedded data {name}")
         path = resolve(edges, name, ext.get(RID), "package")
+        check_tables(parts[path])
         book = load_workbook(BytesIO(parts[path]), data_only=False, keep_links=False)
         series = root.findall(".//c:ser", NS)
         require(series, f"unsupported chart {name}")

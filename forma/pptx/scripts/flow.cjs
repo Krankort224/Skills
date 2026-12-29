@@ -2,6 +2,39 @@
 const fs = require('node:fs')
 const path = require('node:path')
 const PptxGenJS = require('pptxgenjs')
+const JSZip = require('jszip')
+
+// Only for the single, known A1:B5 fixture emitted by pptxgenjs 4.0.1.
+// The default export can contain a detached table with a trailing apostrophe.
+async function normalizeWorkbook(zip) {
+  const [file] = zip.file(/^ppt\/embeddings\/[^/]+\.xlsx$/)
+  const book = await JSZip.loadAsync(await file.async('nodebuffer'))
+  const text = name => book.file(name).async('string')
+  const table = 'xl/tables/table1.xml'
+  const sheet = 'xl/worksheets/sheet1.xml'
+  const strings = 'xl/sharedStrings.xml'
+  const styles = 'xl/styles.xml'
+  const xml = await text(sheet)
+  const rels = await text('xl/worksheets/_rels/sheet1.xml.rels')
+  if (!xml.includes('<dimension ref="A1:B5"') || !rels.includes('Id="rId1"') ||
+      !rels.includes('Target="../tables/table1.xml"')) throw Error('Unexpected chart workbook')
+  book.file(table, (await text(table)).replace(`ref="A1:B5'"`, 'ref="A1:B5"')
+    .replace('name="Column1"', 'name="Участок"'))
+  book.file(strings, (await text(strings)).replace('<t xml:space="preserve"></t>', '<t>Участок</t>'))
+  if (!xml.includes('<tableParts')) {
+    book.file(sheet, xml.replace('</worksheet>',
+      '<tableParts count="1"><tablePart r:id="rId1"/></tableParts></worksheet>'))
+  }
+  const style = await text(styles)
+  if (!style.includes('<cellXfs')) {
+    const xf = 'numFmtId="0" fontId="0" fillId="0" borderId="0"'
+    const defaults = '<cellStyleXfs count="1"><xf ' + xf + '/></cellStyleXfs>' +
+      '<cellXfs count="1"><xf ' + xf + ' xfId="0"/></cellXfs>' +
+      '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>'
+    book.file(styles, style.replace('<dxfs', defaults + '<dxfs'))
+  }
+  zip.file(file.name, await book.generateAsync({type: 'nodebuffer', compression: 'DEFLATE'}))
+}
 
 async function flow(file, values, total, revision, preset = 'technical', testLink = false) {
   if (values.length !== 3 || ![...values, total, revision].every(Number.isSafeInteger) ||
@@ -72,7 +105,8 @@ async function flow(file, values, total, revision, preset = 'technical', testLin
   })
   footer(chart)
   // Normalize exporter quirks in these generated parts only.
-  const zip = await require('jszip').loadAsync(await ppt.write({outputType: 'nodebuffer'}))
+  const zip = await JSZip.loadAsync(await ppt.write({outputType: 'nodebuffer'}))
+  await normalizeWorkbook(zip)
   const first = 'ppt/slides/slide1.xml'
   const xml = await zip.file(first).async('string')
   const unique = xml.replace('<p:nvGraphicFramePr><p:cNvPr id="2"', '<p:nvGraphicFramePr><p:cNvPr id="5"')

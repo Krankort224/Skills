@@ -75,6 +75,29 @@ class DeckTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate shape ID"):
             deck.audit(self.parts | {self.a: duplicate})
 
+    def test_embedded_table(self):
+        from io import BytesIO
+        from openpyxl import load_workbook
+
+        chart, = deck.audit(self.parts)["charts"].values()
+        name = chart["workbook"]
+        source = self.parts[name]
+        book = load_workbook(BytesIO(source))
+        sheet = book["Sheet1"]
+        self.assertEqual(sheet.tables["Table1"].ref, "A1:B5")
+        self.assertEqual(sheet.tables["Table1"].column_names, [c.value for c in sheet[1]])
+        book.close()
+        parts = deck.read(BytesIO(source))
+        for key, old, bad, reason in [
+            ("xl/tables/table1.xml", b'A1:B5', b"A1:B5'", "invalid table range"),
+            ("xl/worksheets/sheet1.xml", b'<tablePart r:id="rId1"/>', b'', "detached"),
+        ]:
+            damaged = parts | {key: parts[key].replace(old, bad)}
+            path = self.path / (reason + ".xlsx")
+            deck.write(damaged, path)
+            with self.assertRaisesRegex(ValueError, reason):
+                deck.audit(self.parts | {name: path.read_bytes()})
+
     def test_internally_consistent_truncation(self):
         # A shortened series can agree with every cell it still references.
         chart, = deck.audit(self.parts)["charts"]

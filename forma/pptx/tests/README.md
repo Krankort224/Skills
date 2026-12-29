@@ -5,6 +5,7 @@ Use [the local profiles](../references/profiles.md). Run `python -B tests/test_d
 - two layouts populated through existing placeholders while the table, series, notes, themes and relationships remain protected
 - an isolated middle-run change with exact XML restoration, preserved first-run weight, last-run link and placeholder index, plus a stale input
 - slide permutation retaining all parts except the presentation list
+- a malformed table range and a missing worksheet binding inside the chart workbook
 - a false cache at the last point, a bad range, a truncated but internally consistent value series with an extra category, and a missing workbook
 
 The isolated text mutation intentionally leaves related data unchanged. For a full revision regenerate from the checked source and compare every occurrence. Test a changed third input, a tie and a revised series range. Try deleting a note or changing an unrequested label and confirm preservation review fails even with the right total.
