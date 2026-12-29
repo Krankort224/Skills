@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -69,6 +70,15 @@ class RunnerTests(unittest.TestCase):
                 else:
                     path.write_text(content, encoding="utf8")
                 check(code)
+
+    def test_pdf_receipts(self):
+        markers = ["Checked interactive objects", "Checked link destinations and JSON encoding"]
+        for missing in markers:
+            output = "Passed " + "0" * 64 + " OCR skipped\n" + "\n".join(m for m in markers if m != missing)
+            run = subprocess.CompletedProcess([], 0, output, "")
+            with self.subTest(missing=missing), patch.object(subprocess, "run", return_value=run), \
+                    self.assertRaisesRegex(ValueError, missing):
+                runner.execute("pdf", runner.GROUPS["pdf"], SimpleNamespace(font=Path("font.ttf")), ".")
 
     def test_required_cases_and_skips(self):
         tests, check = self.fixture("orchestration")

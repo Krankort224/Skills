@@ -60,7 +60,9 @@ PROFILES = {
 
 # Keep safety and portability controls when discovery still finds other tests.
 REQUIRED = {
-    "runner": {"test_skills_check.RunnerTests.test_completion",
+    "runner": {"test_skills_check.RunnerTests.test_selection",
+               "test_skills_check.RunnerTests.test_pdf_receipts",
+               "test_skills_check.RunnerTests.test_completion",
                "test_skills_check.RunnerTests.test_required_cases_and_skips",
                "test_skills_check.RunnerTests.test_empty_selection_and_matrix"},
     "orchestration": {
@@ -85,6 +87,10 @@ REQUIRED = {
     "revit-transaction": {"test_checked_model_edit.CheckedModelEditTests.test_transaction_lifecycle"},
     "revit-offline": {"test_core_blocks.CoreTests.test_failed_rollback_retains_transaction_and_statuses",
                       "test_mep_blocks.FailureAndScopeTests.test_pending_commit_keeps_owner_handle",
+                      "test_mep_blocks.MepReadTests.test_iterators_preserve_filters_across_targets",
+                      "test_mep_blocks.MepReadTests.test_text_is_never_a_position_or_size",
+                      "test_composition.PortCompositionTests.test_scope_changes_do_not_create_or_remove_joints",
+                      "test_composition.PortCompositionTests.test_replacements_and_genuine_disconnection",
                       "test_composition.CatalogTests.test_canonical_catalog_matches_contracts"},
     "docx": {"test_review.ReviewTests.test_protect_diagnostic_inputs"},
     "pptx": {"test_deck.DeckTest.test_corrupt_cache_and_range"},
@@ -224,6 +230,11 @@ def execute(name, group, args, tmp):
         match = re.search(receipt, run.stdout)
         if not match:
             raise ValueError(f"Missing completion evidence: {receipt}")
+        if name == "pdf":
+            for marker in ("Checked interactive objects", "Checked link destinations and JSON encoding"):
+                if marker not in run.stdout.splitlines():
+                    raise ValueError(f"Missing completion evidence: {marker}")
+                print("  " + marker)
         for line in run.stderr.splitlines():
             if "... skipped " in line:
                 print("  " + line)

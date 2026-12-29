@@ -189,6 +189,7 @@ def interactive_cases(folder):
         local.append(survey(path))
     moved, = compare(*local, ["A", "B"], ["A", "B"])["interactive_changes"][0]["objects"]
     assert moved["properties"] == ["/Dest"] and moved["after"]["/Dest"] == [2, "/Fit"]
+    print("Checked interactive objects")
 
 
 def link_and_encoding_cases(folder):
@@ -245,6 +246,7 @@ def link_and_encoding_cases(folder):
                integer, "--summary"]
     result = json.loads(subprocess.check_output(command, env=dict(os.environ, PYTHONIOENCODING="cp1251")))
     assert result[0]["interactive"][0]["/Contents"] == "3 m³/h"
+    print("Checked link destinations and JSON encoding")
 
 
 def forms(folder):
