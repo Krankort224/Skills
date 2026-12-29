@@ -85,4 +85,10 @@ The [project graph policy](graph-policy.json) inventories eligible first-party c
 
 The [JSON](graphify/graph.json), [HTML](graphify/graph.html) and report form one generation. The HTML requires JavaScript and its pinned CDN. Check [input compatibility and publication provenance](../operations/graphify/read.md#select-a-verified-input) separately. Beware of inferred references between homonyms. The [Revit block Contract](../../../forma/revit/SKILL.md#reuse-the-block-library)'s `runtime` field does not call the context launcher's Python `runtime()` function.
 
+### Skills reuse pilot
+
+Review each of the PDF, Revit and XLSX entry files as its own shard. Limit its semantic claims to the operation choices and contracts in that entry. When [local ownership is proven](../tools/graphify-maintenance.md#input-identity-and-reuse-assessment), include all selected Nexus and Forma sources and every policy authority in that shard's dependencies. Keep all-source dependencies elsewhere. Reconsider the boundary if an entry starts relying on other sources. A domain calculation, native behavior or project-specific value needs its own evidence.
+
+Run the [Skills reuse probe](../../../.github/scripts/probe_skills_reuse.py) in the verified Graphify environment with `--root <Skills> --trio <sealed-directory>`. It compares the same evidence under both policies using in-memory input changes. It measures the reuse decision only. Before publication check the source-backed answers for Revit transaction ownership, PDF interactive objects and the two-edition Office release. Repeat the full structural build when inputs change.
+
 Use the [architecture coverage guide](../../../praxis/architecture/maintenance/coverage-and-verification.md) for method scope, criteria and limitations. Native Revit execution, Word rendering, permission to modify an external store and regulatory compliance depend on their owning methods and project evidence. Live downstream installations, host qualifications and tool permissions also require their own evidence.

@@ -22,29 +22,18 @@ For changes or questions about this repository, start with its [project map](nex
 
 ## Skill composition
 
-- Skills describe reusable expertise, methods, and evidence requirements; their subject coverage does not restrict the agent's actions, tools, deliverables, or use of other compatible skills.
-- Apply the usage rules above when selecting skills. Once selected, combine their knowledge as appropriate to the user's task and the available tools, without treating missing material in one skill as a prohibition on the agent.
-- Distinguish limitations of a particular method or bundled tool from permissions and capabilities of the agent as a whole.
+Combine relevant methods within the task and available authority. A skill supplies expertise and evidence requirements. Gaps in a method or bundled tool do not restrict other compatible skills, actions, tools or deliverables.
 
 ## Verification material
 
-Keep reusable test inputs, examples, expected outcomes, acceptance criteria, compatibility constraints and reproducible checks with the skills. Report individual runs, measurements, verdicts and review history in the authorized task record or conversation. Preserve source provenance and any input fingerprints needed by the checks.
+Keep reproducible inputs, examples, expected outcomes, acceptance criteria, compatibility requirements and checks with the skills. Preserve provenance and required fingerprints. Put individual results, measurements, verdicts and review history in the authorized record or conversation.
 
 ## Templates
 
-- Treat `*.template.*` files as adaptation starting points, not active project instructions or factual context.
-- During integration, use them to create completed local files without the `.template.` marker.
-- Keep original templates only in the `Skills` repository; do not include them in destination repositories.
+Adapt `*.template.*` files into completed local documents without the marker. Originals stay in Skills and supply neither active instructions nor project facts.
 
 ## Integration
 
-- Use [current shared instructions](#reuse-and-freshness) and keep `main` in shared links and read requests, including dependencies. Record observed commits as evidence only. Historical skill reads require an explicit user request. A URL alone does not install a skill or grant access.
-- Follow the [adoption procedure](nexus/context/operations/maintain.md#adopt-or-move-project-references) to locate the target's documentation and prepare its own map and any configured graph there. Route to them and to current shared methods directly from the project entry, as in the [example](nexus/context/references/AGENTS.template.md). Shared context needs no local skill or mirrored directory structure. Preserve local activation and permission constraints.
-- Resolve shared relative links against the skill's source directory on current `main`; resolve project-reference paths under their declared target root. Tools execute from the verified current shared tool directory with the target root supplied separately. Preserve access restrictions, including local-only routes. If current `main` cannot be verified through the permitted route, report that gap and continue independent work without presenting an older copy as current.
-- The transfer rules below apply when an explicitly chosen local-copy installation is still needed; shared use does not require transferring skills or the source hierarchy.
-- Do not transfer the `nexus/`, `praxis/` or `forma/` directory hierarchy to destination repositories. Place selected skills directly in the destination skills directory.
-- Transfer required reusable resources, preserving each skill's internal structure and updating relative links affected by relocation, subject to the template exception. Exclude the source project's completed context map, graph policy and generated artifacts; initialize only requested destination knowledge from its own sources through the context maintain operation. Preserve existing destination maps and graphs when updating skill resources.
-- Specify skill locations and selection rules in the destination `AGENTS.md`.
-- Record transferred revisions as historical provenance. They do not select the version for subsequent shared reads.
-- Place project-specific instructions in supported adaptation points or project instructions, preserving shared contracts.
-- Preserve local adaptations when updating. Use the [migration and adoption map](README.md#migration-and-adoption) when adopting changed source paths; do not bulk-update other repositories implicitly.
+Keep `main` in shared links and requests, including dependencies. Observed commits are evidence only. Historical skill reads require an explicit user request. Respect local activation and access rules, including local-only routes. If verification is blocked, report the gap and continue independent work without treating an older copy as current.
+
+Resolve shared links relative to their source directory on current `main`. Run tools there with the target root supplied separately. Resolve project references under that root. Follow [adoption](nexus/context/operations/maintain.md#adopt-or-move-project-references) for shared use and [transfer rules](README.md#repository-local-adaptation) for explicitly requested local copies. A URL grants no access and installs nothing.

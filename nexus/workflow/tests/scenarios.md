@@ -4,6 +4,8 @@ Use isolated records. For each case read the input first, derive the next action
 
 ## Scope and recovery
 
+Check that a simple reply can finish from the [short route](../operations/reconcile.md). For a partial write without a tracker, follow [recovery](../operations/records.md#recover-a-partial-or-uncertain-write) and verify the original destination. For changes to linked tasks, follow [record checks](../operations/records.md#if-records-exist) before deciding the parent state.
+
 | Input | Expected result |
 | --- | --- |
 | Explain a design choice in chat. Then draft two issues. | Answer, then supply two drafts. No tracker writes or publication. |

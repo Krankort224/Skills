@@ -274,7 +274,14 @@ For tools, identify a compatible shared tool directory and pass the target root 
 
 ## Repository-local adaptation
 
-Shared skills may be copied into a repository-local skill directory when project-specific adaptation is useful. Keep them directly under the destination `skills/`, without the source zone directories. Retain provenance and local adaptations.
+For an explicitly chosen local installation, keep the [template rules](AGENTS.md#templates) and these transfer requirements. Shared use needs no local copy.
+
+- Do not transfer the `nexus/`, `praxis/` or `forma/` directory hierarchy to destination repositories. Place selected skills directly in the destination skills directory.
+- Transfer required reusable resources, preserving each skill's internal structure and updating relative links affected by relocation, subject to the template exception. Exclude the source project's completed context map, graph policy and generated artifacts; initialize only requested destination knowledge from its own sources through the context maintain operation. Preserve existing destination maps and graphs when updating skill resources.
+- Specify skill locations and selection rules in the destination `AGENTS.md`.
+- Record transferred revisions as historical provenance. They do not select the version for subsequent shared reads.
+- Place project-specific instructions in supported adaptation points or project instructions, preserving shared contracts.
+- Preserve local adaptations when updating. Use the [migration and adoption map](#migration-and-adoption) when adopting changed source paths; do not bulk-update other repositories implicitly.
 
 For `context`, preserve the destination's map, policy, graph and adaptations during updates. Keep Skills' own project files here. When migrating existing references, update relative links and callers, rebuild any configured graph from the destination's sources, then verify the route to a known decision and its owner from a fresh session. Retire a local adapter only after its dependencies and local rules have been accounted for.
 
