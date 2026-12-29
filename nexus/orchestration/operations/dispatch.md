@@ -1,5 +1,13 @@
 # Dispatch
 
+## Terms used here
+
+- The [tier ceiling](../references/models.md#caller-ceiling) bounds the model each caller can select autonomously.
+- **Depth** counts local child levels below the root session.
+- An **inter-chat order** assigns work to a separate chat that can be addressed again.
+
+## Select the procedure
+
 Apply the current assignment, permissions and limits from Workflow. Status, collection and stop requests can use the recorded controls directly. New work, corrections and continuations follow this route.
 
 ## Prepare an accessible task package

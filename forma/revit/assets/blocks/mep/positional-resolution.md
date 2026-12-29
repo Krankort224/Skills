@@ -21,7 +21,7 @@
 | dependencies | none |
 | mutation | read-only |
 | purpose | Match compatible candidates |
-| result | Unique or unresolved assignment |
+| result | Unique assignment or explicit rejection |
 | transaction | None |
 
 ## Purpose
@@ -30,7 +30,7 @@ Resolve serialized targets to live candidate records using coordinate distance a
 
 ## Inputs and outputs
 
-Records require `point_mm` (three coordinates). Candidates require unique `id`; targets use optional `key` and provenance fields. Exact `identity_fields` default to `family,type,system`; each target must contain these unless caller explicitly supplies a different field list. Optional `size_mm` is compared componentwise. Output is FOUND, NOT_FOUND, AMBIGUOUS, OCCUPIED or INVALID_TARGET with candidate evidence. `resolve_positions` enforces one-to-one occupancy in explicit target order and preserves its caller-owned occupied set.
+Records require `point_mm` (three coordinates). Candidates require unique `id`; targets use optional `key` and provenance fields. Exact `identity_fields` default to `family,type,system`; each target must contain these unless caller explicitly supplies a different field list. Optional `size_mm` is compared componentwise. Use ordered numeric vectors for coordinates and sizes. Text is never a vector. The field names may be a list, tuple or one-shot iterator, shared across all targets. Output is FOUND, NOT_FOUND, AMBIGUOUS, OCCUPIED, INVALID_CANDIDATES or INVALID_TARGET with candidate evidence. `resolve_positions` enforces one-to-one occupancy in explicit target order and preserves its caller-owned occupied set.
 
 ## Implementation
 
@@ -38,7 +38,21 @@ Records require `point_mm` (three coordinates). Candidates require unique `id`; 
 import math
 
 
+try:
+    _position_text = (basestring,)
+except NameError:
+    _position_text = (str, bytes)
+
+
+def _position_fields(fields):
+    if isinstance(fields, _position_text):
+        raise ValueError('Expected a collection of identity field names')
+    return tuple(fields)
+
+
 def position_values(values, count=None):
+    if isinstance(values, _position_text):
+        raise ValueError('Text is not a coordinate or size vector')
     result = [float(v) for v in values]
     if count is not None and len(result) != count:
         raise ValueError('Unexpected coordinate/dimension count')
@@ -50,6 +64,7 @@ def position_values(values, count=None):
 def resolve_position(target, candidates, occupied=None, tolerance_mm=5.0,
                      identity_fields=('family', 'type', 'system'),
                      size_tolerance_mm=0.1):
+    identity_fields = _position_fields(identity_fields)
     if (tolerance_mm < 0 or size_tolerance_mm < 0 or
             any(math.isnan(float(v)) or math.isinf(float(v))
                 for v in (tolerance_mm, size_tolerance_mm))):
@@ -91,7 +106,7 @@ def resolve_position(target, candidates, occupied=None, tolerance_mm=5.0,
                 matches.append({'id': ident, 'distance_mm': distance,
                                 'occupied': ident in occupied})
         except Exception as error:
-            invalid.append({'id': candidate.get('id'), 'error': str(error)})
+            invalid.append({'id': candidate.get('id') if hasattr(candidate, 'get') else None, 'error': str(error)})
     available = [row for row in matches if not row['occupied']]
     status = ('AMBIGUOUS' if len(available) > 1 else 'FOUND' if available else
               'OCCUPIED' if matches else 'NOT_FOUND')
@@ -106,12 +121,14 @@ def resolve_position(target, candidates, occupied=None, tolerance_mm=5.0,
 
 
 def resolve_positions(targets, candidates, occupied=None, **options):
+    if 'identity_fields' in options:
+        options['identity_fields'] = _position_fields(options['identity_fields'])
     candidates = list(candidates)
     reserved = set(occupied or [])
     results = []
     for index, target in enumerate(targets):
         result = resolve_position(target, candidates, reserved, **options)
-        result['key'] = target.get('key', index)
+        result['key'] = target.get('key', index) if hasattr(target, 'get') else index
         if result['status'] == 'FOUND':
             reserved.add(result['id'])
         results.append(result)

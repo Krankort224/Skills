@@ -2,6 +2,8 @@
 import argparse
 import json
 import math
+import os
+import subprocess
 import sys
 from hashlib import sha256
 from pathlib import Path
@@ -9,6 +11,7 @@ from unittest.mock import patch
 
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 from pypdf import PdfReader, PdfWriter
+from pypdf.annotations import Link, Text
 from pypdf.generic import (ArrayObject, DictionaryObject, FloatObject, NameObject,
                            RectangleObject, TextStringObject)
 from reportlab.lib.units import mm
@@ -104,6 +107,146 @@ def geometry(page):
         assert abs(length*m["/X"][0]["/C"]-scale/10) < 1e-4
 
 
+def interactive_cases(folder):
+    """Compare hidden changes, duplicates and replies even when page proofs match."""
+    base = folder / "blank.pdf"
+    writer = PdfWriter()
+    writer.add_blank_page(300, 250)
+    save(writer, base)
+    rect = (10, 10, 40, 40)
+    notes = []
+    for text in ("Approved", "Rejected"):
+        path = folder / f"{text}.pdf"
+        assemble([dict(source=base, page=1, note=(rect, text))], path)
+        notes.append(path)
+    old, new = map(survey, notes)
+    result = compare(old, new)
+    assert result["changes"] == [(1, 1, ["interactive"])]
+    assert result["interactive_changes"][0]["objects"][0]["properties"] == ["/Contents"]
+    assert summary(new)[0]["interactive"][0]["/Contents"] == "Rejected"
+    for option in ([], ["--summary"]):
+        command = [sys.executable, "-B", Path(__file__).resolve().parents[1] / "scripts/sheets.py",
+                   notes[0], "--compare", notes[1], *option]
+        output = json.loads(subprocess.check_output(command, encoding="utf-8"))
+        assert output["interactive_changes"] == result["interactive_changes"]
+
+    def sample(name, uri="a", repeats=2, reverse=False, reply_to=0, extra=False):
+        writer = PdfWriter()
+        page = writer.add_blank_page(300, 250)
+        if reverse:
+            writer.add_metadata({"/Title": "Renumbered"})
+            writer.add_blank_page(100, 50)
+            del writer.pages[1]
+        for name_id in ("first", "second"):
+            annotation = Text(rect=rect, text="Same note")
+            annotation[NameObject("/NM")] = TextStringObject(name_id)
+            writer.add_annotation(0, annotation)
+        reply = Text(rect=rect, text="Reply")
+        reply[NameObject("/IRT")] = page["/Annots"][reply_to]
+        writer.add_annotation(0, reply)
+        for _ in range(repeats):
+            writer.add_annotation(0, Link(rect=rect, url="https://example.invalid/a"))
+        writer.add_annotation(0, Link(rect=rect, url="https://example.invalid/" + uri))
+        if extra:
+            writer.add_annotation(0, pdf_dict(Type=NameObject("/Annot"), Subtype=NameObject("/Custom"),
+                                              Rect=RectangleObject(rect)))
+        if reverse:
+            page["/Annots"].reverse()
+        path = folder / f"{name}.pdf"
+        save(writer, path)
+        return survey(path)
+
+    original = sample("original")
+    shuffled = sample("renumbered", reverse=True)
+    first_ref = PdfReader(folder / "original.pdf").pages[0]["/Annots"][0]
+    other_ref = PdfReader(folder / "renumbered.pdf").pages[0]["/Annots"][-1]
+    assert first_ref.idnum != other_ref.idnum
+    assert not compare(original, shuffled)["changes"] and not shuffled[0]["unchecked"]
+    for name, prop, opts in (("link", "/URI", {"uri": "b"}), ("reply", "/IRT", {"reply_to": 1})):
+        delta = compare(original, sample(name, **opts))
+        assert delta["changes"] == [(1, 1, ["interactive"])]
+        change, = delta["interactive_changes"][0]["objects"]
+        assert change["properties"] == [prop]
+    fewer = sample("fewer", repeats=1)
+    for left, right, status in ((original, fewer, "removed"), (fewer, original, "added")):
+        result = compare(left, right)
+        assert result["changes"] == [(1, 1, ["interactive"])]
+        change, = result["interactive_changes"][0]["objects"]
+        assert change["status"] == status
+    unsupported = sample("unknown", extra=True)
+    assert summary(unsupported)[0]["unchecked"][0]["type"] == "/Custom"
+    assert len(compare(unsupported, unsupported)["unchecked"]) == 2
+
+    # Explicit page references must resolve without exposing a PDF object number.
+    local = []
+    for target in (0, 1):
+        writer = PdfWriter()
+        writer.add_blank_page(300, 250)
+        writer.add_blank_page(250, 300)
+        writer.add_annotation(0, Link(rect=rect, target_page_index=target))
+        path = folder / f"local-{target}.pdf"
+        save(writer, path)
+        local.append(survey(path))
+    moved, = compare(*local, ["A", "B"], ["A", "B"])["interactive_changes"][0]["objects"]
+    assert moved["properties"] == ["/Dest"] and moved["after"]["/Dest"] == [2, "/Fit"]
+
+
+def link_and_encoding_cases(folder):
+    rect = (10, 20, 30, 50)
+
+    def linked(name, order, target, base="v1"):
+        writer = PdfWriter()
+        for label in order:
+            writer.add_blank_page({"A": 160, "B": 125, "X": 120}[label], 140)
+        writer.root_object[NameObject("/URI")] = pdf_dict(
+            Base=TextStringObject(f"https://example.invalid/{base}/"))
+        writer.add_annotation(0, Link(rect=rect, url="changes.pdf"))
+        for _ in range(2):
+            writer.add_annotation(0, Link(rect=rect, target_page_index=target))
+        last = writer.pages[0]["/Annots"][-1].get_object()
+        last[NameObject("/A")] = pdf_dict(S=NameObject("/GoTo"), D=last.pop("/Dest"))
+        path = folder / f"{name}.pdf"
+        save(writer, path)
+        return survey(path)
+
+    original = linked("baseline", "AB", 1)
+    changed = compare(original, linked("new-base", "AB", 1, "v2"))
+    change, = changed["interactive_changes"][0]["objects"]
+    assert change["properties"] == ["/URI/Base"]
+    # Keeping the same page number can redirect a link. Following B is stable.
+    inserted = linked("inserted", "AXB", 1)
+    reordered = linked("reordered", "ABX", 2)
+    for before in (original, linked("before-reorder", "ABX", 1)):
+        result = compare(before, inserted)
+        assert result["changes"] == [(1, 1, ["interactive"])]
+        edits = result["interactive_changes"][0]["objects"]
+        assert sorted(e["properties"] for e in edits) == [["/D"], ["/Dest"]]
+        for edit in edits:
+            key, = edit["properties"]
+            assert edit["before"][key][0] == edit["after"][key][0] == 2
+            assert edit["expected_after"][key][0] == 3
+        assert not compare(before, linked(f"moved-{len(before)}", "AXB", 2))["changes"]
+    assert not compare(inserted, reordered)["changes"]
+    assert len(compare(original, inserted)["unchecked"]) == 2
+    assert len(compare(inserted, original)["unchecked"]) == 2
+
+    # Preserve all object offsets while changing only the PDF numeric representation.
+    writer = PdfWriter()
+    writer.add_blank_page(160, 140)
+    for _ in range(2):
+        writer.add_annotation(0, Text(rect=rect, text="3 m³/h"))
+    integer, real = folder / "integer.pdf", folder / "real.pdf"
+    save(writer, integer)
+    data = integer.read_bytes()
+    assert data.count(b"/Rect [ 10 20 30 50 ]") == 2
+    real.write_bytes(data.replace(b"/Rect [ 10 20 30 50 ]", b"/Rect [10.0 20 30 50]"))
+    assert not compare(survey(integer), survey(real))["changes"]
+    command = [sys.executable, "-B", Path(__file__).resolve().parents[1] / "scripts/sheets.py",
+               integer, "--summary"]
+    result = json.loads(subprocess.check_output(command, env=dict(os.environ, PYTHONIOENCODING="cp1251")))
+    assert result[0]["interactive"][0]["/Contents"] == "3 m³/h"
+
+
 def forms(folder):
     source, result = folder / "form.pdf", folder / "filled.pdf"
     c = Canvas(str(source), pagesize=(450, 280), invariant=1)
@@ -114,6 +257,29 @@ def forms(folder):
     c.save()
     fill(source, result, {"revision": "B"})
     before = fields(PdfReader(source))
+    # Alter only the stored value. The appearance stream still shows the original.
+    writer = PdfWriter(clone_from=source)
+    fields(writer)["revision"][NameObject("/V")] = TextStringObject("C")
+    stale = folder / "stale-form.pdf"
+    save(writer, stale)
+    delta = compare(survey(source), survey(stale))
+    assert delta["changes"] == [(1, 1, ["interactive"])]
+    change, = delta["interactive_changes"][0]["objects"]
+    assert change["properties"] == ["/V"] and change["after"]["/T"] == "revision"
+    # Split one field and its widget. Only the parent supplies the value and field type.
+    writer = PdfWriter(clone_from=source)
+    widget = fields(writer)["revision"]
+    reference = widget.indirect_reference
+    parent = pdf_dict(T=TextStringObject("section"), Kids=ArrayObject([reference]))
+    for key in ("/FT", "/V", "/DV", "/Ff"):
+        if key in widget:
+            parent[NameObject(key)] = widget.pop(key)
+    widget[NameObject("/Parent")] = writer._add_object(parent)
+    writer.root_object["/AcroForm"]["/Fields"][0] = widget["/Parent"].indirect_reference
+    inherited = folder / "inherited.pdf"
+    save(writer, inherited)
+    entry = survey(inherited)[0]["interactive"][0]
+    assert entry["/T"] == "section.revision" and entry["/V"] == "A" and entry["/FT"] == "/Tx"
     after = fields(PdfReader(result))
     assert {k:w["/V"] for k,w in after.items()} == {"revision":"B", "system":"P-2"}
     for k, w in before.items():
@@ -258,6 +424,8 @@ def check(folder, font, skip_ocr):
         expected = "words" if kind == "text" else "vectors"
         assert delta_fields == [(3,3, ["rgb_sha256", expected])], delta_fields
     forms(folder)
+    interactive_cases(folder)
+    link_and_encoding_cases(folder)
     assert sha256(source.read_bytes()).hexdigest() == digest
     print("Passed", digest, delta, "OCR skipped" if skip_ocr else "eng OCR tested")
 

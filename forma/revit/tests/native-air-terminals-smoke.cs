@@ -9,6 +9,7 @@ public static class McpDynamicScript
         var active = app.ActiveUIDocument?.Document;
         var modified = active?.IsModified;
         var fixture = app.Application.NewProjectDocument(UnitSystem.Metric);
+        bool close = true;
         try
         {
             Node split;
@@ -98,11 +99,15 @@ public static class McpDynamicScript
                 parameterEditsCommittedAndRolledBack = 6
             };
         }
+        catch (ModelEditFailure e) when (e.RequiresHost) { close = false; throw; }
         finally
         {
-            Check(fixture.Close(false), "The disposable fixture did not close.");
-            Check(Equals(app.ActiveUIDocument?.Document,active) && active?.IsModified==modified,
-                "Active project changed");
+            if (close)
+            {
+                Check(fixture.Close(false), "The disposable fixture did not close.");
+                Check(Equals(app.ActiveUIDocument?.Document,active) && active?.IsModified==modified,
+                    "Active project changed");
+            }
         }
     }
 

@@ -19,10 +19,23 @@ Run each scenario separately with dedicated test inputs. Use new output filename
 
 ```bash
 python scripts/compose_smoke.py
+python scripts/compose_smoke.py --scenario transaction
 python scripts/compose_smoke.py --scenario air-terminals
 python scripts/compose_smoke.py --scenario r47
 python scripts/compose_smoke.py --config C:/temp/fixture.json --output C:/temp/revit-mcp-smoke.cs
 ```
+
+## Standalone transaction fixture
+
+For the [transaction scenario](../tests/native-transaction.cs) supply an empty JSON object `{}` as the configuration. It needs a Revit host outside a transaction, with permission to create a temporary standalone project, edit it and close it without saving. It uses no existing document, family or test model.
+
+```powershell
+python scripts/compose_smoke.py --scenario transaction --config C:/temp/empty.json --output C:/temp/transaction.cs
+```
+
+Check the returned build, gateway, non-workshared status, cancellation and verification rejection. Expect matching returned and current statuses on the rollback probe and committed write. The fixture creates levels, reads them back, checks absence after rollback and closes the disposable document. The [C# probe](../assets/blocks/core/checked-model-edit.md) commits a child transaction before rolling back its group. For a read-only plan use [Python preflight](../assets/blocks/core/transaction-receipt.md) with `dry_run=True` and a pure callback. Never run the C# fixture for a read-only request.
+
+Use the [offline doubles](../tests/transaction-doubles.cs) for deliberately conflicting statuses, Pending and cleanup failures. Run `python -m unittest discover -s scripts -p test_checked_model_edit.py` with PowerShell 7 installed. Run native failure paths only in a host capable of retaining the live exception and its handles until processing ends. An unresolved wrapper failure suspends fixture closure. The three MEP fixtures also have their own synchronous setup transactions. A standalone project cannot establish worksharing effects. In a separately authorized workshared test compare ownership before and after rollback independently of restored values.
 
 ## Baseline fixture
 
@@ -62,6 +75,7 @@ Select `--scenario air-terminals` to compose the separate smoke test for [direct
 ```
 
 ```powershell
+python scripts/compose_smoke.py --scenario transaction
 python scripts/compose_smoke.py --scenario air-terminals --config C:/temp/air-terminals.json --output C:/temp/air-terminals-smoke.cs
 ```
 
@@ -85,7 +99,7 @@ Use `--candidate` to compose edited sources before updating their pins. Review t
 
 ## Compatibility and scope
 
-The three fixtures target Revit 2022.1 build 22.1.70.9 and the rvt-mcp gateway assembly 2.5.1.0. Qualify other Revit builds, gateway versions, templates and families separately. Version 1.2.1 of rvt-mcp is relevant to the [lookup table method](lookup-tables.md#compatibility-and-limits). Check the current gateway contract and dependencies before reusing any fixture through a different interface.
+The three MEP fixtures target Revit 2022.1 build 22.1.70.9 and the rvt-mcp gateway assembly 2.5.1.0. The standalone transaction fixture targets the same Revit build with gateway 2.5.3.0. Qualify other Revit builds, gateway versions, templates and families separately. Version 1.2.1 of rvt-mcp is relevant to the [lookup table method](lookup-tables.md#compatibility-and-limits). Check the current gateway contract and dependencies before reusing any fixture through a different interface.
 
 The baseline exercises right-angle rectangular runs in one MEP template and one rectangular accessory family with explicit temporary disconnection. The takeoff case uses one rectangular family, a 250 × 180 mm branch and a 400 mm round riser, with an existing Curve connection to preserve. An off-axis existing takeoff needs a separate check. The terminal fixture is limited to vertical round ducts and an unhosted return terminal. The three-joint fixture uses synthetic length limits and its own controlled routing preferences.
 

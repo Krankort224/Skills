@@ -1,0 +1,62 @@
+name: Skills regression checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Prepare test dependencies outside the checkout
+        shell: pwsh
+        run: |
+          $envPath = Join-Path $env:RUNNER_TEMP 'skills-env'
+          python -m venv $envPath
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $bin = Join-Path $envPath $(if ($IsWindows) { 'Scripts' } else { 'bin' })
+          & (Join-Path $bin 'python') -m pip install --only-binary=:all: -r .github/scripts/skills-requirements.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $bin >> $env:GITHUB_PATH
+          npm install --prefix $envPath --ignore-scripts --no-audit --no-fund pptxgenjs@4.0.1 jszip@3.10.1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          "NODE_PATH=$(Join-Path $envPath 'node_modules')" >> $env:GITHUB_ENV
+      - name: Ensure PDF fixture font on Linux
+        if: runner.os == 'Linux'
+        run: |
+          if [ ! -f /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf ]; then
+            sudo apt-get update
+            sudo apt-get install -y fonts-dejavu-core
+          fi
+      - name: Run affected groups
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        shell: pwsh
+        run: |
+          if ($env:BASE_SHA) {
+            python -B .github/scripts/skills_check.py --ci-matrix --base $env:BASE_SHA
+          } else {
+            python -B .github/scripts/skills_check.py --ci-matrix
+          }
+          exit $LASTEXITCODE

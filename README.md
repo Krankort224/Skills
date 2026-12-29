@@ -123,9 +123,13 @@ Pair a theme with the [eight editable layouts](forma/pptx/scripts/gallery.cjs) f
 
 [revit](forma/revit/SKILL.md) inspects and modifies models, creates/adapts/diagnoses automation and extracts reusable logical blocks. Five task-based procedures load only relevant knowledge. [Execution](forma/revit/references/execution.md) distinguishes language, runtime, host and invocation through MCP, Dynamo or add-ins. [API contracts](forma/revit/references/api.md) routes exact versioned questions to target documentation/SDK and assemblies. Engineering requirements can come from project sources or complementary domain skills.
 
-Each independent block owns one implementation in Markdown. Select by purpose, result, runtime, transaction ownership and check coverage in the [generated catalog](forma/revit/assets/blocks/catalog.md). Use typed operations directly where sufficient. [C# composition](forma/revit/references/native-smoke.md) resolves dependencies by ID. Python tests load the same canonical fences. Three native fixtures exercise combinations in disposable Revit 2022.1 projects.
+Each independent block owns one implementation in Markdown. Select by purpose, result, runtime, transaction ownership and check coverage in the [generated catalog](forma/revit/assets/blocks/catalog.md). Use typed operations directly where sufficient. [C# composition](forma/revit/references/native-smoke.md) resolves dependencies by ID. Python tests load the same canonical fences. A transaction fixture and three MEP scenarios exercise the blocks in disposable Revit 2022.1 projects.
 
 Standard-library Python 3 tools inspect `.dyn`/ZIP metadata, validate block contracts/dependencies/links and Python syntax, and verify or compose C# smoke sources. The library validator does not compile C#. Native runs require the documented host, transaction ownership, fixtures and readback. The skill's methods remain usable beyond the current block inventory.
+
+## Regression checks
+
+Run `python -B .github/scripts/skills_check.py` from the repository root. See [test profiles and setup](.github/skills-checks.md) for dependencies and scope. Confirm which suites ran before relying on a result. Native applications require their own checks.
 
 ## Third-party skills
 

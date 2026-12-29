@@ -20,6 +20,7 @@ public class DuctFixture
 
     public static object Run(UIApplication app)
     {
+        bool close = true;
         var active = DocumentKey(app.ActiveUIDocument?.Document);
         var doc = app.Application.NewProjectDocument(McpSkillFixture.DuctTemplate);
         try
@@ -112,9 +113,10 @@ public class DuctFixture
                 dry_section_mm=new[]{400,250},write_section_mm=new[]{500,300},added=3,forced_failure_rolled_back=failed,
                 cancellation_rolled_back=cancelled,routing=type.Name,active_unchanged=DocumentKey(app.ActiveUIDocument?.Document)==active};
         }
+        catch (ModelEditFailure e) when (e.RequiresHost) { close = false; throw; }
         finally
         {
-            DuctFixture.Need(doc.Close(false), "Fixture close failed.");
+            if (close) DuctFixture.Need(doc.Close(false), "Fixture close failed.");
         }
     }
 }
@@ -143,6 +145,7 @@ public class AccessoryFixture
 
     public static object Run(UIApplication app)
     {
+        bool close = true;
         var active = DocumentKey(app.ActiveUIDocument?.Document);
         var doc = app.Application.OpenDocumentFile(McpSkillFixture.AccessoryProject);
         try
@@ -249,9 +252,10 @@ public class AccessoryFixture
                 type=live.Symbol.Name,section_mm=new[]{McpSkillFixture.WidthMm,McpSkillFixture.HeightMm},original_links=2,inventory_unchanged=true,
                 swapped_dimensions_rejected=rejected,active_unchanged=DocumentKey(app.ActiveUIDocument?.Document)==active};
         }
+        catch (ModelEditFailure e) when (e.RequiresHost) { close = false; throw; }
         finally
         {
-            DuctFixture.Need(doc.Close(false), "Fixture close failed.");
+            if (close) DuctFixture.Need(doc.Close(false), "Fixture close failed.");
         }
     }
 }
@@ -260,6 +264,7 @@ public class TakeoffFixture
 {
     public static object Run(UIApplication app)
     {
+        bool close = true;
         var active = DuctFixture.DocumentKey(app.ActiveUIDocument?.Document);
         var doc = app.Application.NewProjectDocument(McpSkillFixture.DuctTemplate);
         try
@@ -422,9 +427,10 @@ public class TakeoffFixture
                 fitting=fit.Symbol.FamilyName,expected_type_selected=fit.GetTypeId()==symbolId,
                 active_unchanged=DuctFixture.DocumentKey(app.ActiveUIDocument?.Document)==active};
         }
+        catch (ModelEditFailure e) when (e.RequiresHost) { close = false; throw; }
         finally
         {
-            DuctFixture.Need(doc.Close(false), "Fixture close failed.");
+            if (close) DuctFixture.Need(doc.Close(false), "Fixture close failed.");
         }
     }
 }

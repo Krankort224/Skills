@@ -1,5 +1,12 @@
 # Control
 
+## Terms used here
+
+- **Outstanding effects** are actions whose consequences have yet to be confirmed, such as a write that timed out.
+- **Settlement** means the previous owner and pending attempts can no longer change the area being transferred. Check the [transfer conditions](#recover-or-transfer) before changing writers.
+
+## Track the work
+
 Track who owes each result, where to reach them, which version they used, what they returned, outstanding effects and the next decision. Use the existing conversation or authorized record. A launch receipt or a stopped session alone cannot establish delivery.
 
 Use notifications or spaced waits. Request a checkpoint if progress is unclear. Let each owner retain detailed traces.

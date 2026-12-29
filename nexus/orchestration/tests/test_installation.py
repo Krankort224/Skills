@@ -45,6 +45,10 @@ class InstallationTests(unittest.TestCase):
                     self.assertTrue(path.is_file(), (doc.name, link))
             self.assertIn("name: orchestration", entry.split("---")[1])
             self.assertEqual({p.stem for p in (package / "operations").glob("*.md")}, OPERATIONS)
+            self.assertIn(
+                "(https://github.com/Krankort224/Skills/blob/main/AGENTS.md#reuse-and-freshness)",
+                (package / "operations/arbitration.md").read_text(encoding="utf-8"),
+            )
 
     def test_case_pairs(self):
         for suite in ("common", "codex", "hermes", "delegation", "scenarios"):

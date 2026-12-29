@@ -260,7 +260,7 @@ class CoreTests(unittest.TestCase):
         doc=Obj(IsModifiable=False,IsReadOnly=False,Regenerate=lambda:None)
         status=Obj(Started='Started',Committed='Committed',RolledBack='RolledBack',Pending='Pending')
         class Tx(object):
-            def __init__(self,doc,name): self.state='New';self.mode=mode[0]
+            def __init__(self,doc,name): calls.append('transaction');self.state='New';self.mode=mode[0]
             def Start(self): self.state='Started';return self.state
             def GetFailureHandlingOptions(self): return Obj(SetClearAfterRollback=lambda value:None)
             def SetFailureHandlingOptions(self,options): pass

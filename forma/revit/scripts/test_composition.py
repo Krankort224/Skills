@@ -1,6 +1,9 @@
 """Offline composition of the canonical Revit block fences."""
 import unittest
 
+import check_library
+from compose_smoke import ROOT
+
 from test_core_blocks import Id, Obj, Type, load
 from test_mep_blocks import block
 
@@ -56,6 +59,14 @@ class Network:
 def passage(left, right, **extra):
     return dict(extra, **{'from': left, 'to': right,
                           'provenance': 'declared_internal_passage'})
+
+
+class CatalogTests(unittest.TestCase):
+    def test_canonical_catalog_matches_contracts(self):
+        result = check_library.validate(ROOT, catalog_mode=True)
+        self.assertTrue(result['valid'], result['errors'])
+        self.assertEqual(check_library.catalog(result['blocks']),
+                         (ROOT / 'assets/blocks/catalog.md').read_text(encoding='utf-8'))
 
 
 class PortCompositionTests(unittest.TestCase):
@@ -114,6 +125,47 @@ class PortCompositionTests(unittest.TestCase):
             'removed': [('d:1:2', 'd:2:1'), ('d:1:3', 'd:3:1')],
             'complete': True})
         self.assertFalse(self.compare(left, dict(right, topology_complete=False))['complete'])
+
+    def test_scope_changes_do_not_create_or_remove_joints(self):
+        network = Network([((1, 1), (2, 1)), ((2, 2), (3, 1))])
+        whole = self.capture(network)
+        part = self.capture(network, [network.owners[1]])
+        empty = {'added': [], 'removed': [], 'complete': True}
+        self.assertEqual(self.compare(whole, whole), empty)
+        self.assertEqual(self.compare(part, part), empty)
+        hidden = [('d:2:2', 'd:3:1')]
+        self.assertEqual(self.compare(whole, part), dict(empty, complete=False, unverified_before=hidden))
+        self.assertEqual(self.compare(part, whole), dict(empty, complete=False, unverified_after=hidden))
+        other = self.connectors['physical_hvac_graph'](network.owners.values(), 'other', network.api)
+        for after in (other, dict(whole, document_key=None)):
+            delta = self.compare(whole, after)
+            self.assertFalse(delta['complete'] or delta['added'] or delta['removed'])
+            self.assertEqual(len(delta['unverified_before']), 2)
+            self.assertEqual(len(delta['unverified_after']), 2)
+
+    def test_replacements_and_genuine_disconnection(self):
+        old = self.capture(Network([((1, 1), (2, 1))]))
+        replaced = self.capture(Network([((1, 1), (3, 2))]))
+        unknown = self.compare(old, replaced)
+        self.assertFalse(unknown['complete'] or unknown['added'] or unknown['removed'])
+        self.assertEqual(unknown['unverified_before'], [('d:1:1', 'd:2:1')])
+        self.assertEqual(unknown['unverified_after'], [('d:1:1', 'd:3:2')])
+        mapping = {'d:2:1': 'd:3:2'}
+        self.assertEqual(self.compare(old, replaced, mapping),
+                         {'added': [], 'removed': [], 'complete': True})
+        for invalid in ({'d:2:1': 'd:1:1'}, {'d:2:1': 'd:3:3'}, {'d:5:1': 'd:3:2'}):
+            with self.assertRaises(ValueError):
+                self.compare(old, replaced, invalid)
+        network = Network([])
+        network.add_port(1, 1)
+        network.add_port(2, 1)
+        disconnected = self.capture(network)
+        pair = [('d:1:1', 'd:2:1')]
+        self.assertEqual(self.compare(old, disconnected), {'added': [], 'removed': pair, 'complete': True})
+        self.assertEqual(self.compare(disconnected, old), {'added': pair, 'removed': [], 'complete': True})
+        incomplete = self.compare(old, dict(disconnected, topology_complete=False))
+        self.assertFalse(incomplete['complete'] or incomplete['removed'])
+        self.assertEqual(incomplete['unverified_before'], pair)
 
     def test_snapshot_axes_native_dimensions_and_boundary(self):
         network = Network([((0, 1), (1, 1))])

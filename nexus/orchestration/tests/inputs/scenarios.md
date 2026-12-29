@@ -29,3 +29,12 @@ A producer will send a versioned table in cubic metres per second. Its independe
 ## O7
 
 An appointed arbiter using Sol/medium can launch local children under an eligible fixed role. A continuing minion would run on Astra/medium. Only the child tool exposes a model selector. The minion already delivered a signed artifact. Compare collecting that artifact with commissioning a new check.
+
+## O8
+
+Give each reader only one matching operation. Ask them to explain the relevant terms and decide what follows.
+
+- Delegation: a local child finishes a check. What happens to the arbiter's allowance for new chats?
+- Arbitration: a new minion chat exists but its first order failed. What counts against the allowance?
+- Dispatch: one more local level is available. Does that allow the caller to exceed its model tier?
+- Control: a writer timed out and a retry is still queued. May another executor take the same files?

@@ -32,6 +32,16 @@ Pass both complete surveys unmodified and register keys in physical order. Never
 
 The OCR option runs local Tesseract on selected rectangular blocks and requires TSV word positions. Check installed languages and review every collision. An overlap over half the smaller word area diverts that OCR word to `collisions`. Verify identifiers, signs and powers such as `A1`, `±` and `м³/ч` against the image even at high confidence. Bad native text still needs adjudication. The script returns observations separately and never adds an invisible text layer. Image boxes alone cannot distinguish scans and photos. Default table extraction needs visual confirmation, especially for merged, borderless and rotated tables.
 
+## Interactive objects
+
+Both survey modes retain `interactive` entries in page `/Annots` order. Both comparison modes include `interactive_changes` for matched pages, with one-based old and new page and annotation positions, status, changed PDF keys and the available before/after records. Keep the reports private. They can contain comments, form values and URLs.
+
+- Check `/Subtype`, `/Rect` in PDF coordinates, optional `/QuadPoints`, plain `/Contents`, author and state. A reply's `/IRT` points to its same-page parent's name or descriptive properties. Without a name, a parent edit can also change the reported reply anchor.
+- Inspect URI strings without opening links. Relative URIs also retain the catalog base as `/URI/Base` when available. Local explicit destinations use physical page numbers and view arguments. Comparison maps each paired target to its new position. A stale number can redirect a link after insertion or reorder. Check `expected_after` against the original and current records. An unmatched target or missing relative base appears in `unchecked`. Check named destination resolution separately.
+- For text, button and choice widgets inspect the qualified name, inherited type, flags, stored and default values, selection and appearance state where present. Compare renders independently. Check the full field tree, non-widget fields, scripts, formatting and appearance streams separately.
+
+The comparison cancels equal occurrences one for one, then matches unique remaining names, regions or descriptive anchors. PDF object numbers and annotation order do not identify objects across editions. Ambiguous leftovers appear as removals and additions. Review those pairs against the originals. A nonempty `unchecked` list identifies incomplete coverage, including unsupported subtypes or actions, unresolved replies and XFA. An empty list covers only the properties above. No action is executed to resolve a difference. The CLI escapes non-ASCII characters in JSON to preserve Unicode through legacy output encodings.
+
 ## Write candidates
 
 [Modify](../scripts/modify.py) supports simple static page selection and flat text forms. First apply [preflight](../operations/write.md#before-writing). The code rejects many complex inputs, but cannot identify every protected object. Use only where catalog features and document metadata outside the imported pages need no transfer. The form route clones the document and supports printable ASCII with suitable fonts and distinct unflagged text widgets. Use another profile if the target field's style must be preserved exactly.

@@ -22,6 +22,7 @@ class Scenario:
 
 
 SCENARIOS = {
+    "transaction": Scenario("tests/native-transaction.cs", (), ()),
     "baseline": Scenario(
         "tests/native-smoke.cs",
         ("DuctTemplate", "AccessoryProject", "FamilyName", "OldType", "NewType",

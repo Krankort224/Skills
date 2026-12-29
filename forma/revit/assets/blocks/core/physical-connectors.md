@@ -21,7 +21,7 @@
 | dependencies | none |
 | mutation | read-only |
 | purpose | Extract HVAC contacts and join passages |
-| result | Port graph and pair changes |
+| result | Scoped graph, verified and uncertain pair changes |
 | transaction | None |
 
 ## Purpose
@@ -30,10 +30,10 @@ Capture HVAC port geometry and reciprocal physical joints from MEPCurve or famil
 
 ## Inputs and outputs
 
-- `physical_hvac_graph(elements, document_key, api=None)` returns `ports`, `edges`, `warnings`, `topology_complete` and `complete`. Each port has a `document:owner:connector` key, `origin`, connector axes `basis_x`, `basis_y`, `basis_z` (`direction` is the same value as `basis_z`), `shape`, `radius` or `width` and `height`, and `system_id` if assigned. A successful null system read gives `None` and no issue. Unavailable fields give `None` and a `read_issues` entry. Lengths use Revit internal feet, points and axes use the supplied document's coordinates, and axis vectors are unitless.
+- `physical_hvac_graph(elements, document_key, api=None)` records the unique session/document key and the full requested owner scope (even owners without ports). It returns `ports`, `edges`, `warnings`, `topology_complete` and `complete`. Each port has a `document:owner:connector` key, `origin`, connector axes `basis_x`, `basis_y`, `basis_z` (`direction` is the same value as `basis_z`), `shape`, `radius` or `width` and `height`, and `system_id` if assigned. A successful null system read gives `None` and no issue. Unavailable fields give `None` and a `read_issues` entry. Lengths use Revit internal feet, points and axes use the supplied document's coordinates, and axis vectors are unitless.
 - Each edge is an undirected pair with `physical_is_connected_to` provenance. External reference ports are included and can be identified by `in_scope=False`. Each port records `references_read`, verified `physical_neighbors`, the native `is_connected` flag (or `None` if unreadable), and `connection_state` of `connected`, `open` or `unresolved`. A verified neighbor establishes `connected`. Classify a port as `open` only after a complete, in-scope reference read and native disconnection. `topology_complete` covers the supplied scope only. `warnings` describe topology read failures or inconsistencies. `complete` additionally requires readable snapshot fields for captured ports.
 - `compose_port_graph(snapshot, internal_passages)` adds caller-declared intra-element routes to a copy of the supplied snapshot. Each declaration gives `from`, `to`, `provenance='declared_internal_passage'` and optionally `id`, `evidence` or a Boolean `directed` flag. The endpoints must be distinct known ports on the same owner and document. Duplicate pairs, duplicate edge IDs, unknown endpoints and cross-owner passages raise `ValueError`. Supply only passages supported by known duct/fitting geometry or verified family port roles. Pass the result's `edges` to [bounded-graph](bounded-graph.md).
-- `compare_physical_pairs(before, after)` returns `added` and `removed` sorted endpoint pairs and `complete` based on both snapshots' topology completeness. It compares exact keys and disregards internal passages. For replacement elements, use the caller's explicit old-to-new endpoint correspondence when interpreting the delta.
+- `compare_physical_pairs(before, after, port_map=None)` compares physical pairs in one session/document namespace. Pass an explicit one-to-one dictionary of old to new endpoint keys for replacements. Other keys keep their identity. A change needs complete topology reads and the same nonempty set of in-scope endpoints on that pair in both reads. This permits checks across a fixed external boundary while leaving an unmapped in-scope replacement uncertain. `removed` uses original keys and `added` uses current keys. Unconfirmed differences appear under `unverified_before` or `unverified_after` when present. `complete` also requires matching read scopes after mapping, including owners without ports. Different document keys or missing scope metadata leave all pairs unverified. Internal passages are ignored.
 
 ## Implementation
 
@@ -50,7 +50,7 @@ except NameError:
 def physical_hvac_graph(elements, document_key, api=None):
     if api is None:
         import Autodesk.Revit.DB as api
-    if not document_key:
+    if not isinstance(document_key, _port_graph_text_types) or not document_key:
         raise ValueError('document_key is required')
     elements = list(elements)
     source_document = elements[0].Document if elements else None
@@ -218,7 +218,9 @@ def physical_hvac_graph(elements, document_key, api=None):
         if connected is None:
             warnings.append('connector-state-unreadable %s: %s' %
                             (row['id'], row['read_issues']['is_connected']))
-    return {'ports': [ports[key] for key in sorted(ports)],
+    return {'document_key': document_key,
+            'scope_owner_ids': sorted(set(eid(element.Id) for element in elements)),
+            'ports': [ports[key] for key in sorted(ports)],
             'edges': [edges[key] for key in sorted(edges)],
             'warnings': warnings, 'topology_complete': not warnings,
             'complete': not warnings and all(not row['read_issues'] for row in ports.values())}
@@ -301,11 +303,54 @@ def compose_port_graph(snapshot, internal_passages):
     return result
 
 
-def compare_physical_pairs(before, after):
-    left = _port_graph_physical_pairs(before, _port_graph_owners(before))
-    right = _port_graph_physical_pairs(after, _port_graph_owners(after))
-    return {'added': sorted(right - left), 'removed': sorted(left - right),
-            'complete': bool(before.get('topology_complete') and after.get('topology_complete'))}
+def compare_physical_pairs(before, after, port_map=None):
+    old, new = _port_graph_owners(before), _port_graph_owners(after)
+    left = _port_graph_physical_pairs(before, old)
+    right = _port_graph_physical_pairs(after, new)
+    document = before.get('document_key')
+    comparable = (document and document == after.get('document_key') and
+                  all(value[0] == document for group in (old, new) for value in group.values())
+                  and 'scope_owner_ids' in before and 'scope_owner_ids' in after)
+    if not comparable:
+        return {'added': [], 'removed': [], 'complete': False,
+                'unverified_before': sorted(left), 'unverified_after': sorted(right)}
+
+    # Implicit identities and explicit replacements must form one injection.
+    mapping = dict(port_map or {})
+    if any(a not in old or b not in new for a, b in mapping.items()):
+        raise ValueError('Replacement ports must exist in their respective snapshots')
+    for key in old:
+        mapping.setdefault(key, key)
+    if len(set(mapping.values())) != len(mapping):
+        raise ValueError('Ambiguous replacement ports')
+
+    def observed(snapshot):
+        return set(p['id'] for p in snapshot['ports']
+                   if p['in_scope'] and p['references_read'])
+
+    translated = dict((tuple(sorted(mapping[p] for p in pair)), pair) for pair in left)
+    prior = set(mapping[p] for p in observed(before))
+    current = observed(after)
+    reliable = before.get('topology_complete') and after.get('topology_complete')
+    result = {'added': [], 'removed': []}
+    for kind, pairs in (('removed', set(translated) - right),
+                        ('added', right - set(translated))):
+        for pair in sorted(pairs):
+            source = translated[pair] if kind == 'removed' else pair
+            covered = prior.intersection(pair)
+            if reliable and covered and covered == current.intersection(pair):
+                result[kind].append(source)
+            else:
+                key = 'unverified_before' if kind == 'removed' else 'unverified_after'
+                result.setdefault(key, []).append(source)
+    old_scope = set(str(i) for i in before['scope_owner_ids'])
+    new_scope = set(str(i) for i in after['scope_owner_ids'])
+    # Compare empty owners separately, since they have no ports to remap.
+    empty_old = old_scope - set(o[1] for o in old.values())
+    empty_new = new_scope - set(o[1] for o in new.values())
+    result['complete'] = bool(reliable and prior == current and empty_old == empty_new
+                              and 'unverified_before' not in result and 'unverified_after' not in result)
+    return result
 ```
 
 ## Adaptation and limits
@@ -314,7 +359,7 @@ Preserve document namespaces when merging outputs and reacquire native ports aft
 
 ## Check coverage
 
-Offline mocks cover MEPCurve and family managers, HVAC physical filtering, reciprocal joints, 64-bit identities, local axes, profile dimensions, system IDs, external reference ports and incomplete reads. Composition cases exercise an explicit straight-duct passage, isolated circuits on one owner, invalid declarations and a branch swap with equal reachability. Native connector enumeration, membership and regenerated connection states require a native check.
+Offline mocks cover MEPCurve and family managers, HVAC physical filtering, reciprocal joints, 64-bit identities, local axes, profile dimensions, system IDs, external reference ports and incomplete reads. Composition cases exercise an explicit straight-duct passage, isolated circuits on one owner, invalid declarations, scope changes, replacement mappings, lost connections and a branch swap with equal reachability. Native connector enumeration, membership and regenerated connection states require a native check.
 
 ## Provenance
 

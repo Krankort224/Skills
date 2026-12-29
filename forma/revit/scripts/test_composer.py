@@ -94,6 +94,7 @@ class ComposerTests(unittest.TestCase):
         accessory_project = str(self.write("fixture.rvt", ""))
         terminal_family = str(self.write("fixture.rfa", ""))
         configs = {
+            "transaction": {},
             "baseline": dict(DuctTemplate=duct_template, AccessoryProject=accessory_project,
                              FamilyName="Damper", OldType="Before", NewType="After",
                              WidthParameter="W", HeightParameter="H", WidthMm=200, HeightMm=300),

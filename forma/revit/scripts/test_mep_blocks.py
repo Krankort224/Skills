@@ -116,6 +116,27 @@ class MepReadTests(unittest.TestCase):
         self.assertEqual((r['status'],r['id']),('FOUND',1))
         self.assertEqual(r['method'],'POINT_DISTANCE_AND_EXACT_FILTERS')
 
+    def test_iterators_preserve_filters_across_targets(self):
+        m = block('positional-resolution')
+        targets = [self.target(), dict(self.target(), point_mm=[50, 0, 0])]
+        candidates = [dict(self.candidate(1), family='other'), self.candidate(2, 50),
+                      dict(self.candidate(3, 50), family='other')]
+        names = ['family', 'type', 'system']
+        for fields in (names, tuple(names), iter(names)):
+            rows = m['resolve_positions'](targets, candidates, identity_fields=fields)['results']
+            self.assertEqual([r['status'] for r in rows], ['NOT_FOUND', 'FOUND'])
+            self.assertEqual(rows[1]['id'], 2)
+        self.assertEqual(m['resolve_position'](targets[0], candidates[:1],
+                                               identity_fields=iter(names))['status'], 'NOT_FOUND')
+
+    def test_text_is_never_a_position_or_size(self):
+        pick = block('positional-resolution')['resolve_position']
+        target = dict(self.target(), point_mm=[1, 2, 3], size_mm=[1, 2])
+        for field, text in [('point_mm', '123'), ('size_mm', '12')]:
+            malformed = dict(target, **{field: text})
+            self.assertEqual(pick(malformed, [])['status'], 'INVALID_TARGET')
+            self.assertEqual(pick(target, [dict(malformed, id=1)])['status'], 'INVALID_CANDIDATES')
+
     def test_position_ambiguous_missing_occupied(self):
         m = block('positional-resolution');fn = m['resolve_position'];t = self.target()
         self.assertEqual(fn(t,[self.candidate(1),self.candidate(2,1)])['status'],'AMBIGUOUS')

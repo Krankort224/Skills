@@ -6,12 +6,212 @@ import json
 import math
 import re
 import subprocess
-from collections import Counter
+from collections import Counter, defaultdict, deque
 from pathlib import Path
 
 import pdfplumber
 import pypdfium2 as pdfium
 from pypdf import PdfReader
+from pypdf.generic import BooleanObject, NullObject
+
+
+def interaction_value(obj, depth=0):
+    """Read a scalar or list. Never walk arbitrary dictionaries, streams or back references."""
+    if depth > 8:
+        raise ValueError("nested annotation data")
+    if hasattr(obj, "get_object"):
+        obj = obj.get_object()
+    if isinstance(obj, NullObject):
+        return None
+    if isinstance(obj, BooleanObject):
+        return bool(obj.value)
+    # Equivalent PDF integer and real spellings need identical occurrence keys.
+    if isinstance(obj, float) and obj.is_integer():
+        return int(obj)
+    if isinstance(obj, (str, int, float)):
+        return obj
+    if isinstance(obj, list):
+        return [interaction_value(v, depth+1) for v in obj]
+    raise ValueError("unsupported or unresolved annotation value")
+
+
+def interactions(reader, page):
+    """Page-local evidence in /Annots order. Do not invoke actions or follow URLs."""
+    records, unchecked = [], []
+    form = reader.root_object["/AcroForm"] if "/AcroForm" in reader.root_object else None
+    if isinstance(form, dict) and "/XFA" in form:
+        unchecked.append({"reason": "XFA form data"})
+    if "/Annots" not in page or isinstance(page["/Annots"], NullObject):
+        return records, unchecked
+    if not isinstance(page["/Annots"], list):
+        return records, unchecked + [{"reason": "invalid /Annots array"}]
+    annotations = [ref.get_object() for ref in page["/Annots"]]
+    parents = {}
+    for index, obj in enumerate(annotations, 1):
+        item = {}
+        records.append(item)
+
+        def gap(reason):
+            unchecked.append({"object": index, "type": item.get("/Subtype"), "reason": reason})
+
+        def copy_properties(source, keys):
+            for key in keys:
+                if key in source and key not in item:
+                    try:
+                        item[key] = interaction_value(source[key])
+                    except ValueError:
+                        gap("unreadable " + key)
+
+        if not isinstance(obj, dict):
+            gap("unresolved annotation")
+            continue
+        copy_properties(obj, ("/Subtype", "/Rect", "/QuadPoints", "/Contents", "/NM", "/F",
+                              "/Subj", "/State", "/StateModel", "/RT", "/AS"))
+        kind = item.get("/Subtype")
+        rect = item.get("/Rect")
+        if (not isinstance(rect, list) or len(rect) != 4 or
+                not all(isinstance(n, (int, float)) and not isinstance(n, bool) for n in rect)):
+            gap("missing or invalid /Rect")
+        if "/IRT" in obj:
+            parents[index] = obj["/IRT"]
+        for key in ("/AA", "/RC", "/RichMediaContent"):
+            if key in obj:
+                gap("unverified " + key)
+        if kind == "/Widget":
+            names, field = [], obj
+            for _ in range(32):
+                if not isinstance(field, dict):
+                    gap("unresolved field parent")
+                    break
+                if "/T" in field and isinstance(field["/T"], str):
+                    names.append(field["/T"])
+                copy_properties(field, ("/FT", "/Ff", "/V", "/DV", "/I"))
+                if "/Parent" not in field:
+                    break
+                field = field["/Parent"]
+                if isinstance(field, dict) and "/AA" in field:
+                    gap("unverified parent /AA")
+            else:
+                gap("cyclic or deep field hierarchy")
+            item["/T"] = ".".join(reversed(names))
+            if not names or item.get("/FT") not in ("/Tx", "/Btn", "/Ch"):
+                gap("unnamed or unsupported form field")
+        else:
+            copy_properties(obj, ("/T",))
+            if kind not in ("/Text", "/FreeText", "/Link", "/Highlight", "/Underline",
+                            "/StrikeOut", "/Squiggly", "/Caret"):
+                gap("unsupported annotation subtype")
+        action = obj["/A"] if "/A" in obj else {}
+        if not isinstance(action, dict):
+            gap("unresolved action")
+            action = {}
+        if "/A" in obj:
+            copy_properties(action, ("/S",))
+            if "/Next" in action:
+                gap("chained actions")
+            if item.get("/S") == "/URI" and "/URI" in action:
+                copy_properties(action, ("/URI", "/IsMap"))
+                uri = item.get("/URI")
+                if not isinstance(uri, str):
+                    gap("invalid URI")
+                elif not re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", uri):
+                    catalog = reader.root_object
+                    settings = catalog["/URI"] if "/URI" in catalog else None
+                    if (isinstance(settings, dict) and "/Base" in settings
+                            and isinstance(settings["/Base"], str) and settings["/Base"]):
+                        item["/URI/Base"] = settings["/Base"]
+                    else:
+                        gap("relative URI without a known catalog base")
+            elif item.get("/S") != "/GoTo" or "/D" not in action:
+                gap("unsupported or incomplete action")
+        elif kind == "/Link" and "/Dest" not in obj:
+            gap("missing link destination")
+        destinations = [(obj, "/Dest")]
+        if item.get("/S") == "/GoTo":
+            destinations.append((action, "/D"))
+        for source, key in destinations:
+            if key not in source:
+                continue
+            target = source[key]
+            if isinstance(target, str):
+                item[key] = target
+                gap("named destination resolution")
+            elif isinstance(target, list) and len(target) >= 2:
+                ref = target[0].get_object()
+                number = reader.get_page_number(ref) if isinstance(ref, dict) else None
+                if number is None:
+                    gap("unresolved destination page")
+                else:
+                    try:
+                        item[key] = [number+1, *interaction_value(target[1:])]
+                    except ValueError:
+                        gap("unreadable destination arguments")
+            else:
+                gap("unsupported link destination")
+
+    # Resolve replies within this page only. Never use PDF object numbers as cross-file keys.
+    if not parents:
+        return records, unchecked
+    positions = {id(obj): i for i, obj in enumerate(annotations)}
+    anchors = []
+    for record in records:
+        keys = ("/NM",) if record.get("/NM") else ("/Subtype", "/Rect", "/T", "/Contents")
+        anchors.append({k: record[k] for k in keys if k in record})
+    counts = Counter(json.dumps(anchor) for anchor in anchors)
+    for index, parent in parents.items():
+        position = positions.get(id(parent))
+        if position is None or position == index-1 or counts[json.dumps(anchors[position])] != 1:
+            unchecked.append({"object": index, "reason": "unresolved or ambiguous reply parent"})
+        else:
+            records[index-1]["/IRT"] = anchors[position]
+    return records, unchecked
+
+
+def interaction_diff(before, after, page_map):
+    """Cancel identical occurrences first. Pair only unique remaining anchors."""
+    def by_anchor(records, keys):
+        groups = defaultdict(list)
+        for number, obj in records.items():
+            if all(obj.get(k) for k in keys):
+                groups[json.dumps([obj[k] for k in keys])].append(number)
+        return groups
+
+    old, new = dict(enumerate(before, 1)), dict(enumerate(after, 1))
+    # Compare expected positions in the new edition. Keep original evidence intact.
+    for i, obj in old.items():
+        for key in ("/Dest", "/D"):
+            target = obj.get(key)
+            if isinstance(target, list) and target[0] in page_map:
+                old[i] = old[i] | {key: [page_map[target[0]], *target[1:]]}
+    equal = defaultdict(deque)
+    for j, obj in new.items():
+        equal[json.dumps(obj, sort_keys=True)].append(j)
+    for i, obj in list(old.items()):
+        matches = equal.get(json.dumps(obj, sort_keys=True))
+        if matches:
+            del new[matches.popleft()], old[i]
+    changes = []
+    for keys in (("/NM",), ("/T", "/Rect"), ("/Subtype", "/Rect", "/S"), ("/Subtype", "/Rect"), ("/Rect",),
+                 ("/Subtype", "/T"), ("/Subtype", "/Contents"), ("/Subtype", "/URI")):
+        left, right = by_anchor(old, keys), by_anchor(new, keys)
+        for anchor, numbers in left.items():
+            if len(numbers) != 1 or len(right.get(anchor, [])) != 1:
+                continue
+            i, j = numbers[0], right[anchor][0]
+            a, b = old[i], new[j]
+            if a.get("/NM") and b.get("/NM") and a["/NM"] != b["/NM"]:
+                continue
+            props = sorted(k for k in a.keys() | b.keys() if k not in a or k not in b or a[k] != b[k])
+            if props:
+                change = dict(status="changed", old_object=i, new_object=j,
+                              properties=props, before=before[i-1], after=b)
+                if a != before[i-1]:
+                    change["expected_after"] = {k: v for k, v in a.items() if v != before[i-1][k]}
+                changes.append(change)
+            del old[i], new[j]
+    changes.extend(dict(status="removed", old_object=i, before=before[i-1]) for i in old)
+    changes.extend(dict(status="added", new_object=j, after=b) for j, b in new.items())
+    return changes
 
 
 def plain(value, depth=0):
@@ -128,7 +328,9 @@ def survey(source, dpi=72, ocr=None, renders=None, pages=None):
                     conflicts.extend(review)
             kinds = [k for k, present in (("raster", rasters), ("text", words),
                                           ("vector", vectors)) if present]
+            interactive, unchecked = interactions(reader, raw)
             report.append(dict(page=n, kinds=kinds, words=words, rasters=rasters, vectors=vectors,
+                               interactive=interactive, unchecked=unchecked,
                                tables=tables, ocr=recognized, collisions=conflicts,
                                boxes={key: list(getattr(raw, key)) for key in
                                       ("mediabox", "cropbox", "trimbox", "bleedbox", "artbox")},
@@ -147,6 +349,7 @@ def summary(rows):
                  counts={k: len(p[k]) for k in ("words", "vectors", "rasters", "tables")},
                  ocr=p["ocr"], collisions=p["collisions"], boxes=p["boxes"], rotation=p["rotation"],
                  user_unit=p["user_unit"], visible=p["visible"], viewports=p["viewports"], dpi=p["dpi"],
+                 interactive=p["interactive"], unchecked=p["unchecked"],
                  pixels=p["pixels"], rgb_sha256=p["rgb_sha256"]) for p in rows]
 
 
@@ -156,7 +359,8 @@ def compare(old, new, old_keys=None, new_keys=None):
         return p["rgb_sha256"], tuple(w["text"] for w in p["words"])
 
     for group in (old, new):
-        if any("vectors" not in p or "source_pages" in p or p["page"] != i
+        if any(not {"vectors", "interactive", "unchecked"} <= p.keys()
+               or "source_pages" in p or p["page"] != i
                for i, p in enumerate(group, 1)):
             raise ValueError("Compare full surveys in physical order before filtering")
     if (old_keys is None) != (new_keys is None):
@@ -170,16 +374,33 @@ def compare(old, new, old_keys=None, new_keys=None):
     old_set = set(old_keys)
     lookup = {k: i for i, k in enumerate(new_keys, 1)}
     matched = [(i, lookup[k]) for i, k in enumerate(old_keys, 1) if k in lookup]
-    changes = []
+    page_map = dict(matched)
+    changes, interactive_changes = [], []
     for i, j in matched:
         before, after = old[i-1], new[j-1]
-        delta = sorted(key for key in before if key != "page" and before[key] != after[key])
+        delta = [key for key in before.keys() - {"page", "interactive", "unchecked"}
+                 if before[key] != after[key]]
+        objects = interaction_diff(before["interactive"], after["interactive"], page_map)
+        if objects:
+            delta.append("interactive")
+            interactive_changes.append(dict(old_page=i, new_page=j, objects=objects))
         if delta:
-            changes.append((i, j, delta))
+            changes.append((i, j, sorted(delta)))
+    unchecked = [dict(side=side, page=p["page"], **issue)
+                 for side, rows in (("old", old), ("new", new)) for p in rows for issue in p["unchecked"]]
+    for side, rows, paired in (("old", old, page_map), ("new", new, set(page_map.values()))):
+        for page in rows:
+            for index, obj in enumerate(page["interactive"], 1):
+                for key in ("/Dest", "/D"):
+                    target = obj.get(key)
+                    if isinstance(target, list) and target[0] not in paired:
+                        unchecked.append(dict(side=side, page=page["page"], object=index,
+                                              reason=f"{key} destination page {target[0]} is unmatched"))
     return dict(pairs=matched, reordered=matched != sorted(matched, key=lambda pair: pair[1]),
                 unmatched_old=[i for i,k in enumerate(old_keys, 1) if k not in lookup],
                 unmatched_new=[j for j,k in enumerate(new_keys, 1) if k not in old_set],
-                changes=changes, alignment="exact proof and text" if implicit else "register")
+                changes=changes, interactive_changes=interactive_changes, unchecked=unchecked,
+                alignment="exact proof and text" if implicit else "register")
 
 
 if __name__ == "__main__":
@@ -210,5 +431,5 @@ if __name__ == "__main__":
             result = summary(rows) if args.summary else rows
     except ValueError as error:
         parser.error(str(error))
-    print(json.dumps(result, ensure_ascii=False, allow_nan=False,
+    print(json.dumps(result, ensure_ascii=True, allow_nan=False,
                      separators=(",", ":") if args.summary else None))

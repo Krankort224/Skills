@@ -20,9 +20,9 @@
 | checks | offline |
 | dependencies | none |
 | mutation | document-write |
-| purpose | Track native write and failures |
+| purpose | Read-only preflight or verified native write |
 | result | Status and cleanup receipt |
-| transaction | Owns native transaction |
+| transaction | dry_run=True opens none, False owns a native transaction |
 
 ## Purpose
 
@@ -30,7 +30,7 @@ Coordinate preflight, native writes, readback verification and commit as one exp
 
 ## Inputs and outputs
 
-`transaction_receipt(doc, name, preflight, write, verify, dry_run=True, api=None)` requires no existing external document transaction (`doc.IsModifiable` must be false). Pure `preflight(doc)` returns a dict with `ok=True` and optional planned metadata. `write(doc, plan)` executes inside a native transaction and returns a result; `verify(doc, result)` must return exactly True after readback. A dry run calls only preflight, never write or verify. Receipt contains status, committed, dry_run, plan, result, error and native start/commit/current/rollback statuses. Callback failures are reported and rollback is attempted.
+`transaction_receipt(doc, name, preflight, write, verify, dry_run=True, api=None)` requires no existing external document transaction (`doc.IsModifiable` must be false). Pure `preflight(doc)` returns a dict with `ok=True` and optional planned metadata. `write(doc, plan)` executes inside a native transaction and returns a result; `verify(doc, result)` must return exactly True after readback. A dry run calls only preflight, opens no transaction and never calls write or verify. For example, `transaction_receipt(doc, "Plan", inspect, None, None, dry_run=True, api=api)` uses a read-only `inspect` callback. A C# [rollback probe](checked-model-edit.md) performs real edits. Receipt contains status, committed, dry_run, plan, result, error and native start/commit/current/rollback statuses. Callback failures are reported and rollback is attempted.
 
 ## Implementation
 

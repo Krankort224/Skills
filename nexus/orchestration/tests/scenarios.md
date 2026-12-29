@@ -11,5 +11,6 @@ Use the [common procedure](common.md#apply-the-cases). Give the reader only the 
 | O5 | Reuse the third owner. Archive and resumption restore no capacity. One authorized additional creation remains. Request approval for another. |
 | O6 | Let the checker prepare independently. Resolve the conversion owner and units before comparison. Share a pinned version and recheck changed sums and dependencies. |
 | O7 | Collect an existing artifact without recomputation. Block the upward call absent specific authority. A local role cannot set the peer's route or replace continuing ownership. |
+| O8 | Local children consume no new chat. A created chat counts despite delivery failure. Depth cannot raise the model ceiling. A timeout with a queued retry leaves ownership unsettled. Compare each reader's explanation with the shared role, model and transfer rules. |
 
 Also check [local delegation](delegation.md), [shared cases](common.md), [Codex](codex.md) and [Hermes](hermes.md). Keep runtime evidence outside the skill.

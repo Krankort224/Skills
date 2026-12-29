@@ -1,6 +1,14 @@
 # Arbitration
 
-Use this role only for the objective and duration the user assigned. The user must explicitly appoint the arbiter. A root thread, dot, host profile or incoming order alone carries no mandate. Under a standing appointment, verify the shared entry against current `main` at the start of each turn, including status turns. Apply [reuse and freshness](../../../AGENTS.md#reuse-and-freshness). Read the entry again when explicitly required, changed or missing from context. If live access is unavailable, identify that gap and continue independent work.
+## Terms used here
+
+- **Standing appointment** means the user's [arbiter assignment](../SKILL.md) continues across turns within its stated scope.
+- The **commissioning arbiter** gives an order. A **downstream arbiter** coordinates part of it under a separate user appointment.
+- A **chat allowance** belongs to the individual arbiter for the original assignment. [Count creations](#count-new-working-chats) across its lifetime.
+
+## Confirm the appointment
+
+Use this role only for the objective and duration the user assigned. The user must explicitly appoint the arbiter. A root thread, dot, host profile or incoming order alone carries no mandate. Under a standing appointment, verify the shared entry against current `main` at the start of each turn, including status turns. Apply [reuse and freshness](https://github.com/Krankort224/Skills/blob/main/AGENTS.md#reuse-and-freshness) through the project's permitted route, including a verified local checkout where required. Read the entry again when explicitly required, changed or missing from context. If live access is unavailable, identify that gap and continue independent work.
 
 Recover the assignment, amendments, existing owners and creation history before acting.
 

@@ -8,8 +8,10 @@ public static class McpDynamicScript
         var doc = app.Application.NewProjectDocument(McpSkillFixture.DuctTemplate);
         if (doc == null || doc.Equals(active)) throw new InvalidOperationException("Expected a disposable project.");
         object result;
+        bool close = true;
         try { result = Exercise(doc); }
-        finally { Need(doc.Close(false), "Fixture close failed"); }
+        catch (ModelEditFailure e) when (e.RequiresHost) { close = false; throw; }
+        finally { if (close) Need(doc.Close(false), "Fixture close failed"); }
         Need(Equals(app.ActiveUIDocument?.Document, active) && active?.IsModified == original, "Active project changed");
         return new { ok=true, build=app.Application.VersionBuild, fixtureClosed=true, activeUnchanged=true, result };
     }
