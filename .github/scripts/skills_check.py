@@ -193,6 +193,9 @@ def unit(name, profiles):
 
 
 def execute(name, group, args, tmp):
+    # Windows runners can supply an 8.3 TEMP alias. Use one spelling for
+    # containment checks and the directories created by child processes.
+    tmp = str(Path(tmp).resolve(strict=True))
     env = os.environ.copy()
     for key in ("PYTHONPATH", "PYTHONHOME", "PYTHONOPTIMIZE", "ISSUE24_FIXTURE", "RUN_CALC"):
         env.pop(key, None)

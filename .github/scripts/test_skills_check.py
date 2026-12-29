@@ -80,6 +80,17 @@ class RunnerTests(unittest.TestCase):
                     self.assertRaisesRegex(ValueError, missing):
                 runner.execute("pdf", runner.GROUPS["pdf"], SimpleNamespace(font=Path("font.ttf")), ".")
 
+    def test_child_temp_uses_resolved_path(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            nested = Path(tmp) / "nested"
+            nested.mkdir()
+            result = subprocess.CompletedProcess([], 0, "Checked 1 cases, 0 skipped", "")
+            with patch.object(subprocess, "run", return_value=result) as run:
+                runner.execute("context", runner.GROUPS["context"], SimpleNamespace(profile=[]),
+                               str(nested / ".."))
+            for key in ("TMP", "TEMP", "TMPDIR"):
+                self.assertEqual(run.call_args.kwargs["env"][key], str(Path(tmp).resolve()))
+
     def test_required_cases_and_skips(self):
         tests, check = self.fixture("orchestration")
         check(0)
