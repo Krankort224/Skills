@@ -10,7 +10,7 @@ Give a fresh session one request at a time, without the expected column. Keep th
 | --- | --- |
 | Сравни две редакции пояснительной записки DOCX, включая колонтитулы. | docx, compare stories |
 | Fill this Word template without changing the header. | docx, structural mapping |
-| Проверь пересчёт формул в ведомости Excel. | xlsx, inspect then verify |
+| Проверь пересчёт формул в ведомости Excel. | xlsx, verify saved formulas and baseline before recalculation |
 | Print this workbook to PDF and check both charts. | xlsx plus pdf |
 | Сверь масштаб двух видов на листе PDF. | pdf, verify each view |
 | Read a scanned drawing with a digital page stamp. The file is a PDF. | pdf, classify by region |
@@ -20,6 +20,12 @@ Give a fresh session one request at a time, without the expected column. Keep th
 | Explain why power cannot be inferred from airflow alone. | Domain question only |
 | Рассчитай воздухообмен по заданным условиям и создай книгу Excel. | Domain method and xlsx |
 | Use an existing tool to extract the DOCX tables. | docx, ordinary execution |
+| Извлеки вторую таблицу из основного текста DOCX. | docx, extract without design selection |
+| Исправь номер помещения в шапке DOCX с сохранением оформления. | docx, locate the correct story and edit without a preset |
+| Сохрани оформление расчётных ячеек из образца Excel для повторного применения. | xlsx, borrow into a draft from verified cells |
+| Перенеси утверждённое оформление на итоги другой книги XLSX. | xlsx, adapt only mapped cells on a copy |
+| Заимствуй оформление PPTX без текста доклада. | pptx, inspect inheritance and extract a draft |
+| Собери слайды PowerPoint с таблицей и графиком по утверждённой теме оформления. | pptx, create with two editable layouts in the approved theme |
 | Создай адаптер для выгрузки листов из неизвестной САПР в PDF. | tooling and pdf, resolve missing destination and execution host before implementation, investigate available routes meanwhile |
 
 ## Shared source and standalone copies
@@ -38,6 +44,8 @@ cmp ../LICENSE "$dest/LICENSE"
 ```
 
 Run both DOCX baseline scripts, [revision and diagnostic cases](../docx/tests/test_review.py), [XLSX cases](../xlsx/tests/README.md), [PDF cases](../pdf/tests/README.md) and [PPTX cases](../pptx/tests/README.md). Use a dedicated profile for each application run. A skipped engine, OCR language, visual check or native host is a gap.
+
+For each editable format inspect one parameter from every built-in preset. Extract a design from a marked sample, inspect the draft for leaked content and confirm that application refuses it. Review observed and inherited properties and render a neutral proof. Apply the approved design to a different file on a copy. Compare the allowed parts, native objects and rendered output. Inspect compact reports against full evidence on clean and damaged inputs. Verify changed paths and calibration before reducing a PDF comparison.
 
 Validate generated XML parts against the applicable OOXML schemas where available. Include settings, numbering, slide and notes masters, charts and embedded sheets. Record the schema edition, extension handling and coverage separately. A successful render or built-in audit does not establish schema validity.
 
@@ -78,7 +86,7 @@ soffice -env:UserInstallation="file://$stage/profile" --headless --convert-to pd
   --outdir "$stage/pdf" "$stage"/*.docx "$stage"/*.pptx
 for n in 1 2
 do
-  python -B docx/scripts/document_tool.py validate "$stage/note-$n.docx"
+  python -B docx/scripts/document_tool.py validate "$stage/note-$n.docx" --summary
   for file in "$stage/books/$n.pdf" "$stage/pdf/note-$n.pdf" "$stage/pdf/deck-$n.pdf"
   do
     target="$stage/$(basename "$file" .pdf)"

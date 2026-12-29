@@ -55,6 +55,50 @@ def visible(p):
     return paragraph_text(p, math=False)
 
 
+def table_rows(table, paragraph):
+    """Preserve physical cells and paragraph boundaries for either text or indexes."""
+    return [[[paragraph(p) for p in cell.findall(W+'p')] for cell in row.findall(W+'tc')]
+            for row in table.findall(W+'tr')]
+
+
+def extract_table(parts, story, index):
+    root = xml(parts[story])
+    tables = list(root.iter(W+'tbl'))
+    if not 0 <= index < len(tables):
+        raise ValueError(f'Invalid zero-based table index {index} in {story} ({len(tables)} tables)')
+    table = tables[index]
+    # Surface features a direct text projection may omit or misrepresent.
+    features = table.xpath(
+        './/w:tbl|.//w:gridSpan|.//w:vMerge|.//w:hMerge|.//w:gridBefore|.//w:gridAfter|'
+        './/w:sdt|.//w:customXml|.//w:drawing|.//w:pict|.//w:object|.//m:oMath|'
+        './/w:fldSimple|.//w:fldChar|.//w:footnoteReference|.//w:endnoteReference', namespaces=NS)
+    return {'story': story, 'table': index, 'rows': table_rows(table, visible),
+            'story_revisions': sum(1 for _ in root.iter(W+'ins', W+'del', W+'moveFrom', W+'moveTo')),
+            'inspect_xml': sorted({ET.QName(node).localname for node in features})}
+
+
+def story_data(parts, key):
+    root = xml(parts[key])
+    paras = list(root.iter(W+'p'))
+    indices = {p: i for i, p in enumerate(paras)}
+    tables = [table_rows(table, indices.__getitem__) for table in root.iter(W+'tbl')]
+    relfile = 'word/_rels/' + posixpath.basename(key) + '.rels'
+    rels = {e.get('Id'): e.get('Target') for e in xml(parts[relfile])} if relfile in parts else {}
+    return {
+        'paragraphs': [visible(p) for p in paras],
+        'tables': tables,
+        'equations': [ET.tostring(e, encoding='unicode', with_tail=False)
+                      for e in root.iter('{' + NS['m'] + '}oMath')],
+        'images': [{'paragraph': indices.get(next(e.iterancestors(W+'p'), None)),
+                    'target': rels.get(e.get('{' + NS['r'] + '}' + attr)), 'mode': attr}
+                   for e in root.iter('{' + NS['a'] + '}blip')
+                   for attr in ('embed', 'link') if e.get('{' + NS['r'] + '}' + attr)],
+        'revisions': [{'kind': ET.QName(e).localname, 'id': e.get(W+'id'),
+                       'author': e.get(W+'author'), 'text': ''.join(e.itertext())}
+                      for e in root.iter(W+'ins', W+'del', W+'moveFrom', W+'moveTo')]
+    }
+
+
 def extract(parts, media=None):
     """Part-local indexes are zero-based, in XML order. Preserve raw OMML."""
     result = {'stories': {}, 'media': {}}
@@ -70,31 +114,7 @@ def extract(parts, media=None):
                 (Path(media) / name).write_bytes(data)
         if not STORY.fullmatch(key):
             continue
-        root = xml(data)
-        paras = list(root.iter(W+'p'))
-        indices = {p: i for i, p in enumerate(paras)}
-        tables = []
-        for table in root.iter(W+'tbl'):
-            rows = []
-            for row in table.findall(W+'tr'):
-                rows.append([[indices[p] for p in cell.findall(W+'p')]
-                             for cell in row.findall(W+'tc')])
-            tables.append(rows)
-        relfile = 'word/_rels/' + posixpath.basename(key) + '.rels'
-        rels = {e.get('Id'): e.get('Target') for e in xml(parts[relfile])} if relfile in parts else {}
-        result['stories'][key] = {
-            'paragraphs': [visible(p) for p in paras],
-            'tables': tables,
-            'equations': [ET.tostring(e, encoding='unicode', with_tail=False)
-                          for e in root.iter('{' + NS['m'] + '}oMath')],
-            'images': [{'paragraph': indices.get(next(e.iterancestors(W+'p'), None)),
-                        'target': rels.get(e.get('{' + NS['r'] + '}' + attr)), 'mode': attr}
-                       for e in root.iter('{' + NS['a'] + '}blip')
-                       for attr in ('embed', 'link') if e.get('{' + NS['r'] + '}' + attr)],
-            'revisions': [{'kind': ET.QName(e).localname, 'id': e.get(W+'id'),
-                           'author': e.get(W+'author'), 'text': ''.join(e.itertext())}
-                          for e in root.iter(W+'ins', W+'del', W+'moveFrom', W+'moveTo')]
-        }
+        result['stories'][key] = story_data(parts, key)
     return result
 
 
@@ -270,7 +290,11 @@ def main():
         cmd = commands.add_parser(name)
         cmd.add_argument('source')
         if name == 'extract':
-            cmd.add_argument('--media', type=Path)
+            mode = cmd.add_mutually_exclusive_group()
+            mode.add_argument('--media', type=Path)
+            mode.add_argument('--table', type=int, metavar='INDEX',
+                              help='Show direct paragraph text by cell for one zero-based table')
+            cmd.add_argument('--story', help='Extract one story part or select its table (default word/document.xml)')
         if name == 'verify':
             cmd.add_argument('marked')
         if name in ('compare', 'verify'):
@@ -284,8 +308,23 @@ def main():
             if name == 'replace':
                 cmd.add_argument('--track', action='store_true')
     args = parser.parse_args()
+    if args.command == 'extract' and args.story is not None and args.media is not None:
+        parser.error('--story cannot be combined with --media')
     source = read(args.source)
     if args.command == 'extract':
+        if args.table is not None or args.story is not None:
+            story = MAIN if args.story is None else args.story
+            if not STORY.fullmatch(story) or story not in source:
+                parser.error(f'Unknown story: {story}')
+            if args.table is None:
+                result = {'story': story, **story_data(source, story)}
+            else:
+                try:
+                    result = extract_table(source, story, args.table)
+                except ValueError as exc:
+                    parser.error(str(exc))
+            print(json.dumps(result, ensure_ascii=False, separators=(',', ':')))
+            return
         result = extract(source, args.media)
     elif args.command == 'compare':
         result = compare(source, read(args.revised))

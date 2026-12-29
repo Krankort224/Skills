@@ -9,7 +9,9 @@ python -B tests/flow.py /tmp/new-flow --preset technical
 python -B scripts/workbook.py /tmp/new-flow/1.xlsx /tmp/new-flow/2.xlsx
 ```
 
-The [test suite](test_flow.py) skips the engine controls unless enabled. The [example](flow.py) reads the named preset's font and palette. Use separate output folders for `technical`, `corporate`, `minimal` or `academic`. It demonstrates their appearance on comparable data, with the same units, number formats, table and chart. Apply each preset's audience-specific instructions separately.
+The [calculation tests](test_flow.py) skip engine controls unless enabled. [Preset tests](test_presets.py) exercise selective views, generation, protected targets, invalid mappings and cross-workbook transfer. They check direct style properties and compare unaffected records, XML and package payloads.
+
+The [example](flow.py) accepts `technical`, `corporate`, `minimal`, `academic` or a reviewed Markdown path. Use a fresh output folder per variant. Compare the same model under different role, number, warning, chart and print settings. To regenerate a [preset](../operations/presets.md) preview, render page one of `1.pdf` to PNG at 900 px on its longest side. Check labels, units and totals before replacing the example.
 
 | Artifact or control | Expected |
 | --- | --- |

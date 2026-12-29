@@ -12,6 +12,8 @@ Cross-check a known length in each view, both axes if distortion is possible. A 
 
 ## Align before comparing
 
+Compare [full surveys](../references/profiles.md#survey) before shortening the output. A line can shrink with no change in object counts. Calibration can change without a visible difference.
+
 1. Create both registers with physical index, sheet number, title, revision, dimensions, key text and visual landmarks. Confirm OCR identifiers visually. Match unique stable identities across the full set. Validate number and title against content. Resolve renumbering, duplicates and reused numbers with independent anchors. Keep ties open.
 2. Check one-to-one mapping, insertions, removals and relative order among matched sheets. A shift after insertion alone is not a move. Separate split or combined sheets. A failed content match can mean an edit.
 3. Compare case-sensitive text, numbers, locations, graphics, page properties, interactive objects and scale dictionaries independently. Register scans on unchanged landmarks and report transform and error. Keep original geometry for dimensional checks. Use color differences and overlays at common resolution. Inspect tiny line changes at higher resolution. Review masked areas separately.

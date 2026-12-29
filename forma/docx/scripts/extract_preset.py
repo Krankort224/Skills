@@ -69,4 +69,5 @@ def extract_preset(input_path, base='technical', section_index=0):
         lines.append('- Body paragraph index ' + str(item['paragraph_index']) + ': style `' + escape(item['style']) + '`; paragraph properties ' + ', '.join(item['paragraph_properties']) + '; run properties ' + ', '.join(item['run_properties']) + '.')
     lines += ['', '## Limitations', ''] + ['- ' + s for s in diagnostics['limitations']]
     if omitted_styles: lines += ['', 'Style names containing dots, backslashes, or line breaks require manual renaming/mapping; omitted names are returned by the CLI.']
+    lines += ['', '## Preview', '', 'Pending. Link a verified neutral render before marking ready.']
     return '\n'.join(lines) + '\n\n' + parameter_table(config), diagnostics

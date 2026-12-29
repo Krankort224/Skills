@@ -26,6 +26,8 @@ Requires python-docx and the document toolkit to apply parameters. Fonts must be
 
 Migrated without parameter changes from the original authored preset. This preset is not an extraction of a supplied Word reference and makes no institutional compliance claim.
 
+## Preview
+
 [Preview](../examples/corporate.png)
 
 ## Parameters

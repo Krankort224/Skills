@@ -42,18 +42,21 @@ def string_value(element):
 
 
 def inspect(source):
-    data = parts(source)
+    return inspect_package(parts(source))
+
+
+def inspect_package(data):
     book = tree(data["xl/workbook.xml"])
     if book.tag != S + "workbook":
         raise ValueError("Expected a transitional workbook")
-    strings = [string_value(si) for si in tree(data["xl/sharedStrings.xml"])] if (
+    strings = [string_value(si) for si in tree(data["xl/sharedStrings.xml"]).findall(S + "si")] if (
         "xl/sharedStrings.xml" in data) else []
     links = {}
     missing, external = [], []
     for path in sorted(data):
         if path.endswith(".rels"):
             base = posixpath.dirname(posixpath.dirname(path))
-            for rel in tree(data[path]):
+            for rel in tree(data[path]).findall("{*}Relationship"):
                 target = rel.get("Target")
                 if rel.get("TargetMode") == "External":
                     external.append((path, rel.get("Id"), target))
@@ -105,23 +108,65 @@ def inspect(source):
     return report
 
 
-def compare(left, right):
+def compact(cell):
+    if cell is None:
+        return None
+    row = [cell["t"], cell["stored"], cell["style"]]
+    if "formula" in cell:
+        row.append(cell["formula"])
+        if cell["attributes"]:
+            row.append(cell["attributes"])
+    return row
+
+
+def summary(report):
+    result = {k: v for k, v in report.items() if k not in (
+        "parts", "sheets", "formula_caches_unverified")}
+    result["scope"] = "Sample only. No part hashes or recalculation."
+    result["unverified_formula_count"] = len(report["formula_caches_unverified"])
+    result["sheets"] = {}
+    for name, sheet in report["sheets"].items():
+        cells = sheet["cells"]
+        info = result["sheets"][name] = {"state": sheet["state"], "hidden": sheet["hidden"]}
+        for key, formula in (("literals", False), ("unverified", True)):
+            group = [addr for addr, c in cells.items()
+                     if ("formula" in c) == formula and (formula or c["stored"] is not None)]
+            info[key] = {addr: compact(cells[addr]) for addr in group[:16]}
+            info[key + "_omitted"] = max(0, len(group) - 16)
+    return result
+
+
+def compare(left, right, *, brief=False):
     before, after = inspect(left), inspect(right)
     delta = {}
     for name in sorted(before["sheets"].keys() | after["sheets"].keys()):
         old = before["sheets"].get(name, {}).get("cells", {})
         new = after["sheets"].get(name, {}).get("cells", {})
         for address in changed(old, new):
-            delta[f"{name}!{address}"] = [old.get(address), new.get(address)]
-    return {"changed_parts": changed(before["parts"], after["parts"]), "cells": delta,
-            "metadata": changed({k: v for k, v in before.items() if k not in ("parts", "sheets")},
-                                {k: v for k, v in after.items() if k not in ("parts", "sheets")})}
+            pair = [old.get(address), new.get(address)]
+            delta[f"{name}!{address}"] = list(map(compact, pair)) if brief else pair
+    result = {"changed_parts": changed(before["parts"], after["parts"]), "cells": delta,
+              "metadata": changed({k: v for k, v in before.items() if k not in ("parts", "sheets")},
+                                  {k: v for k, v in after.items() if k not in ("parts", "sheets")})}
+    if brief:
+        result["scope"] = "All cell changes. No recalculation."
+        for key in ("errors", "missing_targets", "empty_caches"):
+            result[key] = [before[key], after[key]]
+    return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("other", nargs="?", type=Path)
+    parser.add_argument("--summary", action="store_true",
+                        help="Sample each sheet or compact all cell differences")
     args = parser.parse_args()
-    result = compare(args.source, args.other) if args.other else inspect(args.source)
-    print(json.dumps(result, indent=2, ensure_ascii=False))
+    if args.other:
+        result = compare(args.source, args.other, brief=args.summary)
+    else:
+        result = inspect(args.source)
+        if args.summary:
+            result = summary(result)
+    print(json.dumps(result, indent=None if args.summary else 2, ensure_ascii=False,
+                     separators=(",", ":") if args.summary else None))

@@ -60,15 +60,80 @@ class ReviewTests(unittest.TestCase):
                               capture_output=True, cwd=self.base)
         self.assertEqual(proc.returncode, code, proc.stderr)
 
+    def extract_cli(self, *options, code=0):
+        proc = subprocess.run([sys.executable, '-B', r.__file__, 'extract', self.source, *options],
+                              capture_output=True, cwd=self.base)
+        self.assertEqual(proc.returncode, code, proc.stderr)
+        return proc.stdout
+
+    def test_table_selection(self):
+        doc = Document(self.source)
+        cell = doc.add_table(rows=1, cols=2).cell(0, 0)
+        cell.text = '5 МВт'
+        cell.add_paragraph('А\nБ')
+        header = doc.sections[0].header.add_table(rows=1, cols=2, width=Mm(50))
+        header.cell(0, 0).merge(header.cell(0, 1)).text = 'Header'
+        doc.save(self.source)
+        original = self.source.read_bytes()
+        full = json.loads(self.extract_cli())
+        self.assertEqual(full, r.extract(r.read(self.source)))
+        key = 'word/header1.xml'
+        self.assertEqual(json.loads(self.extract_cli('--story', key)),
+                         {'story': key, **full['stories'][key]})
+        for index in (0, 1):
+            story = full['stories'][r.MAIN]
+            rows = [[[story['paragraphs'][p] for p in cell] for cell in row]
+                    for row in story['tables'][index]]
+            table = json.loads(self.extract_cli('--table', str(index)))
+            self.assertEqual(table, {'story': r.MAIN, 'table': index, 'rows': rows,
+                                     'story_revisions': 0, 'inspect_xml': []})
+        self.assertEqual(table['rows'], [[['5 МВт', 'А\nБ'], ['']]])
+        other = json.loads(self.extract_cli('--story', 'word/header1.xml', '--table', '0'))
+        self.assertEqual(other['rows'], [[['Header']]])
+        self.assertIn('gridSpan', other['inspect_xml'])
+        marked = r.edit(self.parts, 0, '1510', '1610', track=True, author='Reviewer')
+        self.assertEqual(r.extract_table(marked, r.MAIN, 0)['story_revisions'], 2)
+        self.assertEqual(self.source.read_bytes(), original)
+
+    def test_refuse_table_selection(self):
+        media = self.base / 'new-images'
+        for options in [('--table', '-1'), ('--table', '1'), ('--story', r.MAIN, '--media', media),
+                        ('--story', 'word/header99.xml'),
+                        ('--table', '0', '--story', 'word/styles.xml'),
+                        ('--table', '0', '--story', 'word/header99.xml'),
+                        ('--table', '0', '--media', media)]:
+            with self.subTest(options=options):
+                self.assertEqual(self.extract_cli(*options, code=2), b'')
+                self.assertFalse(media.exists())
+
+    def test_summary_keeps_diagnostics(self):
+        marked = r.edit(self.parts, 0, '1510', '1610', track=True, author='Reviewer')
+        self.source = self.base / 'marked.docx'
+        r.write(marked, self.source)
+        facts = self.base / 'expected.txt'
+        facts.write_text('5 МВт', encoding='utf-8')
+        report = self.base / 'report.json'
+        for verb, options, code in [('inspect', [], 0), ('validate', ['--expected-text', facts], 1)]:
+            self.cli(verb, report, *options, code=code)
+            full = json.loads(report.read_text(encoding='utf-8'))
+            self.assertTrue(full['warnings'])
+            del full['stories']
+            full['style_count'] = len(full.pop('styles'))
+            self.cli(verb, report, '--summary', *options, code=code)
+            self.assertEqual(json.loads(report.read_text(encoding='utf-8')), full)
+        self.assertEqual(full['coverage']['missing'], {'5 МВт': 1})
+
     def test_protect_diagnostic_inputs(self):
         original = self.source.read_bytes()
         facts = self.base / 'expected.txt'
         facts.write_text('5 мВт', encoding='utf-8')
         self.cli('validate', facts, '--expected-text', facts, code=2)
+        self.cli('validate', facts, '--expected-text', facts, '--summary', code=2)
         self.assertEqual(facts.read_text(encoding='utf-8'), '5 мВт')
         report = self.base / 'report.json'
         for verb in ('inspect', 'validate'):
             self.cli(verb, self.source, code=2)
+            self.cli(verb, self.source, '--summary', code=2)
             self.cli(verb, report)
             self.assertEqual(json.loads(report.read_text(encoding='utf-8'))['errors'], [])
             self.assertEqual(self.source.read_bytes(), original)
@@ -84,6 +149,7 @@ class ReviewTests(unittest.TestCase):
                     self.skipTest(str(exc))
                 for verb in ('inspect', 'validate'):
                     self.cli(verb, alias, code=2)
+                    self.cli(verb, alias, '--summary', code=2)
                     self.assertTrue(alias.samefile(self.source))
                     self.assertEqual(self.source.read_bytes(), original)
 
@@ -107,6 +173,7 @@ class ReviewTests(unittest.TestCase):
         self.assertIsNone(geometry['width_mm'])
         facts.write_text('А Б\nВ', encoding='utf-8')
         self.cli('validate', report, '--expected-text', facts, '--exact-counts', code=1)
+        self.cli('validate', report, '--expected-text', facts, '--exact-counts', '--summary', code=1)
         self.assertEqual(json.loads(report.read_text(encoding='utf-8'))['coverage']['extra_occurrences'],
                          {'В': 1})
 
@@ -122,6 +189,10 @@ class ReviewTests(unittest.TestCase):
         result = json.loads(report.read_text(encoding='utf-8'))
         self.assertIsNone(result['coverage'])
         self.assertTrue(any(r.MAIN in error for error in result['errors']))
+        self.cli('validate', report, '--expected-text', facts, '--summary', code=1)
+        summary = json.loads(report.read_text(encoding='utf-8'))
+        self.assertIsNone(summary['coverage'])
+        self.assertEqual(summary['errors'], result['errors'])
 
     def test_generated_properties(self):
         doc = dt.new_document()

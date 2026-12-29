@@ -89,29 +89,33 @@ The engineering methods are independent of jurisdiction. Use the separate [Russi
 
 ### Forma
 
+For DOCX, XLSX and PPTX choose the required operation at the format entry. Inspect, extract, edit and compare without loading a design. Borrow a reference into a reusable preset, adapt an existing file within its constraints, or create from approved content. Verify after every write. Template filling retains the supplied design unless a change is requested.
+
+Each editable format has four local presets (technical, corporate, minimal and academic). One Markdown file per preset contains the purpose, roles, composition, adaptation, dependencies, provenance, preview and parameters. Use `show-preset` for guidance or `--parameter` for exact values, `extract-preset` for a draft and `apply-preset` for a reviewed style on a copy. Reproduce and review a neutral example before marking a draft ready. Tools and parameters stay local to the format. Use [office checks](forma/tests/office.md) to qualify the combination.
+
 #### DOCX
 
 [DOCX](forma/docx/SKILL.md) combines document creation, formatting capture, restyling and structural template filling. [Review](forma/docx/operations/review.md) covers extraction, local changes, comments and two-way verification of a tracked replacement. Use the editor required by the objects in the source.
 
-Each preset is one Markdown file in `assets/presets/` containing all exact parameters and reusable rules. The starting library preserves technical, corporate, minimal and academic designs with their visual examples in `assets/examples/`. There is no parallel JSON preset representation. The Python toolkit reads the typed Markdown table and can extract a bounded draft from a DOCX. Captured drafts identify observed properties and base defaults and require review and visual reproduction before application.
-
-`document_tool.py show-preset` validates the complete preset and prints all narrative rules without the parameter table; repeatable `--section` and `--parameter` options provide exact views after initial review. Execution loads all parameters from the same MD. References load by applicable section, and script sources need reading only for debugging or modification.
-
-Markdown content interpretation is retained inside the creation operation. Tools provide supported building blocks; preserving arbitrary Word layouts, applying narrative composition rules and rendering still require the documented operation and environment capabilities. The former `document-creation` and `markdown-to-word` folders are consolidated into this one autonomous skill.
+The [toolkit](forma/docx/references/toolkit.md) reads typed Markdown tables. `document_tool.py show-preset` also supports repeatable `--section` requests. The creation operation covers Markdown interpretation. The former `document-creation` and `markdown-to-word` folders are consolidated here.
 
 #### XLSX
 
 [XLSX](forma/xlsx/SKILL.md) connects a workbook's inputs, dependencies, names, formatting, charts and print layout. Check stored formulas, recalculate a disposable copy and compare results against an independent calculation. [Examples](forma/xlsx/tests/README.md) include stale cached values and an incomplete sum.
 
+Map [formatting roles](forma/xlsx/operations/presets.md) to specific cells. A new workbook can use preset chart and print settings. A targeted style transfer preserves existing number formats and calculations.
+
 #### PDF
 
 [PDF](forma/pdf/SKILL.md) covers reading by region, selective OCR, conversion, page operations, annotation, forms and release checks. For [scaled drawings](forma/pdf/operations/sheets.md), check each view's measurement data and compare sheet identities across editions.
+
+Use a [selected-page survey](forma/pdf/references/profiles.md#survey) for local questions and full comparisons for release. Request a compact report after comparison.
 
 #### PPTX
 
 [PPTX](forma/pptx/SKILL.md) covers native decks, reference design, template adaptation, run-level editing and comparison. Verify chart references against the embedded workbook and check notes, layout inheritance and slide order. See the [checks](forma/pptx/tests/README.md).
 
-Use the [office examples](forma/tests/office.md) to qualify an end-to-end release or a new runtime. The workbook, document and presentation each provide technical, corporate, minimal and academic Markdown presets. PDF checks the exported representation.
+Pair a theme with the [eight editable layouts](forma/pptx/scripts/gallery.cjs) for new work. For existing slides, establish the master, layout and placeholder relationships before [applying changes](forma/pptx/operations/presets.md).
 
 #### project-space
 

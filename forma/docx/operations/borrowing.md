@@ -1,26 +1,26 @@
 # Borrowing
 
-Input: a Word reference whose design should be reusable. Output: one Markdown preset, required reusable assets and a neutral visual preview. Apply the common principles in `../SKILL.md`; use a lowercase ASCII hyphenated preset name.
+Capture a reusable Word design as one Markdown preset, its required reusable assets and a neutral visual preview. Use a lowercase ASCII hyphenated name.
 
 ## Inspect
 
-Read [preset format](../references/preset-format.md) and the inspection section of [templates/editing](../references/templates-and-editing.md). Inspect the package and render all source pages. Identify semantic roles, inherited/direct formatting, section geometry, themes/fonts, numbering, tables, headers/footers, fields and graphics. Separate repeatable design from exceptional decoration and factual content. Identify cover/body/appendix and first/even-page variants.
+[Inspect the reference](../references/templates-and-editing.md#inspect-before-selecting-an-edit-route) and render all pages. Identify semantic roles, inherited and direct formatting, themes and fonts. Separate repeatable design from exceptional decoration and factual content. Identify cover, body, appendix and first/even-page variants.
 
 ## Capture
 
-Read [CLI](../references/toolkit.md#cli) and [limits](../references/toolkit.md#limits). Select an explicit fallback baseline and section:
+Review the [fallback preset](../references/toolkit.md#show-preset) with `show-preset`. Choose a section and [extract a draft](../references/toolkit.md#extract-preset) at a fresh path.
 
 ```sh
 python scripts/document_tool.py extract-preset INPUT.docx --base technical --section 0 --out DRAFT.md
 ```
 
-Review observed/defaulted paths and direct-formatting diagnostics. Resolve inheritance, custom mappings and unsupported features using only relevant mechanics/design sections. Complete semantic roles, composition, section variants, adaptation, dependencies, provenance/source revision or hash, and coverage limits in the same MD. Distinguish defaults from observations; extraction is a starting draft.
+Review observed and defaulted paths and direct-formatting diagnostics. Resolve [inheritance](../references/docx-mechanics.md#styles), custom mappings and unsupported features. Complete all [preset sections](../references/preset-format.md#sections) in the same MD, including section variants, source revision or hash and coverage limits. Distinguish observations, derived choices and defaults.
 
 Link required reusable graphics from `<name>-assets/`. Missing required dependencies keep the preset draft. Exclude factual source text.
 
 ## Reproduce and review
 
-Build a neutral sample covering every claimed role and section variant. Consult component/composition sections for actual unusual structures. Compare rendered typography, spacing, proportions, tables, transitions, headers/footers and exact settings with the reference. Check editability and [visual QA](../references/visual-qa.md). Repair and repeat, or narrow the declared supported scope. Source pages are inspection material; the library preview contains neutral content.
+Read all draft narrative with `show-preset`. Build a [neutral sample](../references/visual-qa.md#library-sample-verification) covering every claimed role and section variant. Compare rendered typography, spacing, proportions, tables, transitions, headers, footers and exact settings with the reference. Check editability and [verify](review.md#verify). Repair and repeat, or narrow the declared scope. Keep source pages out of the preview.
 
 ## Save
 

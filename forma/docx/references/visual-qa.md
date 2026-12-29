@@ -23,7 +23,7 @@ Check:
 Compare canonical items and intended destination counts. Search for stale contacts, outdated template claims, missing sections and unresolved placeholders. Check facts separately from design. Do not insert uncertainty notes into the final document merely because the build had a missing source; report unresolved issues to the user.
 
 ## Structural gate
-Run document_tool.py validate; reopen with python-docx. Investigate relationship, numbering and media warnings. Compare source media hashes when images must remain unchanged. Check bookmarks, links and equations for requested preservation.
+Run `python scripts/document_tool.py validate OUTPUT.docx --summary` and reopen with python-docx. Investigate relationship, numbering and media warnings. Compare source media hashes when images must remain unchanged. Check bookmarks, links and equations for requested preservation.
 
 ## Library sample verification
 Generate examples with generate_examples.py, validate each, then render and inspect every page. The same semantic sample should exercise title, multiple headings, nested real lists, a data table, a figure/caption, local page fields, native math and a continuation page. Values are explicitly demo data, not source facts.

@@ -1,26 +1,26 @@
 # Adaptation
 
-Input: an existing Word document and selected formatting. Output: a restyled editable document. Apply the common principles in `../SKILL.md`.
+For slot replacement alone, go directly to [template filling](#fill-a-structural-template). The restyling steps below apply only when the design should change.
 
 ## Inspect and map
 
-Read all preset narrative with `show-preset NAME_OR_MD`. Inspect the relevant editing sections in [templates/editing](../references/templates-and-editing.md), then inventory/render the target, including objects, other stories, protected regions and direct formatting. Choose targeted editing, restyling or an authorized necessary rebuild; write a new output path.
+[Inspect and render the target](../references/templates-and-editing.md#inspect-before-selecting-an-edit-route). Separate the reference design from [canonical facts](../references/templates-and-editing.md#facts-versus-design). [Select the design](../references/design-system.md#select-a-design), borrowing first when necessary, and read all preset narrative with `show-preset`.
 
-Map semantic roles, numbering, table types and sections by inspected definitions, not names alone. Separate intentional emphasis from conflicting overrides. Read component/composition sections only for actual elements, content-length constraints or wide objects requiring decisions.
+Map semantic roles, numbering, table types and sections by inspected definitions. Preserve intentional emphasis and clear only verified conflicts. Plan [typography and composition](../references/design-system.md#typography-and-composition) for actual objects, lengths and available space.
 
 ## Apply
 
-Read [CLI](../references/toolkit.md#cli) and [limits](../references/toolkit.md#limits):
+For shared section geometry and matching names, [apply the preset](../references/toolkit.md#apply-preset) to a new output.
 
 ```sh
 python scripts/document_tool.py apply-preset INPUT.docx --preset NAME_OR_MD --out OUTPUT.docx --restyle
 ```
 
-This changes named paragraph styles and shared section geometry only. For differing section variants, apply geometry selectively instead. Implement narrative rules and custom style mappings explicitly with supported helpers or focused OOXML edits; read the corresponding mechanics sections. Preserve meaningful inline overrides and task-local configuration. A one-document adaptation does not update the library.
+For differing [section variants](../references/docx-mechanics.md#sections), apply geometry selectively instead. Implement narrative rules and [custom style mappings](../references/docx-mechanics.md#styles) explicitly with [helpers](../references/toolkit.md#importable-helpers) or focused OOXML edits. Preserve unsupported native objects and report any [limitations](../references/docx-mechanics.md#unsupported-operations).
 
 ## Verify and deliver
 
-Compare source order, coverage/counts, inline markup, media, links, anchors, equations and protected regions; explain material pagination changes. Complete the root verification gate and [visual QA](../references/visual-qa.md), repairing and rerendering as needed. Deliver requested formats and report the applied preset, overrides and specific limitations.
+Compare source order, coverage, counts, inline markup, media, links, anchors, equations and protected regions. [Verify](review.md#verify) and report the applied preset, overrides and material pagination changes.
 
 ## Fill a structural template
 
@@ -28,4 +28,4 @@ Start from an untouched copy of the selected file. Identify editable regions by 
 
 Preserve outer controls, table grid, merge spans, section breaks, run properties and relationships. In a bound control, use an editor that updates the custom XML data source and the displayed value together. Otherwise the next refresh may restore the old value. For repeated rows preserve header rows, regenerate unique IDs, remap references, and check pagination and totals. Do not duplicate a row with embedded relationships blindly. Handle missing optional values according to the template contract. Never substitute invented facts.
 
-Reopen the result. Reconcile every source item and remaining placeholder with the map, including text boxes, document properties and footer boilerplate. Compare the protected regions and rendered pages with the template. If the request was only to borrow the visual system, create a separate preset and leave all sample content behind.
+Reopen the result. Reconcile every source item and remaining placeholder with the map, including text boxes, document properties and footer boilerplate. Compare the protected regions and rendered pages with the template. [Verify](review.md#verify) without applying a preset. For design capture alone use [borrowing](borrowing.md).

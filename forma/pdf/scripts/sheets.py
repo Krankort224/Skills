@@ -76,22 +76,28 @@ def recognize(image, region, visible, native, language):
     return kept, review
 
 
-def survey(source, dpi=72, ocr=None, renders=None):
-    """ocr maps one-based pages to (language, list of region boxes)."""
+def survey(source, dpi=72, ocr=None, renders=None, pages=None):
+    """Return selected pages in source order. OCR maps page numbers to (language, regions)."""
     if not 1 <= dpi <= 600:
         raise ValueError("Choose a bounded proof resolution")
     ocr = ocr or {}
     reader = PdfReader(source)
     if reader.is_encrypted:
         raise ValueError("Protected PDF requires a separate authorized profile")
-    if set(ocr) - set(range(1, len(reader.pages)+1)):
-        raise ValueError("Unknown OCR page")
+    available_pages = range(1, len(reader.pages)+1)
+    selected = available_pages if pages is None else list(pages)
+    if pages is not None and (not selected or len(set(selected)) != len(selected)
+                              or any(type(i) is not int or i not in available_pages for i in selected)):
+        raise ValueError("Select distinct one-based pages from this file")
+    if any(i not in selected for i in ocr):
+        raise ValueError("OCR page outside selection")
     report = []
     with pdfplumber.open(source) as doc, pdfium.PdfDocument(source) as renderer:
         renderer.init_forms()
         if not len(doc.pages) == len(reader.pages) == len(renderer):
             raise ValueError("Page count disagreement")
-        for n, (page, raw) in enumerate(zip(doc.pages, reader.pages), 1):
+        for n in (available_pages if pages is None else sorted(selected)):
+            page, raw = doc.pages[n-1], reader.pages[n-1]
             unit = float(raw.get("/UserUnit", 1))
             if unit <= 0 or page.width*page.height*(dpi*max(1, unit)/72)**2 > 35_000_000:
                 raise ValueError("Check page dimensions or render smaller tiles")
@@ -129,8 +135,19 @@ def survey(source, dpi=72, ocr=None, renders=None):
                                rotation=raw.rotation, user_unit=unit, visible=page.cropbox,
                                viewports=plain(raw.get("/VP")), pixels=proof.size, dpi=dpi,
                                rgb_sha256=hashlib.sha256(proof.tobytes()).hexdigest()))
+            if len(selected) != len(available_pages):
+                report[-1]["source_pages"] = len(available_pages)
             page.close()
     return report
+
+
+def summary(rows):
+    """Projection for reading only. Leave the original evidence intact."""
+    return [dict(page=p["page"], kinds=p["kinds"], text=" ".join(w["text"] for w in p["words"]),
+                 counts={k: len(p[k]) for k in ("words", "vectors", "rasters", "tables")},
+                 ocr=p["ocr"], collisions=p["collisions"], boxes=p["boxes"], rotation=p["rotation"],
+                 user_unit=p["user_unit"], visible=p["visible"], viewports=p["viewports"], dpi=p["dpi"],
+                 pixels=p["pixels"], rgb_sha256=p["rgb_sha256"]) for p in rows]
 
 
 def compare(old, new, old_keys=None, new_keys=None):
@@ -138,6 +155,10 @@ def compare(old, new, old_keys=None, new_keys=None):
     def fingerprint(p):
         return p["rgb_sha256"], tuple(w["text"] for w in p["words"])
 
+    for group in (old, new):
+        if any("vectors" not in p or "source_pages" in p or p["page"] != i
+               for i, p in enumerate(group, 1)):
+            raise ValueError("Compare full surveys in physical order before filtering")
     if (old_keys is None) != (new_keys is None):
         raise ValueError("Need both registers")
     implicit = old_keys is None
@@ -166,5 +187,28 @@ if __name__ == "__main__":
     parser.add_argument("source", type=Path)
     parser.add_argument("--renders", type=Path, help="Existing empty directory")
     parser.add_argument("--dpi", type=int, default=72)
+    parser.add_argument("--page", type=int, action="append", help="One-based survey page, repeatable")
+    parser.add_argument("--summary", action="store_true", help="Compact display after analysis")
+    parser.add_argument("--compare", type=Path, metavar="NEW", help="Compare two full surveys")
+    parser.add_argument("--same-order", action="store_true", help="Pair by verified identical page order")
     args = parser.parse_args()
-    print(json.dumps(survey(**vars(args)), ensure_ascii=False, allow_nan=False))
+    if args.compare and (args.page or args.renders):
+        parser.error("Survey selected pages or render proofs separately from full comparison")
+    if args.same_order and not args.compare:
+        parser.error("--same-order requires --compare")
+    try:
+        rows = survey(args.source, args.dpi, renders=args.renders, pages=args.page)
+        if args.compare:
+            other = survey(args.compare, args.dpi)
+            keys = range(1, len(rows)+1) if args.same_order else None
+            result = compare(rows, other, keys, keys)
+            if args.same_order:
+                result["alignment"] = "caller-confirmed order"
+            if args.summary and not result["reordered"]:
+                result["matched"] = len(result.pop("pairs"))
+        else:
+            result = summary(rows) if args.summary else rows
+    except ValueError as error:
+        parser.error(str(error))
+    print(json.dumps(result, ensure_ascii=False, allow_nan=False,
+                     separators=(",", ":") if args.summary else None))

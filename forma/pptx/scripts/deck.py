@@ -55,7 +55,7 @@ def relations(parts):
         owner = posixpath.join(posixpath.dirname(folder), filename[:-5])
         require(not owner or owner in parts, f"orphan {name}")
         links = edges[owner] = {}
-        for rel in parse(parts[name]):
+        for rel in parse(parts[name]).findall("{*}Relationship"):
             rid, dst = rel.attrib["Id"], rel.attrib["Target"]
             require(rid not in links, f"duplicate {owner} {rid}")
             ext = rel.get("TargetMode") == "External"
@@ -113,6 +113,29 @@ def inventory(parts):
         if kind == "theme":
             report["themes"][name] = [root.get("name"), root.xpath(".//a:latin/@typeface", namespaces=NS)]
     return report
+
+
+def summary(parts):
+    """A structural preview without slide text, URLs, chart values or notes."""
+    edges = relations(parts)
+    order = slides(parts, edges)
+    pages = []
+    for name in order:
+        slide = parse(parts[name])
+        links = list(edges.get(name, {}).values())
+        objects = list(shapes(slide))
+        pages.append({
+            "part": name,
+            "layout": [r["target"] for r in links if r["kind"] == "slideLayout" and not r["external"]],
+            "hidden": slide.get("show") in ("0", "false"),
+            "objects": len(objects),
+            "placeholders": sum(obj["placeholder"] is not None for obj in objects),
+            "tables": sum(obj["table"] for obj in objects),
+            "charts": len(slide.findall(".//c:chart", NS)),
+            "notes": any(r["kind"] == "notesSlide" for r in links),
+            "external": sum(r["external"] for r in links),
+        })
+    return {"slide_count": len(order), "slides": pages}
 
 
 def check_range(book, ref):
@@ -289,9 +312,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("operation", choices=["inventory", "audit", "diff", "edit"])
     parser.add_argument("input")
+    parser.add_argument("--summary", action="store_true", help="compact structural inventory")
     parser.add_argument("--plan", help="UTF-8 JSON edit plan")
     parser.add_argument("--output", help="new file for edit or existing comparison file for diff")
     args = parser.parse_args()
+    if args.summary and args.operation != "inventory":
+        parser.error("--summary requires inventory")
     parts = read(args.input)
     if args.operation in ("edit", "diff") and not args.output:
         parser.error("--output required")
@@ -303,9 +329,11 @@ def main():
         report = diff(parts, result)
     elif args.operation == "diff":
         report = diff(parts, read(args.output))
+    elif args.summary:
+        report = summary(parts)
     else:
         report = inventory(parts) if args.operation == "inventory" else audit(parts)
-    print(json.dumps(report, ensure_ascii=False, indent=2))
+    print(json.dumps(report, ensure_ascii=False, indent=None if args.summary else 2))
 
 
 if __name__ == "__main__":

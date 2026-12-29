@@ -7,9 +7,12 @@ Choose per operation. Use a local environment with approved dependencies already
 From this skill directory, Python 3.10+ with lxml can inspect a trusted small transitional XLSX without invoking a spreadsheet application.
 
 ```sh
+python scripts/workbook.py before.xlsx --summary
 python scripts/workbook.py before.xlsx
 python scripts/workbook.py before.xlsx after.xlsx
 ```
+
+`--summary` samples the first 16 populated literals and 16 formula cells per sheet in stored order. It counts omissions and keeps error, missing-target and empty-cache diagnostics. Cell arrays contain type, stored value and style ID, followed by formula and nonempty formula attributes when present. With two paths it compacts every detected cell difference, retaining before/after diagnostics. Use full mode for complete coverage of stored cells and individual part hashes. Neither mode recalculates.
 
 [The reader](../scripts/workbook.py) produces JSON. It loads the package into memory, assumes standard workbook and string paths and explicit cell addresses, resolves simple internal relationships and lists external targets without opening them. Numeric values are stored as strings to retain their lexical form. Shared and inline strings are flattened. Formula attributes, hidden rows and columns, names, potential risk markers, errors, blank caches and part hashes guide inspection. The second form reports all changed package payloads, changed cell entries and changed metadata categories. Inspect both single-file reports for detail. Keep reports local when values or targets are sensitive.
 

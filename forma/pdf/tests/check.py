@@ -19,7 +19,7 @@ from reportlab.pdfgen.canvas import Canvas
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from modify import assemble, fields, fill, preflight, save
-from sheets import compare, recognize, survey
+from sheets import compare, recognize, summary, survey
 
 
 def pdf_dict(**kwargs):
@@ -144,6 +144,23 @@ def check(folder, font, skip_ocr):
     source = album(folder, font)
     digest = sha256(source.read_bytes()).hexdigest()
     rows = survey(source, renders=folder)
+    subset = survey(source, pages=[4, 2])
+    assert subset == [dict(rows[i], source_pages=4) for i in (1, 3)]
+    for invalid in ([], [0], [5], [1, 1]):
+        try:
+            survey(source, pages=invalid)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Unknown or ambiguous page accepted")
+    for incomplete in (summary(rows), subset, survey(source, pages=[1]), rows[2:3], rows[::-1]):
+        try:
+            keys = range(1, len(incomplete)+1)
+            compare(incomplete, incomplete, keys, keys)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Incomplete comparison evidence accepted")
     assert [p["kinds"] for p in rows] == [["raster"], ["raster", "text"], ["text", "vector"], ["vector"]]
     for p in rows:
         assert all(abs(d/mm-expected) < 0.01 for d, expected in
@@ -173,6 +190,7 @@ def check(folder, font, skip_ocr):
             if tokens[2] != f"A{i}":
                 print("Manual verification required for sheet ID", i, p["ocr"][2])
         assert [w["text"] for w in selected[1]["collisions"]] == ["02"]
+        assert summary(selected)[1]["collisions"] == selected[1]["collisions"]
     else:
         selected = rows
     (folder / "survey.json").write_text(json.dumps(selected, ensure_ascii=False), encoding="utf-8")
@@ -188,6 +206,11 @@ def check(folder, font, skip_ocr):
     del writer.pages[2]["/VP"][1]["/Measure"]
     save(writer, folder / "partial.pdf")
     assert compare(rows, survey(folder / "partial.pdf"))["changes"] == [(3, 3, ["viewports"])]
+    writer = PdfWriter(clone_from=source)
+    axis = writer.pages[2]["/VP"][0]["/Measure"]["/X"][0]
+    axis[NameObject("/C")] = FloatObject(float(axis["/C"]) * 1.2)
+    save(writer, folder / "scale.pdf")
+    assert compare(rows, survey(folder / "scale.pdf"))["changes"] == [(3, 3, ["viewports"])]
     revision = folder / "revision.pdf"
     def step(n, **kw):
         return dict(source=source, page=n, **kw)
@@ -202,7 +225,8 @@ def check(folder, font, skip_ocr):
     assert delta["pairs"] == [(1,1),(2,3),(3,4),(4,5)] and delta["unmatched_new"] == [2]
     assert not delta["reordered"] and not delta["changes"]
     assert compare(revised, rows)["unmatched_old"] == [2]
-    assert compare(rows, rows[::-1])["reordered"]
+    reverse = [dict(row, page=i) for i, row in enumerate(reversed(rows), 1)]
+    assert compare(rows, reverse)["reordered"]
     assert compare(rows, revised[:4], "ABCD", "ADBC")["reordered"]
     try:
         compare(rows, rows, "ABCD", "AABD")
@@ -210,19 +234,27 @@ def check(folder, font, skip_ocr):
         pass
     else:
         raise AssertionError("Duplicate sheet number accepted")
-    for kind in ("text", "line"):
+    for kind in ("text", "line", "shorter"):
         writer = PdfWriter(clone_from=source)
         page = writer.pages[2]
         stream = page.get_contents()
         if kind == "text":
             assert b"1:50" in stream.get_data()
             stream.set_data(stream.get_data().replace(b"1:50", b"1:60"))
+        elif kind == "shorter":
+            # Shorten 100 mm to 80 mm without changing the primitive count.
+            line = b"200 500 m 483.4646 500 l"
+            assert stream.get_data().count(line) == 1
+            stream.set_data(stream.get_data().replace(line, b"200 500 m 426.7717 500 l"))
         else:
             stream.set_data(stream.get_data()+b"\n50 50 m 80 80 l S\n")
         page.replace_contents(stream)
         changed = folder / f"{kind}.pdf"
         save(writer, changed)
-        delta_fields = compare(rows, survey(changed), "ABCD", "ABCD")["changes"]
+        other = survey(changed)
+        if kind == "shorter":
+            assert summary(rows)[2]["counts"] == summary(other)[2]["counts"]
+        delta_fields = compare(rows, other, "ABCD", "ABCD")["changes"]
         expected = "words" if kind == "text" else "vectors"
         assert delta_fields == [(3,3, ["rgb_sha256", expected])], delta_fields
     forms(folder)

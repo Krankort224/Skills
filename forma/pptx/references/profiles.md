@@ -3,8 +3,8 @@
 Choose per operation. Use trusted small files in a private workspace. Keep untrusted inputs isolated, disable active content and link refresh. No external upload or global installation is needed.
 
 - **Native editor.** A compatible local presentation application can instantiate layouts, edit linked objects and inspect reading order. Work on a copy and compare parts after saving. Test application-specific features in the target application. A LibreOffice rendering does not establish PowerPoint behavior.
-- **Package inspection and edits.** [deck.py](../scripts/deck.py) uses Python 3.12 and lxml 6.1.1. Only chart audit needs openpyxl 3.1.5. The profile assumes ordinary Transitional PPTX part paths, internal relative links and files that fit in memory. It neither executes macros nor evaluates formulas. It is not a sandbox or schema validator.
-- **Synthetic creation.** [flow.cjs](../scripts/flow.cjs) uses Node.js 24, pptxgenjs 4.0.1 and jszip 3.10.1. Read the selected Markdown preset beside the script. The fixture accepts three integer flows and a checked positive sum for system П1. Adapt the source captions, ranges and composition for other inputs. For the known A1:B5 example the generator restores the worksheet table binding, header and range and supplies missing default cell formats. Do not apply these repairs to arbitrary inputs.
+- **Package inspection and edits.** [deck.py](../scripts/deck.py) uses Python 3.12 and lxml 6.1.1. The [preset commands](../operations/presets.md) share that Python profile. Only chart audit needs openpyxl 3.1.5. The profile assumes ordinary Transitional PPTX part paths, internal relative links and files that fit in memory. It neither executes macros nor evaluates formulas. It is not a sandbox or schema validator.
+- **Synthetic creation.** [flow.cjs](../scripts/flow.cjs) uses Node.js 24, pptxgenjs 4.0.1 and jszip 3.10.1. The [layouts](../scripts/layouts.cjs) read the selected Markdown preset locally. Keep Node dependencies resolvable from the script directory. The fixture accepts three integer flows and a checked positive sum for system П1. Adapt the source captions, ranges and composition for other inputs. For the known A1:B5 example the generator restores the worksheet table binding, header and range and supplies missing default cell formats. Do not apply these repairs to arbitrary inputs.
 - **Visual checks.** Export copies with an available compatible renderer. One Linux route uses LibreOffice Impress and Poppler. Use fresh profile and output directories, inspect page count, text and fonts, then [review every page](../operations/verify.md).
 
 ```sh
@@ -22,13 +22,14 @@ pdftoppm -scale-to 1600 -png "$stage/pdf/example.pdf" "$stage/page"
 Use paths from the skill directory or pass the script by absolute path. Keep output outside the skill. JSON reports may contain private text and URLs.
 
 ```sh
+python -B scripts/deck.py inventory "$source" --summary
 python -B scripts/deck.py inventory "$source"
 python -B scripts/deck.py edit "$source" --plan "$plan" --output "$copy"
 python -B scripts/deck.py diff "$source" --output "$copy"
 python -B scripts/deck.py audit "$copy"
 ```
 
-Inventory lists part hashes, relationships, themes and local shapes. It includes field text in the run list. For editing, inspect the underlying paragraph first. Each edit addresses a slide part, shape ID, zero-based ordinary text run across paragraphs (excluding fields), expected full text and replacement. A plan can alternatively specify a complete slide permutation by part path. The following plan exercises an isolated run.
+The summary reports slide order and visibility, layouts and counts of objects, tables, charts and external links without text or URLs. Full inventory lists part hashes, relationships, themes and local shapes. It includes field text in the run list. For editing, inspect the underlying paragraph first. Each edit addresses a slide part, shape ID, zero-based ordinary text run across paragraphs (excluding fields), expected full text and replacement. A plan can alternatively specify a complete slide permutation by part path. The following plan exercises an isolated run.
 
 ```json
 {"runs":[["ppt/slides/slide1.xml",3,1,"1510","1610"]]}

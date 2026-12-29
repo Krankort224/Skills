@@ -2,7 +2,6 @@
 import argparse
 import math
 from pathlib import Path
-import re
 import subprocess
 import sys
 
@@ -12,6 +11,7 @@ HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE / "scripts"))
 from workbook import C, S, changed, inspect, parts, tree, write_new, xml
 from calc_copy import convert
+from preset import read, style
 
 SHEET = "xl/worksheets/sheet1.xml"
 CHART = "xl/charts/chart1.xml"
@@ -33,57 +33,48 @@ def expected(values):
             **{f"H{i}": x / 2 for i, x in enumerate(values, 6)}}
 
 
-def palette(name):
-    path = HERE / "assets/presets" / (name + ".md")
-    spec = dict(re.findall(r"^(\w+) = (.+)$", path.read_text(encoding="utf-8"), re.M))
-    return spec["font"], spec["ink"], spec["accent"], spec["wash"]
-
-
 def seed(path, preset="technical"):
-    font, ink, accent, wash = palette(preset)
+    p = read(preset)
+    font, ink, accent = p["font"], p["ink"], p["accent"]
     with path.open("xb") as stream, xlsxwriter.Workbook(stream) as book:
         sheet = book.add_worksheet("Расчёт")
         sheet.hide_gridlines(2)
         sheet.set_paper(9)
         sheet.fit_to_pages(1, 1)
-        sheet.set_margins(0.48, 0.48, 0.52, 0.5)
+        sheet.set_margins(*([float(p["print.margin"])] * 4))
         sheet.center_horizontally()
         sheet.print_area("E1:H28")
-        sheet.set_default_row(23)
-        for col, width in zip("ABCDEFGH", (14, 20, 11, 3, 22, 19, 17, 17)):
+        sheet.set_default_row(float(p["row.height"]))
+        width = float(p["width.measure"])
+        for col, width in zip("ABCDEFGH", (14, 20, 11, 3, float(p["width.category"]), 19, width, width)):
             sheet.set_column(f"{col}:{col}", width)
         book.define_name("FlowsInput", "='Расчёт'!$A$1:$A$3")
 
-        def style(**kwargs):
-            props = dict(font_name=font, font_size=11, font_color=ink, valign="vcenter",
-                         indent=1, align="left")
-            return book.add_format({**props, **kwargs})
+        def cell(role, **overrides):
+            props = {**style(p, role), **overrides}
+            if props["align"] != "center":
+                props["indent"] = 1
+            return book.add_format(dict(valign="vcenter", **props))
 
-        label = style()
-        note = style(font_size=10)
-        heading = style(bg_color=ink, font_color="white", bold=True)
-        title = style(font_size=20, bold=True)
-        value = style(num_format="0.0", align="right")
-        summary = style(bg_color=wash, bold=True)
-        result = style(bg_color=wash, bold=True, num_format="0.0", align="right")
-        raw = style(bg_color=wash, font_color="#104AA2", align="right", num_format="0.0")
-        alert = book.add_format({"bg_color": "#FEE2DE", "font_color": "#831923"})
+        label, unit, note, heading, title = map(cell, ("label", "unit", "note", "heading", "title"))
+        value, summary, result, raw = map(cell, ("value", "summary", "result", "input"))
+        alert = book.add_format({"bg_color": p["warning.fill"], "font_color": p["warning.ink"]})
 
         for i, x in enumerate((145, 325, 1040), 1):
             sheet.write(f"A{i}", x, raw)
             sheet.write(f"B{i}", f"Ветвь {i}", label)
-            sheet.write(f"C{i}", UNITS, label)
+            sheet.write(f"C{i}", UNITS, unit)
         sheet.write_formula("A5", "=SUM(A1:A3)", value, 999)
         sheet.write_formula("A6", "=A5/$A$8", value, 499.5)
         sheet.write("B5", "Сумма", label)
         sheet.write("B6", "Половина", label)
-        sheet.write("C5", UNITS, label)
-        sheet.write("C6", UNITS, label)
-        sheet.write("A8", 2, style(align="right"))
+        sheet.write("C5", UNITS, unit)
+        sheet.write("C6", UNITS, unit)
+        sheet.write("A8", 2, cell("label", align="right"))
         sheet.write("B8", "Делитель", label)
         sheet.write_formula("A10", "=SUM(Flows[Расход])", value, "")
         sheet.write("B10", "По таблице", label)
-        sheet.write("C10", UNITS, label)
+        sheet.write("C10", UNITS, unit)
         sheet.data_validation("A1:A3", {"validate": "decimal", "criteria": ">=", "value": 0,
                               "ignore_blank": False, "error_message": "Введите число от нуля."})
         sheet.conditional_format("A1:A3", {"type": "formula",
@@ -92,8 +83,8 @@ def seed(path, preset="technical"):
             sheet.conditional_format(area, {"type": "formula",
                                      "criteria": "=OR(COUNT($A$1:$A$3)<>3,MIN($A$1:$A$3)<0)",
                                      "format": alert})
-        sheet.merge_range("A12:C12", "Синим отмечены поля ввода.", note)
-        sheet.merge_range("A13:C13", "Красный итог означает ошибку ввода.", note)
+        sheet.merge_range("A12:C12", "Поля ввода — A1:A3.", note)
+        sheet.merge_range("A13:C13", "Подсветка итога — ошибка ввода.", note)
         sheet.merge_range("E1:H1", "ВЕНТИЛЯЦИЯ     /     РАСЧЁТНАЯ ВЕДОМОСТЬ", heading)
         sheet.set_row(1, 42)
         sheet.merge_range("E2:H2", "Расход воздуха по ветвям", title)
@@ -104,7 +95,7 @@ def seed(path, preset="technical"):
         for i, x in enumerate((145, 325, 1040), 1):
             row = i + 5
             sheet.write(f"E{row}", f"Ветвь {i}", label)
-            sheet.write(f"F{row}", UNITS, label)
+            sheet.write(f"F{row}", UNITS, unit)
             sheet.write_formula(f"G{row}", f"=A{i}", value, x)
             sheet.write_formula(f"H{row}", f"=G{row}/$A$8", value, x / 2)
         sheet.write("E10", "Итого", summary)
@@ -113,14 +104,16 @@ def seed(path, preset="technical"):
         sheet.write_formula("H10", "=A6", result, 499.5)
         sheet.merge_range("E12:H12", "Распределение расхода, м³/ч", heading)
         chart = book.add_chart({"type": "column"})
-        chart.add_series({"name": "Расход", "categories": ["Расчёт", 5, 4, 7, 4],
+        chart.add_series({"name": "Расход", "gap": int(p["chart.gap"]),
+                          "categories": ["Расчёт", 5, 4, 7, 4],
                           "values": ["Расчёт", 5, 6, 7, 6], "fill": {"color": accent},
                           "border": {"none": True}, "data_labels": {"value": True,
-                          "font": {"name": font, "size": 11, "color": ink, "bold": True}}})
-        chart.set_x_axis({"num_font": {"name": font, "size": 11}})
+                          "font": {"name": font, "size": float(p["chart.label"]),
+                                   "color": ink, "bold": True}}})
+        chart.set_x_axis({"num_font": {"name": font, "size": float(p["chart.axis"])}})
         chart.set_title({"none": True})
         chart.set_y_axis({"min": 0, "major_gridlines": {"visible": False},
-                          "num_font": {"name": font, "size": 10}})
+                          "num_font": {"name": font, "size": float(p["chart.axis"])}})
         chart.set_chartarea({"border": {"none": True}})
         chart.set_legend({"none": True})
         chart.set_size({"width": 515, "height": 340})
@@ -222,8 +215,7 @@ def run(folder, preset):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("new_folder", type=Path)
-    parser.add_argument("--preset", default="technical",
-                        choices=["technical", "corporate", "minimal", "academic"])
+    parser.add_argument("--preset", default="technical", metavar="NAME_OR_PATH")
     args = parser.parse_args()
     subprocess.run(["soffice", "--version"], check=True)
     run(args.new_folder, args.preset)

@@ -1,10 +1,14 @@
 # Toolkit contract
 
 ## Dependencies and execution
-Use the runtime/dependency rules in `../SKILL.md`. These helpers are original source; they do not vendor an external Word framework. `preset_markdown.py` parses the canonical parameter table without a Markdown-engine dependency; `extract_preset.py` creates a bounded borrowing draft.
+
+Use the environment's Python or Python 3.10+ with `python-docx`, `lxml` and `Pillow`. Use python-docx 1.2+ for independent comment reading. Avoid global or silent installs. Run commands from the skill directory. Set a task-local import path to `scripts/` for Python helpers. Keep temporary outputs outside this folder.
+
+The in-memory tools target modest, trusted transitional Word files. Isolate untrusted archives with memory and expanded-size limits. Discover a [renderer](visual-qa.md#render-contract) when needed.
 
 ## Importable helpers
-Import document_tools from this directory using a task-local Python import path.
+
+Import `document_tools` and consult only applicable rows.
 
 | API | Behavior |
 | --- | --- |
@@ -34,21 +38,46 @@ The example generator resolves fonts from Fontconfig when available and reports 
 `add_text` accepts strings or spans with `text`, `bold`, `italic`, `code` and `link`. List levels are zero-based (0–8); reuse returned concrete numbering IDs for continuation and request a new ID for restarts. Table row lengths must match headers and widths; callers own content and page-fit decisions. `add_figure` preserves raster aspect ratios; `add_omml` accepts native XML, without LaTeX conversion. Fields receive local instructions and optional cached text, with no calculation engine.
 
 ## CLI
-- show-preset NAME_OR_MD [--section HEADING] [--parameter PATH]: validate the complete MD, then print all narrative by default, excluding Parameters. Repeat either selector for exact sections or typed parameter rows; unknown/ambiguous selections fail. Draft viewing is allowed and visibly labeled; ordinary application still rejects drafts. No writes or asset downloads.
-- extract-preset INPUT --base NAME_OR_MD --section INDEX --out DRAFT.md: capture selected section geometry and explicitly defined paragraph-style properties for matching semantic roles. Section index is zero based. Require an explicit base for defaulted fields, write a draft MD, and print extraction diagnostics. Do not overwrite an existing output. Follow the borrowing operation before setting Status: ready.
-- inspect INPUT [--out JSON]: package inventory and validation report. Unspecified page dimensions and margins appear as null.
-- validate INPUT [--expected-text FILE] [--exact-counts] [--out JSON]: fail on structural errors or missing expected text. Match normalized literal lines including manual breaks within a paragraph. Repeated equal lines specify required occurrence counts. Extra repetitions fail only with --exact-counts.
-- new --preset NAME_OR_MD --out DOCX: create a styled empty foundation; refuse existing output paths.
-- apply-preset INPUT --preset NAME_OR_MD --out DOCX --restyle: restyle a copy; refuse same-path overwrite and existing outputs; direct formatting remains. It changes named paragraph styles and shared section geometry only. It does not apply narrative rules, remap custom styles, or handle multiple section variants automatically.
-- generate_examples.py --out DIR: create four two-page semantic examples and a source chart. Does not render or approve them.
-- test_toolkit.py: exercise meaningful integrity and fidelity checks in temporary files, including broken relationship rejection and real list IDs.
-- test_preset_view.py: check narrative completeness, exact selections, drafts, invalid inputs and absence of mutation.
+
+Run the following subcommands with `python scripts/document_tool.py`. For edits, extraction and comparison see [review](../operations/review.md).
+
+### Inspect
+
+`inspect INPUT [--summary] [--out JSON]` reports package errors, warnings, totals, story counts and section geometry. Unspecified dimensions and margins appear as null. Summary mode replaces style names with their count and omits story text. The default includes both in full.
+
+Inspection and validation return 1 on reported errors. Both can replace a separate report instead of printing JSON. Protect all inputs, including expected text. Symbolic link destinations and paths that refer to inputs, including hard links, are rejected.
+
+### Validate
+
+`validate INPUT [--expected-text FILE] [--exact-counts] [--summary] [--out JSON]` runs the [same checks](#inspect) and optionally checks main-body text. Match normalized literal lines including manual breaks within paragraphs. Repeat lines to require multiple occurrences. Missing text fails. Extra repetitions fail only with `--exact-counts`. Summary retains all errors, warnings and coverage diagnostics, including null coverage when the body is unreadable.
+
+### Show-preset
+
+`show-preset NAME_OR_MD` validates the whole Markdown file and shows **all narrative rules** without the parameter table. Read this view before applying a preset. Include dependencies, provenance and limitations. Afterwards, select exact sections with `--section HEADING` or typed rows with `--parameter PATH`. Repeat selectors as needed. Unknown or ambiguous selections fail. Drafts are visibly labeled and unavailable for normal application. No writes or asset downloads.
+
+### Extract-preset
+
+`extract-preset INPUT --base NAME_OR_MD --section INDEX --out DRAFT.md` captures zero-based section geometry and explicit properties of matching semantic paragraph styles. Select a base for defaults. The command requires a new path and prints diagnostics. Follow [borrowing](../operations/borrowing.md#capture) before marking ready.
+
+Inspect inherited and theme settings, absolute line heights, custom roles, numbering, table styles, columns, header/footer bodies, media and direct overrides separately. The extractor reports observations and defaults without copying body text or transferring those structures.
+
+### Apply-preset
+
+`apply-preset INPUT --preset NAME_OR_MD --out DOCX --restyle` requires a new output. It changes named paragraph styles and shared section geometry only, leaving direct formatting in place. Handle narrative rules, custom styles and section variants explicitly. Follow [adaptation](../operations/adaptation.md#apply).
+
+### New
+
+`new --preset NAME_OR_MD --out DOCX` creates a styled empty foundation at a new path. Populate it and implement composition separately as in [creation](../operations/creation.md#author).
+
+### Maintenance checks
+
+- `python scripts/generate_examples.py --out DIR` creates four two-page semantic samples and a source chart. [Render and verify](visual-qa.md#library-sample-verification) separately.
+- `python scripts/test_toolkit.py` exercises integrity and fidelity including broken relationships and real numbering IDs.
+- `python scripts/test_preset_view.py` checks full narrative, selections, draft handling, invalid inputs and immutability.
+- `python tests/test_review.py` checks extraction, protected diagnostic inputs, comments and revision projections using synthetic files.
 
 ## Limits
-No renderer is bundled. No generic Markdown parser, full template copier, arbitrary OOXML repair engine or automatic page balancer is promised. SVG/native Office compatibility, complex revision handling and field refresh require specialized task code/tools. Strict shape preservation is not inferred from successful file reopening.
 
-The borrowing extractor does not resolve inherited/theme formatting, absolute line heights, arbitrary/custom style mappings, linked numbering, table styles, columns, header/footer bodies, media or direct overrides. Its observations identify these review needs without transferring source text. Defaults are explicitly listed in the same MD. Draft status remains until the supported capture has been reviewed and visually reproduced.
+There is no bundled renderer, generic Markdown parser, full template copier, arbitrary OOXML repair engine or automatic page balancer. SVG compatibility, complex revisions and field refresh require specialized tooling. Reopening a file cannot establish shape fidelity.
 
-The loader reads executable settings; implement narrative composition separately after reviewing all narrative with `show-preset`. Parameter-key segments cannot contain dots, backslashes or line breaks; map incompatible roles explicitly. Table pipes are escaped as `\|`; [preset format](preset-format.md) owns serialization and review rules.
-
-Creation, restyling and extraction refuse existing outputs. Inspection and validation may replace a separate report. They reject symbolic link destinations and paths referring to either input, including hard links. Verification and rebuild authority follow the root principles.
+The loader reads executable settings from the same Markdown file. Apply [narrative rules](#show-preset) separately. Follow [preset format](preset-format.md#canonical-parameter-table) for supported paths, escaping and mapping.

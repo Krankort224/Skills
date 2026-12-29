@@ -1,9 +1,21 @@
 # Design system
 
-Use the common principles in `../SKILL.md`; this reference supplies role, font and library details.
+## Select a design
+
+Follow explicit constraints, then the selected reference or preset, supplied brand, library defaults and finally component defaults. For a new document or an authorized restyle use a captured preset or choose a [library preset](#four-concrete-systems). View candidate previews only to compare appearance. For a source whose design needs capture, [borrow](../operations/borrowing.md) first.
+
+Run `python scripts/document_tool.py show-preset NAME_OR_MD`. Read all [narrative rules](toolkit.md#show-preset) before application. Execution loads every parameter from the same Markdown file. Keep overrides task-local. Change a reusable preset only on request and follow [its maintenance rules](preset-format.md#evolution).
+
+## Typography and composition
+
+- Inspect definitions and map [semantic roles](#type-and-roles). Use real Title, Subtitle, Heading and component styles. Match heading depth to the outline. Check [fonts and glyphs](#font-resolution) locally and report material substitutions.
+- Choose cover, TOC and [layout tables](components.md#layout-tables) according to the design. Calculate the [available area](page-composition.md#budget-the-page) per section, including headers, footers and cell padding. Content determines page count.
+- Use genuine [nested lists](components.md#lists), [editable tables](components.md#data-tables) with deliberate widths, repeating headers and automatic row heights, valid links, [bookmarks and fields](components.md#fields-and-navigation) and [native equations](components.md#formulas). Preserve [source images](components.md#images-and-captions) and their proportions. Crop only with authorization.
+- Pair headings with content and images with captions. Check [reading order](page-composition.md#reading-order), linked headers, footers, section transitions and page numbering. Allow long content to flow. [Repair](page-composition.md#repair-decisions) spacing, widths, breaks and block distribution before shrinking type. Preserve meaningful whitespace.
 
 ## Four concrete systems
-Use `show-preset` to read all selected narrative; execution loads its complete parameter table. Preset values are authored defaults, not compliance claims.
+
+Preset values are authored defaults. The library makes no regulatory compliance claims.
 
 | Preset | Purpose | Character | Rendered example |
 | --- | --- | --- | --- |

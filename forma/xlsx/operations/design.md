@@ -1,8 +1,6 @@
 # Create, borrow, adapt and visualize
 
-**Borrow.** Sample actual input, error, result and subtotal cells plus one printed page. Capture theme colors including tints, available font metrics, number format codes, borders, dimensions, conditional priorities, table style and chart defaults by semantic role. Separate observed rules from inferred defaults. Keep a new preset in one Markdown file with parameters, application rules, provenance, dependencies and a neutral example. Exclude source data, identities, macros and links.
-
-**Adapt.** Match roles to named ranges or stable table columns. Establish replaceable cells, protected formulas, reusable row patterns and overflow rules. Map theme and style definitions by meaning. Numeric style IDs are workbook-local. On a copy apply only the intended attributes, retaining data types, number formats, validation, protection, filters, print settings and existing conditional rules unless in scope. Check a populated row, an empty row and an overflow case before extending the pattern.
+Use [presets](presets.md) to borrow a design and [edit](edit.md) to adapt an existing template.
 
 **Create.** Start from one of [technical](../assets/presets/technical.md), [corporate](../assets/presets/corporate.md), [minimal](../assets/presets/minimal.md) or [academic](../assets/presets/academic.md) when no sample controls. Put typed inputs beside units and provenance. Distinguish editable assumptions from observations, formulas and outputs. Reference drivers once, calculate locally and link summary cells. Define behavior for missing, invalid and zero values. Validate input and expose errors even if pasted values bypass validation. Separate stored precision, rounding rules and display precision. Use stable record keys and sortable, rectangular data with unique headers.
 

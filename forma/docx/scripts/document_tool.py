@@ -12,6 +12,8 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     for name in ("inspect", "validate"):
         p = sub.add_parser(name); p.add_argument("input", type=Path); p.add_argument("--out", type=Path)
+        p.add_argument("--summary", action="store_true",
+                       help="Keep all diagnostics and counts, omitting story text and style names")
         if name == "validate":
             p.add_argument("--expected-text", type=Path); p.add_argument("--exact-counts", action="store_true")
     p = sub.add_parser("new"); p.add_argument("--preset", required=True); p.add_argument("--out", type=Path, required=True)
@@ -73,7 +75,12 @@ def main():
                     report["errors"].append("Missing source blocks")
                 if args.exact_counts and coverage["extra_occurrences"]:
                     report["errors"].append("Unexpected source block repetitions")
-    rendered = json.dumps(report, ensure_ascii=False, indent=2)
+    if args.command in ("inspect", "validate") and args.summary:
+        del report["stories"]
+        report["style_count"] = len(report.pop("styles"))
+        rendered = json.dumps(report, ensure_ascii=False, separators=(",", ":"))
+    else:
+        rendered = json.dumps(report, ensure_ascii=False, indent=2)
     if args.command in ("inspect", "validate") and args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         # Replace the report entry without ever truncating a linked file in place.

@@ -20,6 +20,10 @@ def run():
     assert default.startswith("# Technical style preset\n\nStatus: ready\n")
     assert "## Purpose" in default and "## Provenance" in default
     assert "## Parameters" not in default and "| page.width_mm |" not in default
+    for name in ("technical", "academic", "corporate", "minimal"):
+        preview = show_preset(name, sections=["Preview"])
+        assert preview.endswith(f"## Preview\n\n[Preview](../examples/{name}.png)\n")
+        assert (ROOT / "assets" / "examples" / f"{name}.png").is_file()
 
     # Make a real captured draft so the late diagnostics sections are exercised.
     with tempfile.TemporaryDirectory() as tmp:
@@ -32,7 +36,7 @@ def run():
         draft_path.write_text(draft, encoding="utf-8")
         draft_view = show_preset(draft_path)
         for heading in ("Capture observations", "Unobserved defaults",
-                        "Direct formatting observations", "Limitations"):
+                        "Direct formatting observations", "Limitations", "Preview"):
             assert "## " + heading in draft_view
         assert "Status: draft" in draft_view and "## Parameters" not in draft_view
 
@@ -109,7 +113,7 @@ def run():
             raise AssertionError("Duplicate section heading was accepted")
 
     assert hashlib.sha256(technical.read_bytes()).hexdigest() == before
-    print("Passed 22 preset-view behavior checks")
+    print("Passed 22 preset-view behavior checks and four preview selectors")
 
 
 if __name__ == "__main__":

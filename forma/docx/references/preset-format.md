@@ -6,15 +6,15 @@ Store each design in `assets/presets/<name>.md`. The MD is the sole source for e
 
 - Title and `Status: ready` or `Status: draft`.
 - Purpose: intended document types, character and supported scope.
-- Parameters: the one canonical typed parameter table.
 - Semantic roles: mapping source/target roles to styles, sections and components.
 - Composition: title/cover, reading order, page/section variants, graphics and navigation.
 - Adaptation: permitted variations and treatment of different content lengths.
 - Dependencies: fonts, reusable assets and specialized tooling.
 - Provenance and limitations: authored or captured origin, source revision/hash when applicable, observations/defaults, verified coverage and unsupported elements.
-- Preview link, for example `[Preview](../examples/technical.png)`.
+- Preview with a link such as `[Preview](../examples/technical.png)`. Drafts can record pending work here.
+- Parameters with the one canonical typed table.
 
-Keep all reusable knowledge about this preset here. References describe generic mechanics; they do not own individual preset values.
+Keep all reusable knowledge about this preset here. Place `## Preview` immediately before `## Parameters` in new library entries. Preserve the link when separating it from Provenance in older entries. References describe generic mechanics.
 
 ## Canonical parameter table
 
