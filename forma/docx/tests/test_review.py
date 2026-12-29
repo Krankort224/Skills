@@ -1,11 +1,16 @@
 """Run with Python and python-docx >=1.2. Only generated documents are edited."""
+import json
 from pathlib import Path
+import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
 
 from docx import Document
 from docx.enum.section import WD_SECTION
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Mm
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
@@ -47,6 +52,88 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(len(story['equations']), 1)
         key = 'word/' + story['images'][0]['target']
         self.assertEqual((self.base / 'images' / data['media'][key]).read_bytes(), self.parts[key])
+
+    def cli(self, verb, out, *options, code=0):
+        script = Path(dt.__file__).with_name('document_tool.py')
+        proc = subprocess.run([sys.executable, '-B', script, verb, self.source, '--out', out, *options],
+                              capture_output=True, cwd=self.base)
+        self.assertEqual(proc.returncode, code, proc.stderr)
+
+    def test_protect_diagnostic_inputs(self):
+        original = self.source.read_bytes()
+        facts = self.base / 'expected.txt'
+        facts.write_text('5 мВт', encoding='utf-8')
+        self.cli('validate', facts, '--expected-text', facts, code=2)
+        self.assertEqual(facts.read_text(encoding='utf-8'), '5 мВт')
+        report = self.base / 'report.json'
+        for verb in ('inspect', 'validate'):
+            self.cli(verb, self.source, code=2)
+            self.cli(verb, report)
+            self.assertEqual(json.loads(report.read_text(encoding='utf-8'))['errors'], [])
+            self.assertEqual(self.source.read_bytes(), original)
+
+    def test_linked_reports(self):
+        original = self.source.read_bytes()
+        for kind in ('hardlink_to', 'symlink_to'):
+            with self.subTest(kind=kind):
+                alias = self.base / kind
+                try:
+                    getattr(alias, kind)(self.source)
+                except (OSError, NotImplementedError) as exc:
+                    self.skipTest(str(exc))
+                for verb in ('inspect', 'validate'):
+                    self.cli(verb, alias, code=2)
+                    self.assertTrue(alias.samefile(self.source))
+                    self.assertEqual(self.source.read_bytes(), original)
+
+    def test_multiline_and_optional_geometry(self):
+        doc = Document()
+        p = doc.add_paragraph('А\tБ\nВ')
+        p.paragraph_format.tab_stops.add_tab_stop(Mm(12))
+        p.runs[0]._r.append(OxmlElement('w:cr'))
+        p.add_run('В')
+        section = doc.sections[0]._sectPr
+        for tag in ('w:pgMar', 'w:pgSz'):
+            section.remove(section.find(qn(tag)))
+        doc.save(self.source)
+        self.assertEqual(r.visible(p._p), 'А\tБ\nВ\nВ')
+        self.assertEqual(dt.body_text(self.source), ['А\tБ\nВ\nВ'])
+        report, facts = self.base / 'report.json', self.base / 'expected.txt'
+        facts.write_text('А Б\nВ\nВ', encoding='utf-8')
+        self.cli('validate', report, '--expected-text', facts, '--exact-counts')
+        geometry = json.loads(report.read_text(encoding='utf-8'))['geometry'][0]
+        self.assertIsNone(geometry['margins_mm']['left'])
+        self.assertIsNone(geometry['width_mm'])
+        facts.write_text('А Б\nВ', encoding='utf-8')
+        self.cli('validate', report, '--expected-text', facts, '--exact-counts', code=1)
+        self.assertEqual(json.loads(report.read_text(encoding='utf-8'))['coverage']['extra_occurrences'],
+                         {'В': 1})
+
+    def test_generated_properties(self):
+        doc = dt.new_document()
+        zoom = doc.settings.element.find(qn('w:zoom'))
+        if zoom is not None:
+            self.assertIsNotNone(zoom.get(qn('w:percent')))
+            zoom.set(qn('w:percent'), '135')
+        config = dt.load_preset('technical')
+        dt.apply_preset(doc, config)
+        if zoom is not None:
+            self.assertEqual(zoom.get(qn('w:percent')), '135')
+        dt.add_list(doc, 'Список', ordered=True)
+        nums = doc.part.numbering_part.element
+        abstract = nums.findall(qn('w:abstractNum'))[-1]
+        self.assertLess(nums.index(abstract), nums.index(nums.find(qn('w:num'))))
+        for level in abstract.findall(qn('w:lvl')):
+            self.assertLess(level.index(level.find(qn('w:suff'))), level.index(level.find(qn('w:lvlText'))))
+        table = dt.add_data_table(doc, ['П1'], [['145']], [40], config)
+        props = table._tbl.tblPr
+        self.assertLess(props.index(props.find(qn('w:tblBorders'))), props.index(props.find(qn('w:tblLayout'))))
+        for row in table.rows:
+            cell = row.cells[0]._tc.tcPr
+            self.assertEqual(cell.find(qn('w:shd')).get(qn('w:val')), 'clear')
+            self.assertEqual([n.tag for n in cell][-3:], list(map(qn, ['w:shd', 'w:tcMar', 'w:vAlign'])))
+            self.assertEqual([n.tag for n in cell.find(qn('w:tcMar'))],
+                             list(map(qn, ['w:top', 'w:left', 'w:bottom', 'w:right'])))
 
     def test_independent_reference(self):
         doc = Document(self.source)

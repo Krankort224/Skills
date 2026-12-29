@@ -126,6 +126,11 @@ def check_range(book, ref):
     x, y, xx, yy = range_boundaries(addr)
     require(1 <= x <= xx <= sheet.max_column and 1 <= y <= yy <= sheet.max_row
             and (x == xx or y == yy), f"invalid series range {formula}")
+    for table in sheet.tables.values():
+        left, top, right, bottom = range_boundaries(table.ref)
+        if x <= right and xx >= left and y <= bottom and yy >= top:
+            require(left <= x <= xx <= right and top <= y <= yy <= bottom,
+                    f"series crosses table boundary {table.ref}: {formula}")
     kind = ET.QName(ref).localname
     cache = ref.find("c:" + kind.removesuffix("Ref") + "Cache", NS)
     require(cache is not None, f"missing cache {formula}")
@@ -159,7 +164,10 @@ def check_tables(payload):
         require(re.fullmatch(r"[A-Z]{1,3}[1-9]\d*:[A-Z]{1,3}[1-9]\d*", ref),
                 f"invalid table range {name} {ref!r}")
         x, y, xx, yy = range_boundaries(ref)
-        width = len(table.findall(f"{prefix}tableColumns/{prefix}tableColumn"))
+        columns = table.find(prefix + "tableColumns")
+        require(columns is not None, f"missing table columns {name}")
+        width = len(columns.findall(prefix + "tableColumn"))
+        require(columns.get("count", str(width)) == str(width), f"table column count {name}")
         require(1 <= x <= xx <= 16384 and 1 <= y <= yy <= 1048576 and width == xx-x+1,
                 f"inconsistent table dimensions {name} {ref!r}")
     edges = relations(data)
@@ -171,8 +179,19 @@ def check_tables(payload):
     require(tables == set(attached) and len(tables) == len(attached), "detached or repeated table")
 
 
+def check_axes(root, name):
+    for plot in root.findall(".//c:plotArea", NS):
+        defined = plot.xpath("./c:catAx/c:axId/@val | ./c:dateAx/c:axId/@val | ./c:valAx/c:axId/@val",
+                             namespaces=NS)
+        for chart in plot.findall("c:barChart", NS):
+            refs = [n.get("val") for n in chart.findall("c:axId", NS)]
+            require(len(refs) == len(set(refs)) == 2 and all(defined.count(i) == 1 for i in refs),
+                    f"invalid 2D bar chart axes in {name}")
+
+
 def audit(parts):
     from openpyxl import load_workbook
+    from openpyxl.utils import range_boundaries
 
     edges = relations(parts)
     report = dict(slides=slides(parts, edges), charts={})
@@ -181,6 +200,11 @@ def audit(parts):
         if not name.startswith("ppt/") or not name.endswith(".xml"):
             continue
         root = parse(data)
+        if name == MAIN:
+            notes = root.find("p:notesMasterIdLst", NS)
+            if notes is not None:
+                require(root.index(notes) < root.index(root.find("p:sldIdLst", NS)),
+                        "notesMasterIdLst must precede sldIdLst")
         ids = root.xpath(".//p:cNvPr/@id", namespaces=NS)
         require(len(ids) == len(set(ids)), f"duplicate shape ID {name}")
         for rid in root.xpath(".//@r:id | .//@r:embed | .//@r:link", namespaces=NS):
@@ -189,11 +213,20 @@ def audit(parts):
             referenced.add(resolve(edges, name, chart.get(RID), "chart"))
         if ET.QName(root).localname != "chartSpace":
             continue
+        check_axes(root, name)
         ext = root.find("c:externalData", NS)
         require(ext is not None, f"missing embedded data {name}")
         path = resolve(edges, name, ext.get(RID), "package")
         check_tables(parts[path])
         book = load_workbook(BytesIO(parts[path]), data_only=False, keep_links=False)
+        for sheet in book.worksheets:
+            for table in sheet.tables.values():
+                left, top, right, bottom = range_boundaries(table.ref)
+                require(bottom <= sheet.max_row and right <= sheet.max_column,
+                        f"table outside populated sheet {table.ref}")
+                if table.headerRowCount:
+                    headers = [sheet.cell(top, x).value for x in range(left, right + 1)]
+                    require(headers == table.column_names, f"table headers differ for {table.name}")
         series = root.findall(".//c:ser", NS)
         require(series, f"unsupported chart {name}")
         result = []

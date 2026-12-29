@@ -10,6 +10,7 @@ Import document_tools from this directory using a task-local Python import path.
 | --- | --- |
 | load_preset(name_or_path, allow_draft=False) | Read validated single-file Markdown settings by library name or MD path; reject drafts by default |
 | resolve_fonts(config, available_fonts=None) | Resolve a copied preset against supplied font names or Fontconfig; return effective settings and substitutions |
+| new_document() | Create a blank python-docx document and supply a missing zoom percentage in its default settings |
 | apply_preset(doc, config, geometry=True) | Set named paragraph styles and optionally geometry |
 | add_text(parent, text_or_spans, style) | Add editable text; spans accept text/bold/italic/code/link |
 | add_list(parent, text, level=0, ordered=False, num_id=None, config=None) | Add real nine-level numbering; return paragraph and concrete ID |
@@ -35,8 +36,8 @@ The example generator resolves fonts from Fontconfig when available and reports 
 ## CLI
 - show-preset NAME_OR_MD [--section HEADING] [--parameter PATH]: validate the complete MD, then print all narrative by default, excluding Parameters. Repeat either selector for exact sections or typed parameter rows; unknown/ambiguous selections fail. Draft viewing is allowed and visibly labeled; ordinary application still rejects drafts. No writes or asset downloads.
 - extract-preset INPUT --base NAME_OR_MD --section INDEX --out DRAFT.md: capture selected section geometry and explicitly defined paragraph-style properties for matching semantic roles. Section index is zero based. Require an explicit base for defaulted fields, write a draft MD, and print extraction diagnostics. Do not overwrite an existing output. Follow the borrowing operation before setting Status: ready.
-- inspect INPUT --out JSON: package inventory and validation report; no mutation.
-- validate INPUT [--expected-text FILE]: fail on structural errors or missing expected text. Inventory lines are literal text, not Markdown. Repeated equal lines specify required occurrence counts; extra occurrence counts are warnings unless --exact-counts is given.
+- inspect INPUT [--out JSON]: package inventory and validation report. Unspecified page dimensions and margins appear as null.
+- validate INPUT [--expected-text FILE] [--exact-counts] [--out JSON]: fail on structural errors or missing expected text. Match normalized literal lines including manual breaks within a paragraph. Repeated equal lines specify required occurrence counts. Extra repetitions fail only with --exact-counts.
 - new --preset NAME_OR_MD --out DOCX: create a styled empty foundation; refuse existing output paths.
 - apply-preset INPUT --preset NAME_OR_MD --out DOCX --restyle: restyle a copy; refuse same-path overwrite and existing outputs; direct formatting remains. It changes named paragraph styles and shared section geometry only. It does not apply narrative rules, remap custom styles, or handle multiple section variants automatically.
 - generate_examples.py --out DIR: create four two-page semantic examples and a source chart. Does not render or approve them.
@@ -50,4 +51,4 @@ The borrowing extractor does not resolve inherited/theme formatting, absolute li
 
 The loader reads executable settings; implement narrative composition separately after reviewing all narrative with `show-preset`. Parameter-key segments cannot contain dots, backslashes or line breaks; map incompatible roles explicitly. Table pipes are escaped as `\|`; [preset format](preset-format.md) owns serialization and review rules.
 
-Creation, restyling and extraction refuse existing outputs; restyling also refuses same-path overwrite. Inspection/validation reports may replace their specified report path. Verification and rebuild authority follow the root principles.
+Creation, restyling and extraction refuse existing outputs. Inspection and validation may replace a separate report. They reject symbolic link destinations and paths referring to either input, including hard links. Verification and rebuild authority follow the root principles.

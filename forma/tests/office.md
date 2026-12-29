@@ -26,7 +26,20 @@ Give a fresh session one request at a time, without the expected column. Keep th
 
 Resolve each complete skill from the same current source version. For an independent installation check, place a copy directly under a new temporary directory. Run from an unrelated working directory by absolute script path. Do not rely on sibling skills, a project map in the installation, a particular checkout depth or untracked resources. Check entry names, agent prompts, links and presets. Use the relevant dependency profile. Keep generated files outside the source.
 
-Run both DOCX baseline scripts, [revision cases](../docx/tests/test_review.py), [XLSX cases](../xlsx/tests/README.md), [PDF cases](../pdf/tests/README.md) and [PPTX cases](../pptx/tests/README.md). Use a dedicated profile for each application run. A skipped engine, OCR language, visual check or native host is a gap.
+Include the [repository license](../../LICENSE) and retain all notices. For example, from the Forma directory run the following for the selected format and check the copy before testing it.
+
+```sh
+set -eu
+format=docx
+dest="$(mktemp -d)/$format"
+cp -R "$format" "$dest"
+cp ../LICENSE "$dest/LICENSE"
+cmp ../LICENSE "$dest/LICENSE"
+```
+
+Run both DOCX baseline scripts, [revision and diagnostic cases](../docx/tests/test_review.py), [XLSX cases](../xlsx/tests/README.md), [PDF cases](../pdf/tests/README.md) and [PPTX cases](../pptx/tests/README.md). Use a dedicated profile for each application run. A skipped engine, OCR language, visual check or native host is a gap.
+
+Validate generated XML parts against the applicable OOXML schemas where available. Include settings, numbering, slide and notes masters, charts and embedded sheets. Record the schema edition, extension handling and coverage separately. A successful render or built-in audit does not establish schema validity.
 
 ## Paired example
 

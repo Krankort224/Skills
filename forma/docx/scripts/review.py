@@ -11,7 +11,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 from lxml import etree as ET
 
-from document_tools import NS, PARSER, package_report
+from document_tools import NS, PARSER, package_report, paragraph_text
 
 MAIN = 'word/document.xml'
 W = '{' + NS['w'] + '}'
@@ -51,11 +51,8 @@ def write(parts, path):
 
 
 def visible(p):
-    # Deletions use delText. Identify moves and report them separately.
-    symbols = {W+'tab': '\t', W+'br': '\n', W+'cr': '\n'}
-    return ''.join(e.text or '' if e.tag == W+'t' else symbols.get(e.tag, '')
-                   for e in p.iter() if next(e.iterancestors(W+'p'), None) is p
-                   and not any(a.tag in (W+'del', W+'moveFrom') for a in e.iterancestors()))
+    # Equations have their own extraction and comparison channel.
+    return paragraph_text(p, math=False)
 
 
 def extract(parts, media=None):

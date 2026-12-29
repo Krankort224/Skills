@@ -182,7 +182,7 @@ The former `level-1/learning` was retired. Its [last Level-1 contract](https://g
 
 The original plan used `level-3/word/` → `level-3/docx/`. Under the zone layout the source move is `forma/word/` → `forma/docx/`. Change the activation from `$word` to `$docx`, including saved prompts, and update paths to the same toolkit filenames. On an explicitly requested local migration, reconcile local presets and their dependencies before retiring the old entry. Test discovery with one active DOCX entry. No compatibility directory is needed.
 
-Use [Forma](forma/AGENTS.md) from current main or transfer the complete selected skill folder directly to the requested skills directory. Preserve relative asset paths and the Python or Node dependencies in its profile. Test from outside the directory. The cross-format exercise is optional and lives outside the individual folders.
+Use [Forma](forma/AGENTS.md) from current main or transfer the complete selected skill folder directly to the requested skills directory. Include an unchanged copy of the repository [LICENSE](LICENSE) inside each standalone folder and retain third-party notices. Preserve relative asset paths and the Python or Node dependencies in its profile. [Test from outside the directory](forma/tests/office.md#shared-source-and-standalone-copies). The cross-format exercise is optional and lives outside the individual folders.
 
 #### Adopting tooling
 

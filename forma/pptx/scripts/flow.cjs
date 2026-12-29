@@ -107,13 +107,21 @@ async function flow(file, values, total, revision, preset = 'technical', testLin
   // Normalize exporter quirks in these generated parts only.
   const zip = await JSZip.loadAsync(await ppt.write({outputType: 'nodebuffer'}))
   await normalizeWorkbook(zip)
+  const main = 'ppt/presentation.xml'
+  const presentation = await zip.file(main).async('string')
+  zip.file(main, presentation.replace(
+    /(<p:sldIdLst>.*?<\/p:sldIdLst>)\s*(<p:notesMasterIdLst>.*?<\/p:notesMasterIdLst>)/s, '$2$1'))
   const first = 'ppt/slides/slide1.xml'
   const xml = await zip.file(first).async('string')
   const unique = xml.replace('<p:nvGraphicFramePr><p:cNvPr id="2"', '<p:nvGraphicFramePr><p:cNvPr id="5"')
   zip.file(first, unique.replaceAll(/<\/a:r><a:pPr[^>]*><a:buNone\/><\/a:pPr><a:r>/g, '</a:r><a:r>'))
   const plot = 'ppt/charts/chart1.xml'
   const data = await zip.file(plot).async('string')
-  zip.file(plot, data.replace(/(<c:dLbls>.*?<\/c:dLbls>)(.*?<\/c:dPt>)(<c:cat>)/s, '$2$1$3'))
+  // The 2D fixture has only a category and a value axis. Omit the exporter's depth axis.
+  const axes = [...data.matchAll(/<c:(?:cat|val)Ax>\s*(<c:axId val="\d+"\/>)/g)].map(m => m[1])
+  if (axes.length !== 2 || axes[0] === axes[1]) throw Error('Unexpected chart axes')
+  zip.file(plot, data.replace(/(<c:dLbls>.*?<\/c:dLbls>)(.*?<\/c:dPt>)(<c:cat>)/s, '$2$1$3')
+    .replace(/(?:<c:axId val="\d+"\/>\s*)+(?=<\/c:barChart>)/, axes.join('')))
   fs.writeFileSync(file, await zip.generateAsync({type: 'nodebuffer', compression: 'DEFLATE'}), {flag: 'wx'})
 }
 

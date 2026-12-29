@@ -3,7 +3,6 @@ import argparse
 from pathlib import Path
 import sys
 
-from docx import Document
 from docx.shared import Pt
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import document_tools as dt
@@ -13,7 +12,7 @@ def build(values, total, revision, path):
     if len(values) != 3 or min(values) < 0 or total != sum(values) or revision < 1:
         raise ValueError('Check three non-negative inputs, total and revision')
     cfg, substitutions = dt.resolve_fonts(dt.load_preset('technical'))
-    doc = Document()
+    doc = dt.new_document()
     dt.apply_preset(doc, cfg)
     doc.core_properties.title = 'Расход воздуха в системе П1'
     dt.add_text(doc, f'ВЕНТИЛЯЦИЯ     /     РЕДАКЦИЯ {revision}', 'Metadata')

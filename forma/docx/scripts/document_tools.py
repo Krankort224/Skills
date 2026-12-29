@@ -31,6 +31,15 @@ NS = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
 PARSER = etree.XMLParser(resolve_entities=False, no_network=True)
 
 
+def new_document():
+    """Complete the blank python-docx template without altering an existing document."""
+    doc = Document()
+    zoom = doc.settings.element.find(qn("w:zoom"))
+    if zoom is not None and zoom.get(qn("w:percent")) is None:
+        zoom.set(qn("w:percent"), "100")
+    return doc
+
+
 def resolve_preset_path(name_or_path):
     """Resolve one built-in preset name or explicit Markdown path."""
     path = Path(name_or_path)
@@ -147,7 +156,8 @@ def create_numbering(doc, ordered=False, config=None):
     for level in range(9):
         lvl = OxmlElement("w:lvl"); lvl.set(qn("w:ilvl"), str(level))
         for tag, val in (("start", "1"), ("numFmt", "decimal" if ordered else "bullet"),
-                         ("lvlText", "%" + str(level + 1) + "." if ordered else "•"), ("lvlJc", "left"), ("suff", "tab")):
+                         ("suff", "tab"), ("lvlText", "%" + str(level + 1) + "." if ordered else "•"),
+                         ("lvlJc", "left")):
             node = OxmlElement("w:" + tag); node.set(qn("w:val"), val); lvl.append(node)
         settings = config["list"] if config else {"indent_mm": 5, "hanging_mm": 3, "level_step_mm": 6}
         pp = OxmlElement("w:pPr"); ind = OxmlElement("w:ind")
@@ -156,9 +166,10 @@ def create_numbering(doc, ordered=False, config=None):
         ind.set(qn("w:hanging"), str(round(settings["hanging_mm"] * 1440 / 25.4)))
         tabs = OxmlElement("w:tabs"); tab = OxmlElement("w:tab"); tab.set(qn("w:val"), "num"); tab.set(qn("w:pos"), left); tabs.append(tab)
         pp.append(tabs); pp.append(ind); lvl.append(pp); abstract.append(lvl)
-    root.append(abstract)
+    root.insert_element_before(abstract, "w:num", "w:numIdMacAtCleanup")
     num = OxmlElement("w:num"); num.set(qn("w:numId"), str(nid))
-    ref = OxmlElement("w:abstractNumId"); ref.set(qn("w:val"), str(aid)); num.append(ref); root.append(num)
+    ref = OxmlElement("w:abstractNumId"); ref.set(qn("w:val"), str(aid)); num.append(ref)
+    root.insert_element_before(num, "w:numIdMacAtCleanup")
     return nid
 
 
@@ -181,15 +192,22 @@ def add_list(parent, text, level=0, ordered=False, num_id=None, config=None, sty
 
 
 def set_cell_padding(cell, **values_mm):
+    sides = ("top", "start", "left", "bottom", "end", "right")
+    if values_mm.keys() - set(sides):
+        raise ValueError("Unknown cell margin")
     props = cell._tc.get_or_add_tcPr()
     old = props.find(qn("w:tcMar"))
     if old is not None:
         props.remove(old)
     mar = OxmlElement("w:tcMar")
-    for side, value in values_mm.items():
+    for side in sides:
+        if side not in values_mm:
+            continue
+        value = values_mm[side]
         node = OxmlElement("w:" + side)
         node.set(qn("w:w"), str(round(value * 1440 / 25.4))); node.set(qn("w:type"), "dxa"); mar.append(node)
-    props.append(mar)
+    props.insert_element_before(mar, "w:textDirection", "w:tcFitText", "w:vAlign", "w:hideMark",
+                                "w:headers", "w:cellIns", "w:cellDel", "w:cellMerge", "w:tcPrChange")
 
 
 def set_table_borders(table, color="D9D9D9", width_pt=0.5, visible=True):
@@ -201,7 +219,8 @@ def set_table_borders(table, color="D9D9D9", width_pt=0.5, visible=True):
     for side in ("top", "left", "bottom", "right", "insideH", "insideV"):
         e = OxmlElement("w:" + side); e.set(qn("w:val"), "single" if visible else "nil")
         e.set(qn("w:sz"), str(round(width_pt * 8))); e.set(qn("w:color"), color); borders.append(e)
-    props.append(borders)
+    props.insert_element_before(borders, "w:shd", "w:tblLayout", "w:tblCellMar", "w:tblLook",
+                                "w:tblCaption", "w:tblDescription", "w:tblPrChange")
 
 
 def _set_widths(table, widths):
@@ -227,13 +246,16 @@ def add_data_table(doc, headers, rows, widths_mm, config):
         if index == 0 and config["table"]["repeat_header"]:
             row._tr.get_or_add_trPr().append(OxmlElement("w:tblHeader"))
         for cell, value in zip(row.cells, values):
-            cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
-            set_cell_padding(cell, **config["table"]["padding_mm"])
             p = cell.paragraphs[0]; p.style = "Table Text"; run = p.add_run(str(value))
             if index == 0:
                 run.bold = True; run.font.color.rgb = RGBColor.from_string(config["palette"]["table_header_text"])
             fill = config["palette"]["table_header"] if index == 0 else (config["palette"]["alternating_row"] if index % 2 == 0 else "FFFFFF")
-            shading = OxmlElement("w:shd"); shading.set(qn("w:fill"), fill); cell._tc.get_or_add_tcPr().append(shading)
+            shading = OxmlElement("w:shd")
+            shading.set(qn("w:val"), "clear")
+            shading.set(qn("w:fill"), fill)
+            cell._tc.get_or_add_tcPr().append(shading)
+            set_cell_padding(cell, **config["table"]["padding_mm"])
+            cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
     return table
 
 
@@ -285,8 +307,19 @@ def add_omml(paragraph, xml):
     paragraph._p.append(root)
 
 
+def paragraph_text(p, *, math=True):
+    """One paragraph's current text, excluding nested paragraphs and removed runs."""
+    separators = {qn("w:tab"): "\t", qn("w:br"): "\n", qn("w:cr"): "\n"}
+    text = {qn("w:t"), qn("m:t")} if math else {qn("w:t")}
+    return "".join((e.text or "") if e.tag in text else separators[e.tag]
+                   for e in p.iter(*text, *separators)
+                   if (e.tag in text or e.getparent().tag == qn("w:r"))
+                   and next(e.iterancestors(qn("w:p")), None) is p
+                   and next(e.iterancestors(qn("w:del"), qn("w:moveFrom")), None) is None)
+
+
 def _texts(root):
-    return ["".join(p.xpath(".//w:t/text() | .//m:t/text()", namespaces=NS)) for p in root.xpath(".//w:p", namespaces=NS)]
+    return [paragraph_text(p) for p in root.iter(qn("w:p"))]
 
 
 def body_text(path):
@@ -299,8 +332,11 @@ def normalize_text(text):
 
 
 def source_coverage(path, expected_lines):
-    actual = collections.Counter(normalize_text(line) for line in body_text(path) if normalize_text(line))
-    expected = collections.Counter(normalize_text(line) for line in expected_lines if normalize_text(line))
+    def counts(blocks):
+        return collections.Counter(normalize_text(line) for block in blocks
+                                   for line in block.splitlines() if line.strip())
+    actual = counts(body_text(path))
+    expected = counts(expected_lines)
     missing = {text: count - actual[text] for text, count in expected.items() if actual[text] < count}
     extra = {text: actual[text] - count for text, count in expected.items() if actual[text] > count}
     return {"expected_blocks": sum(expected.values()), "missing": missing, "extra_occurrences": extra}
@@ -372,8 +408,10 @@ def package_report(path):
         geometry, styles = [], []
         try:
             doc = Document(path)
-            geometry = [{"width_mm": round(s.page_width.mm, 2), "height_mm": round(s.page_height.mm, 2),
-                         "margins_mm": {k: round(getattr(s, k + "_margin").mm, 2) for k in ("left","right","top","bottom")}} for s in doc.sections]
+            def mm(length):
+                return None if length is None else round(length.mm, 2)
+            geometry = [{"width_mm": mm(s.page_width), "height_mm": mm(s.page_height),
+                         "margins_mm": {k: mm(getattr(s, k + "_margin")) for k in ("left","right","top","bottom")}} for s in doc.sections]
             styles = [s.name for s in doc.styles]
         except Exception as exc:
             errors.append("High-level reopen failed: " + str(exc))

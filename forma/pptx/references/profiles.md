@@ -34,4 +34,6 @@ Inventory lists part hashes, relationships, themes and local shapes. It includes
 {"runs":[["ppt/slides/slide1.xml",3,1,"1510","1610"]]}
 ```
 
-Diff reports changed part paths including additions and removals. Review the actual differences. Audit checks the conventional embedded table paths, rectangular ranges, column counts and worksheet bindings. It follows conventional chart links and compares dense one-dimensional A1 references against literal embedded cells. Unsupported inputs can fail or remain outside coverage. Check external books, dynamic ranges, scatter axes, true multilevel categories, sparse data, fields, chart extensions and inherited styles separately. An empty chart set needs reconciliation with the expected inventory.
+Diff reports changed part paths including additions and removals. Review the actual differences. Audit checks notes-master order and the two axis references on 2D bar charts. It follows conventional chart links and compares dense one-dimensional A1 references against literal embedded cells. For worksheet tables it checks bindings, bounds, column counts and headers. It flags series crossing a table boundary and tables extending past populated cells. Review intentional exceptions separately.
+
+This is a targeted audit. Check external books, dynamic ranges, scatter axes, true multilevel categories, sparse data, fields, chart extensions and inherited styles separately. An empty chart set needs reconciliation with the expected inventory.

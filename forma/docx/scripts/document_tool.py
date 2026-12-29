@@ -2,8 +2,9 @@
 import argparse
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from docx import Document
-from document_tools import apply_preset, load_preset, package_report, source_coverage
+from document_tools import apply_preset, load_preset, new_document, package_report, source_coverage
 
 
 def main():
@@ -26,6 +27,11 @@ def main():
     p.add_argument("--parameter", action="append", default=[], metavar="PATH",
                    help="Show exactly this case-sensitive dotted parameter path; repeatable")
     args = parser.parse_args()
+    if args.command in ("inspect", "validate") and args.out:
+        inputs = [args.input, getattr(args, "expected_text", None)]
+        if args.out.is_symlink() or (args.out.exists() and any(
+                src and args.out.samefile(src) for src in inputs)):
+            parser.error("Use a report path separate from all inputs and links")
     if args.command == "show-preset":
         from preset_view import show_preset
         try:
@@ -39,15 +45,19 @@ def main():
         if args.out.suffix.lower() != ".md": parser.error("Draft output must be .md")
         draft, report = extract_preset(args.input, args.base, args.section)
         args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(draft, encoding="utf-8")
+        with args.out.open("x", encoding="utf-8") as f:
+            f.write(draft)
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return 0
     if args.command in ("new", "apply-preset"):
         if args.command == "apply-preset" and args.input.resolve() == args.out.resolve():
             parser.error("Refusing same-path input overwrite")
         if args.out.exists(): parser.error("Output already exists; choose a new path")
-        doc = Document(args.input) if args.command == "apply-preset" else Document()
-        apply_preset(doc, load_preset(args.preset)); args.out.parent.mkdir(parents=True, exist_ok=True); doc.save(args.out)
+        doc = Document(args.input) if args.command == "apply-preset" else new_document()
+        apply_preset(doc, load_preset(args.preset))
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        with args.out.open("xb") as f:
+            doc.save(f)
         report = package_report(args.out)
     else:
         report = package_report(args.input)
@@ -58,7 +68,12 @@ def main():
             if args.exact_counts and coverage["extra_occurrences"]: report["errors"].append("Unexpected source block repetitions")
     rendered = json.dumps(report, ensure_ascii=False, indent=2)
     if args.command in ("inspect", "validate") and args.out:
-        args.out.parent.mkdir(parents=True, exist_ok=True); args.out.write_text(rendered + "\n", encoding="utf-8")
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        # Replace the report entry without ever truncating a linked file in place.
+        with TemporaryDirectory(dir=args.out.parent) as tmp:
+            report_path = Path(tmp) / "report.json"
+            report_path.write_text(rendered + "\n", encoding="utf-8")
+            report_path.replace(args.out)
     else: print(rendered)
     return 1 if report["errors"] else 0
 

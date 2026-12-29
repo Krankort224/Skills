@@ -75,6 +75,28 @@ class DeckTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate shape ID"):
             deck.audit(self.parts | {self.a: duplicate})
 
+    def test_notes_master_order(self):
+        main = deck.parse(self.parts[deck.MAIN])
+        main.find("p:sldIdLst", deck.NS).addnext(main.find("p:notesMasterIdLst", deck.NS))
+        with self.assertRaisesRegex(ValueError, "notesMasterIdLst"):
+            deck.audit(self.parts | {deck.MAIN: ET.tostring(main)})
+
+    def test_bar_axes(self):
+        chart, = deck.audit(self.parts)["charts"]
+        for fault in ("extra", "duplicate", "dangling", "missing"):
+            with self.subTest(fault=fault):
+                root = deck.parse(self.parts[chart])
+                bar = root.find(".//c:barChart", deck.NS)
+                first, second = bar.findall("c:axId", deck.NS)
+                if fault == "extra":
+                    ET.SubElement(bar, first.tag, val="123")
+                elif fault == "missing":
+                    bar.remove(second)
+                else:
+                    second.set("val", first.get("val") if fault == "duplicate" else "123")
+                with self.assertRaisesRegex(ValueError, "2D bar chart axes"):
+                    deck.audit(self.parts | {chart: ET.tostring(root)})
+
     def test_embedded_table(self):
         from io import BytesIO
         from openpyxl import load_workbook
@@ -90,9 +112,13 @@ class DeckTest(unittest.TestCase):
         parts = deck.read(BytesIO(source))
         for key, old, bad, reason in [
             ("xl/tables/table1.xml", b'A1:B5', b"A1:B5'", "invalid table range"),
+            ("xl/tables/table1.xml", b'A1:B5', b'A1:B4', "series crosses table boundary"),
+            ("xl/tables/table1.xml", b'tableColumns count="2"', b'tableColumns count="3"', "table column count"),
+            ("xl/tables/table1.xml", 'name="Участок"'.encode(), b'name="Other"', "table headers differ"),
             ("xl/worksheets/sheet1.xml", b'<tablePart r:id="rId1"/>', b'', "detached"),
         ]:
             damaged = parts | {key: parts[key].replace(old, bad)}
+            self.assertNotEqual(damaged[key], parts[key])
             path = self.path / (reason + ".xlsx")
             deck.write(damaged, path)
             with self.assertRaisesRegex(ValueError, reason):

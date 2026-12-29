@@ -1,11 +1,10 @@
 """Generate one semantic sample in each preset; render separately."""
 import argparse
 from pathlib import Path
-from docx import Document
 from docx.shared import Pt, RGBColor
 from PIL import Image, ImageDraw
 from document_tools import (add_data_table, add_field, add_figure, add_list,
-                            add_omml, add_text, apply_preset, load_preset, package_report, resolve_fonts)
+                            add_omml, add_text, apply_preset, load_preset, new_document, package_report, resolve_fonts)
 
 
 def make_chart(path):
@@ -26,7 +25,8 @@ def build(name, out, chart):
     if shutil.which("fc-list"):
         config, substitutions = resolve_fonts(config)
         if substitutions: print(name + " font substitutions: " + str(substitutions), flush=True)
-    doc = Document(); apply_preset(doc, config)
+    doc = new_document()
+    apply_preset(doc, config)
     add_text(doc, "Технический отчёт", "Title")
     add_text(doc, "Образец оформления документа", "Subtitle")
     add_text(doc, "Версия 1   Демонстрационные данные", "Metadata")
