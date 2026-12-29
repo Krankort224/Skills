@@ -20,6 +20,8 @@ chosen solely for a contrasting design study, not inferred from the task's
 language. The primary descriptive climate observations and their historical
 averaging period are identified in
 [Russian climate-input selection](../../references/normative/ru/applicability.md#select-climate-site-and-assembly-inputs).
+For actual design inputs check the [СП 131 record](../../references/normative/ru/environment-and-interfaces.md#climatic-inputs)
+and its [Statutum revision](../../references/requirements.md#statutum-for-architectural-decisions).
 They support a contrast in seasonal conditions, not present-day design
 temperatures, loads, humidity, wind, snow, rainfall intensity or calculated
 comfort. Those parameters remain unverified for both studies.
@@ -48,7 +50,7 @@ If either brief instead requires an intermittently heated annex or a
 moisture-producing use, revisit the
 [use-dependent assembly selection](../../references/construction/envelope/assemblies.md#adapt-the-family-to-climate-use-and-works).
 
-No parcel is available to match either proposal to a PZZ zone, GPZU, heritage
+No parcel is available to match either proposal to a ПЗЗ zone, ГПЗУ, heritage
 object/zone or other local establishing act; those constraints are **unresolved**,
 not absent. Do not import Moscow, St Petersburg or another city's regulations
 into either study. Screen the actual work/use interfaces through the Russian

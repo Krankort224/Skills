@@ -56,7 +56,9 @@ provisional, A remains conditional pending a defensible revision; an attractive
 entrance does not offset the unresolved area conflict.
 
 For a Russian task, include measurement purpose, host/embedded use, work type
-and relevant project date among the fixed selection inputs. Resolve them through
+and РНС issue date when known. Hold the selected revision and basis from
+[Statutum](../requirements.md#statutum-for-architectural-decisions) constant across comparable
+options. Resolve the applicable metrics and triggers through
 [area and capacity selection](../normative/ru/applicability.md#choose-the-area-and-capacity-basis)
 and [use and works selection](../normative/ru/applicability.md#classify-use-and-works-before-applying-a-rule).
 Keep both the geometric result and any selected statutory metric with their

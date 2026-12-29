@@ -1,357 +1,362 @@
-# Российские своды правил по системам ОВиК
+# HVAC systems in Russia
 
-**Проверка всех записей — 16.12.2026.** Использовать после выбора юрисдикции и даты проекта. Ссылки в обозначениях ведут на индивидуальные карточки [фонда Росстандарта](https://protect.gost.ru/sp). В каждой записи указаны утвердивший орган, приказ, отметка фонда и дата введения данной редакции. После них приведены ссылки на найденные в карточке изменения и поправки с датами из их полей ввода. Пустой список не гарантирует отсутствия иных актов.
+Start each lookup in Statutum using the exact designation on the selected card. Apply the [permit and revision rule](../../requirements.md#statutum-for-hvac-decisions). The year identifies an edition to investigate. Check the family when dates or references cross an edition boundary. Follow the decision into [equipment and tests](products.md), [building use](buildings.md) and [fire protection](fire.md).
 
-Для проектного вывода открыть действующие пункты и их изменения, установить основание применения и проверить исключения. Аннотация фонда может описывать раннюю редакцию. Неофициальные копии ниже служат для выявления расхождений. Датированную ссылку в применимом акте проверить отдельно от текущего статуса документа. Состав оборудования и испытаний уточнять по [стандартам и регламентам](products.md).
+Reference links are available for source verification or fallback. Registration and amendment cards are metadata. Obtain the actual provision when the check depends on its text. Secondary copies can expose inconsistencies and require confirmation.
 
-- [Климат, оболочка и акустика](#климат-оболочка-и-акустика)
-- [Внутренние системы и специальные режимы](#внутренние-системы-и-специальные-режимы)
-- [Сети и тепловые пункты](#сети-и-тепловые-пункты)
-- [Источники, топливо и удаление продуктов сгорания](#источники-топливо-и-удаление-продуктов-сгорания)
-- [Монтаж, автоматизация и эксплуатация](#монтаж-автоматизация-и-эксплуатация)
+**Reference** · [Росстандарт register](https://protect.gost.ru/sp) for fallback by designation.
 
-## Климат, оболочка и акустика
+- [Climate, envelope and acoustics](#climate-envelope-and-acoustics)
+- [Building services and special modes](#building-services-and-special-modes)
+- [Networks and heating substations](#networks-and-heating-substations)
+- [Heat sources, fuel and flues](#heat-sources-fuel-and-flues)
+- [Installation, controls and operation](#installation-controls-and-operation)
+- [Coverage](#coverage)
 
-[131.13330.2025](#sp-131) · [131.13330.2020](#sp-131-2020) · [50.13330.2024](#sp-50) · [230.1325800.2015](#sp-230) · [345.1325800.2017](#sp-345) · [51.13330.2011](#sp-51) · [271.1325800.2016](#sp-271) · [254.1325800.2016](#sp-254) · [275.1325800.2016](#sp-275) · [276.1325800.2016](#sp-276)
+## Climate, envelope and acoustics
 
-### sp-131
+[131.13330.2025](#climate-design-conditions) · [131.13330.2020](#earlier-climate-tables) · [50.13330.2024](#thermal-protection) · [230.1325800.2015](#thermal-bridges) · [345.1325800.2017](#residential-and-public-envelope-design) · [51.13330.2011](#environmental-noise) · [271.1325800.2016](#noise-control-in-air-systems) · [254.1325800.2016](#industrial-noise) · [275.1325800.2016](#airborne-and-impact-insulation) · [276.1325800.2016](#transport-noise)
 
-**[СП 131.13330.2025](https://protect.gost.ru/sp/details/0634a74e-9f91-4571-82a8-b04c3a9b6c99)** Строительная климатология
+### Climate design conditions
 
-Минстрой России · приказ № 470/пр от 08.08.2025 · «Действует» · ввод 09.09.2025.
+**Statutum** · `СП 131.13330.2025` — Строительная климатология · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Выбор населённого пункта, параметров для расчёта мощности и продолжительности отопительного периода. Развести расчётные сочетания температуры и влажности, средние значения и почасовую погоду. Новая карточка прямо заменяет выпуск 2020 года. Ссылку на 2025 год подтверждает изменение № 6 к [СП 60](#sp-60).
+Locate the station and design combinations for heating, cooling and humidity. Separate design extremes, heating-season duration and hourly weather. Check the climate reference in [СП 60](#building-hvac-and-internal-supply) and resolve the [earlier edition](#earlier-climate-tables) when the permit date or a dated reference requires it.
 
-### sp-131-2020
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/0634a74e-9f91-4571-82a8-b04c3a9b6c99)
 
-**[СП 131.13330.2020](https://protect.gost.ru/sp/details/f1cbdb19-b415-45f8-b8a7-b1a32d0f62b8)** Строительная климатология
+### Earlier climate tables
 
-Минстрой России · приказ № 859/пр от 24.12.2020 · «Действует» · ввод 25.06.2021. [изм. 1 · 05.07.2022](https://protect.gost.ru/sp/changesdetails/fbc3d12e-e656-4f6e-b69a-d2c688b87e2a), [изм. 2 · 31.07.2023](https://protect.gost.ru/sp/changesdetails/666a3fc1-8214-4105-902d-f403968010b9).
+**Statutum** · `СП 131.13330.2020` — Строительная климатология · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Историческая проверка климатического задания. Несмотря на зелёную отметку, в самой карточке стоят ограничение срока 09.09.2025 и преемник [СП 131.13330.2025](#sp-131). Для нового расчёта начинать с преемника. Для старого задания установить применимую дату и основание сохранения прежних таблиц.
+For an earlier design, reproduce the station, table and period used. A positive registry badge can coexist with a recorded end and [successor](#climate-design-conditions). Check the transition around 9 September 2025 before keeping the old table or recalculating loads.
 
-### sp-50
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/f1cbdb19-b415-45f8-b8a7-b1a32d0f62b8) · [Amendment 1](https://protect.gost.ru/sp/changesdetails/fbc3d12e-e656-4f6e-b69a-d2c688b87e2a) · [Amendment 2](https://protect.gost.ru/sp/changesdetails/666a3fc1-8214-4105-902d-f403968010b9)
 
-**[СП 50.13330.2024](https://protect.gost.ru/sp/details/5081dae9-9ee9-455f-80e8-d093d495361c)** Тепловая защита зданий
+### Thermal protection
 
-Минстрой России · приказ № 327/пр от 15.05.2024 · «Действует» · ввод 16.06.2024.
+**Statutum** · `СП 50.13330.2024` — Тепловая защита зданий · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Проектирование тепловой защиты новых и реконструируемых зданий с заданным температурно-влажностным режимом. Проверить назначение и площадь более 50 м². Для сезонных, культовых, временных зданий, объектов наследия, теплиц, холодильников и отдельных зданий инженерного обеспечения разобрать исключения. Передать в расчёт нагрузок приведённые характеристики по [СП 230](#sp-230).
+For new construction or reconstruction with controlled temperature and humidity, check the area trigger (over 50 m²), use and exclusions for seasonal, religious, temporary, heritage, greenhouse, refrigerated and utility buildings. Transfer effective envelope properties from [СП 230](#thermal-bridges) to the load model.
 
-### sp-230
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/5081dae9-9ee9-455f-80e8-d093d495361c)
 
-**[СП 230.1325800.2015](https://protect.gost.ru/sp/details/e8f68a1e-2928-41be-bf89-21330a32f8b5)** Конструкции ограждающие зданий. Характеристики теплотехнических неоднородностей
+### Thermal bridges
 
-Минстрой России · приказ № 261/пр от 08.04.2015 · «Действует» · ввод 30.04.2015. [изм. 1 · 28.03.2019](https://protect.gost.ru/sp/changesdetails/05231d33-1819-4420-a3bd-c749ee846296), [изм. 2 · 13.01.2023](https://protect.gost.ru/sp/changesdetails/40ba95ee-21b6-47b1-994b-abd70d8e9cd5).
+**Statutum** · `СП 230.1325800.2015` — Конструкции ограждающие зданий. Характеристики теплотехнических неоднородностей · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Неоднородности ограждений и приведённое сопротивление фрагмента. Согласовать узлы и геометрию с архитектором. При уже приведённом сопротивлении исключить второй учёт тех же мостиков. В карточке слово «ограждающих», форму заглавия уточняет [копия приказа](https://nav.tn.ru/cloud/iblock/57a/57ac741fc55d8867d51ce34aec81718d/SP-230.1325800.2015-Konstruktsii-ograzhdayushchie-zdaniy.-KHarakteristiki-teplotekhnicheskikh-neodnorodnostey.pdf#page=1).
+Agree junction geometry with architecture. Derive the effective resistance of the actual envelope fragment and avoid adding the same thermal bridges twice. Check the approval order if the register title differs.
 
-### sp-345
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/e8f68a1e-2928-41be-bf89-21330a32f8b5) · [Amendment 1](https://protect.gost.ru/sp/changesdetails/05231d33-1819-4420-a3bd-c749ee846296) · [Amendment 2](https://protect.gost.ru/sp/changesdetails/40ba95ee-21b6-47b1-994b-abd70d8e9cd5) · [Secondary copy](https://nav.tn.ru/cloud/iblock/57a/57ac741fc55d8867d51ce34aec81718d/SP-230.1325800.2015-Konstruktsii-ograzhdayushchie-zdaniy.-KHarakteristiki-teplotekhnicheskikh-neodnorodnostey.pdf#page=1)
 
-**[СП 345.1325800.2017](https://protect.gost.ru/sp/details/c020552a-f741-47c3-a588-491af35f8b88)** Здания жилые и общественные. Правила проектирования тепловой защиты
+### Residential and public envelope design
 
-Минстрой России · приказ № 1539/пр от 14.11.2017 · «Действует» · ввод 15.05.2018. [изм. 1 · 01.05.2020](https://protect.gost.ru/sp/changesdetails/a4b65c2b-82c0-40cf-a463-083c0561be01), [изм. 2 · 24.01.2023](https://protect.gost.ru/sp/changesdetails/cbf2eee3-4a10-4f6e-9977-69f335e914fd).
+**Statutum** · `СП 345.1325800.2017` — Здания жилые и общественные. Правила проектирования тепловой защиты · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Выбор тепловой защиты жилого или общественного здания при проектировании и реконструкции. Промышленную технологию по этой карточке не оценивать. Согласовать климатические данные, сопротивления и базовую редакцию СП 50.
+For residential and public buildings, align climate inputs and thermal resistances with the governing [СП 50](#thermal-protection) for design or reconstruction. Industrial process criteria need separate evidence.
 
-### sp-51
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/c020552a-f741-47c3-a588-491af35f8b88) · [Amendment 1](https://protect.gost.ru/sp/changesdetails/a4b65c2b-82c0-40cf-a463-083c0561be01) · [Amendment 2](https://protect.gost.ru/sp/changesdetails/cbf2eee3-4a10-4f6e-9977-69f335e914fd)
 
-**[СП 51.13330.2011](https://protect.gost.ru/sp/details/04d467f1-c956-4238-8bc6-a066ecb17990)** Защита от шума
+### Environmental noise
 
-Минрегион России · приказ № 825 от 28.12.2010 · «Действует» · ввод 20.05.2011. [изм. 1 · 06.11.2017](https://protect.gost.ru/sp/changesdetails/d9c3368f-6f7a-4e0b-93cc-8f825b065cd7), [изм. 2 · 17.01.2022](https://protect.gost.ru/sp/changesdetails/bb4cd34d-36c7-43f2-a9c6-a52d9d94b8c3), [изм. 3 · 30.06.2022](https://protect.gost.ru/sp/changesdetails/3e048f21-59fd-4840-af3f-3915e4c25518), [изм. 4 · 13.01.2024](https://protect.gost.ru/sp/changesdetails/0ff54d77-7ba7-441d-bd68-dbaa9b73f7f2).
+**Statutum** · `СП 51.13330.2011` — Защита от шума · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Нормируемые помещения и прилегающая территория. Сопоставить источник, путь и приёмник с санитарными условиями для периода суток. Паспортная мощность шума оборудования сама по себе не определяет уровень у приёмника. Для сети перейти к [СП 271](#sp-271).
+Identify the protected room or outdoor receiver, source, transmission path and time period. Compare the sanitary criterion on the same basis. Equipment sound power alone cannot establish the level at the receiver. For air systems follow [СП 271](#noise-control-in-air-systems).
 
-### sp-271
+**Reference** · Минрегион России · [Register](https://protect.gost.ru/sp/details/04d467f1-c956-4238-8bc6-a066ecb17990) · [Amendment 1](https://protect.gost.ru/sp/changesdetails/d9c3368f-6f7a-4e0b-93cc-8f825b065cd7) · [Amendment 2](https://protect.gost.ru/sp/changesdetails/bb4cd34d-36c7-43f2-a9c6-a52d9d94b8c3) · [Amendment 3](https://protect.gost.ru/sp/changesdetails/3e048f21-59fd-4840-af3f-3915e4c25518) · [Amendment 4](https://protect.gost.ru/sp/changesdetails/0ff54d77-7ba7-441d-bd68-dbaa9b73f7f2)
 
-**[СП 271.1325800.2016](https://protect.gost.ru/sp/details/01b8ac6a-db13-411b-86f5-66460543ab69)** Системы шумоглушения воздушного отопления, вентиляции и кондиционирования воздуха. Правила проектирования
+### Noise control in air systems
 
-Минстрой России · приказ № 959/пр от 16.12.2016 · «Действует» · ввод 17.06.2017.
+**Statutum** · `СП 271.1325800.2016` — Системы шумоглушения воздушного отопления, вентиляции и кондиционирования воздуха. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Шум воздушного отопления, вентиляции и кондиционирования внутри и снаружи здания. Проверить приток, вытяжку, корпус и регенерацию шума. Выбранное глушение вернуть в расчёт сопротивления. Структурную передачу и изоляцию ограждения проверять дополнительно.
+Check supply and extract noise, casing radiation and regenerated noise inside and outside the building. Return the silencer pressure loss to fan selection. Check structural paths and envelope insulation separately.
 
-### sp-254
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/01b8ac6a-db13-411b-86f5-66460543ab69)
 
-**[СП 254.1325800.2016](https://protect.gost.ru/sp/details/061523a1-de61-40d1-a405-20b7940dbf06)** Здания и территория. Правила проектирования защиты от производственного шума
+### Industrial noise
 
-Минстрой России · приказ № 571/пр от 17.08.2016 · «Действует» · ввод 18.02.2017.
+**Statutum** · `СП 254.1325800.2016` — Здания и территория. Правила проектирования защиты от производственного шума · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Шум технологического оборудования и рабочих мест на производстве. По карточке исключены расчёт звукоизоляции ограждений и защита от шума вентиляции и кондиционирования. Развести источники, затем проверить их общий вклад по СП 51 и СП 271.
+For industrial processes and workplaces, separate process noise from enclosure sound insulation and HVAC noise, which the register scope excludes. Combine contributions at the receiver under [СП 51](#environmental-noise) and [СП 271](#noise-control-in-air-systems).
 
-### sp-275
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/061523a1-de61-40d1-a405-20b7940dbf06)
 
-**[СП 275.1325800.2016](https://protect.gost.ru/sp/details/ae5622b2-714f-4ecf-8aad-3cbae78fb1ac)** Конструкции ограждающие жилых и общественных зданий. Правила проектирования звукоизоляции
+### Airborne and impact insulation
 
-Минстрой России · приказ № 950/пр от 16.12.2016 · «Действует» · ввод 17.06.2017. [изм. 1 · 29.06.2022](https://protect.gost.ru/sp/changesdetails/14648959-8944-4692-b5a1-6c4ff7342c2c).
+**Statutum** · `СП 275.1325800.2016` — Конструкции ограждающие жилых и общественных зданий. Правила проектирования звукоизоляции · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Воздушный и ударный шум через внутренние и наружные ограждения жилых и общественных зданий. Согласовать двери, потолки и проходки. Звукоизоляция стены не определяет передачу по каналу в обход стены.
+Check airborne and impact transmission through residential and public envelopes. Coordinate doors, ceilings and penetrations. A wall rating leaves the duct bypass path unresolved.
 
-### sp-276
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/ae5622b2-714f-4ecf-8aad-3cbae78fb1ac) · [Amendment 1](https://protect.gost.ru/sp/changesdetails/14648959-8944-4692-b5a1-6c4ff7342c2c)
 
-**[СП 276.1325800.2016](https://protect.gost.ru/sp/details/ddd7f48c-7afa-4261-a63e-2076d3a63d72)** Здания и территории. Правила проектирования защиты от шума транспортных потоков
+### Transport noise
 
-Минстрой России · приказ № 893/пр от 03.12.2016 · «Действует» · ввод 04.06.2017. [изм. 1 · 11.07.2022](https://protect.gost.ru/sp/changesdetails/1331bd06-1654-42f7-b8c4-ad4014aad9df), [изм. 2 · 29.01.2024](https://protect.gost.ru/sp/changesdetails/25bb8841-d67d-401b-be18-d285fd999b9b).
+**Statutum** · `СП 276.1325800.2016` — Здания и территории. Правила проектирования защиты от шума транспортных потоков · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Транспортный шум у фасада как ограничение естественного проветривания и выбора наружных устройств. Раздельно оценить оборудование по СП 271 и фон от транспорта. Границы оценки уточнить с акустиком.
+Assess transport noise at the facade when selecting natural ventilation openings and outdoor devices. Agree the assessment boundary with acoustics and separate transport background from plant noise under [СП 271](#noise-control-in-air-systems).
 
-## Внутренние системы и специальные режимы
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/ddd7f48c-7afa-4261-a63e-2076d3a63d72) · [Amendment 1](https://protect.gost.ru/sp/changesdetails/1331bd06-1654-42f7-b8c4-ad4014aad9df) · [Amendment 2](https://protect.gost.ru/sp/changesdetails/25bb8841-d67d-401b-be18-d285fd999b9b)
 
-[60.13330.2020](#sp-60) · [253.1325800.2016](#sp-253) · [300.1325800.2017](#sp-300) · [298.1325800.2017](#sp-298) · [525.1325800.2023](#sp-525) · [344.1325800.2017](#sp-344)
+## Building services and special modes
 
-### sp-60
+[60.13330.2020](#building-hvac-and-internal-supply) · [253.1325800.2016](#high-rise-systems) · [300.1325800.2017](#parking-jet-ventilation) · [298.1325800.2017](#road-tunnels) · [525.1325800.2023](#heat-pump-systems) · [344.1325800.2017](#cross-linked-polyethylene-pipework)
 
-**[СП 60.13330.2020](https://protect.gost.ru/sp/details/b00f766e-b861-4cc7-a448-c65906490262)** Отопление, вентиляция и кондиционирование воздуха
+### Building HVAC and internal supply
 
-Минстрой России · приказ № 921/пр от 30.12.2020 · «Действует» · ввод 01.07.2021. [попр. · 23.06.2021](https://protect.gost.ru/sp/changesdetails/bc2182a4-1921-4f40-9e11-a341dd038336), [изм. 1 · 05.07.2022](https://protect.gost.ru/sp/changesdetails/b83a9db2-1222-4207-9440-29adf2269792), [изм. 2 · 20.10.2023](https://protect.gost.ru/sp/changesdetails/4fc5714d-9b35-42e9-8eac-307ad0294f0e), [изм. 3 · 01.07.2024](https://protect.gost.ru/sp/changesdetails/ca24631c-f5e2-4f8c-9502-38368c02ce45), [изм. 4 · 20.10.2024](https://protect.gost.ru/sp/changesdetails/63165a1a-8a79-4867-81a7-fd21670d80f0), [изм. 5 · 25.02.2025](https://protect.gost.ru/sp/changesdetails/ab018bcf-ba2a-41ec-9f47-36393b66d6c2), [изм. 6 · 07.07.2026](https://protect.gost.ru/sp/changesdetails/25d65837-dfb6-408b-948f-e7f254851ded).
+**Statutum** · `СП 60.13330.2020` — Отопление, вентиляция и кондиционирование воздуха · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Исходный маршрут проектирования отопления, вентиляции, кондиционирования, внутреннего тепло- и холодоснабжения. Для общественных и жилых зданий карточка указывает до 50 и 75 м соответственно. Выше проверить [СП 253](#sp-253). Защитные сооружения, аспирацию, технологическую обработку, опасные производства и обращение с патогенами проверить прямо по п. 1.2 с изменением № 3. Краткая аннотация не отражает всех уточнений. [Справочная сводная редакция](https://meganorm.ru/mega_doc/norm_update_01082026/metodika/0/sp_60_13330_2020_svod_pravil_otoplenie_ventilyatsiya_i.html) указывает ввод изменения № 6 с 13.07.2026, карточка изменения — с 07.07.2026. Для переходной даты проверить приказ 327/пр и официальное опубликование. При пожаре выбрать отдельные требования к сценарию и [испытаниям](products.md#gost-r-53300-2009).
+Start here for heating, ventilation, air conditioning and internal heat and cooling supply. Screen the height boundary (50 m for public and 75 m for residential buildings in the register), then check [СП 253](#high-rise-systems). Read the scope and exclusions in 1.2 including amendment 3 for shelters, aspiration, process treatment, hazardous production and pathogen handling. Amendment 6 has conflicting July 2026 dates in the register and a secondary consolidation. Resolve the effective date against приказ № 327/пр and publication evidence. For fire operation add the [scenario](fire.md#hvac-fire-safety-and-smoke-control) and [test method](products.md#smoke-control-acceptance-and-periodic-tests).
 
-### sp-253
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/b00f766e-b861-4cc7-a448-c65906490262) · [Correction](https://protect.gost.ru/sp/changesdetails/bc2182a4-1921-4f40-9e11-a341dd038336) · [Amendment 1](https://protect.gost.ru/sp/changesdetails/b83a9db2-1222-4207-9440-29adf2269792) · [Amendment 2](https://protect.gost.ru/sp/changesdetails/4fc5714d-9b35-42e9-8eac-307ad0294f0e) · [Amendment 3](https://protect.gost.ru/sp/changesdetails/ca24631c-f5e2-4f8c-9502-38368c02ce45) · [Amendment 4](https://protect.gost.ru/sp/changesdetails/63165a1a-8a79-4867-81a7-fd21670d80f0) · [Amendment 5](https://protect.gost.ru/sp/changesdetails/ab018bcf-ba2a-41ec-9f47-36393b66d6c2) · [Amendment 6](https://protect.gost.ru/sp/changesdetails/25d65837-dfb6-408b-948f-e7f254851ded) · [Secondary copy](https://meganorm.ru/mega_doc/norm_update_01082026/metodika/0/sp_60_13330_2020_svod_pravil_otoplenie_ventilyatsiya_i.html)
 
-**[СП 253.1325800.2016](https://protect.gost.ru/sp/details/98d7f3bd-14a2-4bfe-8d63-8e5d792bc93c)** Инженерные системы высотных зданий
+### High-rise systems
 
-Минстрой России · приказ № 542/пр от 03.08.2016 · «Действует» · ввод 04.02.2017. [изм. 1 · 21.02.2022](https://protect.gost.ru/sp/changesdetails/a3925a1b-6411-4522-8225-5a7380734e4d), [изм. 2 · без даты](https://protect.gost.ru/sp/changesdetails/b24c0131-0539-4f54-8773-de20535cf685), [изм. 3 · 24.02.2025](https://protect.gost.ru/sp/changesdetails/fb55f7a8-5fd7-4ec8-8066-f7326fc53183).
+**Statutum** · `СП 253.1325800.2016` — Инженерные системы высотных зданий · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Для высотных и многофункциональных зданий проверять зонирование, перепады давления, обслуживание и резервирование. Аннотация карточки указывает для общественных зданий более 55 м, [сводная копия с изменениями № 1–3, п. 1.1](https://nav.tn.ru/cloud/iblock/fee/fee1dd4aa8b5399b727229f6d7ee84ec/SP-253.1325800.2016-Inzhenernye-sistemy-vysotnykh-zdaniy.pdf#page=2) — более 50 м, для жилых в обеих версиях более 75 м. Уже при превышении 50 м у общественного здания проверять применение, особенно в интервале до 55 м. Подтвердить определение высоты и изменения по официальному тексту, дату изменения № 2 по приказу 698/пр.
+For high-rise and mixed-use buildings check pressure zoning, maintenance access, standby service and the height definition. For a public building between 50 and 55 m, resolve the discrepancy between the register summary and clause 1.1 before ruling out this route. Check the residential trigger above 75 m and the effective date of amendment 2 under приказ № 698/пр.
 
-### sp-300
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/98d7f3bd-14a2-4bfe-8d63-8e5d792bc93c) · [Amendment 1](https://protect.gost.ru/sp/changesdetails/a3925a1b-6411-4522-8225-5a7380734e4d) · [Amendment 2](https://protect.gost.ru/sp/changesdetails/b24c0131-0539-4f54-8773-de20535cf685) · [Amendment 3](https://protect.gost.ru/sp/changesdetails/fb55f7a8-5fd7-4ec8-8066-f7326fc53183) · [Secondary copy](https://nav.tn.ru/cloud/iblock/fee/fee1dd4aa8b5399b727229f6d7ee84ec/SP-253.1325800.2016-Inzhenernye-sistemy-vysotnykh-zdaniy.pdf#page=2)
 
-**[СП 300.1325800.2017](https://protect.gost.ru/sp/details/2f7fce74-4445-45fc-a713-3b31c15f820e)** Системы струйной вентиляции и дымоудаления подземных и крытых автостоянок. Правила проектирования
+### Parking jet ventilation
 
-Минстрой России · приказ № 1145/пр от 21.08.2017 · «Действует» · ввод 22.02.2018. [изм. 1 · 07.11.2019](https://protect.gost.ru/sp/changesdetails/a0d703c4-4c50-46e0-bbd9-2b2fb6882f20).
+**Statutum** · `СП 300.1325800.2017` — Системы струйной вентиляции и дымоудаления подземных и крытых автостоянок. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Подземные и крытые стоянки со струйным побуждением. Разделить штатный отвод загрязнений и пожарный сценарий. Согласовать геометрию препятствий и компенсацию. Показатели отдельного струйного вентилятора не подтверждают работоспособность системы. См. [испытания на стоянках](products.md#gost-r-70827-2023).
+For underground and covered parking with jet fans separate ordinary pollutant removal from smoke operation. Coordinate obstructions and makeup paths. A fan rating alone cannot prove performance of the arrangement. Select [parking tests](products.md#hot-smoke-tests-in-car-parks).
 
-### sp-298
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/2f7fce74-4445-45fc-a713-3b31c15f820e) · [Amendment 1](https://protect.gost.ru/sp/changesdetails/a0d703c4-4c50-46e0-bbd9-2b2fb6882f20)
 
-**[СП 298.1325800.2017](https://protect.gost.ru/sp/details/a22815b6-f89c-40ce-bb19-7b5e44938496)** Системы вентиляции тоннелей автодорожных. Правила проектирования
+### Road tunnels
 
-Минстрой России · приказ № 983/пр от 10.06.2017 · «Действует» · ввод 11.01.2018. [изм. 1 · 18.11.2019](https://protect.gost.ru/sp/changesdetails/b99dd586-b045-4b23-9f5a-a9a1bd679546).
+**Statutum** · `СП 298.1325800.2017` — Системы вентиляции тоннелей автодорожных. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Автодорожные тоннели, включая совместную работу струйных и тоннельных вентиляторов. Не подменять требованиями стоянок или метрополитена. Уточнить дорожную категорию и [стандарт для дорог общего пользования](products.md#gost-r-59203-2021).
+For road tunnels check road class, jet fan interaction with tunnel fans and the [public-road standard](products.md#road-tunnel-ventilation-design). Parking and metro assumptions do not transfer automatically.
 
-### sp-525
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/a22815b6-f89c-40ce-bb19-7b5e44938496) · [Amendment 1](https://protect.gost.ru/sp/changesdetails/b99dd586-b045-4b23-9f5a-a9a1bd679546)
 
-**[СП 525.1325800.2023](https://protect.gost.ru/sp/details/a6bc92a8-c2ff-4b71-9d97-20075209cffc)** Теплонасосные системы теплохладоснабжения. Правила проектирования
+### Heat pump systems
 
-Минстрой России · приказ № 326/пр от 05.05.2023 · «Действует» · ввод 06.06.2023.
+**Statutum** · `СП 525.1325800.2023` — Теплонасосные системы теплохладоснабжения. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Теплонасосные системы для ОВиК, ГВС и технологического холода при строительстве, модернизации и ремонте. Согласовать низкопотенциальный источник, режимы отбора и сброса, резервы. Проверить [безопасность холодильной системы](products.md#gost-34891-1-2022) отдельно от расчёта мощности. Для здания холодильника см. [СП 109](buildings.md#sp-109).
+For heat pumps in new work, upgrades or repairs, establish HVAC, hot water and process cooling duties. Coordinate low-grade sources, heat extraction, rejection and backup. Verify [refrigeration safety](products.md#refrigeration-safety-and-access-classes) independently. For a cold store add [СП 109](buildings.md#cold-storage).
 
-### sp-344
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/a6bc92a8-c2ff-4b71-9d97-20075209cffc)
 
-**[СП 344.1325800.2017](https://protect.gost.ru/sp/details/27b15a97-1d20-4826-9a47-3fe12824ec43)** Системы водоснабжения и отопления зданий внутренние с использованием труб из «сшитого» полиэтилена. Правила проектирования и монтажа
+### Cross-linked polyethylene pipework
 
-Минстрой России · приказ № 1229/пр от 18.09.2017 · «Действует» · ввод 19.03.2018.
+**Statutum** · `СП 344.1325800.2017` — Системы водоснабжения и отопления зданий внутренние с использованием труб из «сшитого» полиэтилена. Правила проектирования и монтажа · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-ПЭ-С во внутренних трубопроводах водяного отопления, в том числе напольного, и водоснабжения. Проверить предельные температуры для каждой услуги, условия прокладки и выбор класса трубы. Не распространять на иные полимеры или исключённые специальные объекты. Сопоставить с СП 347.
+For cross-linked polyethylene in internal water and hydronic heating systems, including floors, check pipe class, installation and temperature limits by service. Exclude other polymers and special facilities outside scope. Compare [operating limits](#heating-and-water-operation).
 
-## Сети и тепловые пункты
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/27b15a97-1d20-4826-9a47-3fe12824ec43)
 
-[124.13330.2012](#sp-124) · [74.13330.2023](#sp-74) · [315.1325800.2017](#sp-315) · [510.1325800.2022](#sp-510) · [334.1325800.2017](#sp-334) · [61.13330.2012](#sp-61) · [33.13330.2012](#sp-33)
+## Networks and heating substations
 
-### sp-124
+[124.13330.2012](#district-heating-design) · [74.13330.2023](#heat-network-construction) · [315.1325800.2017](#directly-buried-networks) · [510.1325800.2022](#consumer-substations) · [334.1325800.2017](#dwelling-substations) · [61.13330.2012](#equipment-and-service-insulation) · [33.13330.2012](#steel-pipe-stress)
 
-**[СП 124.13330.2012](https://protect.gost.ru/sp/details/3beab279-af2e-4b6f-8fe7-c5886245fbfa)** Тепловые сети
+### District heating design
 
-Минрегион России · приказ № 280 от 30.06.2012 · «Действует» · ввод 01.01.2013. [изм. 1 · 21.05.2020](https://protect.gost.ru/sp/changesdetails/37c51884-83e8-49d1-9305-748ce19c1f24), [изм. 2 · 28.01.2022](https://protect.gost.ru/sp/changesdetails/8457f7df-5292-4440-8f55-62acf4be75ef), [изм. 3 · 30.06.2022](https://protect.gost.ru/sp/changesdetails/5ef7f81d-d0e8-48bb-b339-00e97cae2e27), [изм. 4 · 14.11.2024](https://protect.gost.ru/sp/changesdetails/7499e05e-fd50-4252-87f8-a5593d9a37bb), [изм. 5 · 21.01.2026](https://protect.gost.ru/sp/changesdetails/08e07ea5-6041-42d7-98ec-642cfbdd2975).
+**Statutum** · `СП 124.13330.2012` — Тепловые сети · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Проектирование централизованной тепловой сети и сооружений на ней. Разграничить арматуру источника, выход ЦТП и ввод ИТП. Уточнить параметры воды, пара и конденсата, передать доступный перепад в [СП 510](#sp-510). Для производства работ проверить [СП 74](#sp-74).
+For district heating design define boundaries at the source valves, central substation outlet and individual substation inlet. Confirm water, steam and condensate conditions. Pass available differential to [СП 510](#consumer-substations) and use [СП 74](#heat-network-construction) for construction.
 
-### sp-74
+**Reference** · Минрегион России · [Register](https://protect.gost.ru/sp/details/3beab279-af2e-4b6f-8fe7-c5886245fbfa) · [Amendment 1](https://protect.gost.ru/sp/changesdetails/37c51884-83e8-49d1-9305-748ce19c1f24) · [Amendment 2](https://protect.gost.ru/sp/changesdetails/8457f7df-5292-4440-8f55-62acf4be75ef) · [Amendment 3](https://protect.gost.ru/sp/changesdetails/5ef7f81d-d0e8-48bb-b339-00e97cae2e27) · [Amendment 4](https://protect.gost.ru/sp/changesdetails/7499e05e-fd50-4252-87f8-a5593d9a37bb) · [Amendment 5](https://protect.gost.ru/sp/changesdetails/08e07ea5-6041-42d7-98ec-642cfbdd2975)
 
-**[СП 74.13330.2023](https://protect.gost.ru/sp/details/f993f3a4-3988-459e-9a8f-e3de5db96e5d)** Тепловые сети
+### Heat network construction
 
-Минстрой России · приказ № 974/пр от 19.12.2023 · «Действует» · ввод 20.01.2024.
+**Statutum** · `СП 74.13330.2023` — Тепловые сети · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Производство работ при строительстве, реконструкции и ремонте сетей горячей воды, пара и конденсата. По карточке исключены тепловые пункты и насосные станции. Проверить пределы среды, температуры и давления до назначения контроля. Проектные решения взять по СП 124.
+Select construction, reconstruction and repair controls by medium, temperature and pressure for hot water, steam or condensate networks. Check the stated exclusions for heating substations and pumping stations. Return to [СП 124](#district-heating-design) for design.
 
-### sp-315
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/f993f3a4-3988-459e-9a8f-e3de5db96e5d)
 
-**[СП 315.1325800.2017](https://protect.gost.ru/sp/details/65df8b36-1f59-4c69-99c0-0f4d0e149b61)** Тепловые сети бесканальной прокладки. Правила проектирования
+### Directly buried networks
 
-Минстрой России · приказ № 1456/пр от 20.10.2017 · «Действует» · ввод 21.04.2018. [изм. 1 · 29.01.2024](https://protect.gost.ru/sp/changesdetails/cb0e4c16-efc0-4c0d-83b7-15268af30315).
+**Statutum** · `СП 315.1325800.2017` — Тепловые сети бесканальной прокладки. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Бесканальная прокладка тепловых сетей. Проверить конструкцию, трассу, вводы, соединения и контроль изоляции по выбранному виду труб. Канальные участки вынести в отдельную проверку по СП 124 и СП 74.
+For directly buried heat networks, match route, entry, joints and insulation monitoring to the pipe assembly. Check ducted portions separately under [СП 124](#district-heating-design) and [СП 74](#heat-network-construction).
 
-### sp-510
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/65df8b36-1f59-4c69-99c0-0f4d0e149b61) · [Amendment 1](https://protect.gost.ru/sp/changesdetails/cb0e4c16-efc0-4c0d-83b7-15268af30315)
 
-**[СП 510.1325800.2022](https://protect.gost.ru/sp/details/e6b363b3-4682-45dc-9258-c165ca7943a3)** Тепловые пункты и системы внутреннего теплоснабжения
+### Consumer substations
 
-Минстрой России · приказ № 42/пр от 25.01.2022 · «Действует» · ввод 26.02.2022. [изм. 1 · 01.05.2026](https://protect.gost.ru/sp/changesdetails/176969e5-86ee-405d-a62c-4a033d4dc1ef).
+**Statutum** · `СП 510.1325800.2022` — Тепловые пункты и системы внутреннего теплоснабжения · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Встроенные и пристроенные тепловые пункты потребителей. Разметить границы от входной арматуры до арматуры местных систем, проверить параметры присоединения и распределить нагрузку между ОВиК, ГВС и технологией. Для ЦТП, входящих в состав сетей, перейти к СП 124.
+For built-in or attached consumer substations mark inlet and local system isolation boundaries. Confirm connection parameters and allocate HVAC, hot water and process duties. For a central substation forming part of the network follow [СП 124](#district-heating-design).
 
-### sp-334
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/e6b363b3-4682-45dc-9258-c165ca7943a3) · [Amendment 1](https://protect.gost.ru/sp/changesdetails/176969e5-86ee-405d-a62c-4a033d4dc1ef)
 
-**[СП 334.1325800.2017](https://protect.gost.ru/sp/details/566feff8-90a1-4c8d-8f40-8243840b36aa)** Квартирные тепловые пункты в многоквартирных жилых домах. Правила проектирования
+### Dwelling substations
 
-Минстрой России · приказ № 1180/пр от 29.08.2017 · «Действует» · ввод 02.03.2018.
+**Statutum** · `СП 334.1325800.2017` — Квартирные тепловые пункты в многоквартирных жилых домах. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Квартирные тепловые пункты с горизонтальной поквартирной разводкой при новом строительстве и реконструкции. Согласовать распределительный контур, учёт и доступ. Для собственного газового теплогенератора проверить [СП 282](#sp-282).
+For dwelling substations with horizontal apartment distribution in new or reconstructed housing, check loop configuration, metering and access. For an individual gas heat generator check [СП 282](#individual-apartment-heating).
 
-### sp-61
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/566feff8-90a1-4c8d-8f40-8243840b36aa)
 
-**[СП 61.13330.2012](https://protect.gost.ru/sp/details/8402589c-d840-4ee3-84e8-757691d6d44a)** Тепловая изоляция оборудования и трубопроводов
+### Equipment and service insulation
 
-Минрегион России · приказ № 608 от 27.12.2011 · «Действует» · ввод 01.01.2013. [изм. 1 · 04.06.2017](https://protect.gost.ru/sp/changesdetails/1e755893-930f-47d4-8688-45fd0aec5882), [изм. 2 · 29.12.2023](https://protect.gost.ru/sp/changesdetails/efd555a5-3233-4ec7-9fa9-2aa41c393fca).
+**Statutum** · `СП 61.13330.2012` — Тепловая изоляция оборудования и трубопроводов · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Наружная изоляция оборудования, труб, газоходов и воздуховодов в здании и снаружи. Проверить диапазон температур, потери, конденсацию, толщину вместе с покрытием и материал с учётом пожарных требований. Атомные установки и ряд специальных хранилищ исключены. Для работ на внутренних трубах см. [ГОСТ Р 59509](products.md#gost-r-59509-2021).
+Check external insulation on equipment, pipes, flues and ducts indoors and outside. Establish temperature range, losses, condensation, finished thickness and fire performance. Verify exclusions for nuclear and special storage uses. For internal pipe work add [ГОСТ Р 59509](products.md#insulation-of-internal-services).
 
-### sp-33
+**Reference** · Минрегион России · [Register](https://protect.gost.ru/sp/details/8402589c-d840-4ee3-84e8-757691d6d44a) · [Amendment 1](https://protect.gost.ru/sp/changesdetails/1e755893-930f-47d4-8688-45fd0aec5882) · [Amendment 2](https://protect.gost.ru/sp/changesdetails/efd555a5-3233-4ec7-9fa9-2aa41c393fca)
 
-**[СП 33.13330.2012](https://protect.gost.ru/sp/details/0e7f5fe5-f3fe-4c53-a48c-3a6a5595f3a0)** Расчет на прочность стальных трубопроводов
+### Steel pipe stress
 
-Минрегион России · приказ № 621 от 29.12.2011 · «Действует» · ввод 01.01.2013. [изм. 1 · 19.02.2017](https://protect.gost.ru/sp/changesdetails/f4726492-cc05-4d9e-9101-c432502c1342), [изм. 2 · 19.04.2022](https://protect.gost.ru/sp/changesdetails/28ad5d5e-e843-4173-bc53-2e3bee350661).
+**Statutum** · `СП 33.13330.2012` — Расчет на прочность стальных трубопроводов · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Проверка прочности и устойчивости стального трубопровода. Выяснить назначение, диаметр, среду, температуру, давление, опоры и компенсацию. Технологические, шахтные и вакуумные линии нельзя включать по признаку материала.
+Check steel pipe strength and stability using duty, diameter, medium, temperature, pressure, supports and expansion provisions. Material alone cannot bring process, mine or vacuum lines into scope.
 
-## Источники, топливо и удаление продуктов сгорания
+**Reference** · Минрегион России · [Register](https://protect.gost.ru/sp/details/0e7f5fe5-f3fe-4c53-a48c-3a6a5595f3a0) · [Amendment 1](https://protect.gost.ru/sp/changesdetails/f4726492-cc05-4d9e-9101-c432502c1342) · [Amendment 2](https://protect.gost.ru/sp/changesdetails/28ad5d5e-e843-4173-bc53-2e3bee350661)
 
-[89.13330.2016](#sp-89) · [281.1325800.2016](#sp-281) · [373.1325800.2018](#sp-373) · [90.13330.2012](#sp-90) · [346.1325800.2017](#sp-346) · [62.13330.2011](#sp-62) · [402.1325800.2018](#sp-402) · [282.1325800.2023](#sp-282) · [282.1325800.2016](#sp-282-2016) · [280.1325800.2016](#sp-280)
+## Heat sources, fuel and flues
 
-### sp-89
+[89.13330.2016](#boiler-plants) · [281.1325800.2016](#integrated-generator-rooms) · [373.1325800.2018](#autonomous-heat-sources) · [90.13330.2012](#thermal-power-stations) · [346.1325800.2017](#boiler-air-and-flue-paths) · [62.13330.2011](#gas-distribution) · [402.1325800.2018](#domestic-gas-service) · [282.1325800.2023](#individual-apartment-heating) · [282.1325800.2016](#earlier-apartment-heating-rules) · [280.1325800.2016](#combustion-air-and-flue-discharge)
 
-**[СП 89.13330.2016](https://protect.gost.ru/sp/details/e028b40b-d193-4903-b941-28ad76d141f3)** Котельные установки
+### Boiler plants
 
-Минстрой России · приказ № 944/пр от 16.12.2016 · «Действует» · ввод 17.06.2017. [изм. 1 · 16.01.2022](https://protect.gost.ru/sp/changesdetails/1f81ff3a-5253-4a72-8ea0-d217f4352d7b).
+**Statutum** · `СП 89.13330.2016` — Котельные установки · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Котельные при строительстве, расширении, реконструкции, капитальном ремонте и техническом перевооружении. Уточнить установленную мощность, давление пара и температуру воды. На границе 360 кВт сверить размещение и назначение с СП 281 и СП 373. Встроенные, пристроенные и крышные автономные источники, а также котельные ТЭС требуют отдельного маршрута.
+For new, extended, reconstructed, overhauled or re-equipped boiler plants check installed capacity, steam pressure and water temperature. At the 360 kW boundary distinguish [СП 281](#integrated-generator-rooms) and [СП 373](#autonomous-heat-sources) by use and position. Separate autonomous built-in, attached and roof plants from power station boilers.
 
-### sp-281
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/e028b40b-d193-4903-b941-28ad76d141f3) · [Amendment 1](https://protect.gost.ru/sp/changesdetails/1f81ff3a-5253-4a72-8ea0-d217f4352d7b)
 
-**[СП 281.1325800.2016](https://protect.gost.ru/sp/details/1f695d98-05d6-46ea-b688-052560d25553)** Установки теплогенераторные мощностью до 360 кВт, интегрированные в здания. Правила проектирования и устройства
+### Integrated generator rooms
 
-Минстрой России · приказ № 949/пр от 16.12.2016 · «Действует» · ввод 17.06.2017. [изм. 1 · 13.07.2022](https://protect.gost.ru/sp/changesdetails/bca6ba4e-d13c-49fe-93d3-a6edda2e7b00), [изм. 2 · 16.06.2024](https://protect.gost.ru/sp/changesdetails/c72ab8c1-76e1-4857-94fc-61598bb06489).
+**Statutum** · `СП 281.1325800.2016` — Установки теплогенераторные мощностью до 360 кВт, интегрированные в здания. Правила проектирования и устройства · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Интегрированные теплогенераторные до 360 кВт. Сверить общую мощность, назначение, место и вид генератора. Исключить автоматический перенос на электродные котлы, утилизаторы и технологические установки. Для монтажа уточнить самостоятельные пределы СП 73.
+For integrated generator rooms up to 360 kW check aggregate capacity, type, location and function. Verify exclusions for electrode, heat recovery and process equipment. [СП 73](#internal-services-installation) has separate installation limits.
 
-### sp-373
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/1f695d98-05d6-46ea-b688-052560d25553) · [Amendment 1](https://protect.gost.ru/sp/changesdetails/bca6ba4e-d13c-49fe-93d3-a6edda2e7b00) · [Amendment 2](https://protect.gost.ru/sp/changesdetails/c72ab8c1-76e1-4857-94fc-61598bb06489)
 
-**[СП 373.1325800.2018](https://protect.gost.ru/sp/details/69158966-b161-40c3-b370-3dd352f1d714)** Источники теплоснабжения автономные. Правила проектирования
+### Autonomous heat sources
 
-Минстрой России · приказ № 310/пр от 24.05.2018 · «Действует» · ввод 25.11.2018. [изм. 1 · 24.01.2023](https://protect.gost.ru/sp/changesdetails/df60bde1-d1fa-474f-8029-e860dd85c2ed).
+**Statutum** · `СП 373.1325800.2018` — Источники теплоснабжения автономные. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Встроенные, пристроенные и крышные автономные котельные. Проверить высоту и назначение здания, тип котла и принадлежность к интегрированному источнику. В аннотации осталась величина 360 МВт. [Копия изменения № 1, п. 1.2](https://nav.tn.ru/cloud/iblock/b36/b36130c07e1f6c8b2f47e4c7a157df4f/SP-373.1325800.2018-_Izmenenie-_-1_.pdf#page=1) меняет единицу на кВт и снимает упоминание блочно-модульных котельных из этого исключения. До выбора между СП 281, 373 и 89 сверить утверждённое изменение.
+For built-in, attached and rooftop autonomous plants verify height, use, boiler type and integration. Resolve the MW versus kW discrepancy and the modular-plant exception in amendment 1, clause 1.2, before selecting between this document, [СП 281](#integrated-generator-rooms) and [СП 89](#boiler-plants).
 
-### sp-90
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/69158966-b161-40c3-b370-3dd352f1d714) · [Amendment 1](https://protect.gost.ru/sp/changesdetails/df60bde1-d1fa-474f-8029-e860dd85c2ed) · [Secondary copy](https://nav.tn.ru/cloud/iblock/b36/b36130c07e1f6c8b2f47e4c7a157df4f/SP-373.1325800.2018-_Izmenenie-_-1_.pdf#page=1)
 
-**[СП 90.13330.2012](https://protect.gost.ru/sp/details/69b78dff-113b-4d0e-b645-41568362b2c1)** Электростанции тепловые
+### Thermal power stations
 
-Минрегион России · приказ № 282 от 30.06.2012 · «Действует» · ввод 01.01.2013. [изм. 1 · 25.03.2016](https://protect.gost.ru/sp/changesdetails/05593bdd-0b50-4442-996a-d84b679ffc4a).
+**Statutum** · `СП 90.13330.2012` — Электростанции тепловые · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Тепловые электростанции на органическом топливе с турбинными агрегатами установленного диапазона. Выделить собственные нужды и границу отпуска в сеть. Для атомных, геотермальных, дизельных и передвижных станций этот маршрут не подходит.
+For fossil-fuel thermal power stations confirm turbine range, auxiliary needs and network handoff. Check other routes for nuclear, geothermal, diesel and mobile plants.
 
-### sp-346
+**Reference** · Минрегион России · [Register](https://protect.gost.ru/sp/details/69b78dff-113b-4d0e-b645-41568362b2c1) · [Amendment 1](https://protect.gost.ru/sp/changesdetails/05593bdd-0b50-4442-996a-d84b679ffc4a)
 
-**[СП 346.1325800.2017](https://protect.gost.ru/sp/details/8efd5cc1-6922-4bdc-8cb0-49cbfcf3fab5)** Системы газовоздушных трактов котельных установок мощностью до 150 МВт. Правила проектирования
+### Boiler air and flue paths
 
-Минстрой России · приказ № 1224/пр от 15.09.2017 · «Действует» · ввод 16.03.2018.
+**Statutum** · `СП 346.1325800.2017` — Системы газовоздушных трактов котельных установок мощностью до 150 МВт. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Газовоздушные тракты котельных установок. Сопоставить единичную мощность, топливо и тягу, отличать от суммарной мощности котельной по СП 89. Газовоздушные тракты ТЭС исключены.
+For boiler air and flue paths check unit capacity, fuel and draft separately from the combined plant capacity in [СП 89](#boiler-plants). Check the exclusion for thermal power stations.
 
-### sp-62
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/8efd5cc1-6922-4bdc-8cb0-49cbfcf3fab5)
 
-**[СП 62.13330.2011](https://protect.gost.ru/sp/details/bc64f5bd-bec7-40ff-a25e-739b41fd3189)** Газораспределительные системы
+### Gas distribution
 
-Минрегион России · приказ № 780 от 27.12.2010 · «Действует» · ввод 20.05.2011. [изм. 2 · 04.06.2017](https://protect.gost.ru/sp/changesdetails/807635fb-fc86-45a5-a550-319e5e47a346), [изм. 1 · 01.01.2013](https://protect.gost.ru/sp/changesdetails/8c212d44-cc48-43e0-a597-aa517f56ce24), [изм. 3 · 21.05.2020](https://protect.gost.ru/sp/changesdetails/b95d133e-b6e9-4031-afb4-b22abcacab04), [изм. 4 · 28.01.2022](https://protect.gost.ru/sp/changesdetails/61bd20ba-e4b3-4e7d-8674-f7b09595a38f).
+**Statutum** · `СП 62.13330.2011` — Газораспределительные системы · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Газораспределение и газопотребление. Определить вид газа, участок сети и вид работ до проверки ввода, размещения и сопряжения с котельной. Для внутренней сети жилья отдельно выбрать СП 402, для аппаратов — [ТР ТС 016](products.md#tr-016).
+For gas distribution and consumption establish gas type, network segment and scope of work before checking entry, routing and plant interfaces. Add [СП 402](#domestic-gas-service) for housing and [ТР ТС 016](products.md#gas-appliance-safety) for appliances.
 
-### sp-402
+**Reference** · Минрегион России · [Register](https://protect.gost.ru/sp/details/bc64f5bd-bec7-40ff-a25e-739b41fd3189) · [Amendment 2](https://protect.gost.ru/sp/changesdetails/807635fb-fc86-45a5-a550-319e5e47a346) · [Amendment 1](https://protect.gost.ru/sp/changesdetails/8c212d44-cc48-43e0-a597-aa517f56ce24) · [Amendment 3](https://protect.gost.ru/sp/changesdetails/b95d133e-b6e9-4031-afb4-b22abcacab04) · [Amendment 4](https://protect.gost.ru/sp/changesdetails/61bd20ba-e4b3-4e7d-8674-f7b09595a38f)
 
-**[СП 402.1325800.2018](https://protect.gost.ru/sp/details/615c425a-edaa-47d2-86f6-445f33f192c1)** Здания жилые. Правила проектирования систем газопотребления
+### Domestic gas service
 
-Минстрой России · приказ № 789/пр от 05.12.2018 · «Действует» · ввод 06.06.2019. [изм. 1 · 20.01.2023](https://protect.gost.ru/sp/changesdetails/aa38119a-eff7-4154-a8de-8dc4b07c43e2).
+**Statutum** · `СП 402.1325800.2018` — Здания жилые. Правила проектирования систем газопотребления · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Внутреннее газопотребление одноквартирных, блокированных и многоквартирных жилых домов. Проверить вид и давление природного газа, воздух для горения и вентиляцию. Наружные сети, технологические газопроводы и СУГ выделить отдельно.
+For internal natural gas installations in detached, attached and multi-unit housing confirm pressure, combustion air and ventilation. Separate external networks, process pipework and liquefied petroleum gas.
 
-### sp-282
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/615c425a-edaa-47d2-86f6-445f33f192c1) · [Amendment 1](https://protect.gost.ru/sp/changesdetails/aa38119a-eff7-4154-a8de-8dc4b07c43e2)
 
-**[СП 282.1325800.2023](https://protect.gost.ru/sp/details/654b2dfa-77c9-45fc-9e63-af102fd21f57)** Поквартирные системы теплоснабжения на базе индивидуальных газовых теплогенераторов. Правила проектирования и устройства
+### Individual apartment heating
 
-Минстрой России · приказ № 932/пр от 18.12.2023 · «Действует» · ввод 19.01.2024.
+**Statutum** · `СП 282.1325800.2023` — Поквартирные системы теплоснабжения на базе индивидуальных газовых теплогенераторов. Правила проектирования и устройства · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Поквартирное теплоснабжение. Проверить индивидуальный теплогенератор и границы применения по топливу и мощности. Аннотация упоминает также твёрдое топливо, заглавие ограничено газом. Без проверки раздела 1 область не расширять. По п. 2 [копии приказа 932/пр](https://www.consultant.ru/document/cons_doc_LAW_470632/) прежний выпуск с даты ввода нового не применяется, несмотря на одновременные отметки в фонде. Для спорной даты получить официальный текст приказа.
+Check individual apartment heat generators, fuel and capacity. The registry summary mentions solid fuel while the title identifies gas. Verify section 1 before extending scope. For a historical design check [the earlier edition](#earlier-apartment-heating-rules) and clause 2 of приказ № 932/пр despite similar register badges.
 
-### sp-282-2016
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/654b2dfa-77c9-45fc-9e63-af102fd21f57) · [Secondary copy](https://www.consultant.ru/document/cons_doc_LAW_470632/)
 
-**[СП 282.1325800.2016](https://protect.gost.ru/sp/details/79a0ebee-b430-4dad-9d08-5bc31801c26d)** Поквартирные системы теплоснабжения на базе индивидуальных газовых теплогенераторов. Правила проектирования и устройства
+### Earlier apartment heating rules
 
-Минстрой России · приказ № 1031/пр от 30.12.2016 · «Действует» · ввод 01.07.2017. [изм. 1 · 24.06.2021](https://protect.gost.ru/sp/changesdetails/00d4308e-9179-4bc3-95e6-4b0e2fac878d).
+**Statutum** · `СП 282.1325800.2016` — Поквартирные системы теплоснабжения на базе индивидуальных газовых теплогенераторов. Правила проектирования и устройства · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Историческое основание для сверки старых ссылок. В заглавии фонда опечатка «инидвидуальных». Поля замены пусты, метка фонда противоречит п. 2 приказа 932/пр. Для текущего решения начинать с [СП 282.1325800.2023](#sp-282), применение старой редакции обосновать документально.
+Use for earlier design references. Confirm the transition to [СП 282.1325800.2023](#individual-apartment-heating) using приказ № 932/пр. Empty replacement fields and a misspelled registry title cannot establish continuing applicability.
 
-### sp-280
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/79a0ebee-b430-4dad-9d08-5bc31801c26d) · [Amendment 1](https://protect.gost.ru/sp/changesdetails/00d4308e-9179-4bc3-95e6-4b0e2fac878d)
 
-**[СП 280.1325800.2016](https://protect.gost.ru/sp/details/229574cc-8657-40a7-8dad-3b27ad49bfff)** Системы подачи воздуха на горение и удаления продуктов сгорания для теплогенераторов на газовом топливе. Правила проектирования и устройства
+### Combustion air and flue discharge
 
-Минстрой России · приказ № 945/пр от 16.12.2016 · «Действует» · ввод 17.06.2017.
+**Statutum** · `СП 280.1325800.2016` — Системы подачи воздуха на горение и удаления продуктов сгорания для теплогенераторов на газовом топливе. Правила проектирования и устройства · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Подача воздуха и отвод продуктов сгорания при поквартирной установке газовых теплогенераторов. Проверить границу высоты многоквартирного дома и исключения для одноквартирных и блокированных домов. Карточка пишет «базовом», [воспроизведение титула](https://base.garant.ru/71692338/) и предмет регулирования указывают газ. Уточнить совместно со СП 282 и СП 402.
+Check combustion air and flue discharge for apartment gas generators. Verify the multi-unit height limit and exclusions for single-family and attached dwellings. Resolve the register title discrepancy from the original.
 
-## Монтаж, автоматизация и эксплуатация
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/229574cc-8657-40a7-8dad-3b27ad49bfff) · [Secondary copy](https://base.garant.ru/71692338/)
 
-[73.13330.2016](#sp-73) · [75.13330.2011](#sp-75) · [77.13330.2016](#sp-77) · [76.13330.2016](#sp-76) · [336.1325800.2017](#sp-336) · [347.1325800.2017](#sp-347)
+## Installation, controls and operation
 
-### sp-73
+[73.13330.2016](#internal-services-installation) · [75.13330.2011](#process-equipment-installation) · [77.13330.2016](#control-system-commissioning) · [76.13330.2016](#electrical-installation) · [336.1325800.2017](#ventilation-operation) · [347.1325800.2017](#heating-and-water-operation)
 
-**[СП 73.13330.2016](https://protect.gost.ru/sp/details/59cc2092-1db7-4155-b100-2e4148605f3d)** Внутренние санитарно-технические системы зданий
+### Internal services installation
 
-Минстрой России · приказ № 689/пр от 30.09.2016 · «Действует» · ввод 01.04.2017. [изм. 1 · 08.05.2019](https://protect.gost.ru/sp/changesdetails/9f5d4e97-5521-41b9-ab0a-bbf67d7c8515), [изм. 2 · 06.01.2024](https://protect.gost.ru/sp/changesdetails/74d00405-37fe-4546-8e15-210b77073052), [изм. 3 · 10.07.2026](https://protect.gost.ru/sp/changesdetails/b595a91d-d798-4c82-9345-8419ea696528).
+**Statutum** · `СП 73.13330.2016` — Внутренние санитарно-технические системы зданий · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Монтаж внутренних систем, изготовление воздуховодов и трубных узлов, контроль и сдача работ. Для встроенных теплогенераторов проверить пределы мощности, температуры и давления. Отдельно назначить испытания и наладку по [ГОСТ 34060](products.md#gost-34060-2017).
+For fabrication, installation, quality control and handover of internal services, check power, temperature and pressure limits for on-site generators. For testing and adjustment select [ГОСТ 34060](products.md#ventilation-commissioning-2017) and verify the applicable edition.
 
-### sp-75
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/59cc2092-1db7-4155-b100-2e4148605f3d) · [Amendment 1](https://protect.gost.ru/sp/changesdetails/9f5d4e97-5521-41b9-ab0a-bbf67d7c8515) · [Amendment 2](https://protect.gost.ru/sp/changesdetails/74d00405-37fe-4546-8e15-210b77073052) · [Amendment 3](https://protect.gost.ru/sp/changesdetails/b595a91d-d798-4c82-9345-8419ea696528)
 
-**[СП 75.13330.2011](https://protect.gost.ru/sp/details/7afeb8bd-0774-4d61-94bf-813cb59b9e2c)** Технологическое оборудование и технологические трубопроводы
+### Process equipment installation
 
-Минрегион России · приказ № 459 от 21.10.2010 · «Действует» · ввод 18.07.2011.
+**Statutum** · `СП 75.13330.2011` — Технологическое оборудование и технологические трубопроводы · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-При монтаже технологического оборудования и трубопроводов определить границу технологии и общезданной системы, рабочую среду и диапазон давлений. Для внутренних санитарно-технических систем проверить СП 73, для опасного объекта — требования промышленной безопасности.
+Distinguish process equipment and pipework from general building services. Match medium and pressure limits to the operation. Check [СП 73](#internal-services-installation) for internal services and [industrial safety](basis.md#industrial-hazards) for hazardous facilities.
 
-### sp-77
+**Reference** · Минрегион России · [Register](https://protect.gost.ru/sp/details/7afeb8bd-0774-4d61-94bf-813cb59b9e2c)
 
-**[СП 77.13330.2016](https://protect.gost.ru/sp/details/1b616798-4a51-4245-ba1d-dafadd7dfdcf)** Системы автоматизации
+### Control system commissioning
 
-Минстрой России · приказ № 727/пр от 20.10.2016 · «Действует» · ввод 21.04.2017.
+**Statutum** · `СП 77.13330.2016` — Системы автоматизации · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Монтаж и наладка автоматизации инженерного оборудования. Связать датчики, исполнительные механизмы и испытание функций с проектом управления. Не подменять специальную автоматику безопасности или её испытания общими правилами.
+Match sensors, actuators and functional commissioning to the controls design. Identify separate safety controls and their required testing.
 
-### sp-76
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/1b616798-4a51-4245-ba1d-dafadd7dfdcf)
 
-**[СП 76.13330.2016](https://protect.gost.ru/sp/details/e7468d76-0b61-4d89-b386-c3b2682caee5)** Электротехнические устройства
+### Electrical installation
 
-Минстрой России · приказ № 955/пр от 16.12.2016 · «Действует» · ввод 17.06.2017.
+**Statutum** · `СП 76.13330.2016` — Электротехнические устройства · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Электромонтаж и наладка питания оборудования. Передать электрику параметры приводов, пуска и режимов резервирования. Проверка электромонтажа отдельно от испытания вентиляции по СП 73 и противопожарного алгоритма.
+For power installation and commissioning give electrical designers motor ratings, starting conditions and standby modes. Check ventilation testing under [СП 73](#internal-services-installation) and fire sequence tests independently.
 
-### sp-336
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/e7468d76-0b61-4d89-b386-c3b2682caee5)
 
-**[СП 336.1325800.2017](https://protect.gost.ru/sp/details/02ce3a27-9c40-46c9-ba20-253821f7033b)** Системы вентиляции и кондиционирования воздуха. Правила эксплуатации
+### Ventilation operation
 
-Минстрой России · приказ № 1222/пр от 15.09.2017 · «Действует» · ввод 16.03.2018.
+**Statutum** · `СП 336.1325800.2017` — Системы вентиляции и кондиционирования воздуха. Правила эксплуатации · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Эксплуатация вентиляции и кондиционирования. Назначить эксплуатационные проверки по режимам и оборудованию. Уточнить исключения для особо опасных и технически сложных объектов, наследия, опасных условий площадки, аспирации и специальных технологических установок.
+Select operating checks for ventilation and air conditioning by mode and equipment. Verify exclusions for particularly hazardous or complex facilities, heritage, hazardous site conditions, aspiration and special process systems.
 
-### sp-347
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/02ce3a27-9c40-46c9-ba20-253821f7033b)
 
-**[СП 347.1325800.2017](https://protect.gost.ru/sp/details/a4f597bc-8c68-4565-96d6-253ead038bdb)** Внутренние системы отопления, горячего и холодного водоснабжения. Правила эксплуатации
+### Heating and water operation
 
-Минстрой России · приказ № 1617/пр от 05.12.2017 · «Действует» · ввод 06.06.2018.
+**Statutum** · `СП 347.1325800.2017` — Внутренние системы отопления, горячего и холодного водоснабжения. Правила эксплуатации · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Эксплуатация внутренних систем отопления и водоснабжения. Сверить материал труб и допустимый температурный режим с проектом. Для полимеров проверить различие пределов с СП 344. Пожаротушение, специальную водоподготовку и ряд технологических систем рассматривать отдельно.
+Match internal heating and water system operation to pipe material and design temperature. Compare polymer limits with [СП 344](#cross-linked-polyethylene-pipework). Separate fire suppression, special water treatment and excluded process duties.
 
-## Проверка охвата
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/a4f597bc-8c68-4565-96d6-253ead038bdb)
 
-В выгрузке [сводов правил](https://protect.gost.ru/sp) на дату проверки было 758 строк на 38 страницах, из них 552 с отметкой «Действует». Сопоставлены идентификаторы всех 39 приведённых карточек и проверены 50 связанных карточек изменений и поправок. При поиске кандидатов использованы в том числе основы «тепл», «отоплен», «вентиляц», «холод», «климат», «шум», «изоляц», «газо», «трубопровод», «автоматизац», обозначения и ссылки из СП 60. Два прежних выпуска сохранены для разрешения конфликтов, их нельзя считать самостоятельными текущими альтернативами.
+## Coverage
 
-| Контрольная задача | Какие записи сопоставить | Что остаётся проверить |
-| --- | --- | --- |
-| Пересчитать нагрузку после смены климата и фасада | [СП 131](#sp-131), [50](#sp-50), [230](#sp-230), [345](#sp-345), [60](#sp-60) | Проверить местоположение, назначение и вид работы. Изменения № 4 и 6 к СП 60 обновляют ссылки на защиту и климат |
-| Проверить ввод и теплопункт | [СП 124](#sp-124), [74](#sp-74), [510](#sp-510), [334](#sp-334) | Уточнить пределы по арматуре, договорную границу и назначение ЦТП |
-| Сменить источник | [СП 89](#sp-89), [281](#sp-281), [373](#sp-373), [282](#sp-282), [525](#sp-525) | Мощность одного агрегата и суммарная мощность, топливо, встраивание, ограничения промышленной безопасности |
-| Переработать вентиляцию | [СП 60](#sp-60), [253](#sp-253), [271](#sp-271), [73](#sp-73), [336](#sp-336) | Назначение, высота и входящие помещения, санитарный режим, специальные системы, работа при пожаре и сдача |
-| Заменить привод и настройки | [СП 76](#sp-76), [77](#sp-77), [347](#sp-347) | Уставки, диспетчеризация, электрозащита, приоритет аварийного режима, эксплуатационные ограничения |
+The 39 entries include earlier editions of СП 131 and СП 282 to resolve disputed transitions. Use one applicable basis for each decision. Check dated references separately, including the climate and envelope references in amendments 4 and 6 to СП 60.
 
-[Изменение № 3 к СП 60](https://protect.gost.ru/sp/changesdetails/ca24631c-f5e2-4f8c-9502-38368c02ce45) связывает этот перечень с СП 7, 12, 20, 48, 54, 56, 118, 134 и 484. Их выбирать по пожарной стратегии, нагрузкам, организации строительства, назначению и связи со слаботочными системами. Само упоминание не определяет набор применимых пунктов. Для конструкций и специальных зданий использовать [каталог объектов](buildings.md). Пожарные и санитарные акты рассматриваются отдельно. Для технологической аспирации, подземных горных работ, взрывоопасных, биологических и радиационных процессов требуется адресный отраслевой поиск с технологом. Данный перечень не устанавливает соответствие таких объектов.
+| Decision | Compare in Statutum | Reopen |
+|---|---|---|
+| New weather station or facade | [СП 131](#climate-design-conditions), [СП 50](#thermal-protection), [СП 230](#thermal-bridges), [СП 345](#residential-and-public-envelope-design), [СП 60](#building-hvac-and-internal-supply) | Location, use, work type and loading conditions |
+| Changed connection or substation | [СП 124](#district-heating-design), [СП 74](#heat-network-construction), [СП 510](#consumer-substations), [СП 334](#dwelling-substations) | Valve boundaries, contract point and central versus consumer role |
+| New heat source | [СП 89](#boiler-plants), [СП 281](#integrated-generator-rooms), [СП 373](#autonomous-heat-sources), [СП 282](#individual-apartment-heating), [СП 525](#heat-pump-systems) | Single and total capacity, location, source type, fuel and industrial safety |
+| Air system revision | [СП 60](#building-hvac-and-internal-supply), [СП 253](#high-rise-systems), [СП 271](#noise-control-in-air-systems), [СП 73](#internal-services-installation), [СП 336](#ventilation-operation) | Height, mixed uses, hygiene, special systems, fire mode and handover |
+| New drive or settings | [СП 76](#electrical-installation), [СП 77](#control-system-commissioning), [СП 347](#heating-and-water-operation) | Setpoints, supervision, electrical protection and emergency priority |
+
+Check cross-references from СП 60 to СП 7, СП 12, СП 20, СП 48, СП 54, СП 56, СП 118, СП 134 and СП 484 by the actual fire, loading, construction, building use and controls interfaces. Check [sanitary conditions](basis.md#sanitary-conditions) separately.
+
+**Reference** · [Official register](https://protect.gost.ru/sp) · [СП 60 amendment 3](https://protect.gost.ru/sp/changesdetails/ca24631c-f5e2-4f8c-9502-38368c02ce45)

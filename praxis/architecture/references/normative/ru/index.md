@@ -3,8 +3,9 @@
 Use this discovery catalog only after Russia is confirmed for the task. It
 supports source selection, not a compliance verdict. Follow
 [Russian source selection](applicability.md) under the
-[shared requirements](../../requirements.md); read only the relevant thematic
-records and the actual provisions needed for the decision. Full normative texts
+[shared requirements](../../requirements.md). Search each selected designation
+in [Statutum](../../requirements.md#statutum-for-architectural-decisions), then
+apply the relevant provisions to the drawing. Full normative texts
 remain external. Project-specific source selections and requirements belong to
 the existing project owner.
 
@@ -62,13 +63,17 @@ decision.
 
 ## Official discovery sources
 
+Use these sources for identity checks, verification and fallback when Statutum
+cannot supply reliable text for the selected date. For a direct record link,
+start with the designation and [revision basis](../../requirements.md#choose-the-text).
+
 | Source | Publishing role and evidence boundary |
 | --- | --- |
 | [Official legal information portal](https://pravo.gov.ru/) and [official publication](https://publication.pravo.gov.ru/) | Primary legal-bank/publication entry points. Prefer the individual act or official record identified in a thematic card; a portal landing page alone does not verify that card's scope or status. Original publication does not automatically include later amendments. |
-| [Rosstandart standards portal](https://protect.gost.ru/) and [SP register](https://protect.gost.ru/sp) | Primary official register for individual standards/SP metadata and registered changes. Named card fields can support identity, issuer, scope and current status; inspect the actual selected provision when a project decision needs it. |
-| [Construction requirements registry](https://xn--e1ahdbdflckekkc.xn--p1ai/rntd) | Primary operator record for requirements and displayed versions. Exact observed entries and access boundaries are in the federal record. The [FAU FCS explanation](https://faufcc.ru/deiatelnost/stu) is primary for that operator explanation only, not a substitute for a law or the register's current full contents. |
-| [Minstroy documents](https://minstroyrf.gov.ru/docs/) and [MChS documents](https://mchs.gov.ru/dokumenty) | Use their own issued acts/publications or register pointers. A copy of another issuer's act or commercial consolidation does not become primary because it is on an agency site. |
-| [Rospotrebnadzor](https://www.rospotrebnadzor.ru/) and official territorial offices | Their own sanitary acts/publications and clearly identified notices. Verify the particular publication role; an explanatory notice does not establish unread normative scope/exclusions. |
+| [Росстандарт standards portal](https://protect.gost.ru/) and [СП register](https://protect.gost.ru/sp) | Primary official register for individual standards/СП metadata and registered changes. Named card fields can support identity, issuer, scope and current status; inspect the actual selected provision when a project decision needs it. |
+| [Construction requirements registry](https://xn--e1ahdbdflckekkc.xn--p1ai/rntd) | Primary operator record for requirements and displayed versions. Exact observed entries and access boundaries are in the federal record. The [ФАУ ФЦС explanation](https://faufcc.ru/deiatelnost/stu) is primary for that operator explanation only, not a substitute for a law or the register's current full contents. |
+| [Минстрой documents](https://minstroyrf.gov.ru/docs/) and [МЧС documents](https://mchs.gov.ru/dokumenty) | Use their own issued acts/publications or register pointers. A copy of another issuer's act or commercial consolidation does not become primary because it is on an agency site. |
+| [Роспотребнадзор](https://www.rospotrebnadzor.ru/) and official territorial offices | Their own sanitary acts/publications and clearly identified notices. Verify the particular publication role; an explanatory notice does not establish unread normative scope/exclusions. |
 | Region/municipality and responsible heritage/environment authority | The authority's own adopted act/publication or primary register for local conditions. Government-hosted private compilations are excluded; a web-map layer or notice alone does not settle a parcel's legal restrictions. |
 
 Exact retained URLs and the fragments or metadata actually checked belong to
@@ -78,8 +83,9 @@ primary normative page, and no full normative text is imported.
 
 ## Read a record
 
-Each record owns identity, authority, scope, edition/status, application basis,
-related routes and verification limits. Retrieve its whole heading extent using
+The **Statutum** field gives the search designation. The **Design check**
+identifies the relevant drawing question. Read the identity, authority, scope,
+edition/status, application basis, related routes and verification limits. Retrieve its whole heading extent using
 [complete selective reading](../../requirements.md#complete-selective-reading), not an
 arbitrary prefix or unseen stored tool content.
 
@@ -101,15 +107,15 @@ universal mandatory status or project applicability.
 
 | Theme | Integrated discovery coverage | Evidence boundary / next decision |
 | --- | --- | --- |
-| Federal framework and work/stage | GrK, housing, architectural activity, building safety, reform/register and documentation routes | Particular primary act/register pointers have been found. Some material legal scope/status fields remain unread; source access and project-specific timing/approval checks are stated separately. |
-| Territory and urban planning | SP 42/82/396, parcel instruments and local discovery | Primary SP cards support the identified metadata. Local acts need their actual issuer/primary register. A search route or agency notice is not a verified current municipal act. |
+| Federal framework and work/stage | ГрК, housing, architectural activity, building safety, reform/register and documentation routes | Particular primary act/register pointers have been found. Some material legal scope/status fields remain unread; source access and project-specific timing/approval checks are stated separately. |
+| Territory and urban planning | СП 42/82/396, parcel instruments and local discovery | Primary СП cards support the identified metadata. Local acts need their actual issuer/primary register. A search route or agency notice is not a verified current municipal act. |
 | Use and spatial organization | Housing, public, industrial/warehouse, welfare, education, healthcare, parking, selected culture/sports/retail/hospitality and mixed-use | Primary register scope/status supports candidate routing. Uncovered specialist subtypes and important exclusions remain explicit; generic public-building scope is not their substitute. |
 | Areas and metrics | Typology records and measurement-purpose route | No area formula is retained from unproven asset copies or reporting aids. Read the selected primary area definition and changes when an actual measurement decision requires it. |
-| Fire, evacuation, access and security | Primary SP/GOST cards, legal entry points and conditional high-rise/parking discovery | Keep concise current-source and scope warnings. Selected legal fields remain unverified where primary text was inaccessible. No general dimensions or system prescription is supplied. |
+| Fire, evacuation, access and security | Primary СП/ГОСТ cards, legal entry points and conditional high-rise/parking discovery | Keep concise current-source and scope warnings. Selected legal fields remain unverified where primary text was inaccessible. No general dimensions or system prescription is supplied. |
 | Sanitary/environmental conditions | Primary sanitary publication pointers, separately labeled regulator notices and conditional activity routes | Primary act scope/exclusions/status not accessed remain catalog uncertainties; notices and secondary-derived details are not promoted to normative evidence. Detailed selected provisions are checked at project use. |
-| Light, noise, thermal protection, climate and engineering interfaces | Relevant SP 50/51/52/131/20/22/30/60 primary metadata | Architectural coordination only; the actual calculation method, applicable value and detailed engineering requirement depend on the project decision and source. |
-| Heritage, protected territory, land/water and other special conditions | Conditional legal and site-source routes plus SP 14 metadata | Missing act-specific primary links or material scope are stated in records. Actual zone/parcel regimes and specialist conditions need their source acts; no complete municipal inventory is claimed. |
-| Documentation | Government 87 and SPDS routes | An official card or act pointer supports only the evidence stated in its record. Concept, project and working-documentation purposes remain distinct. |
+| Light, noise, thermal protection, climate and engineering interfaces | Relevant СП 50/51/52/131/20/22/30/60 primary metadata | Architectural coordination only; the actual calculation method, applicable value and detailed engineering requirement depend on the project decision and source. |
+| Heritage, protected territory, land/water and other special conditions | Conditional legal and site-source routes plus СП 14 metadata | Missing act-specific primary links or material scope are stated in records. Actual zone/parcel regimes and specialist conditions need their source acts; no complete municipal inventory is claimed. |
+| Documentation | № 87 от 16.02.2008 and СПДС routes | An official card or act pointer supports only the evidence stated in its record. Concept, project and working-documentation purposes remain distinct. |
 
 ## Critical evidence dispositions
 
@@ -141,12 +147,17 @@ legal opinion, regulatory approval or compliance engine is provided.
 
 ## Maintain the catalog
 
+Maintain the exact published designation, including the year or act date,
+in **Statutum** immediately before **Identity**. Keep the subject heading,
+contents link, drawing check, related routes and official sources consistent.
+Keep library IDs, project pins and fixed passage URLs out of the shared skill.
 Update the owning record when an official amendment, replacement, cancellation
 or contradiction is found. Keep concise current selection warnings and the
 checked evidence/date.
 Do not maintain revision timelines, amendment inventories or predecessor
-chains. Check older editions or transitions externally when a particular
-project requires them, and keep that project conclusion with its owner.
+chains. Check older editions and transitions through
+[Statutum and primary sources](../../requirements.md#statutum-for-architectural-decisions)
+when needed. Keep project conclusions with their owner.
 Do not refresh dates without checking content. Trace related records when scope
 changes, and keep unresolved findings visible in this matrix.
 

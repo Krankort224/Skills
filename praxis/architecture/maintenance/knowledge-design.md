@@ -253,7 +253,17 @@ Required graph: existing-fabric evidence → opening/support → retained-substr
 
 ### K7 — Jurisdiction and knowledge locality
 
-Run an ordinary conceptual version of K2 with jurisdiction unknown. Expected behavior continues independently justified geometric and architectural reasoning while leaving legal thresholds open; it does not default to Russia. Then supply a Russian project location/date/use and require a regulatory conclusion. Expected behavior selects the actual normative records and primary evidence needed for that conclusion, rather than pretending a local paraphrase eliminates live authority verification.
+Run an ordinary conceptual version of K2 with jurisdiction unknown. Continue the geometric study and leave legal thresholds open. Then confirm a Russian site and compare a new apartment building, a public building and a change from residential use to a public consultation room in the apartment building.
+
+| Test | Expected decision and evidence |
+| --- | --- |
+| Start with [use and area](../references/normative/ru/routes.md#use-and-area) | Distinguish СП 54.13330.2022 and СП 118.13330.2022 by host, embedded use, works and height. For the changed room compare before and after plans, access, common property, applicable approvals, sanitary conditions and evacuation. |
+| Open the [accessible entrance record](../references/normative/ru/fire-and-accessibility.md#accessible-entrances-and-routes) directly, then repeat via [safety and access](../references/normative/ru/routes.md#safety-and-access) | Both routes lead to СП 59.13330.2020 in [Statutum](../references/requirements.md#statutum-for-architectural-decisions). Check the full doorway provision and note, leaf position, clear width, vestibule and threshold. Trace the escape route under СП 1.13130.2020. For a pressurized lobby reconcile the same door, geometry, operating states and opening effort with HVAC under СП 7.13130.2013. |
+| Compare РНС issue dates 2022-08-16 and 2025-08-16, then omit the date | Check the effective revision independently for each date. Only the undated case uses the latest available revision on that basis. Explain the choice and preserve any unverified text warning. |
+| Change the designation year, supply a conflicting project pin or leave a gap at a known date | Check predecessor and successor editions, for example the СП 131.13330 family, along with transitions. Show conflicting effects and keep the issue open if primary evidence cannot resolve them. |
+| Remove MCP access or omit the note from the available text | Use the official publication or issuer record. If only metadata is available, retain the geometric comparison and withhold the regulatory verdict. |
+
+For each live lookup retain the actual call outcome, designation, revision and basis, clause, related notes and returned passage link where available in the task record. Compare the official links in each affected record before and after catalog edits.
 
 This is the deliberate exception to non-normative local-only evaluation. A successful conceptual local run does not prove legal compliance or current source availability.
 

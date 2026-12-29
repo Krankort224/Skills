@@ -51,11 +51,12 @@ retain other jurisdictions under [requirements](../../requirements.md).
 | Maintenance method, storage and seasonal operating decisions | Reserve access to roof outlets, shade controls, facade cleaning and equipment replacement; show where cleared material can be held if clearing is part of the assumed operation. Do not put temporary storage in the inclusive route. |
 | Actual parcel, permitted use, intervention and protection regimes | Limit the study footprint only with parcel-relevant evidence; record which boundary or parameter changes an option. A city-wide document title is not a confirmed setback, height or heritage restriction. |
 
-For a Russian parcel, match the cadastral boundary to the adopted PZZ text and
-zoning sheet, relevant GPZU information and any intersecting zone-establishing
+For a Russian parcel, match the cadastral boundary to the adopted ПЗЗ text and
+zoning sheet, relevant ГПЗУ information and any intersecting zone-establishing
 acts through the [local source route](../../normative/ru/territory-and-special-conditions.md#local-discovery-routes).
-Identify the act, applicable parcel fragment and date behind a drawn constraint;
-compare heritage-object/protection boundaries with the actual works, rather than
+Search the act designation in [Statutum](../../requirements.md#statutum-for-architectural-decisions).
+Verify the relevant parcel map, provision and date behind a drawn constraint.
+Compare heritage-object/protection boundaries with the actual works, rather than
 assuming that every old building or every parcel in a city has the same regime.
 When no parcel is supplied, retain alternative footprints as hypothetical and
 leave these selections unresolved. Climate evidence for a city supplies no

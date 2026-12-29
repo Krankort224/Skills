@@ -222,11 +222,12 @@ method; no glare, illuminance, thermal, structural or legal result follows here.
 ### Fit Russian room conditions without merging their tests
 
 For a confirmed Russian project, select the actual room activity and occupation
-before assigning its facade. Use [SP 52](../../normative/ru/environment-and-interfaces.md#sp-52-13330-2016)
-for the relevant lighting question, [SP 51](../../normative/ru/environment-and-interfaces.md#sp-51-13330-2011)
-for noise and the [sanitary environmental-factor record](../../normative/ru/environment-and-interfaces.md#sanpin-1-2-3685-21)
-for the affected room-specific conditions. Their records do not supply a
-verified numerical target. Keep a room's lighting/КЕО question separate from
+before assigning its facade. Use [СП 52](../../normative/ru/environment-and-interfaces.md#lighting)
+for the relevant lighting question, [СП 51](../../normative/ru/environment-and-interfaces.md#noise-protection)
+for noise and the [sanitary environmental-factor record](../../normative/ru/environment-and-interfaces.md#environmental-exposure-limits)
+for the affected room-specific conditions. Use each designation in
+[Statutum](../../requirements.md#statutum-for-architectural-decisions) to check the
+selected tables and their notes. The records alone give no verified target. Keep a room's lighting/КЕО question separate from
 whether an insolation provision applies to that room or its host use. Direct
 sun duration, available diffuse sky, glare, outlook and privacy answer different
 questions; a sun ray drawn through a window cannot pass them all.
@@ -236,11 +237,11 @@ questions; a sun ray drawn through a window cannot pass them all.
 | Quiet sustained work at a noisy street | Compare a shallower street room with a quieter-side room; put storage/service depth on the more exposed edge where compatible | The quieter side still needs usable sky/openings; closed street windows need an actual alternative air path. Do not exchange a noise conflict for an unserved deep occupied room |
 | Residential host with public use or production below/beside it | Separate sensitive sleeping/quiet positions from deliveries, impact, plant and evening events in plan and section | Check receiver/use and occupied time independently of the tenant label. A quiet office proposal and a noisy workshop are different inputs even within the same shell |
 | Required privacy at an occupied window | Test offset sightlines, selective screening and independently controlled upper light/lower view bands | Inspect the actual occupied shade state and neighboring windows. Screening that removes useful sky may require shallower rooms, a different facade allocation or a different activity |
-| Café, workplace or children's activity replaces generic public occupation | Refit food/staff/visitor/waste routes, wet support and occupied room positions to the actual operation | Read the selected current activity-specific sanitary provisions and project dates before treating the generic room as sufficient; new occupancy can change more than furniture count |
+| Café, workplace or children's activity replaces generic public occupation | Refit food/staff/visitor/waste routes, wet support and occupied room positions to the actual operation | Read the activity-specific sanitary provisions for the selected date before treating the generic room as sufficient; new occupancy can change more than furniture count |
 
-For the last row use the matching [catering](../../normative/ru/environment-and-interfaces.md#sanpin-2-3-2-4-4282-26),
-[workplace](../../normative/ru/environment-and-interfaces.md#sp-2-2-4285-26) or
-[children's activity](../../normative/ru/environment-and-interfaces.md#sp-2-4-2-4283-26)
+For the last row use the matching [catering](../../normative/ru/environment-and-interfaces.md#catering),
+[workplace](../../normative/ru/environment-and-interfaces.md#workplaces) or
+[children's activity](../../normative/ru/environment-and-interfaces.md#education-and-childcare-hygiene)
 record. Their primary-text gaps remain unresolved; no sanitary occupancy,
 permitted use, glazing percentage, insolation duration or noise limit is inferred
 here. Keep the useful plan alternatives while the specific missing provision is

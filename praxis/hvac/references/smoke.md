@@ -1,6 +1,6 @@
 # Smoke control
 
-Start from the fire strategy and the [applicable requirements](evidence.md#select-requirements). For a confirmed Russian project, screen [СП 7](normative/ru/fire.md#sp-7) and the related building, fire protection, testing and power provisions. Obtain the approved scenario definitions, performance criteria, measurement conventions, duration, equipment classifications and control authority. Keep unresolved items visible. The calculations below illustrate physical checks with assumed inputs. They establish neither project limits nor operating instructions.
+Start from the fire strategy and the [applicable requirements](evidence.md#select-requirements). For a confirmed Russian project, screen [СП 7](normative/ru/fire.md#hvac-fire-safety-and-smoke-control) and the related building, fire protection, testing and power provisions. Obtain the approved scenario definitions, performance criteria, measurement conventions, duration, equipment classifications and control authority. Keep unresolved items visible. The calculations below illustrate physical checks with assumed inputs. They establish neither project limits nor operating instructions.
 
 ## Scenario matrix
 

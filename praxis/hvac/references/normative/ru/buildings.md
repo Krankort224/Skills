@@ -1,799 +1,806 @@
-# Россия. Здания и специальные объекты
+# Buildings and special facilities in Russia
 
-Сначала установите назначение здания и каждой обслуживаемой части, вид работ, высоту, заглубление и технологию. Для встроенного помещения проверьте оба назначения. Для общего воздуховода, теплового ввода или источника холода зафиксируйте, какие режимы разных частей могут совпасть и какое разделение систем нужно подтвердить.
+Search Statutum first by the exact designation. Follow predecessors and replacements under the [permit and revision rule](../../requirements.md#statutum-for-hvac-decisions). Use the revision in force when the construction permit (РНС) was issued. If the issue date is unknown, use the latest available revision and explain why. Resolve transitions and conflicts with project pins before relying on a provision. Use reference links for verification and fallback.
 
-Выберите запись по номеру СП или группе. Прочтите её до следующего заголовка. Первая строка даёт ссылку на индивидуальную карточку Росстандарта и утверждающий орган. Далее приведены границы из поля «Область применения» и инженерные вопросы для проверки. Вопросы и смежные документы подобраны по решению. Обязательность конкретного положения устанавливают отдельно.
+Identify the use of the building and each served space, work type, height, depth and process. For a use within another building check both occupancies. Where a duct, heating connection or cooling source serves several uses, identify coincident modes and verify which services may be shared.
 
-[Проверка охвата](#проверка-охвата) поясняет расхождения источников. По [правилам выбора оснований](../../evidence.md) для каждого решения подтвердите применимые положения, изменения, переходные сроки и определения по полному тексту. Отдельно проверьте требования к инженерным системам, санитарии, пожарной безопасности и территории. Дата введения относится к самому СП. Видимые номера изменений не подтверждают их действие на дату проекта.
+Read the complete entry. Treat scope descriptions and thresholds as screening criteria. Confirm definitions, inclusive or exclusive limits, exceptions and the [basis for applying the provision](../../evidence.md) in the actual case. Check [СП 60](systems.md#building-hvac-and-internal-supply), [sanitary conditions](basis.md#exposure-and-indoor-criteria), [sector rules](basis.md#sector-rules), [fire safety](fire.md) and local requirements independently.
 
-- [Жильё и размещение](#жильё-и-размещение)
-- [Общественные и высотные здания](#общественные-и-высотные-здания)
-- [Образование](#образование)
-- [Здравоохранение и социальное обслуживание](#здравоохранение-и-социальное-обслуживание)
-- [Культура и спорт](#культура-и-спорт)
-- [Производство и хранение](#производство-и-хранение)
-- [Транспорт и подземные объекты](#транспорт-и-подземные-объекты)
-- [Эксплуатация и ремонт](#эксплуатация-и-ремонт)
+For each operating state extract the applicable room or process row, units, denominator, notes and measurement point. Distinguish outdoor air from total supply, exhaust and transfer. Keep source values separate from design inputs and physical calculations. The units below illustrate what to carry into those checks.
 
-## Жильё и размещение
+- [Housing and accommodation](#housing-and-accommodation)
+- [Public and high-rise buildings](#public-and-high-rise-buildings)
+- [Education](#education)
+- [Healthcare and social care](#healthcare-and-social-care)
+- [Culture and sport](#culture-and-sport)
+- [Production and storage](#production-and-storage)
+- [Transport and underground facilities](#transport-and-underground-facilities)
+- [Operation and repair](#operation-and-repair)
+- [Coverage](#coverage)
 
-### sp-54
+## Housing and accommodation
 
-[СП 54.13330.2022 «Здания жилые многоквартирные»](https://protect.gost.ru/sp/details/c8b00dd7-7c13-4f17-ac0c-d9cf70311263) · Минстрой России.
+### Apartment buildings
 
-Новое или реконструируемое многоквартирное жильё до 75 м, в том числе общежития квартирного типа. Проверить также жилые помещения в зданиях другого назначения.
+**Statutum** · `СП 54.13330.2022` — Здания жилые многоквартирные · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — проследить приток в комнаты и удаление из кухонь и санузлов при закрытых окнах. Для блокированной застройки установить тип дома по [СП 55](#sp-55), для встроенных услуг проверить [СП 118](#sp-118).
+Check new or reconstructed apartment buildings up to 75 m, including apartment-type dormitories. Check residential spaces inside other occupancies too. For attached houses verify the building type under [СП 55](#single-family-houses). For public services within the building check [СП 118](#public-buildings).
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 14.06.2022. В карточке изменения № 1–2.
+With windows closed, trace outdoor air to living rooms, transfer paths and extract from kitchens and bathrooms. Compare supply and extract by room (m³/h) under [СП 60](systems.md#building-hvac-and-internal-supply).
 
-### sp-55
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/c8b00dd7-7c13-4f17-ac0c-d9cf70311263)
 
-[СП 55.13330.2016 «Дома жилые одноквартирные»](https://protect.gost.ru/sp/details/a99146d7-4dc6-4bb8-96e0-35e0233050c2) · Минстрой России.
+### Single-family houses
 
-Отдельный или блокированный одноквартирный дом до трёх наземных этажей, в том числе с общественной или производственной частью из перечня карточки.
+**Statutum** · `СП 55.13330.2016` — Дома жилые одноквартирные · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — проверить совместную работу вытяжки и источника тепла с забором воздуха из помещения. Мастерскую или встроенный сервис разобрать отдельно по [СП 56](#sp-56) или [СП 118](#sp-118).
+Check detached or attached single-family houses up to three above-ground storeys, including the listed public or production uses. Classify a workshop or embedded service separately under [СП 56](#industrial-buildings-and-warehouses) or [СП 118](#public-buildings).
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 21.04.2017. В карточке изменения № 1–2.
+With exhaust running check combustion air taken from the room, available replacement air (m³/h) and pressure (Pa) at the heat source.
 
-### sp-466
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/a99146d7-4dc6-4bb8-96e0-35e0233050c2)
 
-[СП 466.1325800.2019 «Наемные дома. Правила проектирования»](https://protect.gost.ru/sp/details/76b40f8a-a8a5-473b-bfe9-95de2b7ea5aa) · Минстрой России.
+### Rental housing
 
-Проектирование и реконструкция одно- и многоквартирных наёмных домов. Карточка указывает договоры на срок от года до десяти лет.
+**Statutum** · `СП 466.1325800.2019` — Наемные дома. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — определить границы регулирования и учёта для квартир и общих помещений по [СП 54](#sp-54) или [СП 55](#sp-55). Краткосрочное размещение классифицировать отдельно.
+For design or reconstruction of single-family or apartment rental housing verify the tenancy type and the stated term of one to ten years. Classify short stays separately.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 11.06.2020. В карточке изменение № 1.
+Agree control and metering boundaries for dwellings and common spaces under [СП 54](#apartment-buildings) or [СП 55](#single-family-houses). Track heating duty (kW) and metered energy separately by boundary.
 
-### sp-376
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/76b40f8a-a8a5-473b-bfe9-95de2b7ea5aa)
 
-[СП 376.1325800.2017 «Жилые здания и помещения для временного проживания. Правила проектирования»](https://protect.gost.ru/sp/details/27e80153-4bb8-4e5d-819e-d99b1a7ef6a9) · Минстрой России.
+### Temporary housing
 
-Новые и реконструируемые служебные помещения, маневренный фонд, общежития квартирного типа и другие перечисленные виды временного жилья. Исключены мобильные здания, хостелы и объекты по [СП 118](#sp-118) и [СП 257](#sp-257).
+**Statutum** · `СП 376.1325800.2017` — Жилые здания и помещения для временного проживания. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — сверить ночное заселение и совпадение пиков пользования кухнями и душевыми. Для квартирного типа проверить [СП 54](#sp-54).
+Check new or reconstructed service accommodation, маневренный фонд, apartment-type dormitories and other listed temporary housing. Exclude mobile buildings, hostels and uses covered by [СП 118](#public-buildings) or [СП 257](#hotels).
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 02.06.2018. Список изменений пуст.
+Confirm overnight occupancy and simultaneous kitchen and shower peaks. Balance exhaust (m³/h) against replacement air. For apartment-type dormitories also check [СП 54](#apartment-buildings).
 
-### sp-379
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/27e80153-4bb8-4e5d-819e-d99b1a7ef6a9)
 
-[СП 379.1325800.2020 «Общежития. Правила проектирования»](https://protect.gost.ru/sp/details/1362b844-267a-443b-99dc-e52f0a51e40e) · Минстрой России.
+### Dormitories
 
-Новые и реконструируемые общежития, кроме квартирного типа. Для исключения проверить [СП 54](#sp-54) и [СП 376](#sp-376).
+**Statutum** · `СП 379.1325800.2020` — Общежития. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — согласовать баланс жилых ячеек с общими кухнями, сушильными и душевыми при максимальной заселённости.
+For new or reconstructed dormitories check the layout first. Apartment-type dormitories are excluded. Follow [СП 54](#apartment-buildings) and [СП 376](#temporary-housing) for that case.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 01.07.2021. Список изменений пуст.
+At maximum occupancy balance supply to sleeping units against exhaust from shared kitchens, drying rooms and showers (m³/h by zone).
 
-### sp-257
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/1362b844-267a-443b-99dc-e52f0a51e40e)
 
-[СП 257.1325800.2020 «Здания гостиниц. Правила проектирования»](https://protect.gost.ru/sp/details/40bbe9d6-7fa7-4a7b-b1a6-a539ce75cc3e) · Минстрой России.
+### Hotels
 
-Новые и реконструируемые гостиницы с глубиной подземных этажей до 15 м. Включены гостиничные помещения в общественных и многофункциональных зданиях, а также в нежилой общественной части многоквартирного дома.
+**Statutum** · `СП 257.1325800.2020` — Здания гостиниц. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — проверить регуляторы номеров при смене заселённости и вытяжку ванных при простое. Уточнить вид размещения и границы общих сетей по [СП 54](#sp-54), [СП 118](#sp-118) и [СП 160](#sp-160).
+Check new and reconstructed hotels with underground floors up to 15 m deep. Include hotel spaces in public and mixed-use buildings and in the non-residential public part of an apartment building.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 01.07.2021. В карточке изменение № 1.
+Check room temperature control (°C) at occupancy changes and bathroom exhaust (m³/h) during vacancy. Confirm the accommodation type and shared services under [СП 54](#apartment-buildings), [СП 118](#public-buildings) and [СП 160](#mixed-use-buildings).
 
-## Общественные и высотные здания
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/40bbe9d6-7fa7-4a7b-b1a6-a539ce75cc3e)
 
-### sp-118
+## Public and high-rise buildings
 
-[СП 118.13330.2022 «Общественные здания и сооружения»](https://protect.gost.ru/sp/details/ced01945-2f53-47c9-bdb8-4875c2b9800e) · Минстрой России.
+### Public buildings
 
-Новое строительство, реконструкция и капремонт общественных зданий, в том числе при смене функции. Для встроенной общественной части проверить санитарные условия применимости.
+**Statutum** · `СП 118.13330.2022` — Общественные здания и сооружения · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — определить профиль посетителей, нагрузки торговли и общепита, допустимость общих шахт. Сверить со СП основного здания, профильными санитарными и пожарными требованиями.
+Check construction, reconstruction and major repairs of public buildings, including changes of use. For a public space inside another occupancy check the sanitary conditions for that arrangement and the rules for its host building.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 20.06.2022. В карточке изменения № 1–5.
+Establish visitor load, retail and catering gains (kW) and whether shared shafts are permitted. For a catering kitchen identify the process and check [catering hygiene](basis.md#catering), [staff exposure](basis.md#work), [СП 60](systems.md#building-hvac-and-internal-supply) and [СП 7](fire.md#hvac-fire-safety-and-smoke-control). Balance capture, replacement air and transfer at the kitchen boundary (m³/h) separately from dining-room outdoor air.
 
-### sp-117
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/ced01945-2f53-47c9-bdb8-4875c2b9800e)
 
-[СП 117.13330.2011 «Общественные здания административного назначения»](https://protect.gost.ru/sp/details/8e46f113-a526-428c-97db-d5cbddd95aa2) · Минрегион России.
+### Office buildings
 
-Новые и реконструируемые административные здания преимущественно дневного офисного труда. Сверить признаки использования, планировки и класса здания. Производство и массовый приём клиентов требуют отдельной классификации.
+**Statutum** · `СП 117.13330.2011` — Общественные здания административного назначения · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — сопоставить графики кабинетов и переговорных со [СП 118](#sp-118). Для промышленной администрации проверить [СП 44](#sp-44).
+For new and reconstructed administrative buildings used mainly for daytime office work verify occupancy, layout and building class. Classify production and high-volume public reception separately.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 19.07.2011. Список изменений пуст.
+Compare office and meeting-room occupancy schedules and outdoor airflow (m³/h per person) under [СП 118](#public-buildings). For administration at an industrial site check [СП 44](#industrial-offices-and-staff-facilities).
 
-### sp-400
+**Reference** · Минрегион России · [Register](https://protect.gost.ru/sp/details/8e46f113-a526-428c-97db-d5cbddd95aa2)
 
-[СП 400.1325800.2018 «Многофункциональные центры по предоставлению государственных и муниципальных услуг. Правила проектирования»](https://protect.gost.ru/sp/details/08a78f6f-d5ce-414d-85bb-4a0b26ab1a94) · Минстрой России.
+### Government service centers
 
-Карточка охватывает проектирование новых зданий МФЦ государственных и муниципальных услуг. Реконструкцию и встроенные отделения уточнить в тексте.
+**Statutum** · `СП 400.1325800.2018` — Многофункциональные центры по предоставлению государственных и муниципальных услуг. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — сравнить наполнение зоны ожидания с рабочими местами операторов и режимом входных дверей по [СП 118](#sp-118).
+For new МФЦ buildings providing state and municipal services verify the scope for reconstruction or an embedded branch separately.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 09.02.2019. В карточке изменение № 1.
+Compare waiting and operator areas under [СП 118](#public-buildings). Use peak occupants, door cycles per hour and the resulting entrance load (kW) to check distribution and outdoor air.
 
-### sp-152
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/08a78f6f-d5ce-414d-85bb-4a0b26ab1a94)
 
-[СП 152.13330.2018 «Здания федеральных судов. Правила проектирования»](https://protect.gost.ru/sp/details/4eba2d0c-ccab-4b9f-b624-5f228c2997c2) · Минстрой России.
+### Federal courthouses
 
-Новые и реконструируемые федеральные суды общей юрисдикции и арбитражные суды. Исключены Верховный и Конституционный суды РФ.
+**Statutum** · `СП 152.13330.2018` — Здания федеральных судов. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — развести по графику вентиляцию залов заседаний, ожидания и кабинетов. Проверить шум в зале и общие условия [СП 118](#sp-118).
+For new and reconstructed federal courts of general jurisdiction and arbitration courts check the exclusions for Верховный Суд РФ and Конституционный Суд РФ.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 16.02.2019. В карточке изменения № 1–5.
+Schedule courtrooms, waiting areas and offices separately. Check sound levels and the applicable weighting at courtroom seats under [СП 51](systems.md#environmental-noise) and general requirements under [СП 118](#public-buildings).
 
-### sp-160
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/4eba2d0c-ccab-4b9f-b624-5f228c2997c2)
 
-[СП 160.1325800.2014 «Здания и комплексы многофункциональные. Правила проектирования»](https://protect.gost.ru/sp/details/c71e37b2-43b8-4c82-8de2-1c6cf2826896) · Минстрой России.
+### Mixed-use buildings
 
-Новые, реконструируемые и капитально ремонтируемые многофункциональные объекты. Для зданий карточка указывает высоту до 75 м, общественные этажи не выше 55 м и заглубление до 15 м. Исключены сезонные и мобильные объекты.
+**Statutum** · `СП 160.1325800.2014` — Здания и комплексы многофункциональные. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — сопоставить границы шахт, зон давления, расписания арендаторов и жилья по [СП 54](#sp-54), [СП 118](#sp-118) и [СП 267](#sp-267). Не объединять разные способы измерения высоты.
+For mixed-use facilities check construction, reconstruction or major repairs. Verify the separate limits for building height (up to 75 m), public floors (no higher than 55 m) and depth (up to 15 m). Exclude seasonal and mobile facilities.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 01.09.2014. В карточке изменения № 1–3.
+Use each provision’s height definition. Coordinate shaft boundaries, pressure zones (Pa) and tenant and residential schedules with [СП 54](#apartment-buildings), [СП 118](#public-buildings) and [СП 267](#high-rise-buildings). Verify system sharing under [СП 456](fire.md#mixed-use-fire-safety).
 
-### sp-267
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/c71e37b2-43b8-4c82-8de2-1c6cf2826896)
 
-[СП 267.1325800.2016 «Здания и комплексы высотные. Правила проектирования»](https://protect.gost.ru/sp/details/e343722d-53fe-4dd1-955b-2e1946442f50) · Минстрой России.
+### High-rise buildings
 
-Проектирование и строительство новых высотных зданий и комплексов. Исключены высотные сооружения, реконструкция, модернизация и капремонт. Карточка допускает применение также для общественных зданий выше 50 м и многофункциональных с общественными помещениями выше 50 м.
+**Statutum** · `СП 267.1325800.2016` — Здания и комплексы высотные. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — проверить разбивку по давлению, тягу в вертикальных коммуникациях и места технических этажей. Для инженерных систем независимо проверить СП 253, при эксплуатации [СП 394](#sp-394).
+Check design and construction of new high-rise buildings and complexes. Exclude high-rise structures, reconstruction, modernization and major repairs. Verify the option for public buildings over 50 m and mixed-use buildings with public rooms above 50 m.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 01.07.2017. В карточке изменения № 1–3.
+Check pressure zoning, stack effect in vertical paths (Pa) and plant-floor elevations (m). Assess services under [СП 253](systems.md#high-rise-systems) independently, fire safety under [СП 550](fire.md#high-rise-fire-safety) and operation under [СП 394](#high-rise-building-operation).
 
-### sp-464
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/e343722d-53fe-4dd1-955b-2e1946442f50)
 
-[СП 464.1325800.2019 «Здания торгово-развлекательных комплексов. Правила проектирования»](https://protect.gost.ru/sp/details/c7f5d95a-b4f1-4265-a83e-5f946f429863) · Минстрой России.
+### Retail and entertainment complexes
 
-Новые, реконструируемые и капитально ремонтируемые ТРК до 50 м с заглублением до 15 м. Принадлежность отдельного магазина к этой области не установлена.
+**Statutum** · `СП 464.1325800.2019` — Здания торгово-развлекательных комплексов. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — разобрать одновременность пиков галереи, фуд-корта и кинотеатра, компенсацию кухонной вытяжки и сброс тепла холодильного оборудования. Проверить [СП 118](#sp-118), [СП 309](#sp-309) и санитарные требования общепита.
+Check new construction, reconstruction or major repairs of retail and entertainment complexes (ТРК) up to 50 m high and 15 m deep. Establish the scope for an individual shop separately. For food shops check [retail hygiene](basis.md#retail).
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 03.06.2020. В карточке изменение № 1.
+Compare peak occupancy in the mall, food court and cinema. Check kitchen replacement air (m³/h) and refrigeration heat rejection (kW) against [СП 118](#public-buildings), [СП 309](#theaters-and-concert-halls) and [catering hygiene rules](basis.md#catering).
 
-### sp-541
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/c7f5d95a-b4f1-4265-a83e-5f946f429863)
 
-[СП 541.1325800.2024 «Здания и сооружения центров обработки данных. Правила проектирования»](https://protect.gost.ru/sp/details/109f0e5f-182d-468a-b18e-7215e4e6fd5c) · Минстрой России.
+### Data centers
 
-Здания и сооружения ЦОД, включая помещения ЦОД в объектах по [СП 56](#sp-56), [СП 118](#sp-118) и [СП 160](#sp-160). Статус отдельной серверной как ЦОД установить по проекту и определениям.
+**Statutum** · `СП 541.1325800.2024` — Здания и сооружения центров обработки данных. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — согласовать тепловую нагрузку, температуру воздуха на входе стоек, резервирование и допустимый перерыв охлаждения с технологом. Проверить условия отвода тепла и пожарный сценарий.
+Check data centre (ЦОД) buildings and structures, including rooms in buildings under [СП 56](#industrial-buildings-and-warehouses), [СП 118](#public-buildings) and [СП 160](#mixed-use-buildings). Establish whether an individual server room qualifies from the project and definitions.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 24.01.2025. Список изменений пуст.
+Agree heat output (kW), rack inlet temperature (°C), redundancy and allowable cooling interruption (s or min) with the technology team. Verify heat rejection and the fire scenario.
 
-### sp-321
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/109f0e5f-182d-468a-b18e-7215e4e6fd5c)
 
-[СП 321.1325800.2017 «Здания жилые и общественные. Правила проектирования противорадоновой защиты»](https://protect.gost.ru/sp/details/1e5ff32d-6558-47a8-8aec-c395622c5c93) · Минстрой России.
+### Radon protection
 
-Противорадоновая защита нового жилья и общественных зданий. Ограниченное применение при реконструкции, реставрации и капремонте. Исключены здания с двумя и более подземными этажами, геодинамически активные зоны и участки со скальными породами-коллекторами.
+**Statutum** · `СП 321.1325800.2017` — Здания жилые и общественные. Правила проектирования противорадоновой защиты · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — по данным изысканий и измерений проверить, как разрежение меняет подсос из грунта. Согласовать ограждения, вентиляцию подполья и санитарный контроль.
+Check radon protection in new housing and public buildings. Verify limited scope for reconstruction, restoration or major repairs. Exclude buildings with two or more underground storeys, geodynamically active zones and sites with reservoir rock (скальные породы-коллекторы).
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 06.06.2018. Список изменений пуст.
+Use survey and measurement data to assess how depressurization (Pa) affects soil gas entry. Coordinate the envelope, underfloor ventilation and sanitary monitoring. Identify the exact radon quantity, averaging period and sampling location before comparing values in Bq/m³.
 
-## Образование
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/1e5ff32d-6558-47a8-8aec-c395622c5c93)
 
-### sp-252
+## Education
 
-[СП 252.1325800.2016 «Здания дошкольных образовательных организаций. Правила проектирования»](https://protect.gost.ru/sp/details/657ec18f-b1ab-4d44-8d19-6abff3db38c0) · Минстрой России.
+### Preschools
 
-Новые и реконструируемые дошкольные образовательные организации. Для встроенной группы проверить границы применимости в тексте.
+**Statutum** · `СП 252.1325800.2016` — Здания дошкольных образовательных организаций. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — увязать режимы сна, игры и проветривания с температурой и подвижностью воздуха в детской зоне. Проверить [СП 118](#sp-118) и санитарные правила для детей.
+For new and reconstructed preschool facilities verify scope separately for a group inside another building.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 18.02.2017. В карточке изменения № 1–3.
+Check sleep, play and airing modes against temperature (°C) and air speed (m/s) at child level. Follow [СП 118](#public-buildings) and [child hygiene rules](basis.md#education). Check [СП 455](fire.md#primary-schools-with-preschool-units) for a combined primary and preschool block.
 
-### sp-251
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/657ec18f-b1ab-4d44-8d19-6abff3db38c0)
 
-[СП 251.1325800.2016 «Здания общеобразовательных организаций. Правила проектирования»](https://protect.gost.ru/sp/details/865856cf-0de3-4d58-a491-c2e301eb69a1) · Минстрой России.
+### Schools
 
-Новые и реконструируемые школы и комплексы, включая учебные и общешкольные помещения школ-интернатов. Спальные корпуса интернатов исключены.
+**Statutum** · `СП 251.1325800.2016` — Здания общеобразовательных организаций. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — проверить наполнение классов на уроке, вытяжку кабинетов с выделениями, графики столовой и спортзала. Для ночного размещения установить вид учреждения отдельно, для бассейна проверить [СП 310](#sp-310).
+Check new and reconstructed schools and complexes, including teaching and shared areas of boarding schools. Sleeping blocks are excluded. Establish the overnight institution type separately.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 18.02.2017. В карточке изменения № 1–7.
+Check classroom occupancy during lessons, outdoor air per pupil (m³/h per person), extract (m³/h) in rooms with emissions and canteen and gym schedules. Check [school hygiene](basis.md#education). Follow [СП 118](#public-buildings) and [catering](basis.md#catering) for the canteen and [СП 310](#swimming-pools) for pools. Check amendment coverage as described under [Coverage](#coverage).
 
-### sp-460
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/865856cf-0de3-4d58-a491-c2e301eb69a1)
 
-[СП 460.1325800.2019 «Здания образовательных организаций дополнительного образования детей. Правила проектирования»](https://protect.gost.ru/sp/details/e4675f79-e897-4820-b0c0-8307bf329e26) · Минстрой России.
+### Supplementary education for children
 
-Новое строительство и реконструкция организаций дополнительного образования детей, в том числе в жилых и общественных зданиях. Уточнить статус кружка или студии.
+**Statutum** · `СП 460.1325800.2019` — Здания образовательных организаций дополнительного образования детей. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — согласовать вечерние нагрузки, выбросы из мастерских и шум относительно жилья. Сверить [СП 54](#sp-54), [СП 118](#sp-118) и санитарные ограничения.
+For new and reconstructed supplementary education facilities for children, including those in housing and public buildings, establish the actual status of the club or studio.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 11.06.2020. В карточке изменение № 1.
+Check evening demand, workshop emissions and sound levels at neighbouring dwellings against [СП 54](#apartment-buildings), [СП 118](#public-buildings) and [sanitary limits](basis.md#exposure-and-indoor-criteria). Identify the applicable sound metric and time period.
 
-### sp-279
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/e4675f79-e897-4820-b0c0-8307bf329e26)
 
-[СП 279.1325800.2016 «Здания профессиональных образовательных организаций. Правила проектирования»](https://protect.gost.ru/sp/details/5a4676cb-c293-4345-96ba-7d1c83024b91) · Минстрой России.
+### Vocational schools
 
-Новые, реконструируемые и капитально ремонтируемые организации профессионального образования. Исключены общежития, культурно-бытовое обслуживание, производство и непрофильные коммерческие помещения.
+**Statutum** · `СП 279.1325800.2016` — Здания профессиональных образовательных организаций. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — различить учебную и производственную мастерскую. Уточнить местные отсосы у технолога, проверить [СП 56](#sp-56) и [СП 379](#sp-379) по соответствующим помещениям.
+Check new construction, reconstruction or major repairs of vocational education facilities. Exclude dormitories, cultural and welfare services, production and unrelated commercial spaces.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 17.06.2017. В карточке изменение № 1.
+Distinguish teaching from production workshops. Agree local extraction (m³/h per source) with the process designer. Check [СП 56](#industrial-buildings-and-warehouses) for production and [СП 379](#dormitories) for dormitories.
 
-### sp-278
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/5a4676cb-c293-4345-96ba-7d1c83024b91)
 
-[СП 278.1325800.2024 «Здания образовательных организаций высшего образования. Правила проектирования»](https://protect.gost.ru/sp/details/ceef6cd1-aabc-4be1-81a4-edcc348b9974) · Минстрой России.
+### Universities and campuses
 
-Здания высшего образования и планировка кампусов. Для отдельных корпусов и видов работ проверить раздел об области применения. В перечне к 384-ФЗ осталась заменённая редакция, см. [сверку](#проверка-охвата).
+**Statutum** · `СП 278.1325800.2024` — Здания образовательных организаций высшего образования. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — согласовать переменную загрузку поточных аудиторий и отдельные режимы лабораторий. Общежитие и производственную лабораторию проверить по [СП 379](#sp-379) и [СП 56](#sp-56).
+For higher education buildings and campus planning verify the scope for each block and work type. Search СП 278.1325800.2016 as well as the 2024 designation. The [384-ФЗ list](#coverage) points to the older edition. Check the reported replacement date of 26 January 2025 against the selected text and adopting acts.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 26.01.2025. Список изменений пуст.
+Check lecture theatre occupancy changes and separate laboratory modes. Establish outdoor air by occupancy and exhaust by process (m³/h). Check [СП 379](#dormitories) for dormitories and [СП 56](#industrial-buildings-and-warehouses) for production laboratories.
 
-### sp-535
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/ceef6cd1-aabc-4be1-81a4-edcc348b9974) · [СП 278.1325800.2016](https://protect.gost.ru/sp/details/3eeaed65-395c-44ce-933e-e8cac8516af0)
 
-[СП 535.1325800.2024 «Детские оздоровительные лагеря. Правила проектирования»](https://protect.gost.ru/sp/details/0b6088cc-24f7-4dd4-8b4c-b4f994a91717) · Минстрой России.
+### Overnight camps for children
 
-Новые и реконструируемые стационарные детские лагеря с круглосуточным пребыванием, сезонные или круглогодичные. Дневной лагерь требует иной проверки.
+**Statutum** · `СП 535.1325800.2024` — Детские оздоровительные лагеря. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — установить даты работы, режимы спальных корпусов и консервации. Сопоставить санитарные условия, [СП 118](#sp-118) и [СП 158](#sp-158) для медпункта.
+Check new and reconstructed fixed-site children’s camps with overnight stays, whether seasonal or year-round. A day camp needs a separate assessment.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 09.03.2024. Список изменений пуст.
+Establish operating dates, sleeping block temperatures (°C) and shutdown or preservation modes. Check [sanitary conditions](basis.md#education), [СП 118](#public-buildings) and [СП 158](#healthcare-facilities) for the medical unit.
 
-## Здравоохранение и социальное обслуживание
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/0b6088cc-24f7-4dd4-8b4c-b4f994a91717)
 
-### sp-158
+## Healthcare and social care
 
-[СП 158.13330.2014 «Здания и помещения медицинских организаций. Правила проектирования»](https://protect.gost.ru/sp/details/a99f5532-9b23-41dc-a0cf-ef15077c7f4a) · Минстрой России.
+### Healthcare facilities
 
-Новые, реконструируемые и капитально ремонтируемые медорганизации, включая встроенные медицинские помещения в жилье, общественных и производственных зданиях. Установить профиль отделения и процедуры.
+**Statutum** · `СП 158.13330.2014` — Здания и помещения медицинских организаций. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — по медицинской технологии проверить классы чистоты, направления перетоков, рециркуляцию, фильтрацию, резерв и останов для обслуживания. Сверить санитарные правила, СП основного здания, при эксплуатации [СП 319](#sp-319).
+Check new construction, reconstruction or major repairs of healthcare facilities, including medical rooms in housing, public and production buildings. Identify the department, procedures and host occupancy.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 01.06.2014. В карточке изменения № 1–7.
+Use the clinical brief to locate the room and cleanliness class. Verify [sanitary rules](basis.md#services), [СП 60](systems.md#building-hvac-and-internal-supply) and the host building rules. Extract supply and extract rates (m³/h or h⁻¹ with the correct room volume), permitted recirculation, filter class and transfer direction. Check pressure (Pa) at the specified boundary using the stated door condition. Verify redundancy and permissible downtime for servicing. For normal operation follow [СП 319](#healthcare-facility-operation).
 
-### sp-141
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/a99f5532-9b23-41dc-a0cf-ef15077c7f4a)
 
-[СП 141.13330.2012 «Учреждения социального обслуживания маломобильных групп населения. Правила расчета и размещения»](https://protect.gost.ru/sp/details/e23a9f04-7bbc-4b7a-97de-45658e43f8ba) · Федеральное агентство по строительству и жилищно-коммунальному хозяйству.
+### Social care capacity and siting
 
-Потребность и размещение учреждений соцобслуживания маломобильных граждан. Исключены указанные федеральные центры, профильные исследовательские, экспертные и учебные учреждения.
+**Statutum** · `СП 141.13330.2012` — Учреждения социального обслуживания маломобильных групп населения. Правила расчета и размещения · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — различить расчётную вместимость учреждения и одновременное присутствие по помещениям. Для вентиляции уточнить программу пребывания и перейти к [СП 145](#sp-145) или [СП 148](#sp-148) по типу услуг.
+For planning the number and location of social care facilities for people with limited mobility, check exclusions for the listed federal centres and specialist research, assessment and teaching institutions.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 01.12.2012. В карточке изменение № 1.
+Distinguish planned places from concurrent occupants per room. Confirm the attendance programme before deriving outdoor air needs. Follow [СП 145](#adult-residential-care-homes) or [СП 148](#medical-and-social-care-rooms) by service type.
 
-### sp-142
+**Reference** · Федеральное агентство по строительству и жилищно-коммунальному хозяйству · [Register](https://protect.gost.ru/sp/details/e23a9f04-7bbc-4b7a-97de-45658e43f8ba)
 
-[СП 142.13330.2023 «Здания центров социальной адаптации. Правила проектирования»](https://protect.gost.ru/sp/details/63c024c4-a246-4464-93fe-7a4f5978551b) · Минстрой России.
+### Social adaptation centers
 
-Проектирование и реконструкция центров социальной адаптации для людей без определённого места жительства в региональной системе соцобслуживания. Проверить назначение организации.
+**Statutum** · `СП 142.13330.2023` — Здания центров социальной адаптации. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — согласовать вентиляцию зон приёма, санитарной обработки и ночлега с режимом обслуживания и санитарными требованиями, проверить [СП 118](#sp-118).
+For design or reconstruction of a social adaptation centre for people without fixed accommodation verify its function within the regional social care system.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 29.01.2024. Список изменений пуст.
+Check reception, sanitary treatment and overnight areas against service schedules, [hygiene rules](basis.md#services) and [СП 118](#public-buildings). Balance airflow (m³/h) across their boundaries.
 
-### sp-143
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/63c024c4-a246-4464-93fe-7a4f5978551b)
 
-[СП 143.13330.2012 «Помещения для досуговой и физкультурно-оздоровительной деятельности маломобильных групп населения. Правила проектирования»](https://protect.gost.ru/sp/details/5490d12f-1c89-48d7-86df-1994d1e19cfa) · Федеральное агентство по строительству и жилищно-коммунальному хозяйству.
+### Accessible recreation and exercise spaces
 
-Досуг и физкультура для маломобильных групп в перечисленных учреждениях, в том числе при приспособлении части здания. Сверить конкретный вид учреждения.
+**Statutum** · `СП 143.13330.2012` — Помещения для досуговой и физкультурно-оздоровительной деятельности маломобильных групп населения. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — различить статичные и активные занятия, проверить скорость воздуха в зоне пребывания. Увязать с доступностью и [СП 148](#sp-148).
+Check listed leisure and physical activity facilities for people with limited mobility, including partial conversions. Verify the actual institution type.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 01.07.2013. В карточке изменение № 1.
+Separate seated and active use. Check occupied-zone air speed (m/s) and coordinate equipment placement with [СП 59](interfaces.md#building-accessibility) and [СП 148](#medical-and-social-care-rooms).
 
-### sp-144
+**Reference** · Федеральное агентство по строительству и жилищно-коммунальному хозяйству · [Register](https://protect.gost.ru/sp/details/5490d12f-1c89-48d7-86df-1994d1e19cfa)
 
-[СП 144.13330.2012 «Центры и отделения гериатрического обслуживания. Правила проектирования»](https://protect.gost.ru/sp/details/b733edec-27e9-4818-862f-a3008db0ccd9) · Федеральное агентство по строительству и жилищно-коммунальному хозяйству.
+### Geriatric care centers
 
-Проектирование гериатрических организаций и отделений при новом строительстве, реконструкции и капремонте. Карточка устанавливает планировочную область.
+**Statutum** · `СП 144.13330.2012` — Центры и отделения гериатрического обслуживания. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — согласовать положение палат и мест ожидания с отопительными приборами и струями притока. Медицинские условия проверить по [СП 158](#sp-158) и санитарным правилам.
+For new construction, reconstruction or major repairs of geriatric facilities and departments confirm which layout provisions apply.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 01.07.2013. В карточке изменения № 1–2.
+Coordinate beds and waiting positions with heaters and supply jets. Check occupied-zone temperature (°C) and air speed (m/s) under [СП 158](#healthcare-facilities) and [sanitary rules](basis.md#services).
 
-### sp-145
+**Reference** · Федеральное агентство по строительству и жилищно-коммунальному хозяйству · [Register](https://protect.gost.ru/sp/details/b733edec-27e9-4818-862f-a3008db0ccd9)
 
-[СП 145.13330.2020 «Дома-интернаты. Правила проектирования»](https://protect.gost.ru/sp/details/86e8fa0d-2387-4a1a-9a69-df3356b19c7f) · Минстрой России.
+### Adult residential care homes
 
-Новые и реконструируемые дома-интернаты для взрослых с постоянной помощью и сопровождением. Исключены медицинские организации и указанные учреждения для несовершеннолетних.
+**Statutum** · `СП 145.13330.2020` — Дома-интернаты. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — проверить круглосуточное отопление жилых комнат, компенсацию вытяжки помещений ухода. Для детей проверить [СП 150](#sp-150), для медпомещений [СП 158](#sp-158).
+Check new or reconstructed adult residential care homes with continuous assistance and supervision. Exclude medical institutions and the listed facilities for minors.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 24.06.2021. В карточке изменение № 1.
+Check 24-hour heating in living rooms (°C) and replacement air for care-room exhaust (m³/h). For children check [СП 150](#residential-care-for-children-with-disabilities) and for medical rooms [СП 158](#healthcare-facilities).
 
-### sp-146
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/86e8fa0d-2387-4a1a-9a69-df3356b19c7f)
 
-[СП 146.13330.2012 «Геронтологические центры, дома сестринского ухода, хосписы. Правила проектирования»](https://protect.gost.ru/sp/details/ff0d6fb4-d6a2-42e4-a74a-72c1f221e0eb) · Федеральное агентство по строительству и жилищно-коммунальному хозяйству.
+### Nursing homes and hospices
 
-Стационарный медико-социальный уход, включая хосписы. Аннотация отдельно называет гериатрические объекты при новом строительстве, реконструкции и капремонте. Уточнить соответствие профиля и работ полному тексту.
+**Statutum** · `СП 146.13330.2012` — Геронтологические центры, дома сестринского ухода, хосписы. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — проверить сохранение микроклимата при ночном снижении нагрузки и обслуживании сети. Разграничить [СП 144](#sp-144) и [СП 158](#sp-158).
+For residential medical and social care, including hospices, verify the specific service and work type. The abstract singles out geriatric facilities for new construction, reconstruction and major repairs.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 01.07.2013. В карточке изменения № 1–3.
+Check room temperature (°C) and other required indoor conditions during night setback and network servicing. Distinguish planning under [СП 144](#geriatric-care-centers) from clinical requirements under [СП 158](#healthcare-facilities).
 
-### sp-147
+**Reference** · Федеральное агентство по строительству и жилищно-коммунальному хозяйству · [Register](https://protect.gost.ru/sp/details/ff0d6fb4-d6a2-42e4-a74a-72c1f221e0eb)
 
-[СП 147.13330.2012 «Здания для учреждений социального обслуживания. Правила реконструкции»](https://protect.gost.ru/sp/details/980de9c0-7d66-4574-b689-dc7421bca3d4) · Федеральное агентство по строительству и жилищно-коммунальному хозяйству.
+### Social care facility reconstruction
 
-Реконструкция для доступности соцобслуживания, включая встроенные помещения и перечисленные объекты с пожилыми посетителями. Новый объект проверить отдельно.
+**Statutum** · `СП 147.13330.2012` — Здания для учреждений социального обслуживания. Правила реконструкции · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — при переразмещении приборов и решёток проверить доступные пути, места ожидания и доступ к управлению. Сопоставить [СП 118](#sp-118) с требованиями доступности.
+Check reconstruction for accessible social services, including embedded rooms and listed facilities used by older visitors. Verify new construction separately.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 01.07.2013. В карточке изменение № 1.
+When relocating heaters and grilles, check route width and control reach (mm) at circulation and waiting areas against [СП 118](#public-buildings) and [СП 59](interfaces.md#building-accessibility).
 
-### sp-148
+**Reference** · Федеральное агентство по строительству и жилищно-коммунальному хозяйству · [Register](https://protect.gost.ru/sp/details/980de9c0-7d66-4574-b689-dc7421bca3d4)
 
-[СП 148.13330.2012 «Помещения в учреждениях социального и медицинского обслуживания. Правила проектирования»](https://protect.gost.ru/sp/details/3463b028-3463-475b-b8b0-cae63a4281b9) · Федеральное агентство по строительству и жилищно-коммунальному хозяйству.
+### Medical and social care rooms
 
-Помещения стационарного и полустационарного ухода за ослабленными и хронически больными людьми. Уточнить формат пребывания.
+**Statutum** · `СП 148.13330.2012` — Помещения в учреждениях социального и медицинского обслуживания. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — проверить движение воздуха между местами ухода, санитарными помещениями и коридором. Сопоставить санитарные требования и [СП 158](#sp-158) для медицинской функции.
+For residential or part-time care of frail and chronically ill people establish the actual stay pattern.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 01.07.2013. В карточке изменение № 1.
+Trace transfer air (m³/h and direction) between care spaces, sanitary rooms and corridors. Check [hygiene rules](basis.md#services) and [СП 158](#healthcare-facilities) where medical services are provided.
 
-### sp-149
+**Reference** · Федеральное агентство по строительству и жилищно-коммунальному хозяйству · [Register](https://protect.gost.ru/sp/details/3463b028-3463-475b-b8b0-cae63a4281b9)
 
-[СП 149.13330.2012 «Реабилитационные центры для детей и подростков с ограниченными возможностями. Правила проектирования»](https://protect.gost.ru/sp/details/f02d54f5-cee0-49b7-9d5d-7df3cc173953) · Федеральное агентство по строительству и жилищно-коммунальному хозяйству.
+### Rehabilitation centers for children
 
-Новые и приспосабливаемые центры или отделения комплексной реабилитации детей с участием родителей. Отдельный кабинет классифицировать по реальной услуге.
+**Statutum** · `СП 149.13330.2012` — Реабилитационные центры для детей и подростков с ограниченными возможностями. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — учесть сопровождающих, медицинские и учебные процедуры, проверить [СП 158](#sp-158) и [СП 310](#sp-310) при наличии бассейна.
+For new or adapted rehabilitation centres and departments serving children with parents present, classify individual rooms by the service provided.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 01.07.2013. В карточке изменения № 1–2.
+Include companions in simultaneous occupancy and separate teaching from clinical procedures. Check room airflow (m³/h) under [СП 158](#healthcare-facilities) and pool conditions under [СП 310](#swimming-pools) where applicable.
 
-### sp-150
+**Reference** · Федеральное агентство по строительству и жилищно-коммунальному хозяйству · [Register](https://protect.gost.ru/sp/details/f02d54f5-cee0-49b7-9d5d-7df3cc173953)
 
-[СП 150.13330.2012 «Дома-интернаты для детей-инвалидов. Правила проектирования»](https://protect.gost.ru/sp/details/3c210273-ae8d-4acb-91a3-b25f9cb7d987) · Федеральное агентство по строительству и жилищно-коммунальному хозяйству.
+### Residential care for children with disabilities
 
-Новые, реконструируемые и модернизируемые дома-интернаты для детей с инвалидностью. Проверить возрастные диапазоны по профилю и стационарное проживание.
+**Statutum** · `СП 150.13330.2012` — Дома-интернаты для детей-инвалидов. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — разделить режимы сна, ухода и занятий. Уточнить санитарные критерии, границы [СП 149](#sp-149) и [СП 158](#sp-158).
+For new, reconstructed or modernized residential care homes for children with disabilities confirm the age group for each service and the residential stay arrangement.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 01.07.2013. В карточке изменения № 1–2.
+Separate sleep, care and teaching modes. Verify temperature (°C), air speed (m/s) and related [sanitary criteria](basis.md#services). Check the boundaries of [СП 149](#rehabilitation-centers-for-children) and [СП 158](#healthcare-facilities).
 
-## Культура и спорт
+**Reference** · Федеральное агентство по строительству и жилищно-коммунальному хозяйству · [Register](https://protect.gost.ru/sp/details/3c210273-ae8d-4acb-91a3-b25f9cb7d987)
 
-### sp-309
+## Culture and sport
 
-[СП 309.1325800.2017 «Здания театрально-зрелищные. Правила проектирования»](https://protect.gost.ru/sp/details/5cf75f70-1992-4767-b65b-4fa9101e952e) · Минстрой России.
+### Theaters and concert halls
 
-Новые и реконструируемые театры, кинотеатры и концертные залы по перечню [СП 118](#sp-118), до 50 м с заглублением до 15 м. Исключены некапитальные здания и объекты культурного наследия.
+**Statutum** · `СП 309.1325800.2017` — Здания театрально-зрелищные. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — сопоставить наполнение зала, антракт, сценические тепловыделения и шум воздухораспределения. Для встроенного кинотеатра проверить [СП 464](#sp-464) и пожарный сценарий.
+For new and reconstructed theatres, cinemas and concert halls listed under [СП 118](#public-buildings) verify height up to 50 m and depth up to 15 m. Check exclusions for non-capital buildings and cultural heritage sites.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 02.03.2018. В карточке изменение № 1.
+Compare occupancy and gains (kW) during performances and intervals, stage loads and diffuser noise at seats. For a cinema in a retail complex check [СП 464](#retail-and-entertainment-complexes) and the fire scenario.
 
-### sp-391
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/5cf75f70-1992-4767-b65b-4fa9101e952e)
 
-[СП 391.1325800.2017 «Храмы православные. Правила проектирования»](https://protect.gost.ru/sp/details/71c6b2ea-8cac-4ce9-bd45-36ab6b27eb0a) · Минстрой России.
+### Orthodox churches
 
-Православные храмы, включая встроенные домовые церкви, при новом строительстве, реконструкции и капремонте. Исключены объекты культурного наследия и временное размещение в сборно-разборных и аналогичных зданиях.
+**Statutum** · `СП 391.1325800.2017` — Храмы православные. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — проверить пиковое заполнение, продукты горения свечей и вертикальное расслоение. Сверить СП основного здания и пожарные требования.
+For Orthodox churches, including house churches in other buildings, check new construction, reconstruction or major repairs. Exclude cultural heritage sites and temporary use of demountable or similar buildings.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 23.06.2018. В карточке изменение № 1.
+Check peak occupancy, candle combustion products and vertical temperature stratification (°C at occupied and upper levels). Verify host building rules and [СП 258](fire.md#religious-buildings). For protected sites check [СП 388](fire.md#religious-heritage-sites).
 
-### sp-332
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/71c6b2ea-8cac-4ce9-bd45-36ab6b27eb0a)
 
-[СП 332.1325800.2017 «Спортивные сооружения. Правила проектирования»](https://protect.gost.ru/sp/details/634cbc39-e3e0-48c4-8b48-a147417b4e49) · Минстрой России.
+### Sports venues
 
-Новые, реконструируемые и капитально ремонтируемые ледовые арены, комплексы с универсальными залами и отдельные плоскостные сооружения. Сверить классификатор и приложения А и Б.
+**Statutum** · `СП 332.1325800.2017` — Спортивные сооружения. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — сопоставить режимы спортсменов и зрителей. Для льда проверить точку росы и холодоснабжение, для эксплуатации [СП 418](#sp-418).
+For new construction, reconstruction or major repairs of ice arenas, multipurpose halls and listed outdoor sports facilities verify the classification and appendices А and Б.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 15.05.2018. В карточке изменения № 1–4.
+Separate player and spectator conditions. Compare dew point with surface temperatures (°C) at the rink and check cooling duty (kW). For operation follow [СП 418](#sports-venue-operation).
 
-### sp-310
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/634cbc39-e3e0-48c4-8b48-a147417b4e49)
 
-[СП 310.1325800.2017 «Бассейны для плавания. Правила проектирования»](https://protect.gost.ru/sp/details/76996205-c26a-4706-ad0c-71c8d5b292a4) · Минстрой России.
+### Swimming pools
 
-Новые и реконструируемые плавательные бассейны, в том числе для дошкольников и школьников. Для лечебной ванны или аквапарка проверить назначение по тексту.
+**Statutum** · `СП 310.1325800.2017` — Бассейны для плавания. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — согласовать испарение, осушение и температуру поверхностей с режимом зеркала воды. Уточнить перетоки в сухие помещения, водоподготовку и санитарные ограничения.
+Check new and reconstructed swimming pools, including those for preschool and school children. Verify the classification of therapy pools and water parks separately.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 27.06.2018. В карточке изменения № 1–3.
+Match evaporation and dehumidification (kg/h) to pool surface area and activity. Compare surface and dew point temperatures (°C), verify transfer direction at boundaries with dry spaces and coordinate water treatment and [sanitary controls](basis.md#sector-rules).
 
-### sp-383
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/76996205-c26a-4706-ad0c-71c8d5b292a4)
 
-[СП 383.1325800.2018 «Комплексы физкультурно-оздоровительные. Правила проектирования»](https://protect.gost.ru/sp/details/afba0792-c736-4014-9a4d-f1f0d76f064c) · Минстрой России.
+### Fitness and recreation centers
 
-Новые, реконструируемые и капитально ремонтируемые физкультурно-оздоровительные комплексы. Встроенные в объекты другого назначения исключены.
+**Statutum** · `СП 383.1325800.2018` — Комплексы физкультурно-оздоровительные. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — свести пики занятий и последующей работы душевых. Для встроенной функции проверить [СП 118](#sp-118) и нормы основного здания, для бассейна [СП 310](#sp-310).
+For new construction, reconstruction or major repairs of fitness and recreation centres (ФОК), check the exclusion for centres inside buildings of another use.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 25.11.2018. В карточке изменения № 1–2.
+Compare exercise peaks and subsequent shower demand (m³/h of exhaust). For embedded facilities follow [СП 118](#public-buildings) and the host rules. For pools check [СП 310](#swimming-pools).
 
-### sp-285
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/afba0792-c736-4014-9a4d-f1f0d76f064c)
 
-[СП 285.1325800.2016 «Стадионы футбольные. Правила проектирования»](https://protect.gost.ru/sp/details/fdc784f7-1931-4429-a3d3-70b923c7f02f) · Минстрой России.
+### Football stadiums
 
-Футбольные стадионы при новом строительстве, реконструкции и капремонте. Сверить категории и условие о легкоатлетических дорожках и секторах.
+**Statutum** · `СП 285.1325800.2016` — Стадионы футбольные. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — различить матч и тренировку, проверить пиковую вентиляцию подтрибунных помещений, раздевалок и санитарных узлов. Для эксплуатации проверить [СП 418](#sp-418).
+For new construction, reconstruction or major repairs of football stadiums verify the category and conditions for athletics tracks and sectors.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 17.06.2017. В карточке изменения № 1–3.
+Separate matches from training. Check peak airflow (m³/h) beneath the stands, in changing rooms and in toilets. For operation check [СП 418](#sports-venue-operation).
 
-### sp-390
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/fdc784f7-1931-4429-a3d3-70b923c7f02f)
 
-[СП 390.1325800.2018 «Здания и сооружения спортивно-адаптивных школ и центров адаптивного спорта. Правила проектирования»](https://protect.gost.ru/sp/details/389a8754-bb56-41d5-a0b3-ff4b28654f1f) · Минстрой России.
+### Adaptive sports centers
 
-Адаптивные спортивные школы и центры. Проверить дисциплину по перечню карточки.
+**Statutum** · `СП 390.1325800.2018` — Здания и сооружения спортивно-адаптивных школ и центров адаптивного спорта. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — согласовать зоны ожидания, активности и переодевания со средствами доступности. Для плавания проверить [СП 310](#sp-310).
+For adaptive sports schools and centres confirm the sport against the scope list.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 25.11.2018. Список изменений пуст.
+Coordinate waiting, activity and changing zones with accessibility measures under [СП 59](interfaces.md#building-accessibility). Check air speed (m/s) at the relevant occupied heights. For swimming check [СП 310](#swimming-pools).
 
-### sp-397
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/389a8754-bb56-41d5-a0b3-ff4b28654f1f)
 
-[СП 397.1325800.2018 «Здания и сооружения конноспортивных комплексов. Правила проектирования»](https://protect.gost.ru/sp/details/27376dad-7e51-464a-bbaf-ff7e4c1916f7) · Минстрой России.
+### Equestrian centers
 
-Проектирование, реконструкция и капремонт конноспортивных комплексов. Для обычной фермы проверить [СП 106](#sp-106) отдельно.
+**Statutum** · `СП 397.1325800.2018` — Здания и сооружения конноспортивных комплексов. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — развести потоки воздуха конюшен, манежа и трибун с учётом пыли и запахов. Уточнить ветеринарные ограничения.
+Check design, reconstruction or major repairs of equestrian complexes. For a farm check [СП 106](#livestock-and-poultry-buildings) separately.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 02.02.2019. В карточке изменение № 1.
+Trace supply, extract and transfer (m³/h) for stables, riding hall and stands. Check the separation needed for dust and odours and confirm veterinary restrictions.
 
-### sp-457
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/27376dad-7e51-464a-bbaf-ff7e4c1916f7)
 
-[СП 457.1325800.2019 «Сооружения спортивные для велосипедного спорта. Правила проектирования»](https://protect.gost.ru/sp/details/04e1389e-43fd-4020-84e5-1a11c660dab0) · Минстрой России.
+### Velodromes
 
-Новые, реконструируемые и капитально ремонтируемые велотреки с замкнутой дорожкой длиной 250 м. Другую конфигурацию сверить отдельно.
+**Statutum** · `СП 457.1325800.2019` — Сооружения спортивные для велосипедного спорта. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — проверить распределение воздуха вдоль дорожки и нагрузку трибун, при эксплуатации обратиться к [СП 418](#sp-418).
+Check new construction, reconstruction or major repairs of velodromes with a closed 250 m track. Verify other configurations separately.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 03.06.2020. В карточке изменение № 1.
+Check air speed (m/s) along the track and spectator heat loads (kW) in the stands. Follow [СП 418](#sports-venue-operation) for operation.
 
-### sp-459
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/04e1389e-43fd-4020-84e5-1a11c660dab0)
 
-[СП 459.1325800.2019 «Сооружения спортивные для гребных видов спорта. Правила проектирования»](https://protect.gost.ru/sp/details/6f04f388-ec3a-4fb3-b057-902a7225936c) · Минстрой России.
+### Rowing and paddling facilities
 
-Новые и реконструируемые базы академической и адаптивной гребли, гребли на байдарках и каноэ. Уточнить дисциплину.
+**Statutum** · `СП 459.1325800.2019` — Сооружения спортивные для гребных видов спорта. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — проверить влагонагрузку сушильных и контакт тёплых помещений с холодными зонами хранения. Сверить [СП 118](#sp-118) и [СП 418](#sp-418).
+For new and reconstructed facilities for rowing, adaptive rowing, kayaking or canoeing establish the actual discipline.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 10.06.2020. В карточке изменение № 1.
+Check moisture loads (kg/h) in drying rooms and surface temperatures (°C) at boundaries with cold storage. Follow [СП 118](#public-buildings) and [СП 418](#sports-venue-operation).
 
-## Производство и хранение
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/6f04f388-ec3a-4fb3-b057-902a7225936c)
 
-### sp-56
+## Production and storage
 
-[СП 56.13330.2021 «Производственные здания»](https://protect.gost.ru/sp/details/e3c56fe9-8768-4597-b5d1-92c72c6f3d5a) · Минстрой России.
+### Industrial buildings and warehouses
 
-Производственные и лабораторные помещения, мастерские Ф5.1, склады Ф5.2, включая встроенные. Сверить полный перечень исключений по грузу и объекту, включая холодильники, зернохранилища, подземные сооружения метро, горные выработки и ряд опасных веществ.
+**Statutum** · `СП 56.13330.2021` — Производственные здания · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — до подбора местных отсосов и компенсации установить процесс, выделения и категорию помещения. Проверить [СП 44](#sp-44) для бытовой части, [СП 92](#sp-92), [СП 105](#sp-105), [СП 108](#sp-108), [СП 109](#sp-109) или [СП 302](#sp-302) по продукции.
+Check production and laboratory spaces and workshops (Ф5.1) and storage (Ф5.2), including embedded uses. Read the full exclusions for goods and facilities, including cold stores, granaries, underground metro structures, mine workings and specified hazardous substances.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 28.01.2022. Список изменений пуст.
+Before sizing capture and replacement air (m³/h per process), confirm the process, emissions and category under [СП 12](fire.md#fire-and-explosion-hazard-categories). Follow [СП 44](#industrial-offices-and-staff-facilities) for staff facilities and [СП 92](#fertilizer-and-pesticide-storage), [СП 105](#agricultural-storage-and-processing), [СП 108](#grain-storage-and-processing), [СП 109](#cold-storage) or [СП 302](#hazardous-chemical-storage) according to goods.
 
-### sp-44
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/e3c56fe9-8768-4597-b5d1-92c72c6f3d5a)
 
-[СП 44.13330.2011 «Административные и бытовые здания»](https://protect.gost.ru/sp/details/d4e8fda2-e2a9-45a4-b686-d21347d36ab2) · Минрегион России.
+### Industrial offices and staff facilities
 
-Административные и бытовые здания промпредприятий до 55 м при новом строительстве, расширении, реконструкции и техническом перевооружении. Исключены общественные здания, для мобильных действуют лишь отдельные положения.
+**Statutum** · `СП 44.13330.2011` — Административные и бытовые здания · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — сопоставить пересменку, душевые и перетоки со стороны производства по [СП 56](#sp-56). Для самостоятельного офиса проверить [СП 117](#sp-117), для эксплуатации [СП 537](#sp-537).
+For administrative and welfare buildings at industrial sites up to 55 m high check new construction, expansion, reconstruction or technical re-equipment. Exclude public buildings. Only certain provisions extend to mobile facilities.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 20.05.2011. В карточке изменения № 1–4.
+Match shift changes and showers to the air balance (m³/h) and transfer from production under [СП 56](#industrial-buildings-and-warehouses). For independent offices check [СП 117](#office-buildings) and for operation [СП 537](#industrial-office-and-staff-facility-operation).
 
-### sp-109
+**Reference** · Минрегион России · [Register](https://protect.gost.ru/sp/details/d4e8fda2-e2a9-45a4-b686-d21347d36ab2)
 
-[СП 109.13330.2012 «Холодильники»](https://protect.gost.ru/sp/details/337ba5e8-cf49-4336-8112-28ad5961f2be) · Минрегион России.
+### Cold storage
 
-Пищевые холодильники, охлаждаемые склады и камеры охлаждения, заморозки и хранения. Технологические цехи комплекса, в том числе компрессорные, склады хладагента и градирни, исключены.
+**Statutum** · `СП 109.13330.2012` — Холодильники · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — разделить нагрузки охлаждения продукта, открывания дверей и оттайки. Проверить защиту ограждений от конденсации и отдельно требования к холодильным установкам и хладагенту.
+Check food cold stores, refrigerated warehouses and chilling, freezing and storage rooms. Exclude process facilities including compressor rooms, refrigerant stores and cooling towers.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 01.01.2013. В карточке изменения № 1–3.
+Separate product cooling, door opening and defrost loads (kW) by operating mode. Check condensation at enclosure surfaces and select [refrigeration system](products.md#refrigeration-siting-and-personnel-safety) and [refrigerant](products.md#refrigerant-identification) rules independently.
 
-### sp-105
+**Reference** · Минрегион России · [Register](https://protect.gost.ru/sp/details/337ba5e8-cf49-4336-8112-28ad5961f2be)
 
-[СП 105.13330.2012 «Здания и помещения для хранения и переработки сельскохозяйственной продукции»](https://protect.gost.ru/sp/details/bec1a7e7-e434-4d5b-89a8-b55bdfcd81f4) · Минрегион России.
+### Agricultural storage and processing
 
-Хранение и переработка сельхозпродукции по перечню, включая отдельные ветеринарно-санитарные объекты, при новом строительстве, реконструкции и техперевооружении. Камеры хранения в холодильниках исключены.
+**Statutum** · `СП 105.13330.2012` — Здания и помещения для хранения и переработки сельскохозяйственной продукции · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — согласовать обмен воздуха с режимом продукции, выделениями тепла и влаги. Проверить [СП 109](#sp-109) для охлаждаемых помещений и [СП 307](#sp-307) для эксплуатации.
+For new construction, reconstruction or technical re-equipment check the listed agricultural storage and processing uses, including specified veterinary and sanitary facilities. Exclude storage chambers in cold stores.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 01.01.2013. В карточке изменение № 1.
+Agree airflow (m³/h) against product heat (kW) and moisture (kg/h) release. Check [СП 109](#cold-storage) for refrigerated rooms and [СП 307](#agricultural-storage-and-processing-operations) for operation.
 
-### sp-108
+**Reference** · Минрегион России · [Register](https://protect.gost.ru/sp/details/bec1a7e7-e434-4d5b-89a8-b55bdfcd81f4)
 
-[СП 108.13330.2012 «Предприятия, здания и сооружения по хранению и переработке зерна»](https://protect.gost.ru/sp/details/93b6de22-8881-4f6d-b1c1-16dafcb83287) · Минрегион России.
+### Grain storage and processing
 
-Хранение, обработка и переработка зерна, в том числе мельницы и комбикормовые производства. Не переносить на любой склад пищевой продукции.
+**Statutum** · `СП 108.13330.2012` — Предприятия, здания и сооружения по хранению и переработке зерна · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — увязать аспирацию перегрузочных точек с компенсацией и режимом оборудования. Сверить взрывопожарные и санитарные условия, границы исключений [СП 56](#sp-56).
+Check grain storage, handling and processing, including mills and feed production. Establish separate scope for other food stores.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 01.01.2013. В карточке изменения № 1–4.
+Match dust extraction at transfer points and replacement air (m³/h) to equipment schedules. Check explosion and fire hazards, hygiene and the exclusions under [СП 56](#industrial-buildings-and-warehouses).
 
-### sp-92
+**Reference** · Минрегион России · [Register](https://protect.gost.ru/sp/details/93b6de22-8881-4f6d-b1c1-16dafcb83287)
 
-[СП 92.13330.2012 «Склады сухих минеральных удобрений и химических средств защиты растений»](https://protect.gost.ru/sp/details/224cff0e-591b-401d-99b6-5eda445a36f3) · Минрегион России.
+### Fertilizer and pesticide storage
 
-Агрохимикаты, отдельные консерванты, жидкий аммиак и затаренные пестициды в указанных пределах при новом строительстве, реконструкции и техперевооружении. Проверить тару и вместимость. Исключены, в частности, заводские склады и склады аммиачных баллонов.
+**Statutum** · `СП 92.13330.2012` — Склады сухих минеральных удобрений и химических средств защиты растений · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — установить вещество, несовместимые зоны и условия аварийной вентиляции по технологии и требованиям промышленной безопасности. Сопоставить со [СП 302](#sp-302).
+For new construction, reconstruction or technical re-equipment verify the substance, packaging and capacity limits for agrochemicals, listed preservatives, liquid ammonia and packaged pesticides. Check exclusions including factory stores and ammonia cylinder stores.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 01.01.2013. В карточке изменения № 1–2.
+Establish incompatible areas and emergency ventilation scenarios with process and [industrial safety](basis.md#industrial-hazards) specialists. Record inventory and release rate with units and time basis. Compare [СП 302](#hazardous-chemical-storage).
 
-### sp-302
+**Reference** · Минрегион России · [Register](https://protect.gost.ru/sp/details/224cff0e-591b-401d-99b6-5eda445a36f3)
 
-[СП 302.1325800.2017 «Склады для аварийно химически опасных веществ. Правила проектирования»](https://protect.gost.ru/sp/details/cfb007f3-960b-4f7a-aa61-86db2dbb5d22) · Минстрой России.
+### Hazardous chemical storage
 
-Проектирование складов аварийно химически опасных веществ. Исключены прирельсовые склады, заводские склады производителей этих веществ, а также склады аммиака и хлора.
+**Statutum** · `СП 302.1325800.2017` — Склады для аварийно химически опасных веществ. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — проверить основания для локализации выбросов и аварийного режима с технологом и специалистом по промышленной безопасности. Для агрохимикатов проверить [СП 92](#sp-92).
+Check design of stores for аварийно химически опасные вещества. Exclude rail-side stores, the substance manufacturers’ own factory stores, ammonia stores and chlorine stores.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 28.01.2018. Список изменений пуст.
+Agree release containment and emergency operation with process and industrial safety specialists. Establish release mass (kg) and duration (s) before calculating exhaust. For agrochemicals check [СП 92](#fertilizer-and-pesticide-storage).
 
-### sp-106
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/cfb007f3-960b-4f7a-aa61-86db2dbb5d22)
 
-[СП 106.13330.2012 «Животноводческие, птицеводческие и звероводческие здания и помещения»](https://protect.gost.ru/sp/details/e87af4a1-807a-460a-9262-77752e49c60a) · Минрегион России.
+### Livestock and poultry buildings
 
-Новые и реконструируемые объекты содержания сельскохозяйственных животных, птицы, указанных зверей и кроликов, включая помещения ветеринарных объектов. Сверить вид и способ содержания.
+**Statutum** · `СП 106.13330.2012` — Животноводческие, птицеводческие и звероводческие здания и помещения · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — получить поголовье и режимы содержания, проверить отвод тепла, влаги и газов зимой и летом. Увязать ветеринарные ограничения и [СП 374](#sp-374).
+For new or reconstructed facilities housing livestock, poultry, listed fur-bearing animals and rabbits, including veterinary rooms, verify species and housing method.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 01.01.2013. В карточке изменения № 1–2.
+Use animal count and husbandry schedules to check heat (kW), moisture (kg/h) and gas removal in winter and summer. Confirm veterinary restrictions and [СП 374](#livestock-and-poultry-facility-operation).
 
-### sp-107
+**Reference** · Минрегион России · [Register](https://protect.gost.ru/sp/details/e87af4a1-807a-460a-9262-77752e49c60a)
 
-[СП 107.13330.2012 «Теплицы и парники»](https://protect.gost.ru/sp/details/66a9d7c4-1ef3-48ac-af24-ac9b018e023b) · Минрегион России.
+### Greenhouses and hotbeds
 
-Новые и реконструируемые сезонные и зимние теплицы и парники для овощей и рассады. Другие культуры и назначения требуют уточнения.
+**Statutum** · `СП 107.13330.2012` — Теплицы и парники · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — согласовать дневное проветривание, ночное отопление, транспирацию и конденсацию с агротехнологом и расчётом ограждений.
+Check new or reconstructed seasonal or winter greenhouses and hotbeds for vegetables and seedlings. Confirm scope for other crops and uses.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 01.01.2013. В карточке изменения № 1–3.
+Agree daytime ventilation, night heating (kW) and transpiration (kg/h) with the horticultural specialist. Check surface condensation under [СП 50](systems.md#thermal-protection) for the same indoor conditions.
 
-### sp-492
+**Reference** · Минрегион России · [Register](https://protect.gost.ru/sp/details/66a9d7c4-1ef3-48ac-af24-ac9b018e023b)
 
-[СП 492.1325800.2020 «Приюты для животных. Правила проектирования»](https://protect.gost.ru/sp/details/e1bb0f2c-35d4-47ec-b670-c8e4c0cba3f2) · Минстрой России.
+### Animal shelters
 
-Новые и реконструируемые приюты для собак и кошек без владельцев или после отказа владельцев. Различить приют и коммерческую передержку.
+**Statutum** · `СП 492.1325800.2020` — Приюты для животных. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — проверить перетоки между изоляторами, зонами животных и персонала. Сверить ветеринарные требования и область [СП 106](#sp-106).
+For new and reconstructed shelters for stray or relinquished dogs and cats distinguish commercial boarding from animal shelter use.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 01.07.2021. В карточке изменение № 1.
+Check transfer direction and flow (m³/h) between isolation rooms, animal areas and staff spaces. Confirm veterinary requirements and scope under [СП 106](#livestock-and-poultry-buildings).
 
-## Транспорт и подземные объекты
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/e1bb0f2c-35d4-47ec-b670-c8e4c0cba3f2)
 
-### sp-113
+## Transport and underground facilities
 
-[СП 113.13330.2023 «Стоянки автомобилей»](https://protect.gost.ru/sp/details/c8580ef4-7e8e-4694-808f-11f5696cb131) · Минстрой России.
+### Parking facilities
 
-Стоянки и места хранения транспорта. Исключены гаражи с текущим ремонтом или техобслуживанием, за исключением мойки, автомобили свыше 3,5 т разрешённой максимальной массы, на водороде или сжиженном природном газе и перевозящие указанные опасные грузы.
+**Statutum** · `СП 113.13330.2023` — Стоянки автомобилей · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — уточнить состав парка, интенсивность движения, режимы ворот и выбросы. Проверить струйную вентиляцию по СП 300, пожарные режимы отдельно, эксплуатацию по [СП 467](#sp-467).
+For parking and vehicle storage check the fleet and activity first. Verify exclusions for garages with routine repairs or servicing (except washing), vehicles with a permitted maximum mass over 3.5 t, vehicles powered by hydrogen or liquefied natural gas (СПГ) and vehicles carrying the listed dangerous goods.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 06.11.2023. В карточке изменения № 1–4.
+Use traffic (vehicles/h), gate states and emissions to check routine concentrations (mg/m³ with averaging time) and airflow under [СП 60](systems.md#building-hvac-and-internal-supply). Check jet ventilation under [СП 300](systems.md#parking-jet-ventilation). Follow [СП 551](fire.md#parking-fire-safety) and [СП 7](fire.md#hvac-fire-safety-and-smoke-control) separately for fire modes, [СП 364](fire.md#vehicle-service-and-repair) for repair areas and [СП 467](#parking-facility-operation) for operation.
 
-### sp-380
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/c8580ef4-7e8e-4694-808f-11f5696cb131)
 
-[СП 380.1325800.2018 «Здания пожарных депо. Правила проектирования»](https://protect.gost.ru/sp/details/a6dfa0b9-70d6-405c-a242-6cfbec971103) · Минстрой России.
+### Fire stations
 
-Пожарные депо и пожарно-спасательные комплексы перечисленных служб, поселений и предприятий. Для объектов специального назначения проверить исключения пункта 1.3.
+**Statutum** · `СП 380.1325800.2018` — Здания пожарных депо. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — увязать удаление выхлопов из боксов с режимом ворот и защитой помещений отдыха от перетоков. Классифицировать по функции депо, сверить границы [СП 113](#sp-113).
+Check fire stations and fire and rescue complexes of the listed services, municipalities and enterprises. For special-purpose facilities check clause 1.3 exclusions.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 25.11.2018. В карточке изменение № 1.
+Match exhaust capture (m³/h per bay) to gate states and protect rest rooms from transfer. Classify the space by its function at the station and check the boundary with [СП 113](#parking-facilities).
 
-### sp-395
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/a6dfa0b9-70d6-405c-a242-6cfbec971103)
 
-[СП 395.1325800.2018 «Транспортно-пересадочные узлы. Правила проектирования»](https://protect.gost.ru/sp/details/71751838-6d1c-4b1e-b117-59360df3e000) · Минстрой России.
+### Passenger interchanges
 
-Территории и объекты новых пассажирских пересадочных узлов. Исключены вокзальные комплексы, железная дорога и метро.
+**Statutum** · `СП 395.1325800.2018` — Транспортно-пересадочные узлы. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — согласовать места воздухозабора и выброса с потоками транспорта и входами. Отдельно проверить [СП 417](#sp-417), [СП 462](#sp-462) или [СП 120](#sp-120).
+Check sites and structures of new passenger interchanges and the applicable [transport hygiene rules](basis.md#transport). Exclude terminal complexes, railways and metro systems.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 22.03.2019. В карточке изменение № 1.
+Coordinate intake and discharge positions and distances (m) to traffic and entrances. Check [СП 417](#railway-stations), [СП 462](#bus-terminals) or [СП 120](#metro-systems) independently.
 
-### sp-417
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/71751838-6d1c-4b1e-b117-59360df3e000)
 
-[СП 417.1325800.2020 «Железнодорожные вокзальные комплексы. Правила проектирования»](https://protect.gost.ru/sp/details/b1e6061c-2367-401b-a1fd-415182f9971f) · Минстрой России.
+### Railway stations
 
-Новые и реконструируемые железнодорожные вокзальные комплексы. Сезонные сооружения и пассажирские павильоны исключены.
+**Statutum** · `СП 417.1325800.2020` — Железнодорожные вокзальные комплексы. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — сопоставить зал ожидания и переходы с пиками прибытия и работой дверей. Проверить [СП 118](#sp-118) и границы [СП 395](#sp-395).
+For new and reconstructed railway station complexes exclude seasonal structures and passenger pavilions.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 01.07.2021. В карточке изменение № 1.
+Check waiting halls and passageways against arrival peaks (people per interval) and door opening schedules. Check [СП 118](#public-buildings), [СП 153](fire.md#railway-infrastructure) and the limits of [СП 395](#passenger-interchanges).
 
-### sp-462
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/b1e6061c-2367-401b-a1fd-415182f9971f)
 
-[СП 462.1325800.2019 «Здания автовокзалов. Правила проектирования»](https://protect.gost.ru/sp/details/40350580-daa1-4519-abb8-6f8324d06b44) · Минстрой России.
+### Bus terminals
 
-Новые и существующие автовокзалы при реконструкции и капремонте. Исключены автостанции, павильоны и сезонные объекты.
+**Statutum** · `СП 462.1325800.2019` — Здания автовокзалов. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — проверить подсос выхлопов с перрона через воздухозаборы и входы. Согласовать защиту зоны ожидания с санитарными ограничениями и [СП 118](#sp-118).
+Check new bus terminals (автовокзалы) and existing terminals under reconstruction or major repair. Exclude автостанции, pavilions and seasonal facilities.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 03.06.2020. В карточке изменение № 1.
+Check exhaust ingress from bus stands through intakes and entrances. Verify concentrations and averaging periods in waiting areas against [sanitary limits](basis.md#exposure-and-indoor-criteria) and [СП 118](#public-buildings).
 
-### sp-463
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/40350580-daa1-4519-abb8-6f8324d06b44)
 
-[СП 463.1325800.2019 «Здания речных и морских вокзалов. Правила проектирования»](https://protect.gost.ru/sp/details/f670f490-86ae-4268-bb15-898b58aa9ae1) · Минстрой России.
+### River and sea terminals
 
-Речные и морские вокзалы при новом строительстве, реконструкции и капремонте. Пассажирские павильоны и сезонные здания исключены.
+**Statutum** · `СП 463.1325800.2019` — Здания речных и морских вокзалов. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — проверить график пассажирских пиков, наружные двери и влажностный режим ограждений. Сверить [СП 118](#sp-118) и климатические данные.
+For river and sea terminals check new construction, reconstruction or major repairs. Exclude passenger pavilions and seasonal buildings.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 03.06.2020. В карточке изменение № 1.
+Check passenger peaks and exterior door operation. Compare surface temperature and dew point (°C) at the envelope using [СП 118](#public-buildings) and the climate basis under [СП 131](systems.md#climate-design-conditions).
 
-### sp-478
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/f670f490-86ae-4268-bb15-898b58aa9ae1)
 
-[СП 478.1325800.2019 «Здания и комплексы аэровокзальные. Правила проектирования»](https://protect.gost.ru/sp/details/2dfffac6-38ec-4306-a732-9cdbe5916457) · Минстрой России.
+### Airport terminals
 
-Новые, реконструируемые и капитально ремонтируемые аэровокзалы и их комплексы, кроме сезонных зданий и сооружений на территории.
+**Statutum** · `СП 478.1325800.2019` — Здания и комплексы аэровокзальные. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — проверить совпадение пиков по залам, режимы багажных зон и расположение наружных воздухозаборов относительно перрона. Сопоставить со [СП 118](#sp-118) и технологией аэропорта.
+For air terminals and complexes check new construction, reconstruction or major repairs. Exclude seasonal buildings and structures on the site.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 11.06.2020. В карточке изменения № 1–3.
+Verify coincident passenger peaks across halls, baggage zone schedules and intake distances (m) from apron sources against [СП 118](#public-buildings) and airport operations.
 
-### sp-120
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/2dfffac6-38ec-4306-a732-9cdbe5916457)
 
-[СП 120.13330.2022 «Метрополитены»](https://protect.gost.ru/sp/details/e5e4aea4-e696-4f57-ba29-2a94cc79ba94) · Минстрой России.
+### Metro systems
 
-Новые и реконструируемые объекты инфраструктуры метро от изысканий до приёмки. Иные подземные объекты классифицировать отдельно.
+**Statutum** · `СП 120.13330.2022` — Метрополитены · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — разграничить станционную, тоннельную и местную вентиляцию по заданию метрополитена. Согласовать переходы и режимы со [СП 88](#sp-88) и пожарной стратегией.
+For new or reconstructed metro infrastructure check the project stage from survey through acceptance. Classify other underground structures separately.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 28.01.2023. В карточке изменения № 1–3.
+Use the metro brief to separate station, tunnel and local ventilation duties (m³/s). Coordinate connections, mode transitions and the fire strategy with the applicable parts of [СП 88](#civil-defense-shelters).
 
-### sp-122
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/e5e4aea4-e696-4f57-ba29-2a94cc79ba94)
 
-[СП 122.13330.2023 «Тоннели железнодорожные и автодорожные»](https://protect.gost.ru/sp/details/0564db2c-688c-4f81-8e03-480b54c996e9) · Минстрой России.
+### Railway and road tunnels
 
-Железнодорожные тоннели сети общего пользования колеи 1520 мм и автодорожные тоннели на дорогах общего пользования, включая городские. Проверить исключения по скорости и совмещённому движению.
+**Statutum** · `СП 122.13330.2023` — Тоннели железнодорожные и автодорожные · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — разделить эксплуатационные нагрузки и аварийные сценарии с учётом потока транспорта. Для автодорожной вентиляции проверить СП 298, для метро [СП 120](#sp-120).
+Check public railway tunnels of 1520 mm gauge and road tunnels on public roads, including urban roads. Verify the speed and mixed traffic exclusions.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 21.11.2023. В карточке изменение № 1.
+Separate operational and emergency cases using the correct traffic flow and direction. Check road tunnel ventilation under [СП 298](systems.md#road-tunnels), special urban cases under [СП 166](fire.md#short-urban-road-tunnels) and metro under [СП 120](#metro-systems).
 
-### sp-473
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/0564db2c-688c-4f81-8e03-480b54c996e9)
 
-[СП 473.1325800.2019 «Здания, сооружения и комплексы подземные. Правила градостроительного проектирования»](https://protect.gost.ru/sp/details/d5aeb95a-6f76-4353-b829-1c26d111eb1e) · Минстрой России.
+### Underground urban planning
 
-Градостроительное проектирование подземного пространства городских поселений на разных стадиях жизненного цикла. Для конкретного помещения требуется профильный СП.
+**Statutum** · `СП 473.1325800.2019` — Здания, сооружения и комплексы подземные. Правила градостроительного проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — согласовать вывод шахт на поверхность, соседние фасады и доступ к оборудованию с планировкой территории. Для стоянки проверить [СП 113](#sp-113), для метро [СП 120](#sp-120).
+Check urban planning of underground spaces in urban settlements at the relevant life cycle stage. Select a use-specific document for each room.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 25.06.2020. Список изменений пуст.
+Coordinate shaft outlets, neighbouring façades and equipment access with the site plan. Verify separation distances (m) at the surface. For parking check [СП 113](#parking-facilities) and for metro check [СП 120](#metro-systems).
 
-### sp-88
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/d5aeb95a-6f76-4353-b829-1c26d111eb1e)
 
-[СП 88.13330.2022 «Защитные сооружения гражданской обороны»](https://protect.gost.ru/sp/details/95171860-edb7-41d1-8c5a-c78dbc9ff50c) · МЧС России.
+### Civil defense shelters
 
-Новые и существующие защитные сооружения гражданской обороны при проектировании, обследовании, капремонте и реконструкции, приспособление заглублённых помещений. Для метро применимость частичная.
+**Statutum** · `СП 88.13330.2022` — Защитные сооружения гражданской обороны · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — подтвердить назначение по заданию ГО. Разграничить штатную вентиляцию здания и специальные требования к инженерным системам, для метро сверить [СП 120](#sp-120).
+Check new and existing civil defence shelters at design, survey, major repair or reconstruction, including adaptation of below-grade rooms. The scope for metro is partial.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 22.01.2023. Список изменений пуст.
+Confirm the intended protection in the ГО brief. Separate normal building ventilation from special operating modes and record supply (m³/h) and pressure (Pa) for each protected boundary. For metro check [СП 120](#metro-systems).
 
-## Эксплуатация и ремонт
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/95171860-edb7-41d1-8c5a-c78dbc9ff50c)
 
-### sp-368
+## Operation and repair
 
-[СП 368.1325800.2017 «Здания жилые. Правила проектирования капитального ремонта»](https://protect.gost.ru/sp/details/e88f1bf0-8283-4203-be60-0b7779ee96a1) · Минстрой России.
+### Major repairs to apartment buildings
 
-Проектирование капремонта многоквартирных домов до 75 м, включая общежития квартирного типа. Исключены реконструкция, капремонт блокированных и мобильных домов и помещений маневренного фонда.
+**Statutum** · `СП 368.1325800.2017` — Здания жилые. Правила проектирования капитального ремонта · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — сопоставить состояние общих каналов и стояков с влиянием замены окон или приборов. Проверить границы [СП 54](#sp-54) и [СП 372](#sp-372).
+For major repair design in apartment buildings up to 75 m, including apartment-type dormitories, exclude reconstruction and major repairs to attached houses, mobile homes and маневренный фонд accommodation.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 26.05.2018. В карточке изменение № 1.
+Check common ducts and risers before window or emitter replacement. Compare the effect on airflow (m³/h) or heat delivery (kW) against [СП 54](#apartment-buildings) and [СП 372](#apartment-building-operation).
 
-### sp-372
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/e88f1bf0-8283-4203-be60-0b7779ee96a1)
 
-[СП 372.1325800.2018 «Здания жилые многоквартирные. Правила эксплуатации»](https://protect.gost.ru/sp/details/5f151b98-fdf3-4705-a34f-142271b993e6) · Минстрой России.
+### Apartment building operation
 
-Эксплуатационный контроль, обслуживание и ремонт многоквартирного жилья. Вид работ при изменении схемы уточнить отдельно.
+**Statutum** · `СП 372.1325800.2018` — Здания жилые многоквартирные. Правила эксплуатации · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — при жалобах сверить фактический приток, тягу и состояние общих шахт до и после изменений. Для проекта капремонта проверить [СП 368](#sp-368).
+For inspection, maintenance and repair of apartment buildings reclassify the work if the system layout changes.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 19.07.2018. В карточке изменение № 1.
+For complaints compare actual outdoor air supply (m³/h), draught (Pa) and common shaft condition before and after the change. For major repair design check [СП 368](#major-repairs-to-apartment-buildings).
 
-### sp-394
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/5f151b98-fdf3-4705-a34f-142271b993e6)
 
-[СП 394.1325800.2018 «Здания и комплексы высотные. Правила эксплуатации»](https://protect.gost.ru/sp/details/1da90ef8-0a30-4691-bb24-0b9fa6818e94) · Минстрой России.
+### High-rise building operation
 
-Нормальная эксплуатация высотных зданий и комплексов. Карточка также допускает применение для общественных зданий выше 50 м и многофункциональных объектов с общественными помещениями выше 50 м.
+**Statutum** · `СП 394.1325800.2018` — Здания и комплексы высотные. Правила эксплуатации · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — проверить работоспособность регулирования по зонам при сезонном изменении тяги. Различить проектные условия по СП 253 и [СП 267](#sp-267) и фактические режимы.
+Check normal operation of high-rise buildings and complexes. Verify the option for public buildings over 50 m and mixed-use facilities with public rooms above 50 m.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 14.03.2019. В карточке изменение № 1.
+Check zone controls as stack effect varies by season. Compare measured pressure differences (Pa) with design conditions under [СП 253](systems.md#high-rise-systems) and [СП 267](#high-rise-buildings).
 
-### sp-306
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/1da90ef8-0a30-4691-bb24-0b9fa6818e94)
 
-[СП 306.1325800.2017 «Многофункциональные торговые комплексы. Правила эксплуатации»](https://protect.gost.ru/sp/details/758bc7ca-8fe7-4960-b0a3-f596a02ad061) · Минстрой России.
+### Retail complex operation
 
-Эксплуатация многофункциональных торговых комплексов в дополнение к СП 255. Исключены демонтаж и утилизация.
+**Statutum** · `СП 306.1325800.2017` — Многофункциональные торговые комплексы. Правила эксплуатации · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — при смене арендатора проверить баланс вытяжки, доступ службы эксплуатации и фактический резерв холода. Сверить с проектной функцией по [СП 464](#sp-464).
+Check operation of mixed-use retail complexes alongside [СП 255](interfaces.md#building-operation-and-maintenance). Exclude dismantling and disposal.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 19.03.2018. В карточке изменение № 1.
+After tenant changes compare extract balance (m³/h), service access and actual spare cooling capacity (kW) with the intended use under [СП 464](#retail-and-entertainment-complexes).
 
-### sp-319
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/758bc7ca-8fe7-4960-b0a3-f596a02ad061)
 
-[СП 319.1325800.2017 «Здания и помещения медицинских организаций. Правила эксплуатации»](https://protect.gost.ru/sp/details/23a09230-810e-4c67-8fc9-f2de5fb5ed11) · Минстрой России.
+### Healthcare facility operation
 
-Нормальная эксплуатация зданий и помещений медицинских организаций. Для аварий и нового проектирования проверить иные основания.
+**Statutum** · `СП 319.1325800.2017` — Здания и помещения медицинских организаций. Правила эксплуатации · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — сопоставить журналы обслуживания фильтров и измеренные перепады с проектным режимом по [СП 158](#sp-158) и санитарными требованиями.
+Check normal operation of healthcare buildings and rooms. Establish separate rules for emergencies and new design.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 19.06.2018. Список изменений пуст.
+Compare filter service records and measured pressure differences (Pa, with measurement points identified) against the design regime under [СП 158](#healthcare-facilities) and [sanitary requirements](basis.md#services).
 
-### sp-418
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/23a09230-810e-4c67-8fc9-f2de5fb5ed11)
 
-[СП 418.1325800.2018 «Здания и сооружения спортивные. Правила эксплуатации»](https://protect.gost.ru/sp/details/036c4f34-594e-4657-b0a7-daa1709c8b6a) · Минстрой России.
+### Sports venue operation
 
-Эксплуатация спортивных зданий и сооружений. Критерии нового проектирования выбирать по виду спорта.
+**Statutum** · `СП 418.1325800.2018` — Здания и сооружения спортивные. Правила эксплуатации · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — проверить восстановление параметров после соревнований, просушку и доступ к оборудованию. Сверить [СП 310](#sp-310) для бассейна и [СП 332](#sp-332) для арены.
+Check operation of sports buildings and structures. For new design select by sport.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 11.06.2019. Список изменений пуст.
+Check recovery time (min) after events, drying and equipment access. Follow [СП 310](#swimming-pools) for pools and [СП 332](#sports-venues) for arenas.
 
-### sp-467
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/036c4f34-594e-4657-b0a7-daa1709c8b6a)
 
-[СП 467.1325800.2019 «Стоянки автомобилей. Правила эксплуатации»](https://protect.gost.ru/sp/details/a8d1b0a3-5217-46a7-9680-4cc3f767fc50) · Минстрой России.
+### Parking facility operation
 
-Эксплуатация стоянок. Исключены ремонтные гаражи, демонтаж, утилизация и указанные особые условия площадки, включая сейсмичность и вечномерзлые грунты.
+**Statutum** · `СП 467.1325800.2019` — Стоянки автомобилей. Правила эксплуатации · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — сопоставить действующий парк, работу вентиляторов и показания датчиков с проектом. Сверить границы [СП 113](#sp-113) и СП 300.
+Check parking operation. Exclude repair garages, dismantling, disposal and the listed special site conditions, including seismicity and permafrost.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 27.06.2020. Список изменений пуст.
+Compare current fleet, fan operation and sensor readings (substance, units and averaging period at each point) against design. Check scope under [СП 113](#parking-facilities) and [СП 300](systems.md#parking-jet-ventilation).
 
-### sp-537
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/a8d1b0a3-5217-46a7-9680-4cc3f767fc50)
 
-[СП 537.1325800.2024 «Административные и бытовые здания. Правила эксплуатации»](https://protect.gost.ru/sp/details/5c714e63-fd07-48ca-9a25-ae2175aa6579) · Минстрой России.
+### Industrial office and staff facility operation
 
-Эксплуатация административных и бытовых зданий до 50 м. Исключены особо опасные и технически сложные объекты, демонтаж и утилизация конструкций.
+**Statutum** · `СП 537.1325800.2024` — Административные и бытовые здания. Правила эксплуатации · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — проверить режимы обслуживания вентиляции при смене графика. Высотную границу для проектирования по [СП 44](#sp-44) проверять отдельно.
+Check administrative and welfare buildings up to 50 m in operation. Exclude especially hazardous and technically complex facilities, structural dismantling and disposal.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 03.06.2024. Список изменений пуст.
+Check maintenance and ventilation schedules after a change in hours. Verify the independent design height limit under [СП 44](#industrial-offices-and-staff-facilities).
 
-### sp-303
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/5c714e63-fd07-48ca-9a25-ae2175aa6579)
 
-[СП 303.1325800.2017 «Здания одноэтажные промышленных предприятий. Правила эксплуатации»](https://protect.gost.ru/sp/details/0904300e-f1be-40ac-bc54-4b1861c68a4f) · Минстрой России.
+### Single-story industrial building operation
 
-Одноэтажные промышленные здания при эксплуатации. Исключены территории с сейсмичностью от 7 баллов, особо опасные, уникальные, линейные объекты и культурное наследие.
+**Statutum** · `СП 303.1325800.2017` — Здания одноэтажные промышленных предприятий. Правила эксплуатации · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — проверить влияние ремонта ворот и фонарей на компенсацию местных отсосов. Сверить [СП 56](#sp-56) и технологию цеха.
+For single-storey industrial buildings in operation exclude sites with seismic intensity of 7 points or more, especially hazardous, unique and linear facilities and cultural heritage sites.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 01.03.2018. Список изменений пуст.
+After work on gates and roof lanterns check changes to replacement air (m³/h) for local extraction against [СП 56](#industrial-buildings-and-warehouses) and the production process.
 
-### sp-324
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/0904300e-f1be-40ac-bc54-4b1861c68a4f)
 
-[СП 324.1325800.2017 «Здания многоэтажные промышленных предприятий. Правила эксплуатации»](https://protect.gost.ru/sp/details/7bd03c70-190a-4538-a772-001dca2fbf2c) · Минстрой России.
+### Multistory industrial building operation
 
-Многоэтажные промышленные здания при эксплуатации. Исключены территории с сейсмичностью от 7 баллов, особо опасные, уникальные, линейные объекты и культурное наследие.
+**Statutum** · `СП 324.1325800.2017` — Здания многоэтажные промышленных предприятий. Правила эксплуатации · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — проверить межэтажные перетоки и последовательность останова общих систем. Сопоставить с технологией и [СП 56](#sp-56).
+For multi-storey industrial buildings in operation exclude sites with seismic intensity of 7 points or more, especially hazardous, unique and linear facilities and cultural heritage sites.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 15.05.2018. В карточке изменение № 1.
+Check inter-storey transfer (m³/h and direction) and shutdown sequencing for shared systems against process needs and [СП 56](#industrial-buildings-and-warehouses).
 
-### sp-307
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/7bd03c70-190a-4538-a772-001dca2fbf2c)
 
-[СП 307.1325800.2017 «Здания и помещения для хранения и переработки сельскохозяйственной продукции. Правила эксплуатации»](https://protect.gost.ru/sp/details/ed2b08b8-187b-4b7e-bad6-bfca0c68440e) · Минстрой России.
+### Agricultural storage and processing operations
 
-Эксплуатация зданий хранения и переработки сельхозпродукции, включая ветеринарно-санитарные утилизационные цехи и заводы. Демонтаж и утилизация самих зданий исключены.
+**Statutum** · `СП 307.1325800.2017` — Здания и помещения для хранения и переработки сельскохозяйственной продукции. Правила эксплуатации · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — сверить фактическую загрузку с режимом просушки и воздухообмена по технологии. Уточнить проектную область [СП 105](#sp-105).
+For operation of agricultural storage and processing buildings include veterinary and sanitary waste treatment workshops and plants. Exclude dismantling and disposal of the buildings themselves.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 01.03.2018. В карточке изменение № 1.
+Compare actual product loads with drying and ventilation rates (m³/h) for the process. Verify the design scope under [СП 105](#agricultural-storage-and-processing).
 
-### sp-374
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/ed2b08b8-187b-4b7e-bad6-bfca0c68440e)
 
-[СП 374.1325800.2018 «Здания и помещения животноводческие, птицеводческие и звероводческие. Правила эксплуатации»](https://protect.gost.ru/sp/details/ecd2f9cb-a265-47c3-ae13-0fdec34484af) · Минстрой России.
+### Livestock and poultry facility operation
 
-Эксплуатация животноводческих, птицеводческих, звероводческих и соответствующих ветеринарных помещений. Исключены демонтаж и утилизация зданий.
+**Statutum** · `СП 374.1325800.2018` — Здания и помещения животноводческие, птицеводческие и звероводческие. Правила эксплуатации · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-**Проверка ОВ** — сверить поголовье, загрязнение вытяжных устройств и фактическую работу резерва с режимом содержания по технологии и [СП 106](#sp-106).
+Check operation of livestock, poultry, fur-bearing animal and related veterinary rooms. Exclude dismantling and disposal of buildings.
 
-Проверено 16.12.2026 по карточке, без сверки полного текста. Действует с 26.11.2018. В карточке изменение № 1.
+Compare animal numbers, fouling of exhaust devices and actual standby airflow (m³/h) with husbandry needs and the design under [СП 106](#livestock-and-poultry-buildings).
 
-## Проверка охвата
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/ecd2f9cb-a265-47c3-ae13-0fdec34484af)
 
-На 16.12.2026 просмотрены обозначения, названия и статусы на 38 страницах [реестра сводов правил Росстандарта](https://protect.gost.ru/sp), всего 758 разных идентификаторов. Отбирались действующие СП по функции здания или группы помещений, влияющей на режим пребывания, источники выделений, зонирование, защиту от загрязнений, необходимость непрерывной работы либо обслуживание систем. Проверены также соседние виды использования, исключения для хранения грузов и различия между проектированием и эксплуатацией. У 75 отобранных записей сверены обозначение, название, регистрация, область применения, статус, сведения о замене и список изменений в индивидуальной карточке. В 18 карточках список не дал документов. Отсутствие изменений этим не доказано.
+## Coverage
 
-В [перечне к 384-ФЗ, приказ Росстандарта № 1112](https://protect.gost.ru/TrList/85) с указанными там изменениями от 16 и 29 декабря 2025 года найдено 444 разных идентификатора ссылок на СП. С индивидуальными карточками этой подборки совпал 71 из 75. Для [СП 117](#sp-117), [СП 537](#sp-537) и [СП 541](#sp-541) соответствующих обозначений в просмотренном перечне не найдено. Строка 403 указывает [СП 278.1325800.2016](https://protect.gost.ru/sp/details/3eeaed65-395c-44ce-933e-e8cac8516af0) с отметкой о замене с 26.01.2025. [Карточка редакции 2024 года](#sp-278) подтверждает замену. Названия СП 150, 251, 303, 309 и 397 приведены с орфографией и пунктуацией перечня. Совпадение идентификатора не означает совпадения набора изменений. Например, для [СП 251](#sp-251) перечень называет изменения № 1–5, а карточка показывает № 1–7. Для конкретного проекта установите основание применения выбранной редакции и положений независимо от результата сопоставления.
+These 75 routes address occupancy, emissions, zoning, contamination control, continuity of service and maintenance. Check adjacent uses and storage exclusions as well as the difference between design and operation.
 
-**Проверка выбора при изменении исходных данных**
+**Check the source boundary**
 
-- Склад сухих промышленных товаров требует проверки груза по [СП 56](#sp-56). При смене назначения на холодильник пищевой продукции перейти к [СП 109](#sp-109). Для компрессорной действие СП 109 исключено. Без данных о хладагенте и технологии вопрос требований к вентиляции компрессорной остаётся открытым.
-- В общежитии квартирного типа проверить [СП 54](#sp-54) и [СП 376](#sp-376). [СП 379](#sp-379) такой тип исключает. Без планировки и статуса размещения нельзя выбрать норму по названию корпуса.
-- Для встроенного бассейна в жилом доме проверить [СП 54](#sp-54), [СП 118](#sp-118) и назначение бассейна по [СП 310](#sp-310). Исключение встроенного ФОК из [СП 383](#sp-383) не снимает вопрос о влаговыделениях и перетоках.
-- При реконструкции высотного здания [СП 267](#sp-267) исключает этот вид работ. Для инженерных систем всё равно проверить СП 253 с учётом назначения и высоты.
+The referenced list under 384-ФЗ omitted [СП 117](#office-buildings), [СП 537](#industrial-office-and-staff-facility-operation) and [СП 541](#data-centers) in the reviewed version. Row 403 pointed to the predecessor of [СП 278](#universities-and-campuses). Amendment coverage can also differ. For [СП 251](#schools) the list cited amendments № 1–5 while the individual record showed № 1–7. Confirm applicable changes independently, even where the identifier matches or the amendment list is empty.
 
-**Границы подборки**
+**Revisit the route when inputs change**
 
-За пределами выборки проверены только обозначения, названия и статусы в общем списке. Для самостоятельной торговли и общепита, музеев, архивов, объектов наследия, ведомственных и режимных объектов, иных специальных производств и складов требуется отдельный поиск по назначению, операции, материалу и виду работ. Начните с профильного органа, реестра СП и нормативных ссылок применимого документа. Для медицинских, лабораторных и технологически чистых помещений дополнительно установите отраслевые правила и стандарты по фактическому процессу. До проверки источников не переносите требования ближайшего аналога. Полные тексты, все ссылки из них и соответствие конкретного проекта здесь не проверялись.
+- If an industrial dry store becomes a refrigerated food store, reclassify the goods under [СП 56](#industrial-buildings-and-warehouses) and check [СП 109](#cold-storage). The compressor room is excluded. Its ventilation basis stays open until the refrigerant and process are known.
+- For an apartment-type dormitory check [СП 54](#apartment-buildings) and [СП 376](#temporary-housing). The exclusion in [СП 379](#dormitories) makes layout and occupancy status essential.
+- For a pool inside an apartment building check [СП 54](#apartment-buildings), [СП 118](#public-buildings) and the actual pool use under [СП 310](#swimming-pools). The exclusion for embedded ФОК under [СП 383](#fitness-and-recreation-centers) leaves evaporation and transfer air to be checked.
+- Reconstruction falls outside [СП 267](#high-rise-buildings). Check the engineering services under [СП 253](systems.md#high-rise-systems) independently using the actual use and height.
+
+**Extend the search when needed**
+
+For standalone retail and catering, museums, archives, heritage sites, departmental or restricted facilities and other specialist production and storage, search Statutum by use, operation, material and work type. Follow the relevant authority and normative references. For healthcare, laboratories and clean processes check sector requirements against the actual activity. Leave the limit unresolved until the evidence covers the actual use.
+
+**Reference** · [Росстандарт register](https://protect.gost.ru/sp) · [384-ФЗ list, Росстандарт Order № 1112](https://protect.gost.ru/TrList/85)

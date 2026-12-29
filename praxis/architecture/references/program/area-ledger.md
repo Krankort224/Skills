@@ -51,9 +51,11 @@ For Russia, choose the measurement **purpose** before translating the ledger.
 Keep the study's room/plate boundary alongside the selected Russian metric;
 do not replace GFA/GIA/NIA labels with Russian words and preserve their totals.
 Use the [local measurement selection](../normative/ru/applicability.md#choose-the-area-and-capacity-basis)
-and the relevant [СП 54](../normative/ru/building-typologies.md#sp-54-13330-2022),
-[СП 55](../normative/ru/building-typologies.md#sp-55-13330-2016) or
-[СП 118](../normative/ru/building-typologies.md#sp-118-13330-2022) owner.
+and the relevant [СП 54](../normative/ru/building-typologies.md#multiunit-housing),
+[СП 55](../normative/ru/building-typologies.md#single-family-housing) or
+[СП 118](../normative/ru/building-typologies.md#public-buildings) record.
+Use its designation in [Statutum](../requirements.md#statutum-for-architectural-decisions)
+to check the applicable area definition, appendix and exclusions.
 
 | Decision being made | Preserve in the architectural ledger | Establish before a formal Russian total |
 | --- | --- | --- |

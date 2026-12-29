@@ -45,8 +45,10 @@ arrival scenario 32 if the outgoing visitors remain. Keep both scenarios and
 their locations. Reducing the chair count does not resolve a queue occupying
 the only passage or establish a statutory capacity.
 
-Also distinguish the host from the activity occupying the room. The checked
-[СП 118 scope](../normative/ru/building-typologies.md#sp-118-13330-2022) includes
+Distinguish the host from the activity occupying the room. Search the
+affected designations in [Statutum](../requirements.md#statutum-for-architectural-decisions)
+for the relevant scope and occupancy provisions. The checked
+[СП 118 scope](../normative/ru/building-typologies.md#public-buildings) includes
 public-use premises embedded in housing and other objects; the residential
 label alone cannot screen them out. A proposed public consultation room in an
 apartment building therefore needs its visitor waiting, staff/privacy boundary,
@@ -61,7 +63,7 @@ before deciding whether that entrance is available.
 
 Likewise, “workshop” in a community-room brief does not establish production use.
 Identify the actual making process, equipment, goods and storage before selecting
-the [СП 56 scope and exclusions](../normative/ru/building-typologies.md#sp-56-13330-2021).
+the [СП 56 scope and exclusions](../normative/ru/building-typologies.md#production-and-storage).
 Its production/warehouse route can concern premises embedded in another building;
 neither the host label nor the English room name settles that classification.
 

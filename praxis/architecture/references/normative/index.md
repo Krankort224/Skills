@@ -2,7 +2,9 @@
 
 Determine the project's actual jurisdiction through the
 [shared requirements procedure](../requirements.md#select-a-jurisdiction-module).
-This index lists implemented modules only; it is not a document catalog.
+Use the matching module to choose records. Search their **Statutum**
+designations and [select the revision](../requirements.md#statutum-for-architectural-decisions)
+before checking a drawing. Keep the official links for verification and fallback.
 
 | Jurisdiction | Entry points |
 | --- | --- |

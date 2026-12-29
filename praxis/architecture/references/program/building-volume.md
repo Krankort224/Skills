@@ -26,10 +26,10 @@ measurement faces before calculating. Keep these three questions separate:
 | Space/air volume | Finished room faces, soffits, actual internal obstructions, relevant openings and connected spaces | External walls, roof voids, slabs and shafts are not all usable room air; geometric air volume alone does not size ventilation |
 | Formally defined building volume | Applicable purpose/jurisdiction/source, edition, above/below datum, inclusions and exceptions | A familiar label, BIM property or textbook rule is not the applicable measurement instruction |
 
-For a formal result, read the selected provision through
-[requirements](../requirements.md#primary-normative-sources); for a confirmed
-Russian public building follow the [СП118 owner](../normative/ru/building-typologies.md#sp-118-13330-2022)
-and its current primary text. This method supplies no unseen clause or numeric
+For a formal result, [establish jurisdiction](../requirements.md#select-a-jurisdiction-module).
+For a confirmed Russian public building use the
+[СП 118 record](../normative/ru/building-typologies.md#public-buildings) to check
+the selected volume definition in [Statutum](../requirements.md#statutum-for-architectural-decisions). This method supplies no unseen clause or numeric
 exception. If that evidence is unavailable, report a named geometric subtotal
 and leave the formal figure unresolved. Do not rename it as compliant volume.
 

@@ -1,212 +1,218 @@
-# Россия. Смежные требования к проектированию и монтажу ОВ
+# HVAC design and installation interfaces in Russia
 
-Уточните вид объекта и работ, границы задания смежнику и подтверждение, нужное до следующего этапа. Для выбора документа прочтите запись целиком. Ссылки ведут на карточки Росстандарта. Инженерные проверки ниже помогают составить задание и сопоставить результаты. Применимость конкретного пункта, редакцию и обязательность установите по [федеральным основаниям](basis.md#fz-384) и первичному тексту на дату проекта.
+Search Statutum first by the exact designation. Follow predecessors and replacements under the [permit and revision rule](../../requirements.md#statutum-for-hvac-decisions). Use the revision in force when the construction permit (РНС) was issued. If the issue date is unknown, use the latest available revision and explain why. Resolve transitions and conflicts with project pins before relying on a provision. Use reference links for verification and fallback.
 
-- [Организация работ и контроль](#организация-работ-и-контроль)
-- [Геометрия, крепления и изоляция](#геометрия-крепления-и-изоляция)
-- [Электроснабжение, связь и диспетчеризация](#электроснабжение-связь-и-диспетчеризация)
-- [Доступность помещений](#доступность-помещений)
+Identify the building, work type, interface owner and decision due before the next stage. Check the scope and exclusions in the selected text and establish the [legal basis](basis.md#building-safety) separately. Read the whole entry. Agree which party supplies each input, where it applies and what evidence closes the check. Dimensions and units below describe the exchange between disciplines. Keep the source units, limits and tolerances with each requirement.
 
-## Организация работ и контроль
+- [Construction and inspection](#construction-and-inspection)
+- [Geometry, supports and insulation](#geometry-supports-and-insulation)
+- [Power, communications and supervisory control](#power-communications-and-supervisory-control)
+- [Accessibility](#accessibility)
+- [Coverage](#coverage)
 
-### sp-47
+## Construction and inspection
 
-[СП 47.13330.2016 «Инженерные изыскания для строительства. Основные положения»](https://protect.gost.ru/sp/details/43541aa6-a35d-430a-86ca-55600fb1b4ee) · Минстрой России · приказ № 1033/пр от 30.12.2016.
+### Site investigations
 
-Изыскания для планировки, проектирования, строительства и реконструкции объектов нормального и повышенного уровней ответственности. Для иной категории проверить область отдельно.
+**Statutum** · `СП 47.13330.2016` — Инженерные изыскания для строительства. Основные положения · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Для наружной теплосети или грунтового контура запросить актуальные трассы коммуникаций, геологию, подземные воды и границы исследования. Сверить с [СП 124](systems.md#sp-124) и [СП 525](systems.md#sp-525) по системе.
+For planning, design, construction or reconstruction, check the survey scope for normal and higher responsibility levels. Establish scope separately for other classes.
 
-По карточке на 16.12.2026 действует с 01.07.2017. Изменения в карточке № 1. Полный текст не проверен.
+For a district heating line or ground loop obtain current utility routes, geology, groundwater levels and survey limits. Check depths and clearances in metres against one datum along the route under [СП 124](systems.md#district-heating-design) or [СП 525](systems.md#heat-pump-systems).
 
-### sp-48
+**Reference** · Минстрой России · Order № 1033/пр of 30.12.2016 · [Register](https://protect.gost.ru/sp/details/43541aa6-a35d-430a-86ca-55600fb1b4ee)
 
-[СП 48.13330.2019 «Организация строительства»](https://protect.gost.ru/sp/details/278f4ffa-b29b-4733-b8ac-d9a5ff3775cc) · Минстрой России · приказ № 861/пр от 24.12.2019.
+### Construction planning
 
-Организация проектирования, строительства, реконструкции, капремонта и сноса гражданских и промышленных объектов. Исключено строительство объектов ИЖС.
+**Statutum** · `СП 48.13330.2019` — Организация строительства · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Согласовать этапы подачи оборудования, временное теплоснабжение, освидетельствование скрытых работ и комплексное опробование. Сопоставить раздел 15 [СП 60](systems.md#sp-60) с [СП 73](systems.md#sp-73) и действующими правилами исполнительной документации.
+For civil and industrial projects check design, construction, reconstruction, major repairs or demolition. The scope excludes construction of individual houses (ИЖС).
 
-По карточке на 16.12.2026 действует с 25.06.2020. Изменения в карточке № 1, 2. Полный текст не проверен.
+Agree equipment delivery stages, temporary heat duty (kW), inspections before concealment and integrated trial runs. Reconcile section 15 of [СП 60](systems.md#building-hvac-and-internal-supply) with [СП 73](systems.md#internal-services-installation) and the applicable rules for исполнительная документация.
 
-### sp-543
+**Reference** · Минстрой России · Order № 861/пр of 24.12.2019 · [Register](https://protect.gost.ru/sp/details/278f4ffa-b29b-4733-b8ac-d9a5ff3775cc)
 
-[СП 543.1325800.2024 «Строительный контроль при строительстве, реконструкции, капитальном ремонте объектов капитального строительства»](https://protect.gost.ru/sp/details/aa507b62-ae20-4a8b-9556-fac0b95a9f0e) · Минстрой России · приказ № 950/пр от 27.12.2024.
+### Construction quality control
 
-Строительный контроль при строительстве, реконструкции и капремонте. Для особо опасных, технически сложных, уникальных и линейных объектов проверить исключения в документах профильных органов.
+**Statutum** · `СП 543.1325800.2024` — Строительный контроль при строительстве, реконструкции, капитальном ремонте объектов капитального строительства · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Увязать входной контроль, проверку промежуточных результатов и доказательства устранения дефектов. До зашивки шахты установить, какие соединения, опоры, проходки и испытания нужно предъявить по [СП 48](#sp-48) и [СП 73](systems.md#sp-73).
+For construction, reconstruction or major repairs establish the scope of строительный контроль. Check sector authority exceptions for especially hazardous, technically complex, unique and linear facilities.
 
-По карточке на 16.12.2026 действует с 28.01.2025. Список изменений пуст. Полный текст не проверен.
+Specify incoming inspections, intermediate checks and evidence of defect correction. Before closing a shaft, identify which joints, supports, penetrations and test results to present under [СП 48](#construction-planning) and [СП 73](systems.md#internal-services-installation). Record the measured value, unit and limit for each test.
 
-### sp-246
+**Reference** · Минстрой России · Order № 950/пр of 27.12.2024 · [Register](https://protect.gost.ru/sp/details/aa507b62-ae20-4a8b-9556-fac0b95a9f0e)
 
-[СП 246.1325800.2026 «Положение об авторском надзоре при строительстве, реконструкции и капитальном ремонте объектов капитального строительства. Методические указания»](https://protect.gost.ru/sp/details/5bd895c1-0ebc-46d2-a64d-fae27d3cd30c) · Утвердивший орган требует сверки · приказ № 351/пр от 03.06.2026.
+### Design supervision during construction
 
-Авторский надзор за строительством, реконструкцией и капремонтом, отдельными работами на опасных производствах и объектах наследия. Для последних проверить особенности ГОСТ Р 56200. Уточнить основание и объём надзора по объекту.
+**Statutum** · `СП 246.1325800.2026` — Положение об авторском надзоре при строительстве, реконструкции и капитальном ремонте объектов капитального строительства. Методические указания · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-При замене вентилятора или изменении трассы зафиксировать расхождение, влияние на расчёты и решение проектировщика. Различать авторский надзор, внесение изменений в документацию и [строительный контроль](#sp-543). В карточке утвердившим органом назван Росстандарт, [справка о приказе](https://www.consultant.ru/law/hotdocs/95787.html) указывает Минстрой России. Для подтверждения органа нужен подлинник приказа.
+Establish the basis and extent of авторский надзор for construction, reconstruction, major repairs and the listed works at hazardous industrial or heritage sites. For heritage work check ГОСТ Р 56200. Compare СП 246.1325800.2023 and the 2026 designation against the reported transition on 4 July 2026. The register attributes approval to Росстандарт and the order summary to Минстрой России. Check the original order to resolve the issuer.
 
-По карточке на 16.12.2026 действует с 04.07.2026. Список изменений пуст. Полный текст не проверен.
+For a fan substitution or route change record the deviation, impact on duty (m³/h and Pa at the operating point) and designer’s decision. Track changes to the design documents and [СП 543](#construction-quality-control) inspections separately.
 
-### sp-68
+**Reference** · Verify the issuer of Order № 351/пр of 03.06.2026 · [Register](https://protect.gost.ru/sp/details/5bd895c1-0ebc-46d2-a64d-fae27d3cd30c) · [КонсультантПлюс summary](https://www.consultant.ru/law/hotdocs/95787.html)
 
-[СП 68.13330.2017 «Приемка в эксплуатацию законченных строительством объектов. Основные положения»](https://protect.gost.ru/sp/details/3f7ccd13-9517-4d3c-9300-ef2486a4aa43) · Минстрой России · приказ № 1033/пр от 27.07.2017.
+### Acceptance of completed facilities
 
-Приёмка завершённых строительством или реконструированных производственных и непроизводственных объектов капитального строительства. Исключены ИЖС и объекты, которые можно строить без разрешения на строительство.
+**Statutum** · `СП 68.13330.2017` — Приемка в эксплуатацию законченных строительством объектов. Основные положения · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Сопоставить готовность объекта с актами, протоколами наладки и комплексного опробования. Для отдельной системы проверить [СП 73](systems.md#sp-73) и [СП 77](systems.md#sp-77), для процедуры ввода объекта проверить [ГрК РФ](basis.md#grk).
+For acceptance of completed or reconstructed industrial and non-industrial capital facilities, check the exclusions for ИЖС and construction that needs no permit.
 
-По карточке на 16.12.2026 действует с 28.01.2018. Изменения в карточке № 1. Полный текст не проверен.
+Reconcile readiness with signed records, commissioning measurements and integrated trial reports. Check individual systems under [СП 73](systems.md#internal-services-installation) and [СП 77](systems.md#control-system-commissioning). For permission to place the facility in service check [ГрК РФ](basis.md#planning-and-examination).
 
-### sp-255
+**Reference** · Минстрой России · Order № 1033/пр of 27.07.2017 · [Register](https://protect.gost.ru/sp/details/3f7ccd13-9517-4d3c-9300-ef2486a4aa43)
 
-[СП 255.1325800.2016 «Здания и сооружения. Правила эксплуатации. Основные положения»](https://protect.gost.ru/sp/details/f8bf7888-03ed-4ddd-82f2-6063b6d7ffd5) · Минстрой России · приказ № 590/пр от 24.08.2016.
+### Building operation and maintenance
 
-Общие вопросы эксплуатации зданий и инженерных систем. Поле области применения в карточке пусто. [Справочная копия, пп. 1.1–1.3](https://nav.tn.ru/cloud/iblock/ff0/ff08aa55f4c146272b79830230658fd7/SP-255.1325800.2016-Zdaniya-i-sooruzheniya.-Pravila-ekspluatatsii.-Osnovnye-polozheniya.pdf#page=2) указывает нормальную эксплуатацию, исключает особо опасные, технически сложные и линейные объекты, демонтаж и утилизацию. Подтвердить эти границы в первоисточнике.
+**Statutum** · `СП 255.1325800.2016` — Здания и сооружения. Правила эксплуатации. Основные положения · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Согласовать зоны обслуживания, журналы контроля и передачу уставок с эксплуатационной службой. Проверить [СП 336](systems.md#sp-336), [СП 347](systems.md#sp-347) и [правила по типу объекта](buildings.md#эксплуатация-и-ремонт).
+Read clauses 1.1–1.3 for the scope of normal operation. The register omits the scope. Verify the secondary copy’s exclusions for especially hazardous, technically complex and linear facilities, dismantling and disposal in the original.
 
-По карточке на 16.12.2026 действует с 25.02.2017. Изменения в карточке № 1, 2, 3. Полный текст не проверен.
+Agree service clearances (mm at the equipment), inspection logs and transfer of setpoints with the operator. Check [СП 336](systems.md#ventilation-operation), [СП 347](systems.md#heating-and-water-operation) and the [building-specific rules](buildings.md#operation-and-repair).
 
-## Геометрия, крепления и изоляция
+**Reference** · Минстрой России · Order № 590/пр of 24.08.2016 · [Register](https://protect.gost.ru/sp/details/f8bf7888-03ed-4ddd-82f2-6063b6d7ffd5) · [Secondary copy, clauses 1.1–1.3](https://nav.tn.ru/cloud/iblock/ff0/ff08aa55f4c146272b79830230658fd7/SP-255.1325800.2016-Zdaniya-i-sooruzheniya.-Pravila-ekspluatatsii.-Osnovnye-polozheniya.pdf#page=2)
 
-### sp-126
+## Geometry, supports and insulation
 
-[СП 126.13330.2017 «Геодезические работы в строительстве»](https://protect.gost.ru/sp/details/0874be96-a83f-4e06-b3b3-f3e17ee28984) · Минстрой России · приказ № 1469/пр от 24.10.2017.
+### Construction surveying
 
-Геодезические работы, контроль геометрии и перемещений при строительстве, реконструкции и прокладке сетей. Включены также указанные случаи ИЖС и работ без разрешения на строительство.
+**Statutum** · `СП 126.13330.2017` — Геодезические работы в строительстве · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Перед привязкой отверстий, опор, вводов и уклонов сверить оси, реперы, допуски и исполнительную съёмку с [СП 70](#sp-70). Допуски монтажа систем установить отдельно.
+For construction, reconstruction and utility routes check surveying, geometry control and displacement monitoring. Include the specified cases of ИЖС and work without a construction permit.
 
-По карточке на 16.12.2026 действует с 25.04.2018. Изменения в карточке № 1, 2. Полный текст не проверен.
+Check grid lines, benchmarks, tolerances and as-built survey data against [СП 70](#structural-and-enclosure-work) before setting out openings, supports, entries and slopes. Specify offsets (mm), levels (m with datum) and slope convention. Establish HVAC installation tolerances separately.
 
-### sp-70
+**Reference** · Минстрой России · Order № 1469/пр of 24.10.2017 · [Register](https://protect.gost.ru/sp/details/0874be96-a83f-4e06-b3b3-f3e17ee28984)
 
-[СП 70.13330.2012 «Несущие и ограждающие конструкции»](https://protect.gost.ru/sp/details/2239acf1-711f-4f1f-aaa7-902fa06a8a60) · Федеральное агентство по строительству и жилищно-коммунальному хозяйству · приказ № 109/ГС от 25.12.2012.
+### Structural and enclosure work
 
-Выполнение и приёмка работ по конструкциям при строительстве и реконструкции. Сверить фактический материал, тип соединения, закладных деталей и технологию с перечнем карточки.
+**Statutum** · `СП 70.13330.2012` — Несущие и ограждающие конструкции · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Получить от конструктора допустимые зоны проходок, отклонения и условия крепления. Проверить нагрузки по [СП 20](fire.md#sp-20) и анкеры по [СП 513](#sp-513). Приёмка конструкции сама по себе не разрешает новое отверстие.
+For structural work and acceptance in construction or reconstruction match the material, connection, embedded part and execution method to the scope.
 
-По карточке на 16.12.2026 действует с 01.07.2013. Изменения в карточке № 1, 3, 4, 5, 6, 7, 8. Полный текст не проверен.
+Obtain permitted penetration zones, deviations (mm) and fixing conditions from the structural engineer. Check loads under [СП 20](fire.md#structural-loads-and-actions) and anchors under [СП 513](#anchors-in-concrete). Structural acceptance alone cannot justify a new opening. Check the gap in amendment numbering against the published acts.
 
-### sp-513
+**Reference** · Федеральное агентство по строительству и жилищно-коммунальному хозяйству · Order № 109/ГС of 25.12.2012 · [Register](https://protect.gost.ru/sp/details/2239acf1-711f-4f1f-aaa7-902fa06a8a60)
 
-[СП 513.1325800.2022 «Анкерные крепления к бетону. Правила проектирования»](https://protect.gost.ru/sp/details/0e4d2775-1ce1-44d8-883e-86fedc5b6719) · Минстрой России · приказ № 188/пр от 24.03.2022.
+### Anchors in concrete
 
-Одиночные и групповые крепления к тяжёлому или мелкозернистому бетону В15–В60 в новых и реконструируемых зданиях. Проверить механические стальные, клеевые и комбинированные анкеры. Исключены пластиковые анкеры и районы сейсмичностью от 7 баллов.
+**Statutum** · `СП 513.1325800.2022` — Анкерные крепления к бетону. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Передать конструктору массу заполненной сети с изоляцией, реакции опор, эксцентриситет, вибрацию, основание и расстояния до кромок. Проверить [СП 20](fire.md#sp-20) и расчёт узла. Для иного основания или сейсмики запросить отдельное обоснование.
+For new and reconstructed buildings check single and grouped mechanical steel, bonded or combined anchors in heavy or fine-grained concrete classes В15–В60. Exclude plastic anchors and sites with seismic intensity of 7 points or more. Obtain a separate design basis for other substrates or seismic conditions.
 
-По карточке на 16.12.2026 действует с 25.04.2022. Список изменений пуст. Полный текст не проверен.
+Give the structural engineer the filled and insulated mass (kg), support reactions (kN), eccentricity and edge distances (mm), vibration and substrate. Check the connection calculation and load cases under [СП 20](fire.md#structural-loads-and-actions).
 
-### sp-71
+**Reference** · Минстрой России · Order № 188/пр of 24.03.2022 · [Register](https://protect.gost.ru/sp/details/0e4d2775-1ce1-44d8-883e-86fedc5b6719)
 
-[СП 71.13330.2017 «Изоляционные и отделочные покрытия»](https://protect.gost.ru/sp/details/ca915ed9-5bce-4de4-94af-debfd041a939) · Минстрой России · приказ № 128/пр от 27.02.2017.
+### Insulation and finishes
 
-Выполнение и приёмка изоляционных и отделочных работ, в том числе на оборудовании, трубопроводах и крышах. Применимость конкретной технологии к воздуховоду установить отдельно.
+**Statutum** · `СП 71.13330.2017` — Изоляционные и отделочные покрытия · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-До закрытия доступа проверить непрерывность покрытия у арматуры, подвесов и проходок. Расчёт тепловой изоляции проверить по [СП 61](systems.md#sp-61), огнестойкость проходок отдельно по [пожарным требованиям](fire.md#sp-2).
+Check execution and acceptance of insulation and finishes on equipment, pipework and roofs. Establish whether the specific method covers the duct in question.
 
-По карточке на 16.12.2026 действует с 28.08.2017. Изменения в карточке № 1, 2, 3, 4. Полный текст не проверен.
+Before concealment check thickness (mm) and continuity at valves, hangers and penetrations. Verify thermal sizing under [СП 61](systems.md#equipment-and-service-insulation) and fire resistance of penetrations under [СП 2](fire.md#fire-resistance-of-building-elements).
 
-## Электроснабжение, связь и диспетчеризация
+**Reference** · Минстрой России · Order № 128/пр of 27.02.2017 · [Register](https://protect.gost.ru/sp/details/ca915ed9-5bce-4de4-94af-debfd041a939)
 
-### sp-256
+## Power, communications and supervisory control
 
-[СП 256.1325800.2016 «Электроустановки жилых и общественных зданий. Правила проектирования и монтажа»](https://protect.gost.ru/sp/details/27f20b47-7456-496e-9e1d-8011ddb4a956) · Минстрой России · приказ № 602/пр от 29.08.2016.
+### Residential and public electrical installations
 
-Электроустановки новых и реконструируемых жилых и общественных зданий. Сверить пределы напряжений. Карточка исключает проектирование ряда специальных электроприводов и оборудования, а также устройств автоматизации санитарно-технических, противопожарных и иных технологических установок.
+**Statutum** · `СП 256.1325800.2016` — Электроустановки жилых и общественных зданий. Правила проектирования и монтажа · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Согласовать потребляемую мощность, пуск, питание резервных агрегатов и границу шкафа. Проверить монтаж по [СП 76](systems.md#sp-76), автоматизацию по [СП 77](systems.md#sp-77), питание противопожарных систем по [СП 6](fire.md#sp-6).
+For electrical installations in new and reconstructed housing or public buildings verify the voltage range (V). Check exclusions for design of special drives and equipment and for automation of building services, fire protection and process plant. Verify the entry labelled amendment № 0 against its publication.
 
-По карточке на 16.12.2026 действует с 02.03.2017. Изменения в карточке № 0, 1, 2, 3, 4, 5, 6, 7, 8, 9. Полный текст не проверен.
+Agree electrical input (kW), starting current (A), standby feeds and the panel boundary. Check installation under [СП 76](systems.md#electrical-installation), controls under [СП 77](systems.md#control-system-commissioning) and fire protection power under [СП 6](fire.md#low-voltage-fire-protection-circuits).
 
-### sp-423
+**Reference** · Минстрой России · Order № 602/пр of 29.08.2016 · [Register](https://protect.gost.ru/sp/details/27f20b47-7456-496e-9e1d-8011ddb4a956)
 
-[СП 423.1325800.2018 «Электроустановки низковольтные зданий и сооружений. Правила проектирования во взрывоопасных зонах»](https://protect.gost.ru/sp/details/7595904b-6c30-491d-b9a9-965a543bfcc2) · Минстрой России · приказ № 845/пр от 24.12.2018.
+### Electrical installations in explosive atmospheres
 
-Электрооборудование и электроустановки во взрывоопасных зонах, в том числе переносные и временные. Подтвердить класс и границы зоны с технологом и электриком. Категории помещения для этого недостаточно.
+**Statutum** · `СП 423.1325800.2018` — Электроустановки низковольтные зданий и сооружений. Правила проектирования во взрывоопасных зонах · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Увязать размещение вентиляторов, приводов и датчиков с зоной, средой и доступностью вентиляции. Сопоставить [СП 12](fire.md#sp-12), [СП 60](systems.md#sp-60) и применимые требования промышленной безопасности.
+For electrical equipment and installations in explosive atmospheres, including portable and temporary units, confirm the zone class and extent with process and electrical engineers. Room category alone cannot establish either.
 
-По карточке на 16.12.2026 действует с 25.06.2019. Изменения в карточке № 1. Полный текст не проверен.
+Locate fans, drives and sensors against the zone boundary (m), atmosphere and ventilation availability. Reconcile [СП 12](fire.md#fire-and-explosion-hazard-categories), [СП 60](systems.md#building-hvac-and-internal-supply) and [industrial safety](basis.md#industrial-hazards).
 
-### sp-134
+**Reference** · Минстрой России · Order № 845/пр of 24.12.2018 · [Register](https://protect.gost.ru/sp/details/7595904b-6c30-491d-b9a9-965a543bfcc2)
 
-[СП 134.13330.2022 «Системы электросвязи зданий и сооружений. Основные положения проектирования»](https://protect.gost.ru/sp/details/b8acbe38-84cc-4813-8b47-5807ef276d6c) · Минстрой России · приказ № 1118/пр от 23.12.2022.
+### Telecommunications design
 
-Проектирование систем электросвязи новых, реконструируемых и капитально ремонтируемых объектов. Установить, какие каналы и функции диспетчеризации входят в данную систему.
+**Statutum** · `СП 134.13330.2022` — Системы электросвязи зданий и сооружений. Основные положения проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Для здания с автоматизацией и диспетчеризацией проверить пп. 11.2.8, 11.2.10 и 11.2.12 [СП 60](systems.md#sp-60). Согласовать перечень отображаемых параметров, событий, регистрации и права управления. Для приёмки связи проверить [СП 520](#sp-520), для автоматики [СП 77](systems.md#sp-77).
+For telecommunications design in new construction, reconstruction and major repairs identify the channels and supervisory functions assigned to this system.
 
-По карточке на 16.12.2026 действует с 24.01.2023. Изменения в карточке № 1. Полный текст не проверен.
+For buildings with automation and supervisory control check clauses 11.2.8, 11.2.10 and 11.2.12 of [СП 60](systems.md#building-hvac-and-internal-supply). Agree displayed values and units, events, logging and control permissions at the operator station. Check communications acceptance under [СП 520](#telecommunications-installation-and-acceptance) and controls under [СП 77](systems.md#control-system-commissioning).
 
-### sp-520
+**Reference** · Минстрой России · Order № 1118/пр of 23.12.2022 · [Register](https://protect.gost.ru/sp/details/b8acbe38-84cc-4813-8b47-5807ef276d6c)
 
-[СП 520.1325800.2023 «Системы электросвязи зданий и сооружений. Правила производства и приемки работ»](https://protect.gost.ru/sp/details/eb47368c-b95c-4049-a487-1e28d02bea8e) · Минстрой России · приказ № 215/пр от 27.03.2023.
+### Telecommunications installation and acceptance
 
-Монтаж и приёмка электросвязи при строительстве, реконструкции и капремонте. Исключены пожарная автоматика, ИЖС, перечисленные транспортные сооружения, линейные объекты, защитные сооружения ГО и указанные объекты повышенной ответственности.
+**Statutum** · `СП 520.1325800.2023` — Системы электросвязи зданий и сооружений. Правила производства и приемки работ · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Разделить испытание канала передачи и проверку функции ОВ от датчика до рабочего места. Пожарные команды проверять по [СП 484](fire.md#sp-484) и согласованной матрице взаимодействия.
+For telecommunications installation and acceptance in construction, reconstruction or major repairs check exclusions for fire automation, ИЖС, listed transport structures, linear facilities, civil defence shelters and the specified higher-responsibility facilities.
 
-По карточке на 16.12.2026 действует с 28.04.2023. Список изменений пуст. Полный текст не проверен.
+Test transmission separately from the HVAC function. Trace sensor value, engineering unit and state to the operator station. Check fire commands against [СП 484](fire.md#fire-alarms-and-automatic-controls) and the agreed cause-and-effect matrix.
 
-## Доступность помещений
+**Reference** · Минстрой России · Order № 215/пр of 27.03.2023 · [Register](https://protect.gost.ru/sp/details/eb47368c-b95c-4049-a487-1e28d02bea8e)
 
-### sp-59
+## Accessibility
 
-[СП 59.13330.2020 «Доступность зданий и сооружений для маломобильных групп населения»](https://protect.gost.ru/sp/details/9a314146-2e12-458d-a3dc-914eaa364d51) · Минстрой России · приказ № 904/пр от 30.12.2020.
+### Building accessibility
 
-Карточка указывает доступные населению общественные здания и исключает частные одноквартирные дома. Для жилья и иных объектов границы уточнить по действующей редакции и профильным СП.
+**Statutum** · `СП 59.13330.2020` — Доступность зданий и сооружений для маломобильных групп населения · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Проверить с архитектором выступы приборов, высоту прохода и доступ к регуляторам. Увязать открывание дверей при подпоре с [СП 7](fire.md#sp-7) и путями эвакуации по [СП 1](fire.md#sp-1).
+Check public access and building use. The register describes public buildings open to the population and excludes private single-family houses. Read the selected edition and use-specific rules for housing and other facilities.
 
-По карточке на 16.12.2026 действует с 30.06.2021. Изменения в карточке № 1, 2, 3, 4. Полный текст не проверен.
+Agree equipment projections, headroom and control reach (mm) with the architect along the actual route. Check door opening force (N) under pressurization with [СП 7](fire.md#hvac-fire-safety-and-smoke-control) and escape routes with [СП 1](fire.md#escape-routes-and-exits).
 
-### sp-136
+**Reference** · Минстрой России · Order № 904/пр of 30.12.2020 · [Register](https://protect.gost.ru/sp/details/9a314146-2e12-458d-a3dc-914eaa364d51)
 
-[СП 136.13330.2012 «Здания и сооружения. Общие положения проектирования с учетом доступности для маломобильных групп населения»](https://protect.gost.ru/sp/details/329681d1-6d4b-4344-a871-44a87d3e454e) · Федеральное агентство по строительству и жилищно-коммунальному хозяйству · приказ № 112/ГС от 27.12.2012.
+### Accessible site and building features
 
-Общие элементы доступной среды в зданиях и на участках в развитие [СП 59](#sp-59). Исключены части без предусмотренного доступа инвалидов.
+**Statutum** · `СП 136.13330.2012` — Здания и сооружения. Общие положения проектирования с учетом доступности для маломобильных групп населения · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Нанести на доступные пути низкие участки трасс, решётки, шкафы и зоны обслуживания. Для жилья выбрать [СП 137](#sp-137), общественных помещений [СП 138](#sp-138), рабочих мест [СП 139](#sp-139).
+Use with [СП 59](#building-accessibility) for accessible features in buildings and on sites. Check which areas provide access for people with disabilities and exclude parts outside that provision.
 
-По карточке на 16.12.2026 действует с 01.07.2013. Изменения в карточке № 1, 2. Полный текст не проверен.
+Map low services, grilles, cabinets and service zones along accessible routes. Check clear width and height (mm) at each obstruction. Follow [СП 137](#accessible-housing) for housing, [СП 138](#accessible-public-buildings) for public spaces and [СП 139](#accessible-workplaces) for workplaces.
 
-### sp-137
+**Reference** · Федеральное агентство по строительству и жилищно-коммунальному хозяйству · Order № 112/ГС of 27.12.2012 · [Register](https://protect.gost.ru/sp/details/329681d1-6d4b-4344-a871-44a87d3e454e)
 
-[СП 137.13330.2012 «Жилая среда с планировочными элементами, доступными инвалидам. Правила проектирования»](https://protect.gost.ru/sp/details/b139563d-4986-4e22-b89f-cf3fd8515b7b) · Федеральное агентство по строительству и жилищно-коммунальному хозяйству · приказ № 119/ГС от 27.12.2012.
+### Accessible housing
 
-Массовое жильё, жилые части общежитий, гостиниц и иных перечисленных зданий. Для одноквартирного дома проверить задание. Исключены специализированное жильё, медицинские учреждения и зоны без предусмотренного доступа.
+**Statutum** · `СП 137.13330.2012` — Жилая среда с планировочными элементами, доступными инвалидам. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Проверить досягаемость термостатов, свободное пространство у радиаторов и доступ к проветриванию. Для интернатов и медорганизаций перейти к [профильным документам](buildings.md#здравоохранение-и-социальное-обслуживание).
+Check general housing and residential parts of dormitories, hotels and other listed buildings. For a single-family house check the brief. Exclude specialized housing, medical institutions and areas without planned access.
 
-По карточке на 16.12.2026 действует с 01.07.2013. Изменения в карточке № 1, 2. Полный текст не проверен.
+Check thermostat reach, radiator clearances and access to window controls (mm from accessible positions). Follow [healthcare and social care](buildings.md#healthcare-and-social-care) for residential care homes and medical facilities.
 
-### sp-138
+**Reference** · Федеральное агентство по строительству и жилищно-коммунальному хозяйству · Order № 119/ГС of 27.12.2012 · [Register](https://protect.gost.ru/sp/details/b139563d-4986-4e22-b89f-cf3fd8515b7b)
 
-[СП 138.13330.2012 «Общественные здания и сооружения, доступные маломобильным группам населения. Правила проектирования»](https://protect.gost.ru/sp/details/fbb2b192-c614-4f2e-bdc4-9a49140d5386) · Федеральное агентство по строительству и жилищно-коммунальному хозяйству · приказ № 124/ГС от 27.12.2012.
+### Accessible public buildings
 
-Проектирование и реконструкция доступных общественных зданий. Зоны без допуска посетителей исключены. Наличие в них рабочих мест для инвалидов требует проверки [СП 139](#sp-139).
+**Statutum** · `СП 138.13330.2012` — Общественные здания и сооружения, доступные маломобильным группам населения. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Согласовать решётки пола, завесы и оборудование в местах ожидания и на путях посетителей. Сопоставить планировку с [СП 118](buildings.md#sp-118) и [СП 59](#sp-59).
+For design or reconstruction of accessible public buildings exclude areas closed to visitors. Check [СП 139](#accessible-workplaces) for accessible workplaces in those areas.
 
-По карточке на 16.12.2026 действует с 01.07.2013. Изменения в карточке № 1, 2, 3. Полный текст не проверен.
+Coordinate floor grilles, air curtains and equipment in waiting areas and on visitor routes. Check clearances (mm) on the layout under [СП 118](buildings.md#public-buildings) and [СП 59](#building-accessibility).
 
-### sp-139
+**Reference** · Федеральное агентство по строительству и жилищно-коммунальному хозяйству · Order № 124/ГС of 27.12.2012 · [Register](https://protect.gost.ru/sp/details/fbb2b192-c614-4f2e-bdc4-9a49140d5386)
 
-[СП 139.13330.2012 «Здания и помещения с местами труда для инвалидов. Правила проектирования»](https://protect.gost.ru/sp/details/da78ed68-a55c-44b7-abff-148ffeeb55a5) · Федеральное агентство по строительству и жилищно-коммунальному хозяйству · приказ № 120/ГС от 27.12.2012.
+### Accessible workplaces
 
-Рабочие места для инвалидов на предприятиях и в общественных зданиях. Проверить программу рабочих мест и допуска. Исключены рабочие места на дому в квартирах и объекты без предусмотренных мест или доступа.
+**Statutum** · `СП 139.13330.2012` — Здания и помещения с местами труда для инвалидов. Правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Проверить фактическую рабочую зону, направление притока, доступ к местному управлению и вытяжным устройствам. Сверить гигиенические условия, [СП 56](buildings.md#sp-56) или [СП 118](buildings.md#sp-118) по назначению.
+For workplaces for people with disabilities in industrial or public buildings verify the work and access programme. Exclude home workplaces in apartments and facilities without such workplaces or planned access.
 
-По карточке на 16.12.2026 действует с 01.07.2013. Изменения в карточке № 1, 2. Полный текст не проверен.
+Check air direction and velocity (m/s) at the actual work position, reach to local controls and access to extraction devices. Check [workplace conditions](basis.md#work), [hygiene limits](basis.md#exposure-and-indoor-criteria) and [СП 56](buildings.md#industrial-buildings-and-warehouses) or [СП 118](buildings.md#public-buildings) according to use.
 
-## Проверка охвата
+**Reference** · Федеральное агентство по строительству и жилищно-коммунальному хозяйству · Order № 120/ГС of 27.12.2012 · [Register](https://protect.gost.ru/sp/details/da78ed68-a55c-44b7-abff-148ffeeb55a5)
 
-На 16.12.2026 в [реестре СП](https://protect.gost.ru/sp) по выбранным задачам сверены 19 индивидуальных карточек. Для 17 совпали идентификаторы в [перечне к 384-ФЗ](https://protect.gost.ru/TrList/85). СП 543 в просмотренном перечне не найден. Строка 373 указывает заменённый СП 246.1325800.2023, а карточка [СП 246](#sp-246) подтверждает замену с 04.07.2026. Просмотр самого документа потребовал авторизации. Пустой список изменений, пропуск номера у СП 70 и обозначение № 0 у СП 256 требуют проверки публикаций. Нумерация воспроизведена по карточкам.
+## Coverage
 
-Переходы от [СП 60](systems.md#sp-60) к [СП 48](#sp-48) и [СП 134](#sp-134) дополнительно найдены по разделам 15 и 11 [справочной сводной редакции](https://meganorm.ru/mega_doc/norm_update_01082026/metodika/0/sp_60_13330_2020_svod_pravil_otoplenie_ventilyatsiya_i.html). Для [СП 255](#sp-255) нужна проверка области применения в первоисточнике. Справочные публикации служат для поиска пунктов и выявления расхождений. Подборка ограничена перечисленными стыками работ. Расчёт конструкций, проект электроснабжения, отраслевые процедуры приёмки и полные перечни документов смежных разделов требуют самостоятельной проверки.
+These 19 routes cover specific handoffs. Obtain separate confirmation from the responsible discipline for structural capacity, electrical design, sector acceptance procedures and its full set of applicable documents.
+
+- Check [СП 543](#construction-quality-control) directly even if absent from the list under 384-ФЗ. Row 373 of the referenced list points to the earlier designation for [СП 246](#design-supervision-during-construction). Verify the replacement and its transition before relying on either text. An empty or irregular amendment list, including the cases of [СП 70](#structural-and-enclosure-work) and [СП 256](#residential-and-public-electrical-installations), leaves revision history open.
+- Trace [СП 60](systems.md#building-hvac-and-internal-supply) sections 15 and 11 to [СП 48](#construction-planning) and [СП 134](#telecommunications-design) in the selected revisions. The consolidated copy below helps locate these links. Verify the scope of [СП 255](#building-operation-and-maintenance) in the original. Register entries and secondary copies alone cannot confirm the applicable provision.
+
+**Reference** · [Росстандарт register](https://protect.gost.ru/sp) · [384-ФЗ list](https://protect.gost.ru/TrList/85) · [СП 60 consolidated copy](https://meganorm.ru/mega_doc/norm_update_01082026/metodika/0/sp_60_13330_2020_svod_pravil_otoplenie_ventilyatsiya_i.html)

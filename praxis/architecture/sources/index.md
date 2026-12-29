@@ -113,6 +113,6 @@ as normative links. Notices/explanations are identified for their own publishing
 role. Each thematic record owns its supported scope/status and access limits;
 secondary-only statements are narrowed rather than relabeled as primary checks.
 The Russian [selection procedure](../references/normative/ru/applicability.md) owns local
-mechanisms; shared rules and outcomes remain in requirements. This is a
-current-document navigator, without revision archives. Detailed project
-provisions are checked when selected. Full texts stay external.
+mechanisms. Search each selected designation in [Statutum](../references/requirements.md#statutum-for-architectural-decisions)
+for the actual edition and provisions. Official links support verification
+and fallback. Full texts and revision histories stay outside the skill.

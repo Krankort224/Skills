@@ -50,9 +50,18 @@ Open a known local method or section directly. Otherwise select the relevant sub
 
 Operations select the requested activity; subject methods supply architectural knowledge. Typologies, styles and cases reuse those methods. Neither every ancestor nor the complete source ledger is a prerequisite. For a whole-design request, synthesize the relevant program, geometry, form, construction and occupied conditions; a local request stays bounded by its affected interfaces.
 
-For covered provisions, use [Statutum MCP](references/requirements.md#statutum-for-architectural-decisions) as the preferred reading route. Keep the primary authority and the project selection basis separate.
+For normative work, [establish jurisdiction](references/requirements.md#select-a-jurisdiction-module).
+Unknown jurisdiction leaves regulatory conclusions open. For a Russian project,
+use the [decision routes](references/normative/ru/routes.md) and
+[read each selected record completely](references/requirements.md#complete-selective-reading).
+Recover truncated records without loading every thematic file.
 
-For normative work, establish the actual jurisdiction through [requirements](references/requirements.md#select-a-jurisdiction-module), then select individual record anchors. Apply [complete selective reading](references/requirements.md#complete-selective-reading): read each chosen record to its boundary and recover truncated output before relying on it. Do not default an unknown jurisdiction to Russia or print entire thematic files as the default retrieval step.
+Search [Statutum](references/requirements.md#statutum-for-architectural-decisions)
+by the record's designation. Select the revision in force on the construction
+permit (РНС) issue date. When that date is unknown, use the latest available
+revision and disclose the reason. A gap at a known date requires verification.
+Check transitions and project pins, report conflicts and use the official
+links for verification and fallback. Tie the exact provision to the drawing.
 
 ## Tools
 
@@ -67,7 +76,8 @@ python3 -m unittest discover -s scripts -p 'test_*.py'
 The standard-library Python 3 calculators provide explicit JSON-in/JSON-out preliminary area, solar-geometry, glazing-geometry and homogeneous-layer U-value calculations. Read [their contract](references/calculators.md) before selecting a method. No general daylight-factor prediction, thermal-bridge analysis, code compliance or full simulation is implied.
 
 The skill checker guards structure, links, ambiguous headings, runtime reachability
-and bounded top-level table continuity. Its graph output is derived diagnostics,
+and bounded top-level table continuity. It also checks Russian record routes
+against their designations and links. Its graph output is derived diagnostics,
 not a reading order, complete Markdown renderer or architectural correctness check.
 Inspect a requested artifact in its actual delivered form through Presentation.
 

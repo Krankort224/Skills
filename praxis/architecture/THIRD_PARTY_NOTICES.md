@@ -33,13 +33,13 @@ Additional selected readings: Francis D. K. Ching, *Building Construction
 Illustrated*, fifth edition, John Wiley & Sons, 2014 (copyright leaf: all rights
 reserved); Heino Engel, *Несущие системы*, AST/Astrel, 2007, translated from the
 1997 German *Tragsysteme* (Russian translation copyright2006); and Margarita A.
-Guryeva, SPbGASU supplied course PDF *Крыши, кровли, покрытия*, date unverified.
+Guryeva, СПбГАСУ supplied course PDF *Крыши, кровли, покрытия*, date unverified.
 No open redistribution license was established for these materials. The same
 original-paraphrase/no-source-images boundary above applies; selected pages and
 rejected prescriptions are recorded in the library source map.
 
 Additional housing/construction readings: Neufert, Russian 2011 translation of
-the 39th revised edition; Guryeva/SPbGASU supplied course PDFs on bearing walls,
+the 39th revised edition; Guryeva/СПбГАСУ supplied course PDFs on bearing walls,
 floors, balconies and transparent enclosures (dates unverified); and the Turukin
 apartment-house and Rogozina quarter coursework PDFs identified in the source
 map. No open redistribution license was established. Only original methods,
@@ -50,14 +50,14 @@ worked studies are original, not reproductions of those projects.
 Additional timber/interface reading: A. B. Shmidt and P. A. Dmitriev,
 *Атлас строительных конструкций из клееной древесины и водостойкой фанеры*,
 ASV, title/copyright2002 (internal2001 references unresolved), and I. Yu. Anikin's
-SPbGASU individual-house coursework2026. No open redistribution license was
+СПбГАСУ individual-house coursework2026. No open redistribution license was
 established. The installed timber method and terrace study are original
 paraphrase/geometry; no atlas scheme, source drawing, scan, photograph or book
 text is redistributed. Exact inspected pages and source limits are in
 [the timber source map](sources/library.md#timber-joints-and-house-interfaces).
 The temporary DjVu decoder and source rasters are not part of this skill.
 
-Additional selected course readings: Gurieva/SPbGASU ASK01 introduction and
+Additional selected course readings: Gurieva/СПбГАСУ ASK01 introduction and
 construction fundamentals, ASK02 bases/foundations, ASK04 walls/volumetric
 blocks/frames and ASK06 lift-stair core. No publication date or open redistribution
 license was established. Only original synthesis, source/page evidence and

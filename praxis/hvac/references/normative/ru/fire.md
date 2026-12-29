@@ -1,238 +1,326 @@
-# Пожарные требования и смежные условия ОВиК
+# Fire safety and related HVAC decisions in Russia
 
-[Выбор требований](index.md) · [Системы и преграды](#системы-и-преграды) · [Тип здания](#тип-здания-и-особые-условия) · [Специальные объекты](#транспорт-и-технологические-объекты) · [КР и ВК](#смежные-инженерные-условия) · [Охват](#проверка-охвата)
+Search Statutum first by the exact designation. Follow predecessors and replacements under the [permit and revision rule](../../requirements.md#statutum-for-hvac-decisions). Use the revision in force when the construction permit (РНС) was issued. If the issue date is unknown, use the latest available revision and explain why. Resolve transitions and conflicts with project pins before relying on a provision. Use reference links for verification and fallback.
 
-**Срез всех карточек — 16.12.2026.** Для каждой основной записи прочитаны обозначение, заглавие, статус «Действует», утвердивший орган, дата введения и указатели изменений в Федеральном информационном фонде стандартов. Области применения просмотрены выборочно. Для выбора использовать эту общую оговорку вместе с конкретной записью. Сверить полный текст, изменения, исключения и дату действия пункта на момент проекта. Приведённые проверки показывают, какое решение зависит от документа.
+Use the [Russian catalog](index.md) and [123-ФЗ](basis.md#fire-safety-and-smoke-control) to establish the legal basis, actual use, fire compartment and work type. Read each selected entry through its references. Verify the provision, scope, exclusions and amendments in the text. A register status cannot establish a duty.
 
-## Системы и преграды
+For each fire scenario identify the initiating event, affected zone, open and closed paths, commanded equipment states and relevant failures. Record the criterion in its source units and at its specified location. The quantities below describe checks to make. Keep calculated duties and project assumptions separate from verified limits.
 
-### sp-7
+- [Systems and fire barriers](#systems-and-fire-barriers)
+- [Building types and special conditions](#building-types-and-special-conditions)
+- [Transport and process facilities](#transport-and-process-facilities)
+- [Structural and plumbing interfaces](#structural-and-plumbing-interfaces)
+- [Coverage](#coverage)
 
-[СП 7.13130.2013 · Отопление, вентиляция и кондиционирование. Требования пожарной безопасности](https://protect.gost.ru/sp/details/78247e24-7498-426f-991f-83d320a7c0bc). МЧС России. Введение по карточке 25.02.2013. Изменения в карточке № 1, 2, 3.
+## Systems and fire barriers
 
-Для нового строительства и реконструкции установить обслуживаемую зону, ограждения, транзит, требуемые режимы общеобменной и противодымной вентиляции. Учитывать исключения карточки для защитных сооружений ГО, специальных технологических установок, аспирации, отдельных опасных производств. Для них установить отдельное основание. Увязать с СП 60, профильным СП здания и матрицей пожарной автоматики. Публикация проекта изменения № 4 сама по себе не подтверждает введение изменения.
+### HVAC fire safety and smoke control
 
-### sp-1
+**Statutum** · `СП 7.13130.2013` — Отопление, вентиляция и кондиционирование. Требования пожарной безопасности · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-[СП 1.13130.2020 · Системы противопожарной защиты. Эвакуационные пути и выходы](https://protect.gost.ru/sp/details/9fdcb635-708c-4c67-81a7-83e6baad9ab3). МЧС России. Введение по карточке 19.09.2020. Изменения в карточке № 1, 2, 3.
+For new construction and reconstruction check the served zone, enclosure, transit ducts and required modes of general ventilation and smoke control. Check exclusions for civil defence shelters, special process plant, dust extraction (аспирация) and specified hazardous operations. Establish a separate basis for each exclusion. Verify adoption before relying on a proposed amendment, including draft № 4.
 
-При выходе в коридор, на лестницу или через тамбур уточнить границы путей эвакуации и фактическое открывание дверей. Эти данные входят в сценарий подпора. Требуемые расходы устанавливать отдельно.
+Check the trigger and exceptions for each protected space. Locate the required pressure difference (Pa) across the designated boundary or velocity (m/s) through the specified open section. Record the door states, smoke extraction and replacement air paths. Calculate the corresponding flow at the stated density and temperature. Reconcile [СП 60](systems.md#building-hvac-and-internal-supply), the [building use](buildings.md) and the control matrix under [СП 484](#fire-alarms-and-automatic-controls). Verify the [test method](products.md#smoke-control-acceptance-and-periodic-tests) for each measured condition.
 
-### sp-2
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/78247e24-7498-426f-991f-83d320a7c0bc)
 
-[СП 2.13130.2020 · Системы противопожарной защиты. Обеспечение огнестойкости объектов защиты](https://protect.gost.ru/sp/details/90783c81-7eaa-4b90-b774-55ad27e6dfa1). МЧС России. Введение по карточке 12.09.2020. Изменения в карточке № 1, 2.
+### Escape routes and exits
 
-Для шахты, камеры, перекрытия или опоры определить огнестойкость конструкции. Класс ограждения не подтверждает огнестойкость узла прохода или воздуховода. Сверить с СП 7 и испытанной конфигурацией.
+**Statutum** · `СП 1.13130.2020` — Системы противопожарной защиты. Эвакуационные пути и выходы · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-### sp-4
+For exits to corridors, stairs or through a vestibule, establish escape route boundaries, door swing, clear opening area (m²) and door states during evacuation. Pass those states to the pressurization check under [СП 7](#hvac-fire-safety-and-smoke-control). Determine airflow separately.
 
-[СП 4.13130.2013 · Системы противопожарной защиты. Ограничение распространения пожара на объектах защиты. Требования к объемно-планировочным и конструктивным решениям](https://protect.gost.ru/sp/details/fe915813-95ec-43a6-ab1c-91027e06bf1c). МЧС России. Введение по карточке 29.07.2013. Изменения в карточке № 1, 2, 3, 4.
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/9fdcb635-708c-4c67-81a7-83e6baad9ab3)
 
-Установить границы отсеков, функциональных частей и смежных помещений до разделения систем и размещения оборудования. Проходки проверить также по СП 2 и СП 7. Особые объекты требуют собственной проверки.
+### Fire resistance of building elements
 
-### sp-12
+**Statutum** · `СП 2.13130.2020` — Системы противопожарной защиты. Обеспечение огнестойкости объектов защиты · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-[СП 12.13130.2009 · Определение категорий помещений, зданий и наружных установок по взрывопожарной и пожарной опасности](https://protect.gost.ru/sp/details/71a928ce-33aa-4258-ad4c-dd5309d21664). МЧС России. Введение по карточке 01.05.2009. Изменения в карточке № 1.
+For shafts, plant rooms, floor slabs and supports identify the required fire resistance of the construction, including the performance criteria and duration (min). Verify the duct and penetration assembly independently against [СП 7](#hvac-fire-safety-and-smoke-control) and the [tested configuration](products.md).
 
-Для производственных и складских помещений, наружных установок получить состав веществ и принятую категорию. Категорию и расчётный аварийный режим нельзя выводить из названия комнаты. Проверить необходимость отдельного удаления и совместимость сетей.
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/90783c81-7eaa-4b90-b774-55ad27e6dfa1)
 
-### sp-6
+### Fire spread and compartmentation
 
-[СП 6.13130.2025 · Система обеспечения пожарной безопасности объекта защиты. Электроустановки низковольтные. Требования пожарной безопасности](https://protect.gost.ru/sp/details/40528e45-0061-4e4f-816d-8789a254389f). МЧС России. Введение по карточке 29.06.2026. Нумерованные изменения в просмотренной выдаче не выявлены.
+**Statutum** · `СП 4.13130.2013` — Системы противопожарной защиты. Ограничение распространения пожара на объектах защиты. Требования к объемно-планировочным и конструктивным решениям · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Для электроприёмников противодымной защиты увязать цепи питания, линии связи и режимы работы с электротехническим разделом. Установить границы низковольтной части. В [карточке 2021 года](https://protect.gost.ru/sp/details/94498c19-6f5c-4d05-b02c-4414517a09e8) остался признак действия. [ГУ МЧС](https://12.mchs.gov.ru/deyatelnost/nadzornaya-deyatelnost-i-profilakticheskaya-rabota/6-profilaktika-narusheniy-obyazatelnyh-trebovaniy/gazosnabzhenie-na-obektah-zashchity-trebovaniya-pozharnoy-bezopasnosti) указывает переход 29.06.2026. Проверить приказ № 1263 от 29.12.2025, п. 2, и даты объекта до применения старой редакции.
+Map compartments, functional areas and adjacent rooms before separating systems or locating plant. Extract any spacing limits (m) between the specified features and check penetrations with [СП 2](#fire-resistance-of-building-elements) and [СП 7](#hvac-fire-safety-and-smoke-control). Establish the special rules for each unusual occupancy.
 
-### sp-3
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/fe915813-95ec-43a6-ab1c-91027e06bf1c)
 
-[СП 3.13130.2026 · Системы противопожарной защиты. Система оповещения и управления эвакуацией людей при пожаре. Требования пожарной безопасности](https://protect.gost.ru/sp/details/adbbe747-e283-43c0-bb61-0efd01572113). МЧС России. Введение по карточке 01.06.2026. Нумерованные изменения в просмотренной выдаче не выявлены.
+### Fire and explosion hazard categories
 
-Для оповещения и управления эвакуацией проверить связь фаз эвакуации с расчётными состояниями дверей, фоновый шум при работе установок и ответственность за команды. Расчёт звукового оповещения относится к смежной системе.
+**Statutum** · `СП 12.13130.2009` — Определение категорий помещений, зданий и наружных установок по взрывопожарной и пожарной опасности · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-### sp-484
+For production and storage rooms and outdoor installations obtain the substances, quantities, release scenario and accepted hazard category. Verify the calculation basis and units for the category. A room name cannot establish the category or accident scenario. Check separate exhaust and network compatibility against [СП 60](systems.md#building-hvac-and-internal-supply) and the electrical zone under [СП 423](interfaces.md#electrical-installations-in-explosive-atmospheres).
 
-[СП 484.1311500.2020 · Системы противопожарной защиты. Системы пожарной сигнализации и автоматизация систем противопожарной защиты. Нормы и правила проектирования](https://protect.gost.ru/sp/details/e891a0d8-5003-42a3-8b86-682f26c69f6d). МЧС России. Введение по карточке 01.03.2021. Изменения в карточке № 1.
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/71a928ce-33aa-4258-ad4c-dd5309d21664)
 
-Сверить зоны обнаружения и управления, команды, обратные сигналы и согласованные состояния при отказах. Установить, какое оборудование реально входит в автоматизацию. Объём защиты проверять по СП 486.
+### Low-voltage fire protection circuits
 
-### sp-485
+**Statutum** · `СП 6.13130.2025` — Система обеспечения пожарной безопасности объекта защиты. Электроустановки низковольтные. Требования пожарной безопасности · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-[СП 485.1311500.2020 · Системы противопожарной защиты. Установки пожаротушения автоматические. Нормы и правила проектирования](https://protect.gost.ru/sp/details/ec6c8087-0ec1-4460-a4a3-971261233a28). МЧС России. Введение по карточке 01.03.2021. Изменения в карточке № 1, 2.
+For smoke control loads define the low-voltage boundary with the electrical engineer. Coordinate supply circuits, communication lines, operating modes and required service duration (min) at each electrical load.
 
-При наличии автоматического тушения сверить допустимые сочетания работы с воздухообменом и дымоудалением, пересечения оросителей и воздуховодов. Применимость зависит от вида установки и специальных правил.
+Search СП 6.13130.2021 as well. The earlier record retained an active flag while ГУ МЧС indicated a transition on 29 June 2026. Resolve it against clause 2 of Order № 1263 of 29 December 2025 and the project dates before choosing either edition.
 
-### sp-486
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/40528e45-0061-4e4f-816d-8789a254389f) · [СП 6.13130.2021](https://protect.gost.ru/sp/details/94498c19-6f5c-4d05-b02c-4414517a09e8) · [ГУ МЧС transition notice](https://12.mchs.gov.ru/deyatelnost/nadzornaya-deyatelnost-i-profilakticheskaya-rabota/6-profilaktika-narusheniy-obyazatelnyh-trebovaniy/gazosnabzhenie-na-obektah-zashchity-trebovaniya-pozharnoy-bezopasnosti)
 
-[СП 486.1311500.2020 · Системы противопожарной защиты. Перечень зданий, сооружений, помещений и оборудования, подлежащих защите автоматическими установками пожаротушения и системами пожарной сигнализации. Требования пожарной безопасности](https://protect.gost.ru/sp/details/8a25e2be-7397-4c9d-ba0c-5d152a9b2973). МЧС России. Введение по карточке 01.03.2021. Изменения в карточке № 1.
+### Evacuation warnings and guidance
 
-Проверить необходимость систем обнаружения и тушения по категории, назначению и характеристикам объекта. Из этого перечня нельзя непосредственно вывести необходимость и производительность вентилятора.
+**Statutum** · `СП 3.13130.2026` — Системы противопожарной защиты. Система оповещения и управления эвакуацией людей при пожаре. Требования пожарной безопасности · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-### sp-505
+For warning and evacuation control match each phase to door states and the party issuing each command. Give the warning system designer background sound levels (dB with the specified weighting), measurement locations and plant operating states. That designer checks audible warning performance.
 
-[СП 505.1311500.2021 · Расчет пожарного риска. Требования к оформлению](https://protect.gost.ru/sp/details/7b7278e6-18b1-46a1-af78-6980f31c366b). МЧС России. Введение по карточке 01.01.2022. Нумерованные изменения в просмотренной выдаче не выявлены.
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/adbbe747-e283-43c0-bb61-0efd01572113)
 
-Когда основанием служит расчёт пожарного риска, сверить состав отчёта и соответствие исходных сценариев принятым системам. Метод расчёта и допустимость его применения установить отдельно.
+### Fire alarms and automatic controls
 
-## Тип здания и особые условия
+**Statutum** · `СП 484.1311500.2020` — Системы противопожарной защиты. Системы пожарной сигнализации и автоматизация систем противопожарной защиты. Нормы и правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-### sp-550
+Match detection zones to control zones and identify the devices actually under fire control. Trace command, feedback, permitted delay (s, where specified) and agreed failure state for each fan and damper. Check the extent of protection under [СП 486](#detection-and-suppression-requirements).
 
-[СП 550.1311500.2026 · Здания высотные. Требования пожарной безопасности](https://protect.gost.ru/sp/details/47bdedfd-551c-4343-8c9a-fed7d27e503a). МЧС России. Введение по карточке 01.06.2026. Нумерованные изменения в просмотренной выдаче не выявлены.
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/e891a0d8-5003-42a3-8b86-682f26c69f6d)
 
-Для высотного жилого или общественного здания проверить метод определения высоты, функциональный класс и вид работ. Согласовать вертикальное деление, перепады и границы шахт с СП 267 и СП 253. Карточка прежнего [СП 477.1325800.2020](https://protect.gost.ru/sp/details/98f1ad5e-f762-413c-ac5c-3c5c8d36071d) имеет статус «Отменен».
+### Automatic fire suppression
 
-### sp-551
+**Statutum** · `СП 485.1311500.2020` — Системы противопожарной защиты. Установки пожаротушения автоматические. Нормы и правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-[СП 551.1311500.2026 · Системы противопожарной защиты. Стоянки автомобилей. Требования пожарной безопасности](https://protect.gost.ru/sp/details/63480a25-98f4-40a3-9de1-22134cb06528). МЧС России. Введение по карточке 01.06.2026. Нумерованные изменения в просмотренной выдаче не выявлены.
+Where automatic suppression is present, verify the system type and special rules. Determine which ventilation and smoke extraction states may coincide with suppression. Check clearances (mm) between sprinklers and ducts and any obstruction to discharge.
 
-Для встроенной, подземной или отдельно стоящей стоянки установить тип хранения, рампы, связь с другими частями и состав транспорта. Разделить загрязнения в штатном режиме и пожарные сценарии. Сопоставить с СП 113. Для ремонтной зоны проверить СП 364. Прежний [СП 506.1311500.2021](https://protect.gost.ru/sp/details/eebc4773-8dd3-4196-a246-02c287feb6f4) отмечен как отменённый.
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/ec6c8087-0ec1-4460-a4a3-971261233a28)
 
-### sp-456
+### Detection and suppression requirements
 
-[СП 456.1311500.2020 · Многофункциональные здания. Требования пожарной безопасности](https://protect.gost.ru/sp/details/e2b220a4-086b-4aa3-9bf8-f64ab65ab3d0). МЧС России. Введение по карточке 01.07.2020. Нумерованные изменения в просмотренной выдаче не выявлены.
+**Statutum** · `СП 486.1311500.2020` — Системы противопожарной защиты. Перечень зданий, сооружений, помещений и оборудования, подлежащих защите автоматическими установками пожаротушения и системами пожарной сигнализации. Требования пожарной безопасности · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-При сочетании разных назначений проверить функциональные части, общие коммуникации и проходы между отсеками. Применимость к конкретному сочетанию проверить до объединения систем. Сверить с СП 160 и СП 7.
+Use occupancy, category and facility characteristics to establish the need for detection and suppression. Check the exact area (m²), height (m) or other threshold and its exclusions for each building, room or item. Establish fan need and duty separately under [СП 7](#hvac-fire-safety-and-smoke-control).
 
-### sp-364
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/8a25e2be-7397-4c9d-ba0c-5d152a9b2973)
 
-[СП 364.1311500.2018 · Здания и сооружения для обслуживания автомобилей. Требования пожарной безопасности](https://protect.gost.ru/sp/details/6304c267-1276-408d-b11d-5a655ab6df57). МЧС России. Введение по карточке 01.05.2018. Изменения в карточке № 1.
+### Fire risk reports
 
-Для обслуживания и ремонта автомобилей определить технологические операции, местные отсосы и разделение со стоянкой. Для одного хранения перейти к СП 551.
+**Statutum** · `СП 505.1311500.2021` — Расчет пожарного риска. Требования к оформлению · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-### sp-455
+When a fire risk assessment supports the design, check report contents and reconcile the input scenarios with the installed or proposed systems. Trace start times (s), door states and fan duties to the same scenario. Establish the permissible calculation method and its applicability independently.
 
-[СП 455.1311500.2020 · Блок начальных классов с дошкольным отделением в составе общеобразовательных организаций. Требования пожарной безопасности](https://protect.gost.ru/sp/details/c65b6e55-6f6f-4045-8dc0-225b8a6a9277). МЧС России. Введение по карточке 10.07.2020. Нумерованные изменения в просмотренной выдаче не выявлены.
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/7b7278e6-18b1-46a1-af78-6980f31c366b)
 
-Для блока начальных классов с дошкольным отделением проверить границу совмещённого блока и связь его вентиляции с основной школой. На самостоятельные детские сады условия автоматически не переносить.
+## Building types and special conditions
 
-### sp-549
+### High-rise fire safety
 
-[СП 549.1311500.2026 · Многоквартирные жилые дома с применением конструкций из древесины и древесных материалов. Требования пожарной безопасности](https://protect.gost.ru/sp/details/77625f5e-6bb0-40dc-82e2-7a15b15fa861). МЧС России. Введение по карточке 01.04.2026. Нумерованные изменения в просмотренной выдаче не выявлены.
+**Statutum** · `СП 550.1311500.2026` — Здания высотные. Требования пожарной безопасности · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Для многоквартирного дома с деревянными конструкциями проверить область по материалу и конструктивной системе. Увязать узлы проходок и ограждение шахт с СП 2 и СП 7.
+For a high-rise residential or public building, confirm the height definition and measurement (m), functional class and work type. Coordinate vertical zoning, pressure differences (Pa) and shaft boundaries with [СП 267](buildings.md#high-rise-buildings) and [СП 253](systems.md#high-rise-systems). Check the cancellation of СП 477.1325800.2020 and verify the transition against the reported start of this edition on 1 June 2026.
 
-### sp-514
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/47bdedfd-551c-4343-8c9a-fed7d27e503a) · [СП 477.1325800.2020](https://protect.gost.ru/sp/details/98f1ad5e-f762-413c-ac5c-3c5c8d36071d)
 
-[СП 514.1311500.2022 · Временные здания и сооружения для проведения мероприятий с массовым пребыванием людей. Требования пожарной безопасности](https://protect.gost.ru/sp/details/f5b4e01e-3968-4374-b92b-92c84b9360f6). МЧС России. Введение по карточке 01.06.2022. Изменения в карточке № 1.
+### Parking fire safety
 
-Для временного мероприятия с массовым пребыванием установить статус сооружения и периоды эксплуатации. Проверить временные системы и пересечения путей эвакуации. Постоянные залы рассматривать по своему типу.
+**Statutum** · `СП 551.1311500.2026` — Системы противопожарной защиты. Стоянки автомобилей. Требования пожарной безопасности · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-### sp-258
+For parking within a building, underground or in a separate structure, establish vehicle mix, storage arrangement, ramps and links to the main building. Check [СП 113](buildings.md#parking-facilities) and the host occupancy. For repair areas use [СП 364](#vehicle-service-and-repair). Verify the cancellation of СП 506.1311500.2021 separately from the reported start of this edition on 1 June 2026.
 
-[СП 258.1311500.2016 · Объекты религиозного назначения. Требования пожарной безопасности](https://protect.gost.ru/sp/details/c2f4bef4-8597-4548-9f18-b90de9841092). МЧС России. Введение по карточке 01.01.2017. Нумерованные изменения в просмотренной выдаче не выявлены.
+Keep routine pollutant dilution separate from the fire scenario. Under [СП 7](#hvac-fire-safety-and-smoke-control) check the extraction zone, make-up openings, ramp and gate states, then calculate smoke mass flow (kg/s) and volume flow (m³/s) at the applicable gas state.
 
-Для здания религиозного назначения уточнить назначение помещений и воздушные связи между ними. При охранном статусе дополнительно проверить СП 388 и допустимость вмешательства.
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/63480a25-98f4-40a3-9de1-22134cb06528) · [СП 506.1311500.2021](https://protect.gost.ru/sp/details/eebc4773-8dd3-4196-a246-02c287feb6f4)
 
-### sp-388
+### Mixed-use fire safety
 
-[СП 388.1311500.2018 · Объекты культурного наследия религиозного назначения. Требования пожарной безопасности](https://protect.gost.ru/sp/details/6ed51f6c-c4ce-464a-a814-9f4ce7064b62). МЧС России. Введение по карточке 14.01.2019. Нумерованные изменения в просмотренной выдаче не выявлены.
+**Statutum** · `СП 456.1311500.2020` — Многофункциональные здания. Требования пожарной безопасности · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Для религиозного объекта культурного наследия проверить допустимость шахт, отверстий и наружных устройств по предмету охраны. Не распространять специальные решения на обычное новое здание.
+For mixed uses verify the specific combination before sharing systems. Map functional parts, common services and passages between compartments. Check which air paths may remain open and the required separation at each crossing against [СП 160](buildings.md#mixed-use-buildings) and [СП 7](#hvac-fire-safety-and-smoke-control).
 
-### sp-518
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/e2b220a4-086b-4aa3-9bf8-f64ab65ab3d0)
 
-[СП 518.1311500.2022 · Навесные фасадные системы с воздушным зазором. Обеспечение пожарной безопасности при монтаже, эксплуатации и ремонте](https://protect.gost.ru/sp/details/8bcea61b-6982-4201-9f1e-7caa08553ad4). МЧС России. Введение по карточке 01.09.2022. Нумерованные изменения в просмотренной выдаче не выявлены.
+### Vehicle service and repair
 
-При пересечении навесного фасада воздуховодом проверить воздушный зазор, примыкания и этап монтажа. Для иной фасадной системы установить её основание и требования СП 4.
+**Statutum** · `СП 364.1311500.2018` — Здания и сооружения для обслуживания автомобилей. Требования пожарной безопасности · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-### sp-554
+For vehicle servicing or repair identify operations and local exhaust duties (m³/h at each pickup). Check separation from parking areas. For storage alone follow [СП 551](#parking-fire-safety).
 
-[СП 554.1311500.2026 · Системы противопожарной защиты. Конструкции стальные строительные нормы и правила обеспечения огнестойкости](https://protect.gost.ru/sp/details/3b6bdf8a-6c97-4b04-a275-2518618ae9dc). МЧС России. Введение по карточке 01.09.2026. Нумерованные изменения в просмотренной выдаче не выявлены.
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/6304c267-1276-408d-b11d-5a655ab6df57)
 
-При креплении к стальным конструкциям передать нагрузки и проверить сохранение огнезащиты в узлах. Огнестойкость воздуховодов требует отдельного доказательства.
+### Primary schools with preschool units
 
-### sp-241
+**Statutum** · `СП 455.1311500.2020` — Блок начальных классов с дошкольным отделением в составе общеобразовательных организаций. Требования пожарной безопасности · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-[СП 241.1311500.2015 · Системы противопожарной защиты. Установки водяного пожаротушения высотных стеллажных складов автоматические. Нормы и правила проектирования](https://protect.gost.ru/sp/details/b995fb15-62ae-4d04-a1c8-3dba1da48e28). МЧС России. Введение по карточке 01.09.2015. Нумерованные изменения в просмотренной выдаче не выявлены.
+For a primary school block with a preschool unit, identify the boundary of the combined block and its ventilation links to the main school. Check system separation and fire commands at that boundary. Classify independent preschools separately under [СП 252](buildings.md#preschools).
 
-Для высотного стеллажного склада проверить пересечение систем воздухораспределения с водяным тушением и расчётную конфигурацию стеллажей. К другим видам складирования применять после классификации.
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/c65b6e55-6f6f-4045-8dc0-225b8a6a9277)
 
-### sp-526
+### Timber apartment buildings
 
-[СП 526.1311500.2023 · Системы предотвращения пожара. Системы с использованием пригодной для дыхания гипоксической атмосферы. Нормы и правила проектирования](https://protect.gost.ru/sp/details/fe879a20-783e-4fd4-8870-6359920f6b85). МЧС России. Введение по карточке 01.01.2024. Нумерованные изменения в просмотренной выдаче не выявлены.
+**Statutum** · `СП 549.1311500.2026` — Многоквартирные жилые дома с применением конструкций из древесины и древесных материалов. Требования пожарной безопасности · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-При наличии специальной системы с гипоксической атмосферой согласовать расчётный защищаемый объём, неплотности и совместимость обычного воздухообмена с технологией. Обычному помещению такие условия не назначать.
+For apartment buildings using timber or wood-based components confirm material and structural system. Coordinate shaft enclosures and penetration details with [СП 2](#fire-resistance-of-building-elements) and [СП 7](#hvac-fire-safety-and-smoke-control). Verify the fire resistance criteria and duration (min) for each actual assembly.
 
-## Транспорт и технологические объекты
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/77625f5e-6bb0-40dc-82e2-7a15b15fa861)
 
-### sp-166
+### Temporary event structures
 
-[СП 166.1311500.2014 · Городские автотранспортные тоннели и путепроводы тоннельного типа с длиной перекрытой части не более 300 м. Требования пожарной безопасности](https://protect.gost.ru/sp/details/11f17b0b-3981-49ee-ac24-680247dd8c1f). МЧС России. Введение по карточке 15.12.2014. Нумерованные изменения в просмотренной выдаче не выявлены.
+**Statutum** · `СП 514.1311500.2022` — Временные здания и сооружения для проведения мероприятий с массовым пребыванием людей. Требования пожарной безопасности · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Для городского автотранспортного тоннеля проверить вид сооружения и предел длины перекрытого участка по заглавию и области. Более длинный или иной тоннель требует другого основания.
+For temporary mass gatherings confirm the structure’s status and operating periods. Check temporary equipment, service crossings and retained clear width (m) along escape routes. Apply the appropriate occupancy rules to permanent halls.
 
-### sp-153
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/f5b4e01e-3968-4374-b92b-92c84b9360f6)
 
-[СП 153.13130.2013 · Инфраструктура железнодорожного транспорта. Требования пожарной безопасности](https://protect.gost.ru/sp/details/a53d7a68-2861-4877-8319-7bc422af2404). МЧС России. Введение по карточке 01.01.2013. Изменения в карточке № 1, 2.
+### Religious buildings
 
-При проектировании здания или сооружения железнодорожной инфраструктуры установить границы транспортной части, служебных помещений и общих воздушных путей. Для подвижного состава проверить самостоятельные требования.
+**Statutum** · `СП 258.1311500.2016` — Объекты религиозного назначения. Требования пожарной безопасности · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-### sp-135
+For religious buildings identify room functions and air paths between them. Check the permitted connections across each separation. For a protected site also check [СП 388](#religious-heritage-sites) and the authorized extent of intervention.
 
-[СП 135.13130.2012 · Вертодромы. Требования пожарной безопасности](https://protect.gost.ru/sp/details/4260549e-b3a6-4cec-bc99-8aff2cd36629). МЧС России. Введение по карточке 01.11.2012. Нумерованные изменения в просмотренной выдаче не выявлены.
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/c2f4bef4-8597-4548-9f18-b90de9841092)
 
-Для вертодрома проверить, попадает ли проектируемое помещение и размещение воздухозабора в область специального СП. В карточке дата введения предшествует дате приказа. Хронологию сверить по подлиннику до использования.
+### Religious heritage sites
 
-### sp-155
+**Statutum** · `СП 388.1311500.2018` — Объекты культурного наследия религиозного назначения. Требования пожарной безопасности · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-[СП 155.13130.2014 · Склады нефти и нефтепродуктов. Требования пожарной безопасности](https://protect.gost.ru/sp/details/743ae79f-898c-4501-97f8-c7d02a3cd709). МЧС России. Введение по карточке 01.01.2014. Изменения в карточке № 1, 2, 3.
+For religious cultural heritage sites identify the protected features (предмет охраны). Verify permissible shaft routes, opening dimensions (mm) and external equipment locations against those features. Ordinary new buildings need their own basis.
 
-При хранении нефти определить состав и режим склада, категории, выбросы и размещение приёмных устройств. Самостоятельные установки производства оценивать отдельно.
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/6ed51f6c-c4ce-464a-a814-9f4ce7064b62)
 
-### sp-156
+### Ventilated facades
 
-[СП 156.13130.2014 · Станции автомобильные заправочные. Требования пожарной безопасности](https://protect.gost.ru/sp/details/a97eafdf-3db7-41f2-b198-6cfe36e6b3dc). МЧС России. Введение по карточке 01.07.2014. Изменения в карточке № 1, 2, 3.
+**Statutum** · `СП 518.1311500.2022` — Навесные фасадные системы с воздушным зазором. Обеспечение пожарной безопасности при монтаже, эксплуатации и ремонте · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-На заправочной станции уточнить вид топлива и границы технологического комплекса. Проверить соседство шахт, источников выброса и воздухозаборов. Зоны ремонта отнести к своему СП.
+Where a duct crosses a ventilated cladding system, check the air gap (mm), junction details and installation stage. Verify constraints affecting operation and repair. For other façade systems establish their own basis and check [СП 4](#fire-spread-and-compartmentation).
 
-### sp-231
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/8bcea61b-6982-4201-9f1e-7caa08553ad4)
 
-[СП 231.1311500.2015 · Обустройство нефтяных и газовых месторождений. Требования пожарной безопасности](https://protect.gost.ru/sp/details/765a47d1-64a7-4edf-a891-31e75b703144). МЧС России. Введение по карточке 01.07.2015. Нумерованные изменения в просмотренной выдаче не выявлены.
+### Fire resistance of steel structures
 
-Для нефтегазового месторождения уточнить этап и тип промыслового объекта, опасные зоны и требования к обслуживающим зданиям. Не подменять промышленную безопасность проверкой обычной вентиляции.
+**Statutum** · `СП 554.1311500.2026` — Системы противопожарной защиты. Конструкции стальные строительные нормы и правила обеспечения огнестойкости · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-### sp-240
+For steel supports provide loads and reactions (kN) under [СП 20](#structural-loads-and-actions). Check how connections preserve structural fire protection and its required duration (min). Verify duct fire resistance independently.
 
-[СП 240.1311500.2015 · Хранилища сжиженного природного газа. Требования пожарной безопасности](https://protect.gost.ru/sp/details/ebe8844d-5b37-46ec-90af-81da5564d818). МЧС России. Введение по карточке 31.08.2015. Изменения в карточке № 1.
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/3b6bdf8a-6c97-4b04-a275-2518618ae9dc)
 
-Для хранилища СПГ определить границы и аварийные сценарии технологической части. Сверить классификацию с СП 326. Удаление опасных выделений требует расчёта по технологическому заданию.
+### Water suppression in high-bay warehouses
 
-### sp-326
+**Statutum** · `СП 241.1311500.2015` — Системы противопожарной защиты. Установки водяного пожаротушения высотных стеллажных складов автоматические. Нормы и правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-[СП 326.1311500.2017 · Объекты малотоннажного производства и потребления сжиженного природного газа. Требования пожарной безопасности](https://protect.gost.ru/sp/details/61e2084d-6ff0-44c6-8043-a59ff508d0e4). МЧС России. Введение по карточке 01.01.2018. Изменения в карточке № 1, 2.
+For high-bay rack storage check the design rack arrangement and interference between air distribution and automatic water suppression. Compare duct and sprinkler positions and clearances (mm) with the protected layout. Reclassify other storage arrangements first.
 
-Для малотоннажного производства и потребления СПГ проверить классификацию и границы объекта. Хранилище и транспортные интерфейсы требуют отдельного отбора.
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/b995fb15-62ae-4d04-a1c8-3dba1da48e28)
 
-### sp-528
+### Oxygen reduction systems
 
-[СП 528.1311500.2023 · Бункеровка водного транспорта сжиженным природным газом. Бункерные причалы. Требования пожарной безопасности](https://protect.gost.ru/sp/details/d054c3fb-5ae2-40e7-89f3-cfecbc4650cc). МЧС России. Введение по карточке 01.03.2024. Нумерованные изменения в просмотренной выдаче не выявлены.
+**Statutum** · `СП 526.1311500.2023` — Системы предотвращения пожара. Системы с использованием пригодной для дыхания гипоксической атмосферы. Нормы и правила проектирования · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-Для бункерного причала СПГ проверить береговые помещения и зоны технологических выбросов. Не переносить требования на любое портовое здание.
+For a dedicated hypoxic fire prevention system agree protected volume (m³), leakage at the specified pressure and the oxygen concentration basis with the specialist. Check compatibility with normal air exchange. These conditions require a confirmed special system.
 
-### sp-530
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/fe879a20-783e-4fd4-8870-6359920f6b85)
 
-[СП 530.1311500.2023 · Пункты экипировки железнодорожного транспорта, работающего на сжиженном природном газе. Требования пожарной безопасности](https://protect.gost.ru/sp/details/620dc820-ee14-4d0c-ab4f-81e5f27d4a69). МЧС России. Введение по карточке 01.03.2024. Нумерованные изменения в просмотренной выдаче не выявлены.
+## Transport and process facilities
 
-Для железнодорожного пункта экипировки СПГ установить контур технологической операции и примыкающие помещения. Для общего вокзала проверять транспортные СП.
+### Short urban road tunnels
 
-## Смежные инженерные условия
+**Statutum** · `СП 166.1311500.2014` — Городские автотранспортные тоннели и путепроводы тоннельного типа с длиной перекрытой части не более 300 м. Требования пожарной безопасности · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-### sp-20
+For an urban road tunnel or tunnel-type overpass check the structure type and covered length (up to 300 m) against the scope. Select a separate basis for a longer or different tunnel. For road tunnel ventilation check [СП 298](systems.md#road-tunnels) and [СП 122](buildings.md#railway-and-road-tunnels).
 
-[СП 20.13330.2016 · Нагрузки и воздействия](https://protect.gost.ru/sp/details/bac9e1fe-45f1-401b-8e32-949f4ee27821). Минстрой России. Введение по карточке 04.06.2017. Изменения в карточке № 1, 2, 3, 4, 5, 6.
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/11f17b0b-3981-49ee-ac24-680247dd8c1f)
 
-Согласовать с КР массу агрегатов, опорные реакции, заполненные баки, вибрацию, ветер и снег в месте размещения. Типовая нагрузка на площадь не подтверждает местную несущую способность.
+### Railway infrastructure
 
-### sp-30
+**Statutum** · `СП 153.13130.2013` — Инфраструктура железнодорожного транспорта. Требования пожарной безопасности · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-[СП 30.13330.2020 · Внутренний водопровод и канализация зданий](https://protect.gost.ru/sp/details/8cd57a35-8503-4bb8-802a-324b64f3e0e7). Минстрой России. Введение по карточке 08.04.2021. Изменения в карточке № 1, 2, 3, 4, 5.
+For railway infrastructure identify transport and staff areas and any shared air paths. Check separation and equipment states at their boundaries. For station complexes follow [СП 417](buildings.md#railway-stations) and check rolling stock requirements independently.
 
-Для отвода конденсата и подпитки определить приёмник, отметки, режим, расход и защиту от обратного тока. Специальные стоки и наружные сети проверять по соответствующим условиям.
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/a53d7a68-2861-4877-8319-7bc422af2404)
 
-## Проверка охвата
+### Heliports
 
-В [перечне к 123-ФЗ](https://protect.gost.ru/TrList/84) в версии с пометкой 31.08.2026 выделено 60 разных адресов карточек СП, включая прежние редакции. Из них 34 профильных и смежных записи приведены выше с отдельными ссылками. Две дополнительные записи Минстроя посвящены нагрузкам и внутренним сетям. Вхождение в перечень не определяет применимость конкретного пункта.
+**Statutum** · `СП 135.13130.2012` — Вертодромы. Требования пожарной безопасности · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
 
-- Номера 1–7 проверены по функциям. Для бывшей тематики СП 5 раздельно выбирать СП 484, 485 и 486. Для СП 6 читать примечание о двух статусах. Для СП 7 в карточке перечислены изменения 1–3. Требовать реквизиты окончательного введения последующих изменений перед их использованием.
-- Для высотных зданий и стоянок проверены новые и отменённые карточки. Сопоставить с [назначением объекта](buildings.md), [инженерными СП](systems.md) и [доказательствами для оборудования](products.md). При встроенной автостоянке отбирать требования и к основному зданию.
-- СП 8, 10, 11, 13 и 232 относятся к другим функциям пожарной защиты и организации работ. При наличии сопряжений вернуть их ответственному специалисту через исходный перечень. Для гражданской обороны, метро и иных сооружений с собственными правилами проверить [специальные области](buildings.md). Уточнить границу между вентиляцией здания и вентиляцией технологической установки до выбора норм.
-- Порядок проверки для дымоудаления — установить правовую основу и объект, определить требуемые состояния по источникам, применить [инженерный метод](../../smoke.md), сопоставить результаты с требованиями к питанию, автоматизации, изделиям и испытаниям. Несовместимость команд отразить по каждой зоне. Не выводить расход из одного статуса или класса изделия.
+For a heliport confirm that the room and intake location fall within scope. Verify any separation distance (m) from the specified reference points. The register shows an effective date before the order date. Resolve that conflict against the original act.
+
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/4260549e-b3a6-4cec-bc99-8aff2cd36629)
+
+### Oil and petroleum storage
+
+**Statutum** · `СП 155.13130.2014` — Склады нефти и нефтепродуктов. Требования пожарной безопасности · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
+
+For oil and petroleum product storage establish inventory, operating modes, categories, releases and air intake positions. Verify distances (m) to relevant release points. Assess independent production facilities separately.
+
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/743ae79f-898c-4501-97f8-c7d02a3cd709)
+
+### Vehicle filling stations
+
+**Statutum** · `СП 156.13130.2014` — Станции автомобильные заправочные. Требования пожарной безопасности · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
+
+For vehicle filling stations identify fuel type and the process boundary. Check distances (m) between shafts, release sources and intakes. Route repairs to [СП 364](#vehicle-service-and-repair).
+
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/a97eafdf-3db7-41f2-b198-6cfe36e6b3dc)
+
+### Oil and gas fields
+
+**Statutum** · `СП 231.1311500.2015` — Обустройство нефтяных и газовых месторождений. Требования пожарной безопасности · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
+
+For oil and gas fields identify development stage, facility type, hazardous zones and the rules for support buildings. Agree zone boundaries and ventilation availability with the process team. Check [industrial safety](basis.md#industrial-hazards) independently of general ventilation.
+
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/765a47d1-64a7-4edf-a891-31e75b703144)
+
+### Liquefied natural gas storage
+
+**Statutum** · `СП 240.1311500.2015` — Хранилища сжиженного природного газа. Требования пожарной безопасности · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
+
+For liquefied natural gas (СПГ) storage identify process boundaries and accident scenarios. Check classification under [СП 326](#small-scale-lng-production-and-use). Obtain the release basis (substance, rate and duration) from the process brief before calculating hazardous exhaust duty.
+
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/ebe8844d-5b37-46ec-90af-81da5564d818)
+
+### Small-scale LNG production and use
+
+**Statutum** · `СП 326.1311500.2017` — Объекты малотоннажного производства и потребления сжиженного природного газа. Требования пожарной безопасности · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
+
+For small-scale СПГ production and consumption verify classification, capacity on the stated time basis and facility limits. Check storage under [СП 240](#liquefied-natural-gas-storage) and transport interfaces separately under [СП 528](#lng-bunkering-berths) or [СП 530](#railway-lng-fueling-points) as applicable.
+
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/61e2084d-6ff0-44c6-8043-a59ff508d0e4)
+
+### LNG bunkering berths
+
+**Statutum** · `СП 528.1311500.2023` — Бункеровка водного транспорта сжиженным природным газом. Бункерные причалы. Требования пожарной безопасности · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
+
+At a berth for СПГ bunkering check the shore rooms and extent of process release zones. Locate intakes and outlets against the zone boundaries (m). Confirm scope separately for other port buildings.
+
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/d054c3fb-5ae2-40e7-89f3-cfecbc4650cc)
+
+### Railway LNG fueling points
+
+**Statutum** · `СП 530.1311500.2023` — Пункты экипировки железнодорожного транспорта, работающего на сжиженном природном газе. Требования пожарной безопасности · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
+
+For a railway СПГ servicing point define the limits of the operation and adjoining rooms. Check air paths and separation from those rooms. For the wider station use [СП 153](#railway-infrastructure) and [СП 417](buildings.md#railway-stations).
+
+**Reference** · МЧС России · [Register](https://protect.gost.ru/sp/details/620dc820-ee14-4d0c-ab4f-81e5f27d4a69)
+
+## Structural and plumbing interfaces
+
+### Structural loads and actions
+
+**Statutum** · `СП 20.13330.2016` — Нагрузки и воздействия · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
+
+Agree equipment and full tank masses (kg), support reactions (kN), vibration, wind and snow at the actual location with the structural engineer (КР). Confirm local capacity at each support separately from the distributed floor load (kN/m²).
+
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/bac9e1fe-45f1-401b-8e32-949f4ee27821)
+
+### Internal water supply and drainage
+
+**Statutum** · `СП 30.13330.2020` — Внутренний водопровод и канализация зданий · [Select revision](../../requirements.md#statutum-for-hvac-decisions)
+
+For condensate drainage and make-up water agree receiving point, elevations (m with datum), operating mode, flow (L/s) and backflow protection with the plumbing engineer (ВК). Check special effluents and external networks under their own rules.
+
+**Reference** · Минстрой России · [Register](https://protect.gost.ru/sp/details/8cd57a35-8503-4bb8-802a-324b64f3e0e7)
+
+## Coverage
+
+These routes cover 34 fire safety documents plus loads and internal plumbing. The list under 123-ФЗ also contains earlier editions. Verify the applicable provision independently of list membership.
+
+- For work formerly referenced to СП 5, distinguish fire detection and control under [СП 484](#fire-alarms-and-automatic-controls), suppression under [СП 485](#automatic-fire-suppression) and the extent of protection under [СП 486](#detection-and-suppression-requirements). Resolve the conflicting status flags for [СП 6](#low-voltage-fire-protection-circuits) and verify formal adoption of changes to [СП 7](#hvac-fire-safety-and-smoke-control).
+- For high-rise buildings and parking check earlier designations against [СП 550](#high-rise-fire-safety) and [СП 551](#parking-fire-safety). Reconcile the [building scope](buildings.md), [system requirements](systems.md) and [product evidence](products.md). Retain requirements for the main building when parking is embedded.
+- Refer interfaces with СП 8, СП 10, СП 11, СП 13 and СП 232 to the specialists responsible for those functions and work arrangements. For civil defence, metro or other special structures use the [facility routes](buildings.md). Define the boundary between building and process ventilation before applying any rule.
+- For smoke extraction establish the legal and occupancy basis, find the required states, then apply the [engineering method](../../smoke.md). Check power, controls, products and tests together. Record conflicting commands by zone. A product class alone cannot determine airflow.
+
+**Reference** · [123-ФЗ list](https://protect.gost.ru/TrList/84)

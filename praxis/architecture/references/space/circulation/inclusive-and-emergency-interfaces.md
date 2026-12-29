@@ -10,7 +10,10 @@ glare, noise, toilets and reachable controls interact. A separate rear entrance
 may be geometrically possible but less legible, less convenient and dependent on
 staff; compare regrading or reorganizing the main arrival before accepting it.
 Use [requirements](../../requirements.md) to establish actual applicable dimensions and
-fire/accessibility requirements; no conceptual route proves compliance.
+fire and accessibility requirements. For a Russian project follow the
+[accessible entrance example](../../requirements.md#check-an-accessible-route)
+to check the door and its escape function in the selected Statutum revision.
+A conceptual route alone cannot establish compliance.
 
 Check plan and section in ordinary, maintenance and emergency states:
 

@@ -115,8 +115,9 @@ can both matter at one site. Keep unknown design temperatures, rain/wind/snow
 actions, ground water and material properties conditional; descriptive weather
 averages do not supply engineering design inputs. For confirmed Russia use
 [climate/site/assembly selection](../../normative/ru/applicability.md#select-climate-site-and-assembly-inputs)
-to select the affected records and provisions, rather than treat every listed
-SP as a universal specification.
+to select the affected records. Look up the designations in
+[Statutum](../../requirements.md#statutum-for-architectural-decisions) and check the
+applicable scope and exclusions before specifying an assembly.
 
 | Change in inputs or works | Change the architectural section/reservation | Evidence that can reverse the choice |
 | --- | --- | --- |
@@ -129,14 +130,14 @@ SP as a universal specification.
 A use change can alter source selection even when the elevation is unchanged.
 For example, suppose a **standalone hypothetical public pavilion** is heated only two
 days per week. The checked periodic-heating exclusion in the
-[SP 50 scope record](../../normative/ru/environment-and-interfaces.md#sp-50-13330-2024)
+[СП 50 scope record](../../normative/ru/environment-and-interfaces.md#thermal-protection)
 excludes it from that document's thermal-protection scope; record **not applicable
 for that selection**, with the stated operating fact. This does not exempt the
 pavilion from other requirements or establish its alternative thermal basis. If it
 becomes heated every day, reopen selection and the assembly assessment. In an
 existing-room study explicitly limited to finish replacement, with no ground,
 basement, foundation or load changes, do not select foundation design merely
-because [SP 22](../../normative/ru/environment-and-interfaces.md#sp-22-13330-2016) is in
+because [СП 22](../../normative/ru/environment-and-interfaces.md#ground-and-foundations) is in
 the climate/interface route; reopen that branch if the works expand.
 
 Resolve these reservations with the four junctions below. Architecture owns

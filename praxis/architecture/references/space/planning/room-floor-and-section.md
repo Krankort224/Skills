@@ -308,15 +308,17 @@ phase; an unfinished corridor is not future flexibility.
 
 For a confirmed Russian project, use the [entrance, route and mixed-use
 selection](../../normative/ru/applicability.md#resolve-entrances-routes-and-mixed-uses)
-with the actual host and embedded activities. Keep three inputs separate:
+with the actual host and embedded activities. Search the selected designations
+in [Statutum](../../requirements.md#statutum-for-architectural-decisions) and check the
+conditions attached to each use. Keep three inputs separate:
 program use and operating hours; functional fire-hazard class for each relevant
 building/part/premise; and, where production/storage technology triggers it,
 explosion/fire-hazard category. A public showroom in a production host does not
 acquire the workshop's category simply by sharing its address. Conversely,
 calling a workshop a “studio” does not establish a low-hazard process. Obtain
 materials, quantities, process and storage information before freezing its
-neighbors or access. The [123-ФЗ](../../normative/ru/fire-and-accessibility.md#federal-law-123-fz)
-and [SP 12](../../normative/ru/fire-and-accessibility.md#sp-12-13130-2009) records identify
+neighbors or access. The [123-ФЗ](../../normative/ru/fire-and-accessibility.md#fire-safety-regulation)
+and [СП 12](../../normative/ru/fire-and-accessibility.md#fire-and-explosion-hazard-categories) records identify
 the distinct source questions; unread classification provisions remain open.
 
 | Plan decision | Construct and compare | Consequence that can change the plan |
@@ -329,11 +331,13 @@ the distinct source questions; unread classification provisions remain open.
 First reserve entrances and level connections for ordinary use; then trace the
 actual evacuation proposal, its doors, stairs, lobbies and outdoor discharge.
 Keep these overlays distinct even where they share geometry. Use
-[SP 59](../../normative/ru/fire-and-accessibility.md#sp-59-13330-2020) and
-[181-ФЗ](../../normative/ru/fire-and-accessibility.md#federal-law-181-fz) for the selected
-accessibility question, and [SP 1](../../normative/ru/fire-and-accessibility.md#sp-1-13130-2020)
-with [SP 4](../../normative/ru/fire-and-accessibility.md#sp-4-13130-2013) for affected
-escape/spread questions. A door usable in ordinary operation still needs its
+[СП 59](../../normative/ru/fire-and-accessibility.md#accessible-entrances-and-routes) and
+[181-ФЗ](../../normative/ru/fire-and-accessibility.md#accessibility-duties) for the selected
+accessibility question, and [СП 1](../../normative/ru/fire-and-accessibility.md#escape-routes-and-exits)
+with [СП 4](../../normative/ru/fire-and-accessibility.md#fire-spread) for affected
+escape and fire spread. For a shared door use the
+[accessible entrance check](../../requirements.md#check-an-accessible-route).
+A door usable in ordinary operation still needs its
 own evacuation classification; an ordinary lift is not established as an escape
 route by drawing a step-free journey through it. Keep any waiting/rescue
 reservation beside, rather than silently within, the clear passage until its
@@ -514,7 +518,7 @@ boundary. The public allocation becomes 36 + 36 = 72 m² on grade; display loses
 must be fitted within those reservations before they become clear room areas.
 
 **Russian source selection and result.** The
-[SP 59 record's checked scope](../../normative/ru/fire-and-accessibility.md#sp-59-13330-2020)
+[СП 59 record's checked scope](../../normative/ru/fire-and-accessibility.md#accessible-entrances-and-routes)
 identifies public buildings open to the population; its private single-family
 house exclusion cannot be used to omit this public-use question. This verifies
 a source-selection trigger, not an entrance dimension or a mezzanine prohibition.
@@ -535,9 +539,11 @@ fails the brief and the mezzanine alternative needs its actual spatial solution.
 Russia, contains an assembly hall with a clear internal rectangle 12 × 16 m,
 160 chair positions, no balcony/boxes and daily changeover to an empty activity
 floor. No basement, special-purpose use or tall-building condition is proposed.
-For the 2026-11-02 study, its brief explicitly adopts current СП 1.13130.2020
+For the 2026-11-02 study, its brief explicitly adopts СП 1.13130.2020
 §7.3.3 as a project technical requirement. The source owner and full operative
 replacement are in [Russian seating selection](../../normative/ru/applicability.md#apply-a-verified-seating-provision).
+To reuse this check, select the applicable revision in [Statutum](../../requirements.md#statutum-for-architectural-decisions)
+and compare the clause and its exceptions with the study basis.
 This stated project basis is distinct from a claim of universal statutory
 obligation or verified whole-hall fire compliance.
 

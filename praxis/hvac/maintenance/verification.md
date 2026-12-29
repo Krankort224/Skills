@@ -42,3 +42,16 @@ For repeatable review, alter one fact in each row while keeping the displayed to
 | Transition orientation, complete cutout, terminal assembly, route alternatives and conflicting flow | [Route geometry](../references/installation.md#route-geometry) and [measurement](../references/performance.md#model-and-measurement) | A center fits but an edge or tool path fails. Resolve a stale reading before resizing. |
 | Snapshot scope, flow side, source, units, repeated values and a paired drop | [Drawings and annotations](../references/delivery.md#drawings-and-annotations) | A third tap defeats a simplified pair. Rebuild intervals and distinguish a repeated size from a repeated flow. |
 | Completeness, common leaders, boundary ownership, elevation surface, displayed rounding, attachment and export limits | [Drawing checks](../references/delivery.md#drawings-and-annotations) and [review](../references/delivery.md#review-and-revision) | Correct text attached to the wrong element survives a static comparison. Perturb one target and verify the meaning in every affected view. |
+
+## Normative route checks
+
+Use these inputs with the [permit-date rule](../references/requirements.md#statutum-for-hvac-decisions). Retain the designation, the actual revision and its basis, the passage address when available, and what evidence remains missing. Re-run at a different date instead of saving a project revision in the skill.
+
+| Change | Expected decision |
+|---|---|
+| A heating load for the same site at two permit dates on opposite sides of a climate edition change | Find the СП 131.13330 family, match the dated editions and compare the relevant station, weather variable and units. When the date is removed disclose the latest-available assumption. A failed historical lookup is a separate unresolved case. |
+| Add cooking to a school | Follow СП 60, the activity, workplace and fire records. Check hood capture and replacement paths. Carry a verified occupancy rate into outdoor air delivered per occupied zone. |
+| Reuse an ordinary parking extract system in fire mode | Resolve СП 113, СП 551, СП 300 and СП 7 separately. Reject an inference from the normal carbon monoxide duty alone. |
+| Convert an office to a treatment room | Resolve the use, service chapter, cleanliness, permitted transfer and pressure direction before retaining shared return air. |
+| Widen a door in a pressure-controlled route | Give architecture the same permit date and operating state. Reconcile СП 59 accessibility conditions with СП 7 and the egress route. Recalculate pressure and opening force for the actual free area. |
+| Disconnect Statutum or remove a note or exponent | Use the record's reference for verification and fallback. With only registry metadata leave the rate or expression unresolved. Continue physical checks using named assumptions. |

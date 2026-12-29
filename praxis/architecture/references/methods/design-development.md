@@ -80,7 +80,9 @@ A floor-to-ceiling dimension, floor-to-floor spacing and grade-to-roof dimension
 answer different questions. Preserve their actual start/end datums in the
 section; the applicable Russian definition must come from the selected
 [typology record](../normative/ru/routes.md#use-and-area) and, for a fire question,
-the [fire route](../normative/ru/routes.md#safety-and-access). The catalog's housing
+the [fire route](../normative/ru/routes.md#safety-and-access). Use the records to
+check each definition in [Statutum](../requirements.md#statutum-for-architectural-decisions).
+The catalog's housing
 height boundary is not permission to insert a convenient geometric roof height
 without checking the definition. Architectural height also does not establish
 the height used for fire requirements.
@@ -204,14 +206,16 @@ For an existing Russian object, describe the physical works before assigning
 the word “renovation” a legal meaning. Retain the before/after room and premises
 boundaries, moved equipment and services, load-bearing interventions, facade
 openings and connections to shared land or circulation. Use the
-[GrK work-type owner](../normative/ru/federal-framework.md#grk-190-design-and-expertise)
+[ГрК work classification](../normative/ru/federal-framework.md#design-and-expert-review)
 for construction/reconstruction/capital-repair classification and, for premises
-in an apartment building, the [ЖК owner](../normative/ru/federal-framework.md#zhk-188-alterations)
+in an apartment building, the [ЖК record](../normative/ru/federal-framework.md#housing-alterations)
 for переустройство, перепланировка and common-property questions. These are
 separate checks: an unchanged external envelope or total floor area does not
 answer whether an internal premises change falls under the selected procedure.
-The current operative legal fields remain open where the owning record lacks
-primary text; do not turn a plausible work label into an approval or exemption.
+Use the act numbers and dates in [Statutum](../requirements.md#statutum-for-architectural-decisions).
+Check the definitions and exceptions in the applicable revision. If the
+operative text remains unavailable after the official fallback, keep
+approval or exemption unresolved.
 
 **Changed-entrance correction.** Suppose a consultation-room option gains an
 attractive external entrance by absorbing a strip of the building's shared lobby.

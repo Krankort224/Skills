@@ -20,14 +20,10 @@ remain canonical outside this module.
 
 ## Select Russian sources
 
-When Russia is confirmed, select the matching question/condition from
-[task-to-record routes](routes.md), then use its specific record links.
-The [catalog](index.md) owns coverage and discovery-source limits.
-The catalog's Russian adaptation target does
-not assign Russia to every future task. Do not read every record for a local
-decision.
-
-Read selected provisions with [Statutum](../../requirements.md#statutum-for-architectural-decisions) when available. Keep the official record and check the governing edition separately.
+Choose a [task route](routes.md) or use the [catalog](index.md) to find
+the relevant record. When entering at a record, apply the same conditions
+and [Statutum selection rules](../../requirements.md#statutum-for-architectural-decisions).
+Read only what affects the decision.
 
 1. Establish the actual subject: address/municipality and parcel, host and
    embedded uses, users, work classification, height/depth/scale, existing
@@ -40,31 +36,32 @@ Read selected provisions with [Statutum](../../requirements.md#statutum-for-arch
    and engineering-interface branches against the actual task. Include
    adjacent documents where a changed entrance, use, envelope or route affects
    them. Check both the host building and an embedded function.
-3. Read each candidate record completely using [selective reading](../../requirements.md#complete-selective-reading), including its scope, exclusions and verification limits. Check normative links under [primary sources](../../requirements.md#primary-normative-sources).
-   Follow the linked official text/register to the relevant provision and
-   current scope/status evidence necessary for the decision. A registry
-   abstract supports discovery, not every detailed rule. An active badge,
-   search excerpt or agency-hosted old commercial text cannot establish a
-   current provision. Keep inconsistent status/replacement fields unresolved.
+3. [Read each selected record completely](../../requirements.md#complete-selective-reading).
+   Search its exact **Statutum** designation. Use the revision in force on
+   the construction permit (РНС) issue date. When that date is unknown, use
+   the latest available revision and state why. If the date is known and
+   history is incomplete, check the [primary sources](../../requirements.md#primary-normative-sources)
+   and leave any unresolved gap open. Do not replace that revision with the latest.
+   Check related editions when the designation or year changed.
 4. Establish the application basis for the selected provision and project
    date: direct legal/sanitary/fire obligation, a documented technical safety
    route, or a project/contract requirement. The construction requirements
    register and fire-safety mechanisms need separate checks in the
-   [federal record](federal-framework.md#coverage-and-application-mechanism). Do not classify a whole SP/GOST as
+   [federal record](federal-framework.md#coverage-and-application-mechanism). Do not classify a whole СП/ГОСТ as
    universally mandatory or voluntary from its title, registration or an old
    list. Do not infer that a missing registry search result removes a statutory
    duty. An alternative substantiation route needs an actual justified project
    decision, not a shortcut around a constraint.
-5. Select the edition for the actual work/stage/date and scope of intervention.
-   Compare any transition provisions, approved baseline and establishing acts.
-   For a date-dependent edition or transition question, inspect the relevant
-   external primary source and retain the project conclusion with its owner.
-   Do not maintain a revision history in this shared navigator.
-6. Assign a [shared selection outcome](../../requirements.md#selection-outcomes) and identify the source fragment, factual
-   trigger, edition/date condition and remaining question. Store the result in
-   the existing project's requirements/source record, with its design response
-   and owner. Keep shared discovery metadata in the catalog; do not create a
-   parallel project-fact store.
+5. Compare the confirmed project pin, approved baseline, transition
+   provisions and establishing acts with the date selection. Report
+   differences and their consequences. Read the clause, its notes and
+   exclusions through [Statutum](../../requirements.md#statutum-for-architectural-decisions).
+   Use the official links for verification and fallback. A register abstract,
+   status badge or search excerpt alone cannot establish an operative rule.
+6. Assign a [selection outcome](../../requirements.md#selection-outcomes).
+   Record the document, actual revision, date and basis, exact provision,
+   passage link when available, trigger, design response and open questions
+   with the existing project owner. Keep revision histories outside this skill.
 
 ## Apply the route to a bounded change
 
@@ -83,7 +80,7 @@ Ask what the figure decides: furniture fit, a floor program, a dwelling total,
 a public-building total, cadastral reporting or a population-dependent check.
 Retain geometric measurements and their bounding faces separately from formal
 Russian categories. Select [use and area](routes.md#use-and-area) records for
-the actual host and embedded activity; obtain the relevant current provision
+the actual host and embedded activity. Read the selected provision in Statutum
 before naming its inclusions/exclusions. Общая, полезная and расчетная площадь
 are purpose-dependent categories, not translations of GFA/GIA/NIA with unchanged
 totals. Apartment housing-law, design and cadastral measurements also require
@@ -109,19 +106,19 @@ Describe what takes place, for whom, when and with what equipment/process,
 including the host, embedded uses and affected neighbors. A public consultation
 room is not screened out because its host is residential; a community workshop
 is not classified as industrial from its name. The checked
-[СП 118 scope](building-typologies.md#sp-118-13330-2022) includes embedded public
+[СП 118 scope](building-typologies.md#public-buildings) includes embedded public
 premises under its stated conditions. Select specialized typology/sanitary
 branches only when the actual activity triggers them.
 
 For existing objects, list the physical delta: room/premises boundaries,
 partitions, services/equipment, bearing elements, facade openings, common routes
 and land. Select [work and timing](routes.md#work-and-timing), the
-[ГрК](federal-framework.md#grk-190-design-and-expertise) and, where premises in an
-apartment building are affected, [ЖК](federal-framework.md#zhk-188-alterations)
+[ГрК](federal-framework.md#design-and-expert-review) and, where premises in an
+apartment building are affected, [ЖК](federal-framework.md#housing-alterations)
 questions independently. An unchanged envelope does not establish a legal
 exemption; neither “renovation” nor a furniture change alone determines all
-legal work categories. Read current operative definitions/procedure and the
-project's property facts before assigning approval, consent or exemption.
+legal work categories. Check the operative definitions and procedure in Statutum.
+Confirm property facts before assigning approval, consent or exemption.
 Use the [changed-entrance correction](../../methods/design-development.md#turn-critique-into-a-spatial-correction)
 to preserve a functioning base plan while the distinct legal decision is open.
 
@@ -136,7 +133,8 @@ The [mixed-use method and worked correction](../../space/planning/room-floor-and
 develop these alternatives without declaring a prescribed entrance solution.
 
 Select [safety and access](routes.md#safety-and-access) for the affected use and
-works. Keep ordinary inclusive access and evacuation as separate questions;
+works. Use the [accessible entrance check](../../requirements.md#check-an-accessible-route)
+for a door serving МГН. Keep ordinary inclusive access and evacuation as separate questions;
 the same drawn door/lift arrow cannot verify both. Distinguish program use,
 functional fire-hazard classification and process/storage category. Obtain
 actual process/materials and the relevant classification provisions before
@@ -152,8 +150,9 @@ Establish actual locality, parcel, intended season, indoor humidity and heating/
 cooling schedule. Select [environment and interfaces](routes.md#environment-and-interfaces)
 and parcel-specific [local discovery](territory-and-special-conditions.md#local-discovery-routes).
 A city climate observation supplies neither a parcel restriction nor a design
-load. Read current СП 131 parameters and their project-date basis before
-technical use; coordinate structural, thermal, moisture and system calculations
+load. Check the [СП 131](environment-and-interfaces.md#climatic-inputs)
+parameters in Statutum for the selected date before technical use. Coordinate
+structural, thermal, moisture and system calculations
 with their specialist owners. Architecture still owns the changed lobby, shade,
 roof/water path, service depth, junction intent and maintenance access.
 
@@ -180,9 +179,9 @@ and record the missing alternative technical basis rather than inventing one.
 
 | Owning record and fragment actually read | Supports | Does not establish |
 | --- | --- | --- |
-| [СП 118](building-typologies.md#sp-118-13330-2022), primary card “Область применения”, checked 2026-11-02 | Host/embedded public-use screening | Current area/height definitions or a particular required entrance |
-| [СП 59](fire-and-accessibility.md#sp-59-13330-2020), primary card scope and private single-family exclusion, checked 2026-11-02 | Public-access source-selection question | Operative entrance, level-connection, evacuation or dimension requirements |
-| [СП 50](environment-and-interfaces.md#sp-50-13330-2024), primary card complete scope/exclusions, checked 2026-11-02 | Conditional selection/exclusion for a building's actual use and heating schedule | Thermal design inputs, a sufficient assembly or an exemption from other requirements |
+| [СП 118](building-typologies.md#public-buildings), primary card “Область применения”, checked 2026-11-02 | Host/embedded public-use screening | Current area/height definitions or a particular required entrance |
+| [СП 59](fire-and-accessibility.md#accessible-entrances-and-routes), primary card scope and private single-family exclusion, checked 2026-11-02 | Public-access source-selection question | Operative entrance, level-connection, evacuation or dimension requirements |
+| [СП 50](environment-and-interfaces.md#thermal-protection), primary card complete scope/exclusions, checked 2026-11-02 | Conditional selection/exclusion for a building's actual use and heating schedule | Thermal design inputs, a sufficient assembly or an exemption from other requirements |
 
 Use the four canonical outcomes: **Applicable**, **Potential**, **Not applicable**,
 **Unresolved**. A plausible scope with missing project facts is Potential;
@@ -196,8 +195,10 @@ to a verified current rule.
 
 ## Apply a verified seating provision
 
-For an actual auditorium, assembly or conference-hall seating decision, the
-[СП 1 owner](fire-and-accessibility.md#sp-1-13130-2020) identifies the complete
+For an actual auditorium, assembly or conference-hall seating decision, find
+the [applicable revision in Statutum](../../requirements.md#statutum-for-architectural-decisions)
+and compare the selected wording with the dated example. The
+[СП 1 record](fire-and-accessibility.md#escape-routes-and-exits) identifies the complete
 replacement §7.3.3 published in Order 502, amendment 3, PDF p. 2. Its official
 developer-institute catalogue, publication role, register identity and
 03.07.2025 commencement were checked on 2026-11-02. This is operative text,
@@ -209,10 +210,10 @@ exemption, and splitting one hall's seats into blocks does not change its total.
 
 Establish the actual project basis before testing a layout. In the
 [worked transformable hall](../../space/planning/room-floor-and-section.md#a-russian-transformable-hall-seating-rule-changes-the-layout),
-the brief explicitly adopts that current fragment as a project technical
+the brief explicitly adopts that dated fragment as a project technical
 requirement for a new Russian public assembly hall on 2026-11-02. **Applicable**
 there means selected for this bounded seating decision under that brief;
-statutory application, full-SP compliance and unrelated requirements remain
+statutory application, full-СП compliance and unrelated requirements remain
 separate checks. A different jurisdiction or an undecided application basis
 cannot inherit this result.
 

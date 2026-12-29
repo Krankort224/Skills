@@ -27,7 +27,7 @@ For several plots, use the affected [quarter method](../references/context/urban
 to connect demand to addresses, common ground and operating phases. Keep
 unexamined types and unresolved operator/site evidence explicit.
 
-For confirmed Russia, use [area and capacity selection](../references/normative/ru/applicability.md#choose-the-area-and-capacity-basis) when a formal metric is requested, and [use/works classification](../references/normative/ru/applicability.md#classify-use-and-works-before-applying-a-rule) when host, embedded activity or existing interventions change source selection. Retain the actual room/route proposal while dependent definitions remain unresolved.
+For confirmed Russia, use [area and capacity selection](../references/normative/ru/applicability.md#choose-the-area-and-capacity-basis) when a formal metric is requested, and [use/works classification](../references/normative/ru/applicability.md#classify-use-and-works-before-applying-a-rule) when host, embedded activity or existing interventions change source selection. Use the known РНС issue date and check the relevant definitions in [Statutum](../references/requirements.md#statutum-for-architectural-decisions). Keep provisional room and route decisions visible while the basis is unresolved.
 
 ## Result
 

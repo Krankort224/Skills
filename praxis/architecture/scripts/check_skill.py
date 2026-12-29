@@ -20,6 +20,7 @@ NORMATIVE_GROUPS = ('federal-framework', 'territory-and-special-conditions',
                     'environment-and-interfaces')
 RECORD_FIELDS = ('Identity', 'Authority', 'Scope', 'Edition/status',
                  'Application basis', 'Related', 'Verification')
+REVISION_GUIDE = '../../requirements.md#statutum-for-architectural-decisions'
 # Link labels may wrap across source lines; check their targets and fragments too.
 LINK = re.compile(r'!?\[[^\]]*\]\(([^\s)]+)(?:\s+"[^"]*")?\)')
 DEFINITION = re.compile(r'^\s{0,3}\[[^\]\n]+\]:\s*<?([^\s>]+)>?', re.M)
@@ -41,8 +42,12 @@ def prose(text):
     return '\n'.join(lines)
 
 
+def heading_base(title):
+    return re.sub(r'[^\w\- ]', '', title.lower()).replace(' ', '-')
+
+
 def heading_bases(text):
-    return [re.sub(r'[^\w\- ]', '', title.lower()).replace(' ', '-')
+    return [heading_base(title)
             for title in re.findall(r'^#{1,6}\s+(.+?)\s*#*$', prose(text), re.M)]
 
 
@@ -53,6 +58,17 @@ def anchors(text):
         result.add(slug + ('-' + str(count) if count else ''))
         seen[slug] = count + 1
     return result
+
+
+def russian_designation(identity):
+    """Derive the catalog query from the printed standard or dated act."""
+    standard = re.match(r'(?:СП|ГОСТ(?: Р)?|СанПиН) \d+(?:[./-]\d+)+(?=[, ])', identity)
+    if standard:
+        return standard[0]
+    act = re.search(r'от (\d{2}\.\d{2}\.\d{4}) № (\d+(?:-ФЗ)?)\b', identity)
+    if act:
+        return f'№ {act[2]} от {act[1]}'
+    return None
 
 
 def document_role(name):
@@ -236,22 +252,47 @@ def validate(root=ROOT):
         if len(audited) != 14 or len(set(audited)) != 14:
             error('references/calculators.md', 'expected 14 unique calculator audit rows')
     record_count = 0
+    designations = set()
     normative = root / 'references/normative'
+    routes = normative / 'ru/routes.md'
+    targets = set(LINK.findall(prose(routes.read_text(encoding='utf-8')))) if routes.is_file() else set()
     for path in sorted(normative.rglob('*.md')):
         # These pages route or explain the catalogue, rather than hold records.
         if path.name in ('index.md', 'routes.md', 'applicability.md'):
             continue
         records = 0
-        for section in re.split(r'(?m)^## ', path.read_text(encoding='utf-8'))[1:]:
+        text = prose(path.read_text(encoding='utf-8'))
+        russian = path.parent == normative / 'ru'
+        contents = {name: (code, target) for name, code, target in re.findall(
+            r'^- \[([^\]\n]+) · ([^\]\n]+)\]\(#([^\s)]+)\)', text, re.M)}
+        for section in re.split(r'(?m)^## ', text)[1:]:
             title, _, body = section.partition('\n')
-            # Existing record headings are stable, hyphenated identifiers with
-            # a number. Recognize those even if every field has been removed;
-            # fields also identify records with a different heading convention.
+            # Recognize an emptied record by its contents entry or legacy heading.
             has_field = any('**' + field + ':**' in body for field in RECORD_FIELDS)
             record_heading = re.fullmatch(r'(?=[a-z0-9-]*\d)[a-z0-9]+(?:-[a-z0-9]+)+', title)
-            if not (has_field or record_heading):
+            if not (has_field or record_heading or (russian and title in contents)
+                    or '- **Statutum**' in body):
                 continue
             records += 1
+            if russian:
+                identity = re.search(r'^- \*\*Identity:\*\* (.+)$', body, re.M)
+                code = russian_designation(identity[1]) if identity else None
+                slug = heading_base(title)
+                if (not code or body.count('- **Statutum**') != 1
+                        or not body.lstrip('\n').startswith(f'- **Statutum** · `{code}`\n- **Identity:** ')
+                        or contents.get(title) != (code, slug)):
+                    error(path.relative_to(root), title + ': invalid Statutum route or contents entry')
+                if path.name + '#' + slug not in targets:
+                    error(path.relative_to(root), title + ': task route missing')
+                if code in designations:
+                    error(path.relative_to(root), title + ': duplicate designation: ' + code)
+                if code:
+                    designations.add(code)
+                check = re.search(r'^- \*\*Design check\*\* · (.+)$', body, re.M)
+                if not check or REVISION_GUIDE not in LINK.findall(check[1]):
+                    error(path.relative_to(root), title + ': design check or revision guide missing')
+                if not re.search(r'^- \*\*Authority:\*\* Reference and fallback · .*?\]\(https?://', body, re.M):
+                    error(path.relative_to(root), title + ': authority link missing')
             for field in RECORD_FIELDS:
                 if not re.search(r'\*\*' + re.escape(field) + r':\*\*\s*\S', body):
                     error(path.relative_to(root), title + ': record field missing: ' + field)
@@ -259,7 +300,7 @@ def validate(root=ROOT):
                 error(path.relative_to(root), title + ': source link missing')
             if not re.search(r'Checked \d{4}-\d{2}-\d{2}', body):
                 error(path.relative_to(root), title + ': verification date missing')
-        if path.parent == normative / 'ru' and path.stem in NORMATIVE_GROUPS and not records:
+        if russian and path.stem in NORMATIVE_GROUPS and not records:
             error(path.relative_to(root), 'no populated normative records')
         record_count += records
     return {'valid': not errors, 'operation_count': len(OPERATIONS),

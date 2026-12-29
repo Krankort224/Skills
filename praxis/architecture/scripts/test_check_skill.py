@@ -149,6 +149,66 @@ class GraphIntegrityTests(unittest.TestCase):
         self.assertEqual(check_skill.reachable(graph, ['a'], {'a', 'b'}), {'a', 'b'})
 
 
+class RussianRouteTests(unittest.TestCase):
+    def test_designations_preserve_number_and_act_date(self):
+        cases = {
+            'СП 59.13330.2020 «Доступность зданий и сооружений для маломобильных групп населения»': 'СП 59.13330.2020',
+            'ГОСТ Р 21.101-2026, national standard': 'ГОСТ Р 21.101-2026',
+            'СанПиН 2.3/2.4.4282-26 «Санитарно-эпидемиологические требования к организации общественного питания населения»': 'СанПиН 2.3/2.4.4282-26',
+            'Федеральный закон от 22.07.2008 № 123-ФЗ': '№ 123-ФЗ от 22.07.2008',
+            'Постановление Правительства Российской Федерации от 16.02.2008 № 87': '№ 87 от 16.02.2008',
+        }
+        for identity, code in cases.items():
+            with self.subTest(code=code):
+                self.assertEqual(check_skill.russian_designation(identity), code)
+
+    def test_record_matches_contents_revision_route_and_authority(self):
+        record = """## Contents
+
+- [Doorway · СП 59.13330.2020](#doorway)
+
+## Doorway
+
+- **Statutum** · `СП 59.13330.2020`
+- **Identity:** СП 59.13330.2020 «Доступность зданий и сооружений для маломобильных групп населения»
+- **Design check** · [Select the revision](../../requirements.md#statutum-for-architectural-decisions). Check the opening.
+- **Authority:** Reference and fallback · [Test source](https://example.org/)
+- **Scope:** Test scope
+- **Edition/status:** Test edition
+- **Application basis:** Test conditions
+- **Related:** Test references
+- **Verification:** Checked 2000-01-01 for illustration
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            folder = root / 'references/normative/ru'
+            folder.mkdir(parents=True)
+            path = folder / 'doors.md'
+            routes = folder / 'routes.md'
+            routes.write_text('[Entrance](doors.md#doorway)\n', encoding='utf-8')
+            (root / 'references/requirements.md').write_text(
+                '## Statutum for architectural decisions\n', encoding='utf-8')
+
+            def errors(text):
+                path.write_text(text, encoding='utf-8')
+                return [e['error'] for e in check_skill.validate(root)['errors']
+                        if Path(e['path']) == path.relative_to(root)]
+
+            self.assertEqual(errors(record), [])
+            for change in (record.replace('`СП 59.13330.2020`', '`СП 59.13330`'),
+                           record.replace('**Statutum**', '**Search**'),
+                           record.replace('Doorway · СП 59', 'Doorway · СП 55'),
+                           record.replace('**Identity:** СП 59', '**Identity:** СП 55'),
+                           record.replace('**Design check**', '**Note**'),
+                           record.replace('**Authority:**', '**Source:**'),
+                           record.replace('#statutum-for-architectural-decisions', '')):
+                with self.subTest(text=change):
+                    self.assertTrue(any('Statutum' in e or 'revision guide' in e or
+                                        'authority link' in e for e in errors(change)))
+            routes.write_text('# No task route\n', encoding='utf-8')
+            self.assertIn('Doorway: task route missing', errors(record))
+
+
 class TableContinuityTests(unittest.TestCase):
     def test_blank_breaks_leave_provenance_rows_outside_table(self):
         text = '''| Source and extent | Adaptation |
