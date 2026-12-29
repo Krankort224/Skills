@@ -1,14 +1,18 @@
 # Read graph evidence
 
-Use for substantive work on a project with a configured graph. Select one question with a useful source-level consequence and resolve the project's worktree, generation and fact owner. On a missing, stale or invalid graph follow the [recovery and access rules](../read.md#4-resolve-contradictions-and-derived-evidence).
+Use for [discovery](../read.md#2-form-a-useful-project-view) or an explicit graph requirement. Choose a question that affects the decision. For missing, stale or invalid evidence follow [recovery and access rules](../read.md#4-resolve-contradictions-and-derived-evidence).
+
+## Reuse within a task
+
+Before running a query, check for an answer already verified in this task. A participant can share the target and scope, validated input and generation identities, question and query bounds, coverage, relevant results, source locations and limits. Share only permitted evidence. A recipient checks applicability and the material claims at their owners. Preserve any independent review requirement.
+
+Reuse the check and matching answer when the same verified snapshot is still in use, for example a fixed read-only view under the same policy and profile. A narrower question must fit the recorded coverage and limits. A new relationship, wider scope or omitted evidence requires a fresh query. Repeat validation if sources (including pending edits), selection, policy, profile or artifacts changed or their stability is uncertain. With a mutable checkout and no reliable evidence of stability, rerun the managed query. A matching commit or timestamp alone is insufficient. Never carry a pre-edit check through final validation.
 
 ## Select a verified input
 
-For an ordinary project read, point the [managed reader](../../tools/graphify-read.md) at the complete trio in the target checkout or verified private stage. It validates the canonical trio without editing it, including after ordinary LF/CRLF checkout conversion. Inspect current source and profile compatibility before calling claims current. When asserting publication, resolve one immutable artifact commit and verify its three exact Git blobs together through [maintenance](maintain.md#seal-publish-and-recover).
+Resolve the current shared tools, target root, project policy and artifact directory separately. A [managed query](../../tools/graphify-read.md#check-and-query-a-project-graph) validates the complete trio against the worktree and queries it in one call. Skip a separate preliminary status call. Request coverage for the relevant owners and resolve the result to source locations. For publication provenance verify [all three Git blobs](maintain.md#seal-publish-and-recover) from one immutable commit separately.
 
-With a connector-only view and no validated currentness evidence, identify the gap and continue at the owners.
-
-Use the [managed status/query entry](../../tools/graphify-read.md#check-and-query-a-project-graph) for ordinary reads, including [deeper context, filtered impact and community analysis](../../tools/graphify-read.md#bounded-context-impact-and-communities). Before mixed sealing, use the [managed structural-stage query](../../tools/graphify-build.md#bounded-structural-stage-query) with its own scope. The launcher verifies an isolated runtime and reads validated graph data without learning sidecars. Native CLI query/path/explain can attempt file writes; use the reference's direct validated-dict recipe for low-level compatibility. Consider whole-graph load/resource suitability separately from bounded agent-facing output.
+Before sealing, use the [structural-stage query](../../tools/graphify-build.md#bounded-structural-stage-query) within its scope. The launcher isolates the runtime and avoids learning sidecars. Native CLI query/path/explain may write files. Use the reference's validated-dict recipe for low-level compatibility. Allow for whole-graph load even with bounded output.
 
 ## Choose the method that answers the question
 

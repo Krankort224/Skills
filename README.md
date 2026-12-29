@@ -35,9 +35,7 @@ Only an explicit user appointment activates [arbitration](nexus/orchestration/op
 The [model policy](nexus/orchestration/references/models.md) applies to each launch and fallback. [Codex](nexus/orchestration/references/codex/profile.md) and [Hermes](nexus/orchestration/references/hermes/profile.md) keep their own channel catalogs, local child controls and independent session routes. [Scenarios](nexus/orchestration/tests/scenarios.md) separate the inputs from observable criteria.
 #### context
 
-[Context](nexus/context/SKILL.md) identifies which missing facts could change the answer. In a conversation, use the request, corrections, supplied material and any necessary external evidence. When resuming, recover the original instructions, checked results and open questions. Recheck changeable facts at their sources before relying on a summary.
-
-For project work, [read](nexus/context/operations/read.md) the local instructions and follow the project's map when available. Where a graph is configured, check its currency, query a relevant relationship and verify the result at the source. If the map or graph is unavailable, use direct sources and explain any consequential gap. A project can work without Git, a map or a graph.
+[Context](nexus/context/SKILL.md) checks evidence and recovers work after a break. Read a known source directly for a bounded question. For dependencies or uncertain ownership, follow the [investigation route](nexus/context/operations/read.md#2-form-a-useful-project-view). Projects can work without Git, a map or a graph.
 
 Use [maintain](nexus/context/operations/maintain.md) to initialize or update project references within the assignment and [review](nexus/context/operations/review.md) to assess them. The [managed Graphify launcher](nexus/context/tools/graphify.md#managed-entry-point) supports [reading](nexus/context/operations/graphify/read.md), [building](nexus/context/operations/graphify/build.md), [maintenance](nexus/context/operations/graphify/maintain.md) and optional [export](nexus/context/operations/graphify/export.md). See [shared use](#shared-use-across-projects) for how to locate project inputs and outputs.
 

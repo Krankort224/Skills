@@ -20,6 +20,6 @@ After compression, a handoff or a new session, recover the original outcome, cor
 
 ## Project graph in everyday work
 
-For an identified project, follow its entry instructions, local restrictions and [read route](operations/read.md). Use its own map when present. For a configured graph, check currency, ask a task-relevant question and verify the result at its source. Without a usable graph or map, follow primary sources directly and name material gaps. A project can be a folder or a shared space without Git.
+Follow project instructions and use the project's map where available. For a bounded lookup with a known owner, check the source directly. Skip graph work unless local rules or the assignment require it. For unclear ownership, cross-source conflicts, dependencies, impact or completeness, follow the [project reading procedure](operations/read.md). Use current, validated graph evidence where configured and verify findings at their sources. Reuse verified results within the task only while the question, scope and inputs still hold. If the graph is unavailable, investigate directly and identify material gaps.
 
 [Maintain](operations/maintain.md) project references for authorized adoption, repair and changes to indexed sources. [Review](operations/review.md) their accuracy without changing them. Follow the user's write limits throughout.
