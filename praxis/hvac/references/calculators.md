@@ -24,9 +24,11 @@ Apply the [moist air properties](air-treatment.md#moist-air-properties) at dry b
 
 Expect about 0.009293 kg water/kg dry air, 47.80 kJ/kg dry air, 0.8544 m³/kg dry air and 12.95 °C dew point. `dew_point_C` is null for dry air or a vapor pressure below saturation at 0 °C. Distinguish those cases using the humidity ratio. For a subzero dew or frost point select a property method covering the required phase.
 
+For both `state` and `mix`, a relative vapor-pressure difference of at most 10⁻¹⁴ from saturation at 0 °C counts as equality for dew point only. This accommodates floating-point roundoff when reconstructing relative humidity. It does not model a subzero phase. The identical-stream check perturbs pressure by 10⁻⁸ on either side and allows 10⁻¹² °C absolute error in the positive result, well below the approximately 10⁻⁷ °C change being tested.
+
 ## mix
 
-For [adiabatic mixing](air-treatment.md#mixing-and-recovery), use one common absolute pressure and one or more states in the `state` range. Each flow is kg dry air/s. For an actual volume rate divide by that stream's specific volume first. Individual zero flows are allowed, total flow must be positive.
+For [adiabatic mixing](air-treatment.md#mixing-and-recovery), use one common absolute pressure and one or more states in the `state` range. Each flow is kg dry air/s. For an actual volume rate divide by that stream's specific volume first. Validate every inlet, including closed ones. Total flow must be positive. If all inlets with positive flow have the same state, preserve that state exactly and add the flows.
 
 ```json
 {"pressure_kPa_abs":101.325,"streams":[

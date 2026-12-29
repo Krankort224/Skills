@@ -9,6 +9,8 @@ Use this module for a confirmed Russian jurisdiction. For other locations or mis
 
 [Decision table](#decision-table) · [School with a kitchen](#school) · [Local conditions](#local-conditions) · [Coverage](#coverage)
 
+For a known designation, run `python -B -X utf8 scripts/normative_index.py "СП 7.13130.2013"` from the HVAC directory. Omit the argument for the complete JSON index. The [index builder](../../../scripts/normative_index.py) reads the cards directly and returns skill-relative paths with heading anchors. A verified route identifies a card. Find the text and decide which revision applies separately.
+
 ## Decision table
 
 | Question | Records to look up in Statutum | What changes the selection or input |

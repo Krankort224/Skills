@@ -69,6 +69,12 @@ Inspect inherited and theme settings, absolute line heights, custom roles, numbe
 
 `new --preset NAME_OR_MD --out DOCX` creates a styled empty foundation at a new path. Populate it and implement composition separately as in [creation](../operations/creation.md#author).
 
+### Example schedule
+
+Run `python -B tests/flow.py OUTPUT.docx 145 325 1040 1510 1 --font Arial --font Consolas` with an unused output path and the font families available to the intended renderer. Repeat `--font` per family, including a compatible monospace face. Omit the options to use Fontconfig. The generator resolves the technical preset against this inventory and reports substitutions. Its `build(values, total, revision, path, available_fonts=None)` API accepts the same family names.
+
+The example reopens the saved table and checks branch order, keys, units, values, halves and totals. For an odd input of 200001 the saved half must read `100000,5`. Report a mismatch by the one-based table row and column. Check font availability and rendered pages separately.
+
 ### Maintenance checks
 
 - `python scripts/generate_examples.py --out DIR` creates four two-page semantic samples and a source chart. [Render and verify](visual-qa.md#library-sample-verification) separately.

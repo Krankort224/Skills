@@ -5,6 +5,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 from zipfile import ZipFile
 
 from docx import Document
@@ -17,6 +18,50 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import document_tools as dt
 import review as r
+import flow
+
+
+class FlowTests(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.path = Path(tmp.name) / 'note.docx'
+
+    def test_explicit_fonts_and_exact_halves(self):
+        with patch.object(dt.shutil, 'which', return_value=None) as lookup:
+            flow.build([200001, 0, 0], 200001, 1, self.path, available_fonts=['Arial', 'Consolas'])
+            lookup.assert_not_called()
+        saved = Document(self.path)
+        self.assertEqual(saved.tables[0].cell(1, 2).text, '100000,5')
+        self.assertEqual(saved.tables[0].cell(4, 2).text, '100000,5')
+        saved.tables[0].cell(4, 2).text = '100000'
+        saved.save(self.path)
+        with self.assertRaisesRegex(ValueError, 'Table 1 R5C3'):
+            flow.check_table(self.path, [200001, 0, 0], 200001)
+
+    def test_repeated_font_option(self):
+        result = subprocess.run([sys.executable, '-B', flow.__file__, str(self.path),
+                                 '145', '325', '1140', '1610', '2',
+                                 '--font', 'Liberation Sans', '--font', 'Liberation Mono'],
+                                capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        doc = Document(self.path)
+        self.assertEqual(doc.styles['Normal'].font.name, 'Liberation Sans')
+        self.assertEqual(doc.styles['Code Block'].font.name, 'Liberation Mono')
+        self.assertEqual([c.text for c in doc.tables[0].rows[-1].cells], ['Итого', '1610', '805'])
+
+    def test_reject_swapped_branches(self):
+        values = [145, 325, 1040]
+        flow.build(values, 1510, 1, self.path, available_fonts=['Arial', 'Consolas'])
+        saved = Document(self.path)
+        table = saved.tables[0]
+        self.assertEqual([c.text for c in table.rows[-1].cells], ['Итого', '1510', '755'])
+        for col in (1, 2):
+            first, second = table.cell(1, col), table.cell(2, col)
+            first.text, second.text = second.text, first.text
+        saved.save(self.path)
+        with self.assertRaisesRegex(ValueError, 'Table 1 R2C2 .*Ветвь 1'):
+            flow.check_table(self.path, values, 1510)
 
 
 class ReviewTests(unittest.TestCase):

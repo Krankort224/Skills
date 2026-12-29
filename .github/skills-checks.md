@@ -14,7 +14,9 @@ On push to main and on pull requests the workflow compares the previous or base 
 
 ## Profiles
 
-- Windows exercises Project-space with temporary files. Linux runs PDF with the system DejaVu Sans font. For local runs including PDF on other platforms supply `--font /path/to/DejaVuSans.ttf`. The PDF fixture skips OCR. Only the paired CI jobs use `--ci-matrix` to delegate Project-space to Windows and PDF to Linux. A job that only delegates checks reports no local groups.
+- `normative` compares the two discipline catalogs offline. `office-release` checks the common two-edition fixture, including swapped branches, chart coverage and PDF substitutions. It uses the combined Office and PDF dependencies. Pass `--font` as for PDF. The runner forwards the path to the fixture in `SKILLS_TEST_FONT`. Native recalculation and rendering are separate checks.
+
+- Windows exercises Project-space with temporary files. Linux runs PDF and the [joint release check](../forma/tests/README.md) with the system DejaVu Sans font. For local runs including those groups on other platforms supply `--font /path/to/DejaVuSans.ttf`. The PDF fixture skips OCR. Only the paired CI jobs use `--ci-matrix` to delegate Project-space to Windows and the two font-dependent groups to Linux. A job that only delegates checks reports no local groups.
 - Use `--profile hermes` with the Hermes transport and its dependencies for the local mock payload test. Use `--profile calc` with LibreOffice for recalculation on disposable workbooks. Select the owning groups when filtering.
 - Tooling accepts `--seven-zip`, `--mcp-python` and `--pdf-python` with [the corresponding executables](../praxis/tooling/tests/README.md). Its default checks the API and CLI.
 - [Native Revit](../forma/revit/references/native-smoke.md), rendering in Office and agent exercises such as [Workflow scenarios](../nexus/workflow/tests/scenarios.md) require their own hosts and evidence. This command does not open live projects, dispatch agents or qualify those profiles.

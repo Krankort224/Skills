@@ -129,7 +129,7 @@ Standard-library Python 3 tools inspect `.dyn`/ZIP metadata, validate block cont
 
 ## Regression checks
 
-Run `python -B .github/scripts/skills_check.py` from the repository root. See [test profiles and setup](.github/skills-checks.md) for dependencies and scope. Confirm which suites ran before relying on a result. Native applications require their own checks.
+Run `python -B .github/scripts/skills_check.py` from the repository root. See [test profiles and setup](.github/skills-checks.md) for dependencies, the required PDF font and scope. The [cross-discipline catalog check](praxis/tests/test_normative_catalogs.py) and [two-edition Office fixture](forma/tests/README.md) exercise interactions between skills. Confirm which suites ran before relying on a result. Native applications require their own checks.
 
 ## Third-party skills
 

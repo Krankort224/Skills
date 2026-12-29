@@ -56,7 +56,10 @@ class RunnerTests(unittest.TestCase):
         self.assertTrue(hvac.isdisjoint({"architecture", "orchestration", "revit-offline", "xlsx"}))
         self.assertIn("orchestration", selected("nexus/orchestration/operations/control.md"))
         self.assertEqual(selected("AGENTS.md"), set(runner.GROUPS))
-        self.assertTrue({"pptx", "pdf"} <= selected("forma/pptx/scripts/flow.cjs"))
+        self.assertTrue({"pptx", "pdf", "office-release"} <= selected("forma/pptx/scripts/flow.cjs"))
+        self.assertIn("normative", hvac)
+        self.assertIn("normative", selected("praxis/architecture/references/requirements.md"))
+        self.assertIn("office-release", selected("forma/tests/test_office_release.py"))
 
     def test_completion(self):
         tests, check = self.fixture("hvac")
@@ -84,10 +87,12 @@ class RunnerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             nested = Path(tmp) / "nested"
             nested.mkdir()
-            result = subprocess.CompletedProcess([], 0, "Checked 1 cases, 0 skipped", "")
-            with patch.object(subprocess, "run", return_value=result) as run:
+            result = subprocess.CompletedProcess([], 0, "Checked 1 cases, 0 skipped\nChecked 6 cases, 0 skipped\n", "")
+            output = StringIO()
+            with patch.object(subprocess, "run", return_value=result) as run, contextlib.redirect_stdout(output):
                 runner.execute("context", runner.GROUPS["context"], SimpleNamespace(profile=[]),
                                str(nested / ".."))
+            self.assertEqual(output.getvalue().strip(), "Checked 6 cases, 0 skipped")
             for key in ("TMP", "TEMP", "TMPDIR"):
                 self.assertEqual(run.call_args.kwargs["env"][key], str(Path(tmp).resolve()))
 

@@ -9,7 +9,7 @@ python -B tests/flow.py /tmp/new-flow --preset technical
 python -B scripts/workbook.py /tmp/new-flow/1.xlsx /tmp/new-flow/2.xlsx
 ```
 
-The [calculation tests](test_flow.py) skip engine controls unless enabled. [Preset tests](test_presets.py) exercise selective views, generation, protected targets, invalid mappings and cross-workbook transfer. They check direct style properties and compare unaffected records, XML and package payloads.
+The [calculation tests](test_flow.py) skip engine controls unless enabled. Static controls swap two branches at constant total and exchange the G6 and G7 formulas while keeping the correct cached values. Check exact formula sources on the editable schedule separately from Calc rewrites. Both output modes compare sheet order, empty sheet membership, visibility and hidden ranges, including rows without explicit numbers. [Preset tests](test_presets.py) exercise selective views, generation, protected targets, invalid mappings and cross-workbook transfer. They check direct style properties and compare unaffected records, XML and package payloads.
 
 The [example](flow.py) accepts `technical`, `corporate`, `minimal`, `academic` or a reviewed Markdown path. Use a fresh output folder per variant. Compare the same model under different role, number, warning, chart and print settings. To regenerate a [preset](../operations/presets.md) preview, render page one of `1.pdf` to PNG at 900 px on its longest side. Check labels, units and totals before replacing the example.
 

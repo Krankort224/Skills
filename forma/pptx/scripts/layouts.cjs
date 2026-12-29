@@ -102,12 +102,23 @@ function createDeck(preset = 'technical') {
     const palette = await zip.file(theme).async('string')
     const primary = /<a:accent1><a:srgbClr val="[0-9a-f]{6}"\/><\/a:accent1>/i
     if (!primary.test(palette)) throw Error('Unexpected theme color scheme')
-    zip.file(theme, palette.replace(primary, `<a:accent1><a:srgbClr val="${p.accent}"/></a:accent1>`))
+    const colors = palette.replace(primary, `<a:accent1><a:srgbClr val="${p.accent}"/></a:accent1>`)
+    zip.file(theme, colors)
+    // PowerPoint 16 can reject a notes master sharing the slide master's theme.
+    // Keep the schema order below and give the generated notes their own part.
+    const notes = 'ppt/notesMasters/_rels/notesMaster1.xml.rels'
+    const notesLinks = await zip.file(notes).async('string')
+    if (!notesLinks.includes('Target="../theme/theme1.xml"') || zip.file('ppt/theme/theme2.xml')) {
+      throw Error('Unexpected notes master theme in generated presentation')
+    }
+    zip.file('ppt/theme/theme2.xml', colors)
+    zip.file(notes, notesLinks.replace('Target="../theme/theme1.xml"', 'Target="../theme/theme2.xml"'))
     // PptxGenJS 4.0.1 declares extra masters and puts the notes list after the slides.
     const types = '[Content_Types].xml'
     zip.file(types, (await zip.file(types).async('string')).replace(
       /<Override PartName="\/(ppt\/slideMasters\/slideMaster\d+\.xml)"[^>]*\/>/g,
-      (entry, member) => zip.file(member) ? entry : ''))
+      (entry, member) => zip.file(member) ? entry : '').replace('</Types>',
+        '<Override PartName="/ppt/theme/theme2.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/></Types>'))
     const main = 'ppt/presentation.xml'
     const xml = await zip.file(main).async('string')
     zip.file(main, xml.replace(

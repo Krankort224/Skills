@@ -36,6 +36,8 @@ GROUPS = {
     "architecture-structure": Group("praxis/architecture", command=("scripts/check_skill.py",),
                                     receipt=r'"valid": true'),
     "hvac": Group("praxis/hvac/scripts", "test_calculators test_decisions test_normative_routes"),
+    "normative": Group("praxis/tests", "test_normative_catalogs",
+                       owners=("praxis/architecture", "praxis/hvac")),
     "tooling": Group("praxis/tooling", command=("tests/run.py",), receipt="tooling"),
     "project-space": Group("forma/project-space/scripts", "test_file_transport", "Windows"),
     "revit-offline": Group("forma/revit/scripts",
@@ -50,6 +52,8 @@ GROUPS = {
                           receipt=r"Passed [1-9]\d* behavior checks across four presets"),
     "pptx": Group("forma/pptx/tests", "test_deck test_presets", "lxml openpyxl Node.js pptxgenjs jszip"),
     "xlsx": Group("forma/xlsx/tests", "test_flow test_presets", "lxml XlsxWriter"),
+    "office-release": Group("forma/tests", "test_office_release",
+                            "Office and PDF test dependencies, Node.js and DejaVu Sans", owners=OFFICE),
     "pdf": Group("forma/pdf", dependencies="pypdf pdfplumber pypdfium2 reportlab Pillow DejaVuSans",
                  command=("tests/check.py",), receipt=r"Passed [0-9a-f]{64} ", owners=OFFICE),
 }
@@ -82,7 +86,13 @@ REQUIRED = {
     "architecture": {"test_calculators.CalculatorTests.test_area_known_answer",
                      "test_check_skill.RussianRouteTests.test_record_matches_contents_revision_route_and_authority"},
     "hvac": {"test_calculators.EngineeringTests.test_mixing_at_liquid_water_boundary",
+             "test_calculators.EngineeringTests.test_identical_stream_dew_boundary",
+             "test_calculators.EngineeringTests.test_identical_streams_at_roundoff_limit",
+             "test_calculators.CommandLineTests.test_dew_boundary_cli",
+             "test_normative_routes.Routing.test_card_index_and_labels",
+             "test_normative_routes.Routing.test_wrong_year_and_redirect",
              "test_normative_routes.Routing.test_internal_routes"},
+    "normative": {"test_normative_catalogs.Catalogs.test_shared_designations_and_sources"},
     "project-space": {"test_file_transport.TransportTests.test_immutable_publish_confirmation_and_collision"},
     "revit-transaction": {"test_checked_model_edit.CheckedModelEditTests.test_transaction_lifecycle"},
     "revit-offline": {"test_core_blocks.CoreTests.test_failed_rollback_retains_transaction_and_statuses",
@@ -92,9 +102,20 @@ REQUIRED = {
                       "test_composition.PortCompositionTests.test_scope_changes_do_not_create_or_remove_joints",
                       "test_composition.PortCompositionTests.test_replacements_and_genuine_disconnection",
                       "test_composition.CatalogTests.test_canonical_catalog_matches_contracts"},
-    "docx": {"test_review.ReviewTests.test_protect_diagnostic_inputs"},
-    "pptx": {"test_deck.DeckTest.test_corrupt_cache_and_range"},
-    "xlsx": {"test_flow.Flow.test_stale", "test_presets.Presets.test_guardrails"},
+    "docx": {"test_review.ReviewTests.test_protect_diagnostic_inputs",
+             "test_review.FlowTests.test_explicit_fonts_and_exact_halves",
+             "test_review.FlowTests.test_repeated_font_option",
+             "test_review.FlowTests.test_reject_swapped_branches"},
+    "pptx": {"test_deck.DeckTest.test_corrupt_cache_and_range",
+             "test_deck.DeckTest.test_notes_master_has_own_theme"},
+    "xlsx": {"test_flow.Flow.test_stale", "test_presets.Presets.test_guardrails",
+             "test_flow.Flow.test_implicit_row_visibility",
+             "test_flow.Flow.test_swapped_branch_formulas_with_valid_caches",
+             "test_flow.Flow.test_hidden_default_and_explicit_visible_exception",
+             "test_flow.Flow.test_sheet_structure_in_both_modes", "test_flow.Flow.test_swapped_branches"},
+    "office-release": {"test_office_release.OfficeRelease." + case for case in (
+        "test_both_editions", "test_live_xlsx_objects", "test_swapped_branches", "test_chart_and_text",
+        "test_pdf_substitutions", "test_printed_inputs")},
 }
 
 
@@ -202,13 +223,17 @@ def execute(name, group, args, tmp):
     env.update(PYTHONDONTWRITEBYTECODE="1", PYTHONUTF8="1", TMP=tmp, TEMP=tmp, TMPDIR=tmp)
     if name == "xlsx" and "calc" in args.profile:
         env["RUN_CALC"] = "1"
+    if name == "office-release":
+        env["SKILLS_TEST_FONT"] = str(args.font.resolve(strict=True))
     command = list(group.command)
     receipt = group.receipt
     if group.modules:
         command = [str(Path(__file__).resolve()), "--unit", name]
         for profile in args.profile:
             command.extend(["--profile", profile])
-        receipt = r"Checked [1-9]\d* cases, \d+ skipped"
+        # Only the final line belongs to this unit runner. Test output can
+        # include nested or mocked suite receipts with different counts.
+        receipt = r"(?m)^Checked [1-9]\d* cases, \d+ skipped\n?\Z"
     elif name == "pdf":
         command.extend([str(Path(tmp) / "pages"), str(args.font.resolve()), "--skip-ocr"])
     elif name == "tooling":
@@ -241,7 +266,7 @@ def execute(name, group, args, tmp):
         for line in run.stderr.splitlines():
             if "... skipped " in line:
                 print("  " + line)
-        print("  " + match[0])
+        print("  " + match[0].rstrip())
 
 
 def main():
@@ -277,19 +302,19 @@ def main():
                 delegated.append("project-space on Windows")
             print("SKIP project-space (requires Windows)")
             continue
-        if name == "pdf" and not args.font:
+        if name in ("pdf", "office-release") and not args.font:
             if sys.platform.startswith("linux"):
                 args.font = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
             elif args.ci_matrix and sys.platform == "win32" and not args.group:
-                print("SKIP pdf (covered by Linux CI)")
-                delegated.append("pdf on Linux")
+                print(f"SKIP {name} (covered by Linux CI)")
+                delegated.append(f"{name} on Linux")
                 continue
         print(f"{'PLAN' if args.plan else 'RUN'} {name} [{group.cwd}, {group.dependencies}]", flush=True)
         if args.plan:
             continue
         executed += 1
         try:
-            if name == "pdf" and (not args.font or not args.font.is_file()):
+            if name in ("pdf", "office-release") and (not args.font or not args.font.is_file()):
                 raise ValueError("missing DejaVu Sans, supply --font /path/to/DejaVuSans.ttf")
             with tempfile.TemporaryDirectory(prefix="skills-") as tmp:
                 execute(name, group, args, tmp)

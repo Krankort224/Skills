@@ -39,7 +39,11 @@ def air(t, rh, p):
     pv = rh * p_ws
     w = 0.621945 * pv / (p - pv)
     dew = None
-    if pv >= saturation(0):
+    # Mixing reconstructs RH before this last multiplication. Resolve roundoff
+    # here only for dew point, preserving the vapor and energy balances.
+    if math.isclose(pv, saturation(0), rel_tol=1e-14):
+        dew = 0.0
+    elif pv > saturation(0):
         a = math.log(pv / 0.6112)
         dew = 243.5 * a / (17.67 - a)
     return dict(dry_bulb_C=t, rh_fraction=rh, dew_point_C=dew,
@@ -68,8 +72,15 @@ def mix(data):
     flows = []
     for row in array(data["streams"], "streams"):
         fields(row, "dry_air_kg_s", "dry_bulb_C", "rh_fraction")
-        flows.append((number(row["dry_air_kg_s"], "dry_air_kg_s"), inlet(row, p)))
+        mass = number(row["dry_air_kg_s"], "dry_air_kg_s")
+        stream = inlet(row, p)  # Validate even a closed inlet.
+        if mass > 0:
+            flows.append((mass, stream))
     total = number(math.fsum(m for m, _ in flows), "total dry air", positive=True)
+    # Avoid a round trip through enthalpy and humidity ratio for an unchanged state.
+    first = flows[0][1]
+    if all(stream == first for _, stream in flows):
+        return dict(first, dry_air_kg_s=total, flow_m3_s=total * first["volume_m3_kg_da"])
     w = weighted_mean(((m, s["humidity_ratio_kg_kg_da"]) for m, s in flows), total)
     h = weighted_mean(((m, s["enthalpy_kJ_kg_da"]) for m, s in flows), total)
     t = (h - 2501 * w) / (1.006 + 1.86 * w)
@@ -78,8 +89,6 @@ def mix(data):
         raise ValueError("mixed temperature outside supported range")
     t = min(40, max(0, t))
     pv = p * w / (0.621945 + w)
-    if math.isclose(pv, saturation(0), rel_tol=1e-14):
-        pv = saturation(0)
     rh = pv / saturation(t)
     if rh > 1 + 1e-12:
         raise ValueError("supersaturated mixture requires a phase balance")

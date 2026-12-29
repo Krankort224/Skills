@@ -4,8 +4,11 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
+import xlsxwriter
+
 from flow import (C, CHART, S, SHEET, change, check, convert, expected, inspect, parts,
                   protected, seed, tree, write_new, xml)
+from workbook import compare
 
 
 class Flow(unittest.TestCase):
@@ -70,6 +73,116 @@ class Flow(unittest.TestCase):
             else:
                 with self.assertRaisesRegex(ValueError, "A5"):
                     check(target, self.values)
+
+    def test_sheet_structure_in_both_modes(self):
+        def book(filename, names, hidden=False):
+            path = self.root / filename
+            with xlsxwriter.Workbook(path) as workbook:
+                sheets = {name: workbook.add_worksheet(name) for name in names}
+                main = sheets["Расчёт"]
+                main.write("A1", 145)
+                if hidden:
+                    main.set_row(0, None, None, {"hidden": True})
+                    main.set_column("B:D", None, None, {"hidden": True})
+                    sheets["Other"].hide()
+                    sheets["Private"].very_hidden()
+            return path
+
+        names = ["Расчёт", "Other", "Private"]
+        reordered = ["Расчёт", "Private", "Other"]
+        original = book("original.xlsx", names)
+        hidden = book("hidden.xlsx", names, hidden=True)
+        moved = book("moved.xlsx", reordered)
+        added = book("added.xlsx", names + ["Empty"])
+        for brief in (False, True):
+            with self.subTest(brief=brief):
+                report = compare(original, hidden, brief=brief)
+                self.assertEqual(report["cells"], {})
+                self.assertEqual(report["sheet_order"], [])
+                self.assertEqual(report["sheets"], {
+                    "Расчёт": {"hidden_rows": [[], [1]], "hidden_columns": [[], [[2, 4]]]},
+                    "Other": {"state": ["visible", "hidden"]},
+                    "Private": {"state": ["visible", "veryHidden"]},
+                })
+                restored = compare(hidden, original, brief=brief)
+                self.assertEqual(restored["sheets"]["Расчёт"]["hidden_rows"], [[1], []])
+                self.assertEqual(compare(original, moved, brief=brief)["sheet_order"], [names, reordered])
+                self.assertEqual(compare(original, original, brief=brief)["sheets"], {})
+                for before, after, presence in [(original, added, [False, True]), (added, original, [True, False])]:
+                    delta = compare(before, after, brief=brief)
+                    self.assertEqual(delta["cells"], {})
+                    self.assertEqual(delta["sheets"]["Empty"]["present"], presence)
+
+    def test_implicit_row_visibility(self):
+        def altered(filename, row_number, fault=None):
+            data = parts(self.fixed)
+            sheet = tree(data[SHEET])
+            row = sheet.find(f".//{S}row[@r='{row_number}']")
+            del row.attrib["r"]
+            row.set("hidden", "1")
+            if fault == "mixed":
+                row.find(S + "c").set("r", "A17")
+            elif fault == "empty":
+                for cell in list(row):
+                    row.remove(cell)
+            data[SHEET] = xml.tostring(sheet, encoding="UTF-8")
+            path = self.root / filename
+            write_new(path, data)
+            return path
+
+        middle = altered("middle.xlsx", 2)
+        sparse = altered("sparse.xlsx", 5)
+        empty = altered("empty.xlsx", 2, "empty")
+        mixed = altered("mixed.xlsx", 2, "mixed")
+        ambiguous = altered("ambiguous.xlsx", 5, "empty")
+        for brief in (False, True):
+            for path, number in ((middle, 2), (sparse, 5), (empty, 2)):
+                with self.subTest(path=path, brief=brief):
+                    report = compare(self.fixed, path, brief=brief)
+                    self.assertEqual(report["sheets"]["Расчёт"]["hidden_rows"], [[], [number]])
+                    if path != empty:
+                        self.assertEqual(report["cells"], {})
+            for path in (mixed, ambiguous):
+                with self.subTest(path=path, brief=brief), self.assertRaisesRegex(
+                        ValueError, "Расчёт.*row number"):
+                    compare(self.fixed, path, brief=brief)
+
+    def test_hidden_default_and_explicit_visible_exception(self):
+        data = parts(self.fixed)
+        sheet = tree(data[SHEET])
+        sheet.find(S + "sheetFormatPr").set("zeroHeight", "1")
+        first = sheet.find(f".//{S}row[@r='1']")
+        first.set("hidden", "false")
+        del first.attrib["r"]
+        data[SHEET] = xml.tostring(sheet, encoding="UTF-8")
+        write_new(self.bad, data)
+        for brief in (False, True):
+            report = compare(self.fixed, self.bad, brief=brief)
+            self.assertEqual(report["cells"], {})
+            self.assertEqual(report["sheets"]["Расчёт"], {
+                "default_rows_hidden": [False, True], "visible_rows": [[], [1]]})
+
+    def test_swapped_branches(self):
+        change(self.fixed, self.bad, {"A1": ("145", 325), "A2": ("325", 145)})
+        with self.assertRaisesRegex(ValueError, "Расчёт!A1"):
+            check(self.bad, self.values)
+        for brief in (False, True):
+            self.assertEqual(set(compare(self.fixed, self.bad, brief=brief)["cells"]),
+                             {"Расчёт!A1", "Расчёт!A2"})
+
+    def test_swapped_branch_formulas_with_valid_caches(self):
+        data = parts(self.fixed)
+        sheet = tree(data[SHEET])
+        first, second = [sheet.find(f".//{S}c[@r='{address}']/{S}f") for address in ("G6", "G7")]
+        first.text, second.text = second.text, first.text
+        data[SHEET] = xml.tostring(sheet, encoding="UTF-8")
+        write_new(self.bad, data)
+        delta = compare(self.fixed, self.bad)["cells"]
+        self.assertEqual(set(delta), {"Расчёт!G6", "Расчёт!G7"})
+        for old, new in delta.values():
+            self.assertEqual(old["stored"], new["stored"])
+        with self.assertRaisesRegex(ValueError, "Расчёт!G6"):
+            check(self.bad, self.values)
 
     def test_structure(self):
         data = parts(self.fixed)

@@ -147,9 +147,11 @@ def check(path, values, probe=False):
     for i, x in enumerate(values, 1):
         raw = cells[f"A{i}"]
         require(raw["t"] == "n" and raw["stored"] and "formula" not in raw
-                and float(raw["stored"]) == x, "Input")
+                and float(raw["stored"]) == x, f"Input at Расчёт!A{i}")
+        for key in (f"B{i}", f"E{i+5}"):
+            require(cells[key]["stored"] == f"Ветвь {i}", f"Branch at Расчёт!{key}")
         for key in (f"C{i}", f"F{i+5}"):
-            require(cells[key]["stored"] == UNITS, "Units")
+            require(cells[key]["stored"] == UNITS, f"Units at Расчёт!{key}")
     require(cells["F10"]["stored"] == UNITS and float(cells["A8"]["stored"]) == 2, "Basis")
     require(cells["A5"].get("formula") == "SUM(A1:A3)", "Range")
     require(cells["A6"].get("formula") == "A5/$A$8", "Anchor")
@@ -159,6 +161,14 @@ def check(path, values, probe=False):
         require(cells[key]["t"] == "n" and cells[key]["stored"] and math.isclose(
             float(cells[key]["stored"]), result, abs_tol=1e-8, rel_tol=0), key)
     if not probe:
+        # Check the original editable schedule. Calc may rewrite formula syntax on its probe copy.
+        formulas = {"A10": "SUM(Flows[Расход])", "G10": "A5", "H10": "A6"}
+        for row in range(6, 9):
+            formulas[f"G{row}"] = f"A{row-5}"
+            formulas[f"H{row}"] = f"G{row}/$A$8"
+        for address, formula in formulas.items():
+            require(cells[address].get("formula") == formula,
+                    f"Formula at Расчёт!{address}: expected {formula}")
         chart = tree(parts(path)[CHART])
         refs = [node.text.split("!")[-1] for node in chart.iter(C + "f")]
         require(refs == ["$E$6:$E$8", "$G$6:$G$8"], "Chart sources")

@@ -31,6 +31,20 @@ class DeckTest(unittest.TestCase):
         self.assertEqual(deck.read(self.original), self.parts)
         return deck.read(out)
 
+    def test_notes_master_has_own_theme(self):
+        def theme(master):
+            links = self.info["links"][master]
+            target, = [edge["target"] for edge in links.values() if edge["kind"] == "theme"]
+            return target
+
+        notes = theme("ppt/notesMasters/notesMaster1.xml")
+        slides = theme("ppt/slideMasters/slideMaster1.xml")
+        self.assertNotEqual(notes, slides)
+        self.assertEqual(self.parts[notes], self.parts[slides])
+        overrides = deck.parse(self.parts["[Content_Types].xml"]).findall("{*}Override")
+        self.assertEqual([node.get("ContentType") for node in overrides if node.get("PartName") == "/" + notes],
+                         ["application/vnd.openxmlformats-officedocument.theme+xml"])
+
     def test_isolated_run(self):
         item = [self.a, 3, 1, "1510", "1610"]
         edited = self.saved(deck.edit(self.parts, {"runs": [item]}))

@@ -6,6 +6,7 @@ Use [the local profiles](../references/profiles.md). Run `python -B -m unittest 
 - an isolated middle-run change with exact XML restoration, preserved first-run weight, last-run link and placeholder index, plus a stale input
 - slide permutation retaining all parts except the presentation list
 - misplaced notes-master list and extra, missing, duplicate or unresolved bar chart axes
+- separate slide and notes master theme parts with the same generated palette. Test reopening the generated deck in PowerPoint as well as XML schema validation. Sharing one part can pass schema validation and still prevent opening.
 - a broken axis crossing, tied maxima and zero flows preserved as numbers in the embedded book
 - malformed and shortened table ranges, changed column count or header and a missing worksheet binding inside the chart workbook
 - a false cache at the last point, a bad range, a truncated but internally consistent value series with an extra category, and a missing workbook

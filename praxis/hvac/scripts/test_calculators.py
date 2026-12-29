@@ -7,7 +7,7 @@ import subprocess
 import sys
 import unittest
 
-from calculators import COMMANDS, calculate
+from calculators import COMMANDS, calculate, saturation
 
 
 PRESSURE = 101.325
@@ -53,6 +53,46 @@ class EngineeringTests(unittest.TestCase):
                 streams = [dict(dry_bulb_C=0, rh_fraction=rh, dry_air_kg_s=m) for m in (0.1, 0.2)]
                 result = calculate("mix", dict(pressure_kPa_abs=p, streams=streams))
                 self.assertEqual(result["dew_point_C"], 0 if rh == 1 else None)
+
+    def test_identical_stream_dew_boundary(self):
+        for step in range(1, 401):
+            t = step / 10
+            for factor in (1 - 1e-8, 1, 1 + 1e-8):
+                inlet = dict(dry_bulb_C=t, rh_fraction=saturation(0) / saturation(t) * factor)
+                state = calculate("state", dict(inlet, pressure_kPa_abs=PRESSURE))
+                for flows in ((1,), (.2, .3, .5)):
+                    with self.subTest(t=t, factor=factor, flows=flows):
+                        streams = [dict(inlet, dry_air_kg_s=m) for m in flows]
+                        mix = calculate("mix", dict(streams=streams, pressure_kPa_abs=PRESSURE))
+                        for result in (state, mix):
+                            dew = result["dew_point_C"]
+                            if factor < 1:
+                                self.assertIsNone(dew)
+                            elif factor == 1:
+                                self.assertEqual(dew, 0)
+                            else:
+                                # Invert the specified vapor-pressure ratio independently of RH.
+                                self.assertGreater(dew, 0)
+                                expected = 243.5 * math.log(factor) / (17.67 - math.log(factor))
+                                self.assertAlmostEqual(dew, expected, delta=1e-12)
+                        self.assertEqual(mix, dict(state, dry_air_kg_s=1, flow_m3_s=state["volume_m3_kg_da"]))
+
+    def test_identical_streams_at_roundoff_limit(self):
+        inlet = dict(dry_bulb_C=.2, rh_fraction=.9856032032158815)
+        state = calculate("state", dict(inlet, pressure_kPa_abs=PRESSURE))
+        self.assertIsNone(state["dew_point_C"])
+        closed = dict(dry_bulb_C=40, rh_fraction=1, dry_air_kg_s=0)
+        for masses in ((1,), (.2, .3, .5), (1, 2)):
+            flows = [dict(inlet, dry_air_kg_s=m) for m in masses]
+            total = math.fsum(masses)
+            for streams in (flows, [closed, *flows, closed]):
+                with self.subTest(streams=streams):
+                    mix = calculate("mix", dict(streams=streams, pressure_kPa_abs=PRESSURE))
+                    self.assertEqual(mix, dict(state, dry_air_kg_s=total, flow_m3_s=total * state["volume_m3_kg_da"]))
+        with self.assertRaises(ValueError):
+            calculate("mix", dict(streams=[closed], pressure_kPa_abs=PRESSURE))
+        with self.assertRaises(ValueError):
+            calculate("mix", dict(streams=[*flows, dict(closed, rh_fraction=2)], pressure_kPa_abs=PRESSURE))
 
     def test_zero_inlet_and_supersaturation(self):
         cold = dict(dry_bulb_C=0, rh_fraction=1, dry_air_kg_s=0)
@@ -132,6 +172,15 @@ class CommandLineTests(unittest.TestCase):
         script = Path(__file__).with_name("calculators.py")
         return subprocess.run([sys.executable, "-B", "-X", "utf8", str(script), command],
                               input=raw, capture_output=True, encoding="utf-8", timeout=10)
+
+    def test_dew_boundary_cli(self):
+        inlet = dict(dry_bulb_C=9, rh_fraction=0.5326867268160559)
+        for command, inputs in (("state", inlet), ("mix", {"streams": [dict(inlet, dry_air_kg_s=1)]})):
+            with self.subTest(command=command):
+                raw = json.dumps(dict(inputs, pressure_kPa_abs=PRESSURE))
+                proc = self.run_command(command, raw)
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+                self.assertEqual(json.loads(proc.stdout)["results"]["dew_point_C"], 0)
 
     def test_documented_inputs(self):
         guide = Path(__file__).resolve().parents[1] / "references" / "calculators.md"

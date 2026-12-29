@@ -1,29 +1,66 @@
 """Offline route checks. Live availability and applicability need separate evidence."""
-from pathlib import Path
 import re
+import shutil
+import tempfile
 import unittest
+from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-ROOT = Path(__file__).resolve().parents[1]
-RU = ROOT / "references/normative/ru"
-LABEL = re.compile(r"^\*\*Statutum\*\* · `([^`]+)` — (.+)$", re.M)
-SOURCE = re.compile(r"\]\((https?://[^)]+)\)")
-OFFICIAL = {
-    "government.ru", "pravo.gov.ru", "publication.pravo.gov.ru",
-    "protect.gost.ru", "eec.eaeunion.org",
-}
-
-
-def cards():
-    for file in sorted(RU.glob("*.md")):
-        for part in re.split(r"^### ", file.read_text(encoding="utf-8"), flags=re.M)[1:]:
-            anchor, body = part.split("\n", 1)
-            if anchor == "Sector rules" and file.name == "basis.md":
-                continue  # group heading before the activity-specific routes
-            yield file.name, anchor, re.split(r"^## ", body, flags=re.M)[0].strip()
+from normative_index import LABEL, OFFICIAL, ROOT, RU, SOURCE, cards, catalog, check_links, matches
 
 
 class Routing(unittest.TestCase):
+    def test_card_index_and_labels(self):
+        entries = catalog()
+        self.assertEqual(len(entries), 385)
+        targets = {target for target, _ in entries.values()}
+        self.assertEqual(len(targets), len(entries))
+        self.assertLessEqual(len(targets - check_links(ROOT, entries)), 51)
+        pages = {}
+        for code, (target, _) in entries.items():
+            page, anchor = target.split("#")
+            if page not in pages:
+                text = (ROOT / page).read_text(encoding="utf8")
+                pages[page] = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-"): body
+                               for h, body in re.findall(r"^### ([^\n]+)\n(.*?)(?=^##|\Z)", text, re.M | re.S)}
+            self.assertEqual(LABEL.match(pages[page][anchor].strip())[1], code)
+        for left, right in (("№ 190-ФЗ от 29.12.2004", "№ 190-ФЗ от 27.07.2010"),
+                            ("СП 131.13330.2020", "СП 131.13330.2025")):
+            self.assertNotEqual(entries[left][0], entries[right][0])
+            self.assertFalse(matches(left, right))
+        self.assertFalse(matches("СП 7", "СП 73.13330.2016"))
+        self.assertTrue(matches("СП 2", "СП 2.13130.2020"))
+        self.assertFalse(matches("СП 2", "СП 2.2.4285-26"))
+        self.assertTrue(matches("СП 131", "СП 131.13330.2020"))
+        self.assertTrue(matches("СП 131", "СП 131.13330.2025"))
+        self.assertFalse(matches("190-ФЗ", "№ 190-ФЗ от 29.12.2004"))
+        self.assertFalse(matches("ГрК РФ", "№ 190-ФЗ от 27.07.2010"))
+        self.assertTrue(matches("ГОСТ 34891 series", "ГОСТ 34891.1-2022"))
+
+    def test_wrong_year_and_redirect(self):
+        for file, old, new, count, reason in (
+            ("fire.md", "СП 7.13130.2013", "СП 7.13130.2099", 1, "fire.md"),
+            ("index.md", "[СП 7](fire.md#hvac-fire-safety-and-smoke-control)",
+             "[СП 7](fire.md#escape-routes-and-exits)", 2, "СП 7 points to"),
+            ("fire.md", "[СП 2](#fire-resistance-of-building-elements)",
+             "[СП 2](basis.md#work)", 2, "СП 2 points to"),
+            ("fire.md", "under [СП 7](#hvac-fire-safety-and-smoke-control). Determine",
+             "under [СП 7](../../requirements.md#statutum-for-hvac-decisions). Determine",
+             1, "СП 7 points outside"),
+            ("basis.md", "[the heat supply act](#heat-supply-responsibilities)",
+             "[the heat supply act](#planning-and-examination)", 1, "the heat supply act points to"),
+            ("fire.md", "78247e24-7498-426f-991f-83d320a7c0bc",
+             "9fdcb635-708c-4c67-81a7-83e6baad9ab3", 1, "fire.md"),
+        ):
+            with self.subTest(change=new), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                page = shutil.copytree(ROOT / RU, root / RU) / file
+                original = page.read_text(encoding="utf8")
+                self.assertEqual(original.count(old), count)
+                page.write_text(original.replace(old, new), encoding="utf8")
+                with self.assertRaisesRegex(ValueError, reason):
+                    catalog(root)
+
     def test_designation_before_reference(self):
         codes = set()
         for name, anchor, block in cards():
@@ -47,7 +84,7 @@ class Routing(unittest.TestCase):
                          "СП 131.13330.2020", "СП 131.13330.2025"} <= codes)
 
     def test_direct_entry_and_portability(self):
-        for file in RU.glob("*.md"):
+        for file in (ROOT / RU).glob("*.md"):
             text = file.read_text(encoding="utf-8")
             with self.subTest(file=file.name):
                 self.assertIn("../../requirements.md#statutum-for-hvac-decisions", text)

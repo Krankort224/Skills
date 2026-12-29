@@ -45,6 +45,10 @@ For repeatable review, alter one fact in each row while keeping the displayed to
 
 ## Normative route checks
 
+Run `python -B -X utf8 -m unittest discover -s scripts -p test_normative_routes.py` from the skill directory. The [index builder](../scripts/normative_index.py) checks the order-independent fingerprint of each source file's full designations, targets and first official locators. A mismatch calls for reviewing the changed identities against the actual sources. Only then update the affected entries in `REVIEWED` using `fingerprints(identities())`. Keep the expected counts and negative controls aligned with intentional changes. A matching fingerprint establishes continuity with the recorded routes, without verifying text availability or project applicability.
+
+The standalone tests resolve each generated anchor back to its designation, including cards reached only through group headings. Controls change the year, route a short designation to another existing heading and substitute an official locator. A separate repository test compares shared designations and source locators across HVAC and Architecture. Neither installed skill needs the other.
+
 Use these inputs with the [permit-date rule](../references/requirements.md#statutum-for-hvac-decisions). Retain the designation, the actual revision and its basis, the passage address when available, and what evidence remains missing. Re-run at a different date instead of saving a project revision in the skill.
 
 | Change | Expected decision |
