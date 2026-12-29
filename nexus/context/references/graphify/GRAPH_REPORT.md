@@ -1,116 +1,122 @@
-# Graph Report - Skills655bb21  (2026-12-29)
+# Graph Report - Skills  (2026-12-29)
 
 ## Corpus Check
 - PLANNED-RANGE SEMANTIC: actual reader provenance and coverage are recorded for the explicit policy scope.
 
 ## Summary
-- 5076 nodes · 9064 edges · 394 communities (358 shown, 36 thin omitted)
+- 5071 nodes · 9054 edges · 401 communities (371 shown, 30 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 207 edges (avg confidence: 0.89)
 - Subscription-agent token usage: unknown (host did not expose counters).
 
 ## Community Hubs (Navigation)
-- Graphify runtime and Python test harnesses
-- Graphify text identity and evidence validation
 - Pinned architecture source locators
-- Editable DOCX components and Markdown presets
-- Graphify build and compatibility guidance
+- Independent tests and local execution helpers
 - Revit block validation and C# composition
 - Native Revit MEP smoke scenarios
+- Tool integration workflow and profiles
+- Orchestration and integrated project context
 - Revit parameters and insulation worksets
-- XLSX style transfer and workbook checks
-- PPTX package audits and layout presets
+- XLSX preset transfer and workbook controls
+- Graph export and namespace tests with coordinate-frame context
 - Architecture precedent source locators
-- Investigation and material organization
-- Nexus workflow and Skills adoption
-- Revit modeling and execution contracts
-- Architectural decisions and design review
+- Editable Word construction and package checks
+- Workflow lifecycle and shared repository adoption
+- PPTX package editor and preset utilities
+- Architectural decisions and delivery methods
 - Graphify maintenance and publication tests
 - Russian HVAC system standards
-- Architectural site studies and method limits
+- Graph verification and offline test helpers
+- Skill integration and project reference ownership
+- File transport and lock mechanics
+- Revit execution profiles and automation contracts
 - Graphify portability CI workflow
 - Russian fire requirements for HVAC
-- Skills routing and project knowledge ownership
-- DOCX revision checks and Graphify build references
-- Architectural form and occupied conditions
-- Project-space file locks and immutable publication
+- Word preset capture and selective views; Graphify legend
+- Graphify managed runtime and canonical source bytes
+- Architecture program, context and occupied planning
+- Architecture method coverage and physical interfaces
 - HVAC design and performance verification
-- Project evidence reading and graph maintenance
-- Graphify portability and recorded replay
-- Graphify Linux setup and extraction probes
-- Revit property and identity test doubles
-- Agent delegation and orchestration controls
-- Architectural programming and spatial fit
-- Skills inventory and migration guide
-- Graphify interface and semantic regression probes
-- Revit view overrides and stable references
-- Revit core block regression tests
+- Structural checks for repository documentation
+- Graph portability and canonical text checks
+- Skills inventory and adoption guide
+- Graphify source inventory and canonical parser inputs
+- Graph refresh and coverage command entry points
+- Graph reading and housing geometry fixtures
 - Russian federal and sanitary HVAC sources
-- Nexus context selection and reference review
 - Graphify query and export implementation
-- Graph queries and housing airflow tests
-- PDF extraction, sheet comparison and release
-- Revit MEP scope and transaction failure tests
+- PDF extraction, sheet comparison and release verification
 - Delegation decision scenarios
 - Russian air systems and fan standards
-- XLSX design, preservation and release
-- Windows Graphify trials and receipts
+- Architectural form, occupied facade and expression
+- DOCX review and bounded package editing
+- Immutable graph source and namespace verification
 - Windows Graphify CI
-- Project map adoption and maintenance
+- Architectural precedent analysis and transfer evidence
 - Russian HVAC design and installation interfaces
-- Revit MEP block catalog and dependencies
-- Revit connector and transaction test doubles
+- Revit reusable blocks and preservation interfaces
+- Windows Graphify runtime qualification
 - Russian heating and hydronic equipment standards
 - Dynamo archive inspection and extraction
-- Preliminary HVAC calculations in SI units
+- Revit core block and API test doubles
 - Preliminary architecture calculators
 - Architecture calculator regression checks
 - Russian refrigeration and heat pump standards
 - Russian HVAC installation and commissioning standards
-- Git source verification and graph namespaces
+- Revit annotation and reference behavior
+- View-domain boundaries and HVAC source selection
+- Preliminary HVAC calculator implementation and controls
 - Russian fire safety and accessibility sources
 - PPTX layouts and flow chart fixtures
-- Graph view fidelity and repository identity
-- HVAC decision and balance tests
+- Offline Revit port and circuit composition checks
+- Revit MEP failure and execution-scope tests
 - Methodology benchmark requests
-- Shared orchestration test cases
-- Solar obstruction interval tests
+- Analytic sun-interval verification
 - MCP records server and data contracts
 - DOCX review and extraction tests
 - Revit MEP level and subtransaction fixtures
+- Graph generation identity and trio validation
+- Common orchestration scenario inputs
 - Russian environmental and engineering sources
+- Graph extraction profile and validator infrastructure
+- Revit model editing and MCP boundaries
+- Offline CLR identity and property access tests
 - Volume and exhibition geometry verification
-- Graphify export regression tests
-- Delegation and working chat scenarios
-- Architectural precedents and design transfer
 - Architecture knowledge organization
 - Russian indoor climate and energy assessment standards
 - Russian smoke control and fire resistance standards
 - Russian filtration and cleanroom standards
+- HVAC decision regression fixtures
 - SQLite records API and access tests
-- Word editing and page verification
+- Word operations, retention and final-page verification
 - Revit coordinates and candidate matching
-- Dynamo table payload validation
+- Revit reference-level changes and transaction contract
 - Revit MEP read and matching cases
 - Codex working-chat scenarios
 - Russian architectural typology sources
-- Revit port graph composition tests
-- Architecture documentation link and route checks
+- CLR property access and failure tests
+- Structural and semantic graph build contract
 - Russian HVAC requirements and review routes
 - Russian HVAC drawing set standards
-- Project-space access and event publication
-- CLR property access tests for Revit
-- GitHub Actions graph assembly
+- Project-space actor rights and event publication
+- Dynamo named table payloads
+- Excel inspection, preservation and release
+- Nexus routing and Context evidence boundaries
+- Graphify on Linux, cloud workers and Actions
 - Workflow task template
 - Architectural requirements and jurisdiction
 - Architectural planning and section studies
-- Adapter design and workflow verification
+- Graphify semantic fragment validation
 - Revit graphic override tests
+- GitHub Actions graph staging adapter
 - Graph staging workflow inputs
+- Graph construction and semantic evidence procedure
+- Project context and source ownership
 - Envelope assemblies and connected junctions
 - Russian noise and vibration standards
-- Graph refresh and local test command lines
 - PPTX package regression tests
 - Revit block reuse and spreadsheet presets
+- Revit connector and identity test fixtures
+- Context review and graph evidence sampling
 - Managed Graphify launcher tests
 - Hermes API delegation map
 - Hermes subscription delegation map
@@ -120,11 +126,11 @@
 - Russian HVAC operation and repair sources
 - MCP snapshot and pagination checks
 - DOCX toolkit commands and helpers
-- Revit view frames and linked box transforms
-- Physical HVAC ports and network passages
+- PDF survey and region extraction
+- Revit CLR reflection test doubles
+- Graph maintenance, replanning and recovery
 - Skills repository ownership and reading routes
-- HVAC calculator inputs and verification
-- Architectural support and enclosure
+- Native orchestration route checks
 - Architecture method exercises
 - Baroque and Art Nouveau design methods
 - Architectural design development and correction
@@ -133,13 +139,15 @@
 - Russian HVAC catalog for transport and underground facilities
 - Russian HVAC catalog for healthcare and social care
 - HVAC calculator engineering tests
-- Integration implementation and diagnostics profiles
 - Editable Word document components
 - Native DOCX mechanics
 - Synthetic PDF scale fixtures
-- PowerPoint source mapping and edits
+- PowerPoint template mapping and protected edits
 - Graph workflow input bindings
-- Cross-repository graph integrity probes
+- Graphify runtime and publication profile
+- Graphify build contract and sealing checks
+- Graph refresh, deletion evidence and publication checks
+- Material organization and Codex work routing
 - Quarter and public-space design
 - Site method geometry tests
 - Selected architecture library readings
@@ -152,23 +160,27 @@
 - Technical Word reports
 - PowerPoint design and release checks
 - PowerPoint preset regression tests
-- Revit automation diagnosis and repair
 - Revit transaction receipt tests
+- Workbook design and local format tests
 - Excel calculation and fidelity fixtures
 - Graph staging job controls
 - Graph artifact and checkout options
+- Graph view selection and separate export
+- Graph navigation and source verification
+- Project context map template
 - Graphify runtime and source coverage
-- Hermes delegation and ownership cases
+- Graph export data and provenance limits
+- Managed graph read interface and traversal limits
+- Orchestration decision and evidence fixtures
 - Territorial service capacity allocation
 - Architectural presentation techniques
+- Architectural normative jurisdiction routes
 - Applicability of Russian architectural requirements
 - Russian architecture normative catalog
 - Daylight, views and occupied comfort
 - Multi-building direct-sun analysis
-- Markdown table continuity tests
 - Russian HVAC catalog for public and tall buildings
 - Technical regulations in the Russian HVAC catalog
-- CLI, MCP and Python integration profiles
 - PDF form preflight and filling
 - PDF page assembly and revision tests
 - Material and sheet fingerprints
@@ -184,16 +196,15 @@
 - Revit MEP insulation and lining mapping
 - Revit insulation workset correction
 - Revit nested family hierarchy
-- Revit reference level and absolute height
-- Revit annotation preservation
-- Revit view-domain membership
+- Revit surface foreground override preparation
+- Scoped Revit stable reference preflight
 - Excel research observations
 - Excel management summaries
 - Excel working tables
 - Excel engineering calculations
-- Graphify exports and namespace views
-- Graphify reuse and publication
-- Codex and Hermes model routing tests
+- Graphify compatibility criteria
+- Methodology investigation and evidence controls
+- Hermes specialist delegation and source-sharing cases
 - Facade panel, joint and opening budget
 - Roof span, structure and enclosure
 - Vehicle movement and parking geometry
@@ -206,8 +217,6 @@
 - Architecture source roles and authority
 - Architecture third-party notices
 - Russian HVAC catalog for housing and accommodation
-- HVAC requirement selection and verification
-- Skills selection and integration rules
 - Word design selection and typography
 - Word pagination and layout repair
 - Revit checked edits and rollback
@@ -216,14 +225,18 @@
 - Record interface readback tests
 - Revit verified HVAC topology
 - Revit HVAC connector access
+- Revit physical port snapshots
 - Revit fitting verification
 - Revit takeoff alignment and location
 - Revit direct duct attachment
 - Native Revit C# fixtures
 - Revit runtime and API compatibility
+- Revit commit finalizer status test
 - Revit failed rollback receipt test
 - Revit reference preflight tests
+- Graph maintenance and Git publication procedure
 - Experiment design and evidence
+- Hermes working-chat lifecycle scenarios
 - Workflow assignment template
 - Workflow project template
 - Timber joints and weathering
@@ -238,10 +251,13 @@
 - Word templates and existing document editing
 - Word visual acceptance
 - Revit MEP installation and joints
+- Revit parameter composition tests
+- Revit document identity and foreign-scope rejection tests
 - Revit reference-level execution tests
 - Graph staging workflow steps
-- Linux graph preparation and reuse
+- Directed Graphify paths and route regression checks
 - Graph refresh checkpoints
+- Methodology result template
 - Hermes execution profiles and working chats
 - Linear execution and responsibility
 - Quarter massing comparison
@@ -255,8 +271,8 @@
 - Architectural site and context
 - Housing area and massing allocation
 - Occupied room fit across changing states
-- Architecture link checks
 - Architecture method selection
+- Preliminary HVAC calculation methods and verification
 - HVAC demand, zoning and thermal loads
 - Russian HVAC catalog for education
 - Smoke control scenarios and acceptance
@@ -265,12 +281,11 @@
 - Markdown input to Word
 - Word preset parameters
 - Project-space task and material actions
-- Revit transaction ownership and receipts
 - Revit linked-document test doubles
 - View-domain boundary tests
-- Directed path compatibility
+- Model formalization and verification
+- Experiment and verification plan template
 - Review and acceptance decisions
-- Resuming linked GitHub and Linear work
 - Accepted result summary
 - Task handoff evidence
 - Barbican pedestrian space
@@ -305,10 +320,11 @@
 - Excel agent metadata
 - Graph workflow phases
 - Graph staging triggers
-- Graph construction stages
 - Graphify cache isolation tests
+- Graph reuse, deletion and invalidation assessment
 - Methodology agent metadata
-- Codex execution routes
+- Investigate, compare and evaluate working methods
+- Investigation evidence map template
 - Assignment definition
 - Reconciliation and write recovery
 - GitHub operation access
@@ -317,6 +333,7 @@
 - Linear discussion and decisions
 - Workflow recovery scenarios
 - Architecture agent metadata
+- Housing yield across floor variants
 - Architectural concept scope
 - Design refinement
 - Architectural documentation
@@ -339,13 +356,10 @@
 - Word document creation
 - Presentation preset transfer
 - Revit block catalog
-- Revit block reuse
+- Revit physical MEP topology
 - Workbook execution profiles
 - Graph evidence directory input
-- Arbiter responsibilities and chat limits
-- Agent dispatch checks
-- Hermes delegation setup
-- Orchestration installation tests
+- Working-method source provenance
 - Execution and handoff
 - Project checkpoint assessment
 - Ownership across records
@@ -357,19 +371,19 @@
 - Corner community building
 - Hall and service coordination
 - Reading pavilions in two climates
-- Library on a slope
-- Street reading room
 - Architectural analysis
 - Architectural brief
-- Section as form generator
+- Architecture optimization operation
+- User-requested architectural presentation
+- Architectural review and correction
 - Structural supports and plan
+- Site arrival and setting
 - Durability and maintenance
 - Room demand and capacity
 - Floor allocation over time
 - Shared use over time
 - Supporting program
 - Inclusive access and fire coordination
-- Section and service space
 - Mixed-use interfaces
 - Architectural precedents and rights
 - HVAC coverage and reproduction
@@ -379,29 +393,22 @@
 - HVAC calculator command tests
 - Integration failure coverage
 - Delivered output verification
-- Persistent tool state and edits
 - Word review sources
 - Word method routing
-- Revit collector test double
 - Graph evidence repository input
 - Graph selection policy input
 - Graph target revision input
 - Graph target repository input
+- Methodology authority and forms
+- GitHub record roles and ownership
 - Linear planning and progress
+- Linear record routing and cross-record resume
+- Learning clusters and preparation
 - Readers and collections
 - Short stays and service
-- Tool interface boundaries
-- Tooling assignment intake
 - Composing slides from layouts
 - Presentation package commands
 - Repeatable presentation preset checks
-- Tool adaptation
-- Minimum integration workflow
-- Capability discovery
-- Tool verification and handoff
-- Tool authority boundaries
-- Deployment and discoverability
-- Integration mechanism choice
 
 ## God Nodes (most connected - your core abstractions)
 1. `Exact upstream file locators` - 88 edges
@@ -410,339 +417,335 @@
 4. `InsulationWorksetTests` - 27 edges
 5. `Raw delegation scenarios` - 27 edges
 6. `Воздушный тракт, агрегаты и вентиляторы` - 27 edges
-7. `validate()` - 25 edges
-8. `require()` - 25 edges
+7. `require()` - 25 edges
+8. `validate()` - 25 edges
 9. `Отопление, источники и гидравлическая сеть` - 24 edges
 10. `load()` - 23 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Inputs and outputs` --references--> `value()`  [INFERRED]
   forma/revit/assets/blocks/core/clr-property-access.md → praxis/architecture/scripts/test_sun_intervals.py
-- `Inputs and outputs` --references--> `state()`  [INFERRED]
-  forma/revit/assets/blocks/views/view-domain.md → praxis/hvac/scripts/calculators.py
-- `Compose from immutable local Git inputs` --references--> `repository()`  [INFERRED]
-  nexus/context/tools/graphify-export.md → .github/scripts/context_graph_assemble.py
 - `D05` --references--> `parse()`  [INFERRED]
   nexus/orchestration/tests/inputs/delegation.md → forma/pptx/scripts/deck.py
-- `Inputs and outputs` --references--> `evidence()`  [INFERRED]
-  forma/revit/assets/blocks/core/physical-connectors.md → nexus/context/tools/validate_context_fragments.py
+- `Source ledger` --references--> `extract()`  [INFERRED]
+  nexus/context/tools/graphify-build.md → forma/docx/scripts/review.py
+- `Parameters` --references--> `value()`  [INFERRED]
+  forma/xlsx/operations/presets.md → praxis/architecture/scripts/test_sun_intervals.py
+- `Compose from immutable local Git inputs` --references--> `repository()`  [INFERRED]
+  nexus/context/tools/graphify-export.md → .github/scripts/context_graph_assemble.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (394 total, 36 thin omitted)
+## Communities (401 total, 30 thin omitted)
 
-### Community 0 - "Graphify runtime and Python test harnesses"
-Cohesion: 0.04
-Nodes (37): run(), box(), plain(), recognize(), survey(), Color, Final CPython release outside a virtual environment, base_python() (+29 more)
-
-### Community 1 - "Graphify text identity and evidence validation"
-Cohesion: 0.04
-Nodes (66): Inputs and outputs, CRLF normalization with BOM and bare CR preservation, canonical_utf8(), LF-delimited byte slices with the original line endings, source_lines(), Plan and source ranges, CanonicalTextTests, assess_reuse() (+58 more)
-
-### Community 2 - "Pinned architecture source locators"
+### Community 0 - "Pinned architecture source locators"
 Cohesion: 0.02
 Nodes (88): A-001, A-002, A-003, A-004, A-005, A-006, A-007, A-008 (+80 more)
 
-### Community 3 - "Editable DOCX components and Markdown presets"
-Cohesion: 0.06
-Nodes (45): Data contracts, main(), add_data_table(), add_field(), add_figure(), add_layout_table(), add_list(), add_omml() (+37 more)
+### Community 1 - "Independent tests and local execution helpers"
+Cohesion: 0.05
+Nodes (10): Collector, Color, convert(), NamespaceTests, PosixLauncherFixtures, InstallationTests, execute(), main() (+2 more)
 
-### Community 4 - "Graphify build and compatibility guidance"
-Cohesion: 0.04
-Nodes (62): Explicit boundaries for excluded and third-party inputs, Interpretation bound to membership and evidence, Structural coverage and source-level inspection, Completed negative findings and failed work, Cross-range ownership reconciliation, Exact policy-bound reading plan, Full-range reading through truncation, Source anchors for directed claims (+54 more)
-
-### Community 5 - "Revit block validation and C# composition"
+### Community 2 - "Revit block validation and C# composition"
 Cohesion: 0.07
 Nodes (25): anchor_ids(), block_contract(), block_paths(), catalog(), check_block(), evidence_target(), link_errors(), main() (+17 more)
 
-### Community 6 - "Native Revit MEP smoke scenarios"
+### Community 3 - "Native Revit MEP smoke scenarios"
 Cohesion: 0.09
 Nodes (9): McpDynamicScript, Node, TerminalIds, RejectFailures, McpDynamicScript, AccessoryFixture, DuctFixture, McpDynamicScript (+1 more)
 
-### Community 7 - "Revit parameters and insulation worksets"
+### Community 4 - "Tool integration workflow and profiles"
+Cohesion: 0.06
+Nodes (38): Refine from actual coverage, Reuse and adapt, Choose an integration, Define the minimum complete workflow, Diagnose a broken integration, Discover a capability, Reconstruct an unfamiliar workflow, Build the adapter (+30 more)
+
+### Community 5 - "Orchestration and integrated project context"
+Cohesion: 0.05
+Nodes (44): Retain differences between skill contracts and observed behavior explicitly, Distinct native parser and semantic reading coverage under the project policy, Preserve local knowledge and build adoption graphs from destination project inputs, Context evidence feeding Workflow reconciliation after handoff, Canonical source and reader evidence bind JSON, HTML and report to one generation, Independent checks of immutable Git provenance and current checkout compatibility, Separate mechanical validation, fresh reading, browser inspection and host qualification, Repository-root paths and map-relative links for Krankort224/Skills (+36 more)
+
+### Community 6 - "Revit parameters and insulation worksets"
 Cohesion: 0.06
 Nodes (15): Built-in parameter reference, Identity and scope, Parameters and units, Representation and quantity, Shared parameters and definition files, Writing, block(), Cover (+7 more)
 
-### Community 8 - "XLSX style transfer and workbook checks"
-Cohesion: 0.07
-Nodes (35): sha256(), address(), append(), draft(), item(), load(), main(), observed() (+27 more)
+### Community 7 - "XLSX preset transfer and workbook controls"
+Cohesion: 0.08
+Nodes (34): address(), append(), draft(), item(), load(), main(), observed(), read() (+26 more)
 
-### Community 9 - "PPTX package audits and layout presets"
-Cohesion: 0.10
-Nodes (40): audit(), check_axes(), check_range(), check_tables(), diff(), edit(), inventory(), main() (+32 more)
+### Community 8 - "Graph export and namespace tests with coordinate-frame context"
+Cohesion: 0.06
+Nodes (36): Adaptation and limits, Check coverage, Contents, Contract, Explicit view frames and linked bounding boxes, Implementation, Inputs and outputs, Provenance (+28 more)
 
-### Community 10 - "Architecture precedent source locators"
+### Community 9 - "Architecture precedent source locators"
 Cohesion: 0.04
 Nodes (53): Primary resource locators, W-001, W-002, W-003, W-004, W-005, W-006, W-007 (+45 more)
 
-### Community 11 - "Investigation and material organization"
-Cohesion: 0.04
-Nodes (42): Compare prior work, Design or evaluate a working method, Diagnose a discrepancy, Interpret existing evidence, Investigate, Design the structure, Execute an agreed migration, Inventory existing material (+34 more)
+### Community 10 - "Editable Word construction and package checks"
+Cohesion: 0.10
+Nodes (28): Data contracts, main(), add_data_table(), add_field(), add_figure(), add_layout_table(), add_list(), add_omml() (+20 more)
 
-### Community 12 - "Nexus workflow and Skills adoption"
-Cohesion: 0.13
-Nodes (21): Intake, Destination verification and separate tracking of readiness, next actor and acceptance, Persistence of permission limits across drafting, execution and publication, Reconciliation after substantial changes and before handoff with inspection before retries, User language for task records with original identifiers and established document language preserved, Action-specific authority for record creation, acceptance and closure, Fresh-session owner verification and dependency review for retiring a local adapter, Issue 28 placement of Skills knowledge under Context (+13 more)
-
-### Community 13 - "Revit modeling and execution contracts"
-Cohesion: 0.07
-Nodes (32): Creation, Inputs, Procedure, Result and completion, Edit and verify, Inspect, Modeling and inspection, Follow the subject (+24 more)
-
-### Community 14 - "Architectural decisions and design review"
+### Community 11 - "Workflow lifecycle and shared repository adoption"
 Cohesion: 0.12
-Nodes (23): Inputs, Optimization, Procedure, Result, Inputs, Presentation, Procedure, Result (+15 more)
+Nodes (22): Intake, Destination verification distinguishes activity, readiness, next actor and acceptance, Persistence of permission limits across discussion, drafting, execution and publication, Reconcile after significant results, changed conditions and before handoff; inspect uncertain writes before retry, User language for records with native identifiers and established document language preserved, Action-specific and unit-specific authority for record creation, acceptance and closure, Fresh-session owner verification and dependency review for retiring a local adapter, Issue 28 places Skills map, policy and graph under Context (+14 more)
 
-### Community 15 - "Graphify maintenance and publication tests"
+### Community 12 - "PPTX package editor and preset utilities"
+Cohesion: 0.12
+Nodes (38): audit(), check_axes(), check_range(), check_tables(), diff(), edit(), inventory(), main() (+30 more)
+
+### Community 13 - "Architectural decisions and delivery methods"
+Cohesion: 0.10
+Nodes (23): Methods used in this study, Provenance and use limits, Street reading room, Worked progression: street reading room, Architecture knowledge inventory criteria, Inventory method, Six PDF dispositions, Methods: decisions, development and requested-use evidence (+15 more)
+
+### Community 14 - "Graphify maintenance and publication tests"
 Cohesion: 0.11
 Nodes (37): Prepare one workflow event, Publication and replay, Source routes and accepted state, Task-number authority and creation, main(), check(), refresh(), annotate() (+29 more)
 
-### Community 16 - "Russian HVAC system standards"
+### Community 15 - "Russian HVAC system standards"
 Cohesion: 0.04
 Nodes (46): sp-124, sp-131, sp-131-2020, sp-230, sp-253, sp-254, sp-271, sp-275 (+38 more)
 
-### Community 17 - "Architectural site studies and method limits"
-Cohesion: 0.12
-Nodes (23): Count the actual floor variants, Evidence and use, Fix the definitions and starting allowance, Recount housing yield across different floors, Architectural method coverage and limits, Check a method or a change, Method boundaries, Ordinary, conflicting and changed cases with full-extent tests of continuous claims (+15 more)
+### Community 16 - "Graph verification and offline test helpers"
+Cohesion: 0.08
+Nodes (13): main(), check_profile_contracts(), dump(), main(), refusal(), execute(), main(), mutate_after_extraction() (+5 more)
 
-### Community 18 - "Graphify portability CI workflow"
+### Community 17 - "Skill integration and project reference ownership"
+Cohesion: 0.05
+Nodes (39): Combined subject expertise and application operations, Verify current main and selectively reload changed or unavailable instructions, Integration, Direct skill placement, preserving destination-specific maps and graphs, Four Nexus entries for every project participant, including workers, Reuse and freshness, Independent resolution of shared tools and project references under local access rules, Skill composition (+31 more)
+
+### Community 18 - "File transport and lock mechanics"
+Cohesion: 0.09
+Nodes (20): Configuration edits, Employee/access registry, Identify the file authority, Local settings, Registry transaction, Publish immutable bytes, _checked_metadata(), checked_path() (+12 more)
+
+### Community 19 - "Revit execution profiles and automation contracts"
+Cohesion: 0.07
+Nodes (30): Adaptation, Inputs, Procedure, Result and completion, Creation, Inputs, Procedure, Result and completion (+22 more)
+
+### Community 20 - "Graphify portability CI workflow"
 Cohesion: 0.06
 Nodes (41): if, name, runs-on, steps, strategy, timeout-minutes, name, needs (+33 more)
 
-### Community 19 - "Russian fire requirements for HVAC"
+### Community 21 - "Russian fire requirements for HVAC"
 Cohesion: 0.05
 Nodes (42): sp-1, sp-12, sp-135, sp-153, sp-155, sp-156, sp-166, sp-2 (+34 more)
 
-### Community 20 - "Skills routing and project knowledge ownership"
-Cohesion: 0.06
-Nodes (34): Combined subject expertise and application operations, Current main verification and selective reload of changed or missing instructions, Direct skill placement with existing destination maps and graphs preserved, Four Nexus entries for every project participant, including workers, Independent resolution of shared tools and project references under local access rules, Skills map, policy and generated graph together under Context references, Optional Nexus selection for standalone questions in a project workspace, Completed adaptations at the target and original templates in Skills (+26 more)
-
-### Community 21 - "DOCX revision checks and Graphify build references"
-Cohesion: 0.08
-Nodes (28): paragraph_text(), comment(), compare(), signature(), edit(), encoded(), extract(), extract_table() (+20 more)
-
-### Community 22 - "Architectural form and occupied conditions"
-Cohesion: 0.21
-Nodes (12): How can scale, hierarchy and rhythm support the idea?, Provenance and use limits, Related decisions, Scale, hierarchy and rhythm, Derive an elevation from occupied bays, Occupied bays and facade order, Provenance and use limits, Related decisions (+4 more)
-
-### Community 23 - "Project-space file locks and immutable publication"
+### Community 22 - "Word preset capture and selective views; Graphify legend"
 Cohesion: 0.10
-Nodes (17): Configuration edits, Employee/access registry, Identify the file authority, Local settings, Registry transaction, Publish immutable bytes, _checked_metadata(), checked_path() (+9 more)
+Nodes (19): load_preset(), resolve_preset_path(), extract_preset(), cells(), escape(), flatten(), parameter_table(), parse_markdown() (+11 more)
 
-### Community 24 - "HVAC design and performance verification"
+### Community 23 - "Graphify managed runtime and canonical source bytes"
+Cohesion: 0.08
+Nodes (29): CRLF normalization with BOM and bare CR preservation, canonical_utf8(), Final CPython release outside a virtual environment, base_python(), cache_child(), cache_root(), Cache separation from project, tools, staging and host environments, Cache key from base interpreter and canonical requirements (+21 more)
+
+### Community 25 - "Architecture method coverage and physical interfaces"
+Cohesion: 0.16
+Nodes (16): Architectural method coverage and limits, Check a method or a change, Method boundaries, Ordinary, conflicting and changed cases with full-extent tests of continuous claims, Jurisdiction, edition, operative text and project authority for normative claims, Portal and support journey tracing with separate fire and accessibility evidence, Rendered table and relationship review alongside structural and unit checks, Geometric direct-sun hours distinct from legal insolation credit (+8 more)
+
+### Community 26 - "HVAC design and performance verification"
 Cohesion: 0.26
 Nodes (15): Analysis, Concept, Coordination, Detailed development and revision, Diagnostics, Documentation, Comparison and optimization, Mass and energy residual tracing with attention to individual terminal shortfalls (+7 more)
 
-### Community 25 - "Project evidence reading and graph maintenance"
-Cohesion: 0.06
-Nodes (33): Assess the previous generation, Exact artifact bytes from verified inputs, Conservative dependency ownership, Remote inspection and forward-only recovery, Full replan after selection or policy changes, Maintain graph evidence, Canonical no-op and byte preservation, Re-read and reconcile current evidence (+25 more)
+### Community 27 - "Structural checks for repository documentation"
+Cohesion: 0.10
+Nodes (15): anchors(), document_role(), heading_bases(), orphan_table_rows(), cells(), header_at(), outer_row(), prose() (+7 more)
 
-### Community 26 - "Graphify portability and recorded replay"
-Cohesion: 0.15
-Nodes (20): convert(), build(), extraction(), fixture(), main(), make_project(), managed(), observe() (+12 more)
+### Community 28 - "Graph portability and canonical text checks"
+Cohesion: 0.17
+Nodes (19): build(), extraction(), fixture(), main(), make_project(), managed(), observe(), read() (+11 more)
 
-### Community 27 - "Graphify Linux setup and extraction probes"
-Cohesion: 0.13
-Nodes (20): digest(), dump(), inventory(), main(), read(), trial(), managed(), directed_evidence() (+12 more)
-
-### Community 28 - "Revit property and identity test doubles"
-Cohesion: 0.11
-Nodes (9): IdentityPropertyTests, ParameterCompositionTests, DeclaredMetadata, Element, ElementNameDescriptor, Id, PropertyMetadata, ReflectionFlags (+1 more)
-
-### Community 29 - "Agent delegation and orchestration controls"
-Cohesion: 0.11
-Nodes (21): Control, Recover or transfer, Verify the combined result, Delegation, Codex role setup, Install and discover, Verify model capability, Caller ceiling (+13 more)
-
-### Community 30 - "Architectural programming and spatial fit"
-Cohesion: 0.25
-Nodes (8): Program: demand, resources and allocation, Space: occupied geometry and journeys, Evidence and applicability, Housing and shared domestic support, Housing and shared domestic support — method, Evidence and applicability, Learning clusters and preparation, Learning clusters and preparation — method
-
-### Community 31 - "Skills inventory and migration guide"
+### Community 29 - "Skills inventory and adoption guide"
 Cohesion: 0.06
 Nodes (32): Adopting methodology, Adopting office formats, Adopting orchestration, Adopting tooling, architecture, context, DOCX, Earlier migrations (+24 more)
 
-### Community 32 - "Graphify interface and semantic regression probes"
-Cohesion: 0.09
-Nodes (7): main(), check_profile_contracts(), dump(), main(), refusal(), main(), tree()
+### Community 30 - "Graphify source inventory and canonical parser inputs"
+Cohesion: 0.11
+Nodes (22): Input identity and reuse assessment, Canonical header and shebang probes in external scratch space, exclusion_policy(), Mandatory exclusions for conversion formats, submodules and derived paths, materialize_extraction(), native_extractors(), Digest-checked canonical parser copies with dispatch verification, read_bounded() (+14 more)
 
-### Community 33 - "Revit view overrides and stable references"
-Cohesion: 0.07
-Nodes (27): Adaptation and limits, Check coverage, Contents, Contract, Implementation, Inputs and outputs, Preserving graphic override preparation, Provenance (+19 more)
+### Community 31 - "Graph refresh and coverage command entry points"
+Cohesion: 0.14
+Nodes (21): main(), make_chart(), digest(), dump(), inventory(), main(), read(), trial() (+13 more)
 
-### Community 34 - "Revit core block regression tests"
-Cohesion: 0.12
-Nodes (4): CoreTests, install_clr_mock(), load(), Parameter
+### Community 32 - "Graph reading and housing geometry fixtures"
+Cohesion: 0.11
+Nodes (19): Bounded context, impact and communities, Check and query a project graph, Contents, Directed path and separate GraphML view, Graphify: native read interfaces, Read effects and memory boundary, Refresh into an external stage, Source ledger (+11 more)
 
-### Community 35 - "Russian federal and sanitary HVAC sources"
+### Community 33 - "Russian federal and sanitary HVAC sources"
 Cohesion: 0.07
 Nodes (29): fz-116, fz-123, fz-261, fz-384, fz-52, fz-653, fz-69, fz-96 (+21 more)
 
-### Community 36 - "Nexus context selection and reference review"
-Cohesion: 0.07
-Nodes (25): User appointment required at every level of arbitration, Nexus, Complete project entry set and selective standalone use, Task-specific activation of investigation, tracking, graph and dispatch procedures, 1. Set review scope and evidence, 2. Check usefulness and accuracy, 3. Review graph currency, coverage and a representative answer, 4. Return actionable findings (+17 more)
-
-### Community 37 - "Graphify query and export implementation"
+### Community 34 - "Graphify query and export implementation"
 Cohesion: 0.16
 Nodes (26): communities_of(), community_labels(), Hubs, bridges, weak components and isolates, coverage(), current_policy(), Current trio requirement for queries and exports, describe(), Fresh export directory outside protected paths (+18 more)
 
-### Community 38 - "Graph queries and housing airflow tests"
-Cohesion: 0.12
-Nodes (18): Bounded context, impact and communities, Check and query a project graph, Contents, Directed path and separate GraphML view, Graphify: native read interfaces, Refresh into an external stage, Source ledger, Traversal and analysis limits (+10 more)
-
-### Community 39 - "PDF extraction, sheet comparison and release"
+### Community 35 - "PDF extraction, sheet comparison and release verification"
 Cohesion: 0.11
 Nodes (19): Read and extract, Align before comparing, Establish geometry, Sheets and revisions, Verify the reopened artifact, Before writing, Forms, Produce a candidate (+11 more)
 
-### Community 41 - "Delegation decision scenarios"
+### Community 36 - "Delegation decision scenarios"
 Cohesion: 0.07
 Nodes (27): D01, D02, D03, D04, D05, D06, D07, D08 (+19 more)
 
-### Community 42 - "Russian air systems and fan standards"
+### Community 37 - "Russian air systems and fan standards"
 Cohesion: 0.07
 Nodes (27): gost-10616-2015, gost-10921-2017, gost-11442-2020, gost-15150-69, gost-24814-81, gost-24857-81, gost-26548-85, gost-27330-97 (+19 more)
 
-### Community 43 - "XLSX design, preservation and release"
-Cohesion: 0.15
-Nodes (12): Create, borrow, adapt and visualize, Edit with a preservation plan, Insertion, deletion and moves, Inspect and extract, Compare, verify and release, Method and source boundaries, Domain ownership of model inputs, units and uncertainty, Package comparison and engine probes for recalculation or printing (+4 more)
+### Community 38 - "Architectural form, occupied facade and expression"
+Cohesion: 0.11
+Nodes (18): A sloping library: shared reading, quiet work and an ordered facade, Methods used in this study, Provenance and use limits, Sloping library, How can scale, hierarchy and rhythm support the idea?, Provenance and use limits, Related decisions, Scale, hierarchy and rhythm (+10 more)
 
-### Community 44 - "Windows Graphify trials and receipts"
+### Community 39 - "DOCX review and bounded package editing"
+Cohesion: 0.16
+Nodes (15): comment(), compare(), signature(), edit(), encoded(), extract(), extract_table(), main() (+7 more)
+
+### Community 40 - "Immutable graph source and namespace verification"
 Cohesion: 0.17
-Nodes (13): main(), assert_runtime_refusal(), digest(), dump(), inventory(), main(), managed_env(), offline_proxy() (+5 more)
+Nodes (17): main(), attach_checked_hyperedges(), bind(), commit_id(), compose(), git_objects(), git(), inputs() (+9 more)
 
-### Community 45 - "Windows Graphify CI"
+### Community 41 - "Windows Graphify CI"
 Cohesion: 0.08
 Nodes (24): if, runs-on, steps, timeout-minutes, jobs, graphify, name, on (+16 more)
 
-### Community 46 - "Project map adoption and maintenance"
-Cohesion: 0.08
-Nodes (23): 1. Establish the authorized change, 2. Initialize a meaningful map, 3. Refresh without erasing local knowledge, 4. Validate the proposed map and write it, 5. Validate the graph against the final inputs, Isolated verification before adapter removal, Adopt or move project references, One validated generation for final inputs (+15 more)
+### Community 42 - "Architectural precedent analysis and transfer evidence"
+Cohesion: 0.31
+Nodes (4): Primary evidence for geometric solar occlusion, Ray and box intersection, Solar geometry and time basis, Verification extent
 
-### Community 47 - "Russian HVAC design and installation interfaces"
+### Community 43 - "Russian HVAC design and installation interfaces"
 Cohesion: 0.08
 Nodes (25): sp-126, sp-134, sp-136, sp-137, sp-138, sp-139, sp-246, sp-255 (+17 more)
 
-### Community 48 - "Revit MEP block catalog and dependencies"
+### Community 44 - "Revit reusable blocks and preservation interfaces"
 Cohesion: 0.16
-Nodes (4): Dependency transfer, Dependent state, Host correspondence, Error patterns
+Nodes (3): Dependency transfer, Dependent state, Host correspondence
 
-### Community 49 - "Revit connector and transaction test doubles"
-Cohesion: 0.10
-Nodes (5): Connector, xyz(), GetFailureHandlingOptions(), connector(), Obj
+### Community 45 - "Windows Graphify runtime qualification"
+Cohesion: 0.17
+Nodes (12): assert_runtime_refusal(), digest(), dump(), inventory(), main(), managed_env(), offline_proxy(), read_json() (+4 more)
 
-### Community 50 - "Russian heating and hydronic equipment standards"
+### Community 46 - "Russian heating and hydronic equipment standards"
 Cohesion: 0.08
 Nodes (24): gost-10704-91, gost-10944-2019, gost-20548-93, gost-30732-2020, gost-30735-2001, gost-30815-2019, gost-31311-2022, gost-32415-2013 (+16 more)
 
-### Community 51 - "Dynamo archive inspection and extraction"
+### Community 47 - "Dynamo archive inspection and extraction"
 Cohesion: 0.16
 Nodes (7): extract_graphs(), InspectionError, main(), read_graphs(), safe_member(), summarize(), InspectorTests
 
-### Community 52 - "Preliminary HVAC calculations in SI units"
-Cohesion: 0.25
-Nodes (17): air(), array(), calculate(), fields(), inlet(), main(), mix(), mixed_return() (+9 more)
+### Community 48 - "Revit core block and API test doubles"
+Cohesion: 0.16
+Nodes (3): CoreTests, load(), Parameter
 
-### Community 53 - "Preliminary architecture calculators"
+### Community 49 - "Preliminary architecture calculators"
 Cohesion: 0.17
 Nodes (20): `area`, Calculator audit and supported interface, Contents, `daylight`, Invocation and common contract, Per-script decisions, Pinned sources and license, Schemas, definitions and limitations (+12 more)
 
-### Community 55 - "Russian refrigeration and heat pump standards"
+### Community 51 - "Russian refrigeration and heat pump standards"
 Cohesion: 0.09
 Nodes (22): gost-12-2-233-2012, gost-32969-2014, gost-32970-2014, gost-33662-1-2015, gost-33662-2-2015, gost-33662-3-2017, gost-33662-4-2015, gost-34346-1-2017 (+14 more)
 
-### Community 56 - "Russian HVAC installation and commissioning standards"
+### Community 52 - "Russian HVAC installation and commissioning standards"
 Cohesion: 0.09
 Nodes (22): gost-12-3-018-79, gost-34058-2021, gost-34059-2017, gost-34060-2017, gost-34060-2026, gost-r-59135-2020, gost-r-59203-2021, gost-r-59501-2021 (+14 more)
 
-### Community 57 - "Git source verification and graph namespaces"
-Cohesion: 0.21
-Nodes (13): attach_checked_hyperedges(), bind(), commit_id(), compose(), git_objects(), git(), prefix_checked_graph(), regular_blob() (+5 more)
+### Community 53 - "Revit annotation and reference behavior"
+Cohesion: 0.10
+Nodes (17): Adaptation and limits, Check coverage, Contract, Dependent annotation state, Implementation, Inputs and outputs, Provenance, Purpose (+9 more)
 
-### Community 58 - "Russian fire safety and accessibility sources"
+### Community 54 - "View-domain boundaries and HVAC source selection"
+Cohesion: 0.10
+Nodes (20): Adaptation and limits, Check coverage, Contents, Contract, Explicit view-domain membership, Implementation, Inputs and outputs, Provenance (+12 more)
+
+### Community 55 - "Preliminary HVAC calculator implementation and controls"
+Cohesion: 0.25
+Nodes (16): air(), array(), calculate(), fields(), inlet(), main(), mix(), mixed_return() (+8 more)
+
+### Community 56 - "Russian fire safety and accessibility sources"
 Cohesion: 0.10
 Nodes (21): Contents, Coverage and evidence, federal-law-123-fz, federal-law-181-fz, federal-law-69-fz, Fire safety and accessibility: normative source records, gost-r-59602-2021, government-decree-272-2015 (+13 more)
 
-### Community 59 - "PPTX layouts and flow chart fixtures"
+### Community 57 - "PPTX layouts and flow chart fixtures"
 Cohesion: 0.17
 Nodes (12): addPair(), flow(), JSZip, normalizeWorkbook(), gallery(), createDeck(), page(), fs (+4 more)
 
-### Community 60 - "Graph view fidelity and repository identity"
-Cohesion: 0.11
-Nodes (18): Aggregation losses and encoding limits, Observed graph drawing and interaction, Immutable inputs for managed composition, Create a scoped cross-repository view, Inspect and export graph views, Inspect presentation against evidence, Cross-project source identity after reload, Fresh destinations and input fingerprints (+10 more)
+### Community 58 - "Offline Revit port and circuit composition checks"
+Cohesion: 0.22
+Nodes (4): Network, passage(), PortCompositionTests, Id
 
-### Community 61 - "HVAC decision and balance tests"
-Cohesion: 0.13
-Nodes (8): Read effects and memory boundary, balance(), Decisions, loss(), path(), solve(), residual(), run()
-
-### Community 62 - "Methodology benchmark requests"
+### Community 60 - "Methodology benchmark requests"
 Cohesion: 0.11
 Nodes (17): Grade the requests, Inherited instruction fidelity control, Review discovery and execution, Run the comparison, Proposals, Apply a file map, Apply the procedure, Assess records (+9 more)
 
-### Community 63 - "Shared orchestration test cases"
-Cohesion: 0.10
-Nodes (19): C10, C12, C13, C14, C17, C18, C21, C22 (+11 more)
-
-### Community 64 - "Solar obstruction interval tests"
+### Community 61 - "Analytic sun-interval verification"
 Cohesion: 0.22
 Nodes (9): blocked_intervals(), coefficients(), local(), ray_hit(), roots(), SunIntervalTests, cross(), hull() (+1 more)
 
-### Community 65 - "MCP records server and data contracts"
+### Community 62 - "MCP records server and data contracts"
 Cohesion: 0.17
 Nodes (7): Closed, Put, Row, Scan, reply(), serve(), dispatch()
 
-### Community 67 - "Revit MEP level and subtransaction fixtures"
+### Community 64 - "Revit MEP level and subtransaction fixtures"
 Cohesion: 0.12
 Nodes (4): FamilyInstance, Level, Parameter, SubTransaction
 
-### Community 68 - "Russian environmental and engineering sources"
+### Community 65 - "Graph generation identity and trio validation"
+Cohesion: 0.13
+Nodes (15): _canonical(), _digest(), Community evidence identity and optional current worktree verification, generation_identity(), make_state(), Generation digest excluding itself and sibling artifact digests, Portable snapshots without previous status or omissions, portable_snapshot() (+7 more)
+
+### Community 66 - "Common orchestration scenario inputs"
+Cohesion: 0.11
+Nodes (19): C10, C12, C13, C14, C17, C18, C21, C22 (+11 more)
+
+### Community 67 - "Russian environmental and engineering sources"
 Cohesion: 0.11
 Nodes (19): 2026 sector-rule discovery, Contents, Coverage and open work, Environmental conditions and engineering interfaces, federal-law-52-fz, sanpin-1-2-3685-21, sanpin-2-1-3684-21, sanpin-2-3-2-4-4282-26 (+11 more)
 
-### Community 69 - "Volume and exhibition geometry verification"
+### Community 68 - "Graph extraction profile and validator infrastructure"
+Cohesion: 0.13
+Nodes (5): Extraction profile covering dependencies, implementation, recipes and contracts, profile(), sha(), strict_json(), write_lf()
+
+### Community 69 - "Revit model editing and MCP boundaries"
+Cohesion: 0.13
+Nodes (15): Edit and verify, Inspect, Modeling and inspection, Compatibility and limits, Define additions or reductions, Embedded lookup tables, Export and understand the loaded data, Import and verify (+7 more)
+
+### Community 70 - "Offline CLR identity and property access tests"
+Cohesion: 0.20
+Nodes (4): IdentityPropertyTests, Element, install_clr_mock(), Type
+
+### Community 71 - "Volume and exhibition geometry verification"
 Cohesion: 0.20
 Nodes (9): area(), covered(), exposure(), intersects(), section_area(), sliced_above(), span(), sweep() (+1 more)
 
-### Community 70 - "Graphify export regression tests"
-Cohesion: 0.17
-Nodes (5): collision_graph(), dump(), ExportTests, graph_data(), mixed()
-
-### Community 71 - "Delegation and working chat scenarios"
-Cohesion: 0.11
-Nodes (12): Codex decision criteria, Delegation decision criteria, Evidence and stopping, O1, O2, O3, O4, O5 (+4 more)
-
-### Community 72 - "Architectural precedents and design transfer"
-Cohesion: 0.42
-Nodes (4): Arrival and setting, How should the design respond to site and arrival?, Provenance and use limits, Related decisions
-
-### Community 73 - "Architecture knowledge organization"
+### Community 72 - "Architecture knowledge organization"
 Cohesion: 0.11
 Nodes (18): Architecture knowledge design, Contents, Cross-domain acceptance scenarios, Depth increments, Design decisions, Internal graph contract, K1 — Demand, changeover, room fit and support, K2 — Occupied daylight, noise, air and section (+10 more)
 
-### Community 74 - "Russian indoor climate and energy assessment standards"
+### Community 73 - "Russian indoor climate and energy assessment standards"
 Cohesion: 0.11
 Nodes (18): gost-12-1-005-88, gost-12-1-007-76, gost-12-4-021-75, gost-22270-2018, gost-25380-2014, gost-26602-1-2023, gost-30494-2011, gost-31167-2009 (+10 more)
 
-### Community 75 - "Russian smoke control and fire resistance standards"
+### Community 74 - "Russian smoke control and fire resistance standards"
 Cohesion: 0.11
 Nodes (18): gost-12-4-026-2015, gost-30244-94, gost-31610-13-2019, gost-34720-2021, gost-34946-2023, gost-r-53299-2019, gost-r-53300-2009, gost-r-53301-2019 (+10 more)
 
-### Community 76 - "Russian filtration and cleanroom standards"
+### Community 75 - "Russian filtration and cleanroom standards"
 Cohesion: 0.11
 Nodes (18): gost-30528-97, gost-r-52539-2006, gost-r-56638-2015, gost-r-70064-1-2022, gost-r-70064-2-2022, gost-r-70064-3-2022, gost-r-70064-4-2022, gost-r-71176-2023 (+10 more)
+
+### Community 76 - "HVAC decision regression fixtures"
+Cohesion: 0.14
+Nodes (7): balance(), Decisions, loss(), path(), solve(), residual(), run()
 
 ### Community 77 - "SQLite records API and access tests"
 Cohesion: 0.24
 Nodes (5): initialize(), integer(), main(), Records, Rejected
 
-### Community 78 - "Word editing and page verification"
+### Community 78 - "Word operations, retention and final-page verification"
 Cohesion: 0.31
-Nodes (4): Existing design retained during local edits and template filling, Full-resolution inspection of every final page and separate PDF verification, Embedded Word instructions treated as data with active content disabled, Pre-edit inventory of stories, fields, anchors and protected objects on a copy
+Nodes (4): Existing design retained during local edits and template filling, Full-resolution inspection of every final page and separate verification of requested PDF exports, Embedded Word instructions treated as data; macros and external targets not activated, Pre-edit inventory of stories, fields, anchors and protected objects on a copy
 
 ### Community 79 - "Revit coordinates and candidate matching"
 Cohesion: 0.12
 Nodes (13): Adaptation and limits, Check coverage, Contents, Contract, Implementation, Inputs and outputs, Provenance, Purpose (+5 more)
 
-### Community 80 - "Dynamo table payload validation"
+### Community 80 - "Revit reference-level changes and transaction contract"
 Cohesion: 0.12
-Nodes (15): Adaptation and limits, Check coverage, Contents, Contract, Implementation, Inputs and outputs, Named table payload validation, Provenance (+7 more)
+Nodes (15): Adaptation and limits, Change reference level while preserving absolute height, Check coverage, Contents, Contract, Implementation, Inputs and outputs, Provenance (+7 more)
 
 ### Community 82 - "Codex working-chat scenarios"
 Cohesion: 0.12
@@ -752,13 +755,13 @@ Nodes (17): C1, C11, C15, C16, C19, C2, C20, C25 (+9 more)
 Cohesion: 0.12
 Nodes (17): Building typologies: Russian normative source routes, Contents, Coverage, sp-113-13330-2023, sp-118-13330-2022, sp-158-13330-2014, sp-160-1325800-2014, sp-251-1325800-2016 (+9 more)
 
-### Community 84 - "Revit port graph composition tests"
-Cohesion: 0.29
-Nodes (3): Network, passage(), PortCompositionTests
+### Community 84 - "CLR property access and failure tests"
+Cohesion: 0.16
+Nodes (3): ClrPropertyTests, contract(), Descriptor
 
-### Community 85 - "Architecture documentation link and route checks"
-Cohesion: 0.17
-Nodes (7): document_role(), reachable(), validate(), GraphIntegrityTests, errors(), MultilineLinkTests, PilotRouteTests
+### Community 85 - "Structural and semantic graph build contract"
+Cohesion: 0.12
+Nodes (15): Canonical LF-delimited byte slices retaining delimiters, source_lines(), Assemble, interpret and verify a fresh mixed trio, Bounded structural-stage query, Build and inspect structural evidence, Contents, Direct structural recipe, Fragment and receipt schema (+7 more)
 
 ### Community 86 - "Russian HVAC requirements and review routes"
 Cohesion: 0.34
@@ -768,1122 +771,1178 @@ Nodes (3): Task definition, Review, HVAC jurisdiction modules
 Cohesion: 0.12
 Nodes (16): gost-21-110-2013, gost-21-114-2013, gost-21-205-2016, gost-21-206-2012, gost-21-208-2013, gost-21-405-93, gost-21-408-2013, gost-21-602-2016 (+8 more)
 
-### Community 88 - "Project-space access and event publication"
+### Community 88 - "Project-space actor rights and event publication"
 Cohesion: 0.19
-Nodes (10): Current Windows process SID matched to registered employee and project rights, Synthetic validation of changed direct adapters before network writes, Production project creation restricted by DenyNewProjects, Protocol checks and coordinated backup before reads that can activate task numbering, Stable task UUID alongside a registry-issued display number, Mutable configuration registry and immutable validated business events, Final bytes, replay acceptance and visible state as independent mutation checks, Sealed pending creation bytes before global number reservation and publication (+2 more)
+Nodes (10): Current Windows process SID matched to registered employee and project rights, Synthetic validation of changed direct adapters before network writes, Current production project creation restricted by DenyNewProjects, Protocol checks, coordinated upgrade and full backup before numbering-activating reads, Stable entity UUIDs alongside registry-issued permanent task display numbers, Mutable configuration registry and immutable validated business events, Final bytes, replay acceptance and visible result as distinct mutation checks, Sealed pending task creation bytes before global number reservation and event publication (+2 more)
 
-### Community 89 - "CLR property access tests for Revit"
-Cohesion: 0.17
-Nodes (3): ClrPropertyTests, contract(), Descriptor
+### Community 89 - "Dynamo named table payloads"
+Cohesion: 0.12
+Nodes (15): Adaptation and limits, Check coverage, Contents, Contract, Implementation, Inputs and outputs, Named table payload validation, Provenance (+7 more)
 
-### Community 90 - "GitHub Actions graph assembly"
-Cohesion: 0.31
-Nodes (13): baseline_receipt(), commit(), copy_paths(), git(), main(), real_path(), relative(), repository() (+5 more)
+### Community 90 - "Excel inspection, preservation and release"
+Cohesion: 0.16
+Nodes (9): Edit with a preservation plan, Insertion, deletion and moves, Inspect and extract, Compare, verify and release, Method and source boundaries, Domain-supplied model inputs, units and uncertainty kept distinct from implementation, Package comparison distinct from engine probes for recalculation and printing, Editable copy with explicit change limits and separate authority for active operations (+1 more)
 
-### Community 91 - "Workflow task template"
+### Community 91 - "Nexus routing and Context evidence boundaries"
+Cohesion: 0.13
+Nodes (13): User appointment required at every level of arbitration, Nexus, Complete project entry set and selective standalone use, Task-specific activation of investigation, tracking, graph and dispatch procedures, Context, Decide what is sufficient, Currency check, relevant graph query and verification at the source, Live destination checks for uncertain writes after a handoff (+5 more)
+
+### Community 92 - "Graphify on Linux, cloud workers and Actions"
+Cohesion: 0.13
+Nodes (14): Actions phase continuity through baseline IDs and evidence commit, Build a project graph on Linux or a cloud worker, Build and read in one Linux session, Contents, Explicit handling of exit 2 to preserve the structural stage, GitHub Actions, Installed CPython 3.12, Git and first-use package access, Separate authorization and Git procedure for publishing the sealed trio (+6 more)
+
+### Community 93 - "Workflow task template"
 Cohesion: 0.13
 Nodes (15): Acceptance target, Dependencies, Goal, Inherited baseline, Initial boundary, Out of scope, Pass A — <name>, Pass plan (+7 more)
 
-### Community 92 - "Architectural requirements and jurisdiction"
+### Community 94 - "Architectural requirements and jurisdiction"
 Cohesion: 0.13
 Nodes (15): Accessibility and inclusive use, Check an accessible route, Choose the text, Complete selective reading, Contents, Deliver the open issues, Establish applicability, Extended reading when available (+7 more)
 
-### Community 93 - "Architectural planning and section studies"
+### Community 95 - "Architectural planning and section studies"
 Cohesion: 0.13
 Nodes (15): A fixed shell: housing above quiet work, revised by frontage and section, A public learning house with a quiet upper floor, A Russian production host with a public consultation room, A Russian transformable hall: seating rule changes the layout, Check occupied states before retaining the room, Choose a plan family from the relationships, Construct a clear-area fit with explicit wall reservations, Construct a room that can be used (+7 more)
 
-### Community 94 - "Adapter design and workflow verification"
-Cohesion: 0.36
-Nodes (5): Explicit destination and execution environment before adapter changes, Domain criteria, native behavior and implementation at the selected target, Evidence and recommendation for investigation alone versus verification and handoff for a build, One operation map and a repeatable check for each claimed effect, Connected operations for a typical complete workflow within the granted scope
+### Community 96 - "Graphify semantic fragment validation"
+Cohesion: 0.16
+Nodes (14): Inputs and outputs, Exact semantic selection and full structural inventory verification, Confidence scores and rationale for inferred or ambiguous relations, Both endpoint sources required for cross-source inference, Exact source quotes with a primary anchor inside the assigned location, Hashed reading ranges covering each source exactly through EOF, Range receipts with reading outcomes, provenance and unknown usage, reject_partial() (+6 more)
 
-### Community 95 - "Revit graphic override tests"
+### Community 97 - "Revit graphic override tests"
 Cohesion: 0.19
 Nodes (3): Eid, Fill, OverrideTests
 
-### Community 96 - "Graph staging workflow inputs"
+### Community 98 - "GitHub Actions graph staging adapter"
+Cohesion: 0.34
+Nodes (12): baseline_receipt(), commit(), copy_paths(), git(), main(), real_path(), relative(), selection() (+4 more)
+
+### Community 99 - "Graph staging workflow inputs"
 Cohesion: 0.14
 Nodes (14): default, description, type, description, type, description, type, baseline_artifact (+6 more)
 
-### Community 97 - "Envelope assemblies and connected junctions"
+### Community 100 - "Graph construction and semantic evidence procedure"
+Cohesion: 0.14
+Nodes (13): Assemble and interpret the mixed result, Build and inspect the structural baseline, Build graph evidence, Explicit boundaries for excluded and third-party inputs, Interpretation bound to membership and evidence, Structural coverage and source-level inspection, Completed negative findings and failed work, Cross-range ownership reconciliation (+5 more)
+
+### Community 101 - "Project context and source ownership"
+Cohesion: 0.14
+Nodes (13): 1. Locate the task and current scope, 2. Form a useful project view, 3. Follow the authoritative route, 4. Resolve contradictions and derived evidence, 5. Stop at sufficient context and answer, Knowledge owner, evidence and correction destination, Resolution by scope and subject authority, Direct-source recovery and bounded reuse (+5 more)
+
+### Community 102 - "Envelope assemblies and connected junctions"
 Cohesion: 0.14
 Nodes (14): Adapt the family to climate, use and works, Assign control functions before drawing layer order, Base and ground contact, Choose a system family, Climate, exposure and envelope continuity, Compatibility, movement and replaceability, Contents, Develop four connected junctions (+6 more)
 
-### Community 98 - "Russian noise and vibration standards"
+### Community 103 - "Russian noise and vibration standards"
 Cohesion: 0.14
 Nodes (14): gost-12-1-003-2014, gost-12-1-012-2004, gost-23337-2014, gost-28100-2007, gost-30434-96, gost-31338-2022, gost-31350-2007, gost-31351-2007 (+6 more)
 
-### Community 99 - "Graph refresh and local test command lines"
-Cohesion: 0.21
-Nodes (7): main(), Fragment manifest with a 16 MiB limit and relative path resolution, parse_args(), execute(), main(), run_group(), check()
-
-### Community 101 - "Revit block reuse and spreadsheet presets"
+### Community 105 - "Revit block reuse and spreadsheet presets"
 Cohesion: 0.15
 Nodes (13): Borrowing, Canonical block structure, Inputs, Library inclusion, Library tooling, Migrate a local block, Procedure, Result and completion (+5 more)
 
-### Community 102 - "Managed Graphify launcher tests"
+### Community 106 - "Revit connector and identity test fixtures"
+Cohesion: 0.21
+Nodes (4): Connector, xyz(), connector(), Obj
+
+### Community 107 - "Context review and graph evidence sampling"
+Cohesion: 0.15
+Nodes (12): 1. Set review scope and evidence, 2. Check usefulness and accuracy, 3. Review graph currency, coverage and a representative answer, 4. Return actionable findings, Boundaries of a review verdict, Preservation of local adaptations, Distinction between stale evidence and limited coverage, Representative questions before navigation (+4 more)
+
+### Community 108 - "Managed Graphify launcher tests"
 Cohesion: 0.19
 Nodes (3): EntryPointTests, NativeHtmlTests, WindowsDiscoveryTests
 
-### Community 103 - "Hermes API delegation map"
+### Community 109 - "Hermes API delegation map"
 Cohesion: 0.15
 Nodes (12): model_map, delegation, backend, backends, default, options, description, fallback_providers (+4 more)
 
-### Community 104 - "Hermes subscription delegation map"
+### Community 110 - "Hermes subscription delegation map"
 Cohesion: 0.15
 Nodes (12): model_map, delegation, backend, backends, default, options, description, fallback_providers (+4 more)
 
-### Community 105 - "Architecture source migration map"
+### Community 111 - "Architecture source migration map"
 Cohesion: 0.15
 Nodes (13): Action meanings, Architecture path and section migration map, Complete file disposition, Composition and style, Contents, Performance and coordination, Pilot context and anchors, Pilot section map (+5 more)
 
-### Community 106 - "Russian territory and special-condition sources"
+### Community 112 - "Russian territory and special-condition sources"
 Cohesion: 0.15
 Nodes (13): Contents, coverage-and-unresolved-branches, federal-law-33-fz, federal-law-73-fz, federal-law-7-fz, land-code-136-fz, local-discovery-routes, sp-14-13330-2018 (+5 more)
 
-### Community 107 - "Occupied environmental operating states"
+### Community 113 - "Occupied environmental operating states"
 Cohesion: 0.15
 Nodes (13): Check the retained interface and its limits, Compare physical alternatives, Contents, Define the occupied condition and its dependencies, Develop states that can actually coexist, Environmental operating states and inclusive control, Fixed study inputs and first failure, Make changeover usable and failure explicit (+5 more)
 
-### Community 108 - "Russian HVAC operation and repair sources"
+### Community 114 - "Russian HVAC operation and repair sources"
 Cohesion: 0.15
 Nodes (13): sp-303, sp-306, sp-307, sp-319, sp-324, sp-368, sp-372, sp-374 (+5 more)
 
-### Community 109 - "MCP snapshot and pagination checks"
+### Community 115 - "MCP snapshot and pagination checks"
 Cohesion: 0.27
 Nodes (5): Page, check_catalogue(), collect(), snapshot(), Protocol
 
-### Community 110 - "DOCX toolkit commands and helpers"
+### Community 116 - "DOCX toolkit commands and helpers"
 Cohesion: 0.17
 Nodes (12): Apply-preset, CLI, Dependencies and execution, Extract-preset, Importable helpers, Inspect, Limits, Maintenance checks (+4 more)
 
-### Community 111 - "Revit view frames and linked box transforms"
+### Community 117 - "PDF survey and region extraction"
+Cohesion: 0.26
+Nodes (4): box(), plain(), recognize(), survey()
+
+### Community 118 - "Revit CLR reflection test doubles"
+Cohesion: 0.18
+Nodes (4): DeclaredMetadata, ElementNameDescriptor, PropertyMetadata, ReflectionFlags
+
+### Community 119 - "Graph maintenance, replanning and recovery"
 Cohesion: 0.17
-Nodes (11): Adaptation and limits, Check coverage, Contents, Contract, Explicit view frames and linked bounding boxes, Implementation, Inputs and outputs, Provenance (+3 more)
+Nodes (11): Assess the previous generation, Exact artifact bytes from verified inputs, Conservative dependency ownership, Remote inspection and forward-only recovery, Full replan after selection or policy changes, Maintain graph evidence, Canonical no-op and byte preservation, Re-read and reconcile current evidence (+3 more)
 
-### Community 112 - "Physical HVAC ports and network passages"
-Cohesion: 0.15
-Nodes (12): Adaptation and limits, Check coverage, Contract, Implementation, Inputs and outputs, Physical port snapshot, Provenance, Purpose (+4 more)
-
-### Community 113 - "Skills repository ownership and reading routes"
+### Community 120 - "Skills repository ownership and reading routes"
 Cohesion: 0.17
 Nodes (12): Adopt or update context in another project, Change a shared method or investigate a tool failure, Components and relationships, Coordinate execution and independent review, Establish current work or accepted behavior, Knowledge ownership and material boundaries, Project context — Skills, Purpose and project view (+4 more)
 
-### Community 114 - "HVAC calculator inputs and verification"
-Cohesion: 0.17
-Nodes (11): inputs(), relative(), Invocation and scope, mix, peak, Preliminary HVAC calculators, return, section (+3 more)
-
-### Community 116 - "Architecture method exercises"
+### Community 122 - "Architecture method exercises"
 Cohesion: 0.17
 Nodes (12): Architecture method exercises, Changed-input exercises, Contents, Core and ground-route changes, Coursework review checklist, Coursework source boundaries, Individual house — D1–D8, Navigation exercises (+4 more)
 
-### Community 117 - "Baroque and Art Nouveau design methods"
+### Community 123 - "Baroque and Art Nouveau design methods"
 Cohesion: 0.17
 Nodes (12): Adapt the direction to another commission, Adaptation by use, site and means, Art Nouveau, Baroque, Baroque and Art Nouveau, Choose between the directions, Classification and useful distinctions, Classification and variants (+4 more)
 
-### Community 118 - "Architectural design development and correction"
+### Community 124 - "Architectural design development and correction"
 Cohesion: 0.17
 Nodes (12): Carry the idea into spatial decisions, Choose sections that test the solution, Contents, Coordinate elevations without copying partitions, Design development and architectural correction, Develop assembly and construction intent, Establish datums and dimension meanings, Fit rooms and operations inside the floor (+4 more)
 
-### Community 119 - "Russian architectural documentation framework"
+### Community 125 - "Russian architectural documentation framework"
 Cohesion: 0.17
 Nodes (12): Contents, coverage-and-application-mechanism, Federal framework and documentation, fz-169-architectural-activity, fz-384-building-safety, fz-653-building-safety-reform, gost-21-501-2018, gost-r-21-101-2026 (+4 more)
 
-### Community 120 - "Pinned architecture sources"
+### Community 126 - "Pinned architecture sources"
 Cohesion: 0.17
 Nodes (12): Comparison and data, Composition and style, Contents, Documentation coordination, Excluded and unresolved material, Pack A, Pack C, Performance and coordination (+4 more)
 
-### Community 121 - "Russian HVAC catalog for transport and underground facilities"
+### Community 127 - "Russian HVAC catalog for transport and underground facilities"
 Cohesion: 0.17
 Nodes (12): sp-113, sp-120, sp-122, sp-380, sp-395, sp-417, sp-462, sp-463 (+4 more)
 
-### Community 122 - "Russian HVAC catalog for healthcare and social care"
+### Community 128 - "Russian HVAC catalog for healthcare and social care"
 Cohesion: 0.17
 Nodes (12): sp-141, sp-142, sp-143, sp-144, sp-145, sp-146, sp-147, sp-148 (+4 more)
 
-### Community 124 - "Integration implementation and diagnostics profiles"
-Cohesion: 0.17
-Nodes (6): Diagnose a broken integration, Build the adapter, Programmatic interfaces, .NET profile, Rust profile, TypeScript profile
-
-### Community 125 - "Editable Word document components"
+### Community 130 - "Editable Word document components"
 Cohesion: 0.18
 Nodes (11): Appendices and wide material, Data tables, Editable components, Fields and navigation, Formulas, Headings and section transitions, Images and captions, Layout tables (+3 more)
 
-### Community 126 - "Native DOCX mechanics"
+### Community 131 - "Native DOCX mechanics"
 Cohesion: 0.18
 Nodes (11): DOCX mechanics, Fields, bookmarks and equations, Images, Numbering, Package and relationships, Revisions and other stories, Sections, Source-aware validation (+3 more)
 
-### Community 127 - "Synthetic PDF scale fixtures"
+### Community 132 - "Synthetic PDF scale fixtures"
 Cohesion: 0.22
 Nodes (3): pdf_dict(), viewport(), units()
 
-### Community 128 - "PowerPoint source mapping and edits"
+### Community 133 - "PowerPoint template mapping and protected edits"
 Cohesion: 0.22
-Nodes (7): Targeted edits, Source and layout, Source decisions, Editable presentations, Content owner for checked figures and spreadsheet workflow for recalculation, Protected slide objects and verification after each write on a copy, Master and layout mapping for template adaptation
+Nodes (7): Targeted edits, Source and layout, Source decisions, Editable presentations, Content owner supplies checked figures; spreadsheet workflow recalculates, PDF workflow checks export, Protected slide objects and verification after each write on a separate copy, Master and layout mapping for template adaptation
 
-### Community 129 - "Graph workflow input bindings"
+### Community 134 - "Graph workflow input bindings"
 Cohesion: 0.18
 Nodes (11): GRAPH_BASELINE_ARTIFACT, GRAPH_BASELINE_RUN, GRAPH_EVIDENCE_COMMIT, GRAPH_EVIDENCE_PATH, GRAPH_EVIDENCE_REPOSITORY, GRAPH_PHASE, GRAPH_POLICY, GRAPH_TARGET_REF (+3 more)
 
-### Community 130 - "Cross-repository graph integrity probes"
-Cohesion: 0.24
-Nodes (10): Bind cross-repository inputs to commits, block(), check_cross_guards(), checked(), pair(), check_guide_cross(), check_investigation(), forbidden() (+2 more)
+### Community 135 - "Graphify runtime and publication profile"
+Cohesion: 0.18
+Nodes (10): CRLF normalization with BOM, lone CR and final newline preservation, Cross-host reuse tied to snapshot, profile and structural binding, Project exclusions and Graphify ignore rules for first-party text, Graphifyy 0.9.103 and the upstream commit behind the graphify CLI, Linux CPython 3.12 and Windows CPython 3.13 in UTF-8 mode, Publication and rollback outside the managed launcher, Unsupported native line-break coverage for residual carriage returns, Resource limits as policy inputs to reassessment (+2 more)
 
-### Community 131 - "Quarter and public-space design"
+### Community 136 - "Graphify build contract and sealing checks"
+Cohesion: 0.18
+Nodes (10): Cross-shard reference checks against structural and semantic IDs, Exact LF range coverage through EOF, including empty inputs, Evidence from both sources for inferred and ambiguous links, Directed evidence and embedded HTML checks after reload, Generation markers before final sibling hashes in JSON, Community labels bound to input, evidence and exact membership, Confidence by Markdown symbol qualification, Parser recovery as a barrier to sealing (+2 more)
+
+### Community 137 - "Graph refresh, deletion evidence and publication checks"
+Cohesion: 0.18
+Nodes (10): All-source dependencies by default and reviewed local exceptions, Proof of inventory exclusion before acquiring the publication lock, Raw Git blob and canonical text checks before publication, Fresh structure plus the complete retained and new semantic set, Full structural rebuild after input changes, Original payloads and dependency evidence retained inside the trio, Local advisory locking and a Git lease for competing ref writers, Immutable trio verification and remote inspection after uncertain pushes (+2 more)
+
+### Community 138 - "Material organization and Codex work routing"
+Cohesion: 0.16
+Nodes (10): Design the structure, Execute an agreed migration, Inventory existing material, Organize existing material, Review an existing result, Codex, Context and evidence, Independent working chats (+2 more)
+
+### Community 139 - "Quarter and public-space design"
 Cohesion: 0.18
 Nodes (11): Contents, Fit outdoor play and sport, Give mixed activities usable addresses, Keep public, private and service journeys continuous, Make each phase an operable place, Organize several plots around an open-space hierarchy, Quarter and public space, Reconcile ground use without double counting (+3 more)
 
-### Community 132 - "Site method geometry tests"
+### Community 140 - "Site method geometry tests"
 Cohesion: 0.25
 Nodes (4): point_segment_distance(), polygon_distance(), rectangle(), SiteMethodsTests
 
-### Community 133 - "Selected architecture library readings"
+### Community 141 - "Selected architecture library readings"
 Cohesion: 0.18
 Nodes (11): Architecture library selected content, Constructive, environmental and operational continuation, Contents, Furnished dwellings and stair-section continuation, Ground, frame and core selections, Programming and spatial-design continuation, Role and local use, Roof structure and enclosure selections (+3 more)
 
-### Community 134 - "Russian HVAC catalog for industry and storage"
+### Community 142 - "Russian HVAC catalog for industry and storage"
 Cohesion: 0.18
 Nodes (11): sp-105, sp-106, sp-107, sp-108, sp-109, sp-302, sp-44, sp-492 (+3 more)
 
-### Community 135 - "Russian HVAC catalog for cultural and sports venues"
+### Community 143 - "Russian HVAC catalog for cultural and sports venues"
 Cohesion: 0.18
 Nodes (11): sp-285, sp-309, sp-310, sp-332, sp-383, sp-390, sp-391, sp-397 (+3 more)
 
-### Community 136 - "Russian heat metering and controls records"
+### Community 144 - "Russian heat metering and controls records"
 Cohesion: 0.18
 Nodes (11): gost-en-50491-4-1-2018, gost-en-50491-5-1-2015, gost-en-50491-5-2-2015, gost-en-50491-5-3-2014, gost-r-51649-2014, gost-r-58417-2019, gost-r-70384-2022, gost-r-en-1434-6-2011 (+3 more)
 
-### Community 137 - "Academic Word typography"
+### Community 145 - "Academic Word typography"
 Cohesion: 0.20
 Nodes (9): Academic style preset, Adaptation, Composition, Dependencies, Parameters, Preview, Provenance, Purpose (+1 more)
 
-### Community 138 - "Corporate Word reports"
+### Community 146 - "Corporate Word reports"
 Cohesion: 0.20
 Nodes (9): Adaptation, Composition, Corporate style preset, Dependencies, Parameters, Preview, Provenance, Purpose (+1 more)
 
-### Community 139 - "Minimal Word styling"
+### Community 147 - "Minimal Word styling"
 Cohesion: 0.20
 Nodes (9): Adaptation, Composition, Dependencies, Minimal style preset, Parameters, Preview, Provenance, Purpose (+1 more)
 
-### Community 140 - "Technical Word reports"
+### Community 148 - "Technical Word reports"
 Cohesion: 0.20
 Nodes (9): Adaptation, Composition, Dependencies, Parameters, Preview, Provenance, Purpose, Semantic roles (+1 more)
 
-### Community 143 - "Revit automation diagnosis and repair"
-Cohesion: 0.20
-Nodes (8): Adaptation, Inputs, Procedure, Result and completion, Diagnostics, Inputs, Procedure, Result and completion
+### Community 152 - "Workbook design and local format tests"
+Cohesion: 0.47
+Nodes (3): Create, borrow, adapt and visualize, Additional native cases, Synthetic branch schedule
 
-### Community 146 - "Graph staging job controls"
+### Community 154 - "Graph staging job controls"
 Cohesion: 0.20
 Nodes (9): jobs, stage, name, permissions, actions, contents, if, runs-on (+1 more)
 
-### Community 147 - "Graph artifact and checkout options"
+### Community 155 - "Graph artifact and checkout options"
 Cohesion: 0.20
 Nodes (10): with, digest-mismatch, github-token, if-no-files-found, name, path, persist-credentials, ref (+2 more)
 
-### Community 148 - "Graphify runtime and source coverage"
+### Community 156 - "Graph view selection and separate export"
+Cohesion: 0.20
+Nodes (9): Aggregation losses and encoding limits, Observed graph drawing and interaction, Immutable inputs for managed composition, Create a scoped cross-repository view, Inspect and export graph views, Inspect presentation against evidence, Cross-project source identity after reload, Fresh destinations and input fingerprints (+1 more)
+
+### Community 157 - "Graph navigation and source verification"
+Cohesion: 0.20
+Nodes (9): Choose the method that answers the question, Directed paths and containment exceptions, Follow sources and answer, Matched direct-source comparison, Community rankings as navigation hints, Read graph evidence, Select a verified input, Managed reads without learning sidecars (+1 more)
+
+### Community 158 - "Project context map template"
+Cohesion: 0.20
+Nodes (9): Components and relationships, Knowledge ownership and authority, Material scopes and constraints, Project context — `<project name>`, Purpose and project view, Reading routes, `<real project question or task>`, Reference evidence and material gaps (+1 more)
+
+### Community 159 - "Graphify runtime and source coverage"
 Cohesion: 0.20
 Nodes (10): Canonical text and runtime identity, Contents, Graphify: technical profile, Managed entry point, Prepare and verify the structural environment, Source and supported profile, Source inventory and coverage, Source ledger (+2 more)
 
-### Community 149 - "Hermes delegation and ownership cases"
+### Community 160 - "Graph export data and provenance limits"
 Cohesion: 0.20
-Nodes (9): C27, C28, C29, C30, C31, C39, C40, C41 (+1 more)
+Nodes (9): Loss of internal and opposing arcs in aggregate HTML, Browser rendering dependencies on JavaScript and pinned vis-network, Source ancestry and artifact, source and configuration blob checks, Obsidian and wiki ownership of generated note destinations, GraphML omission of origin and conversion of nested evidence, Two to four tagged local Git inputs with explicit artifact commits, Repository and commit context for nested evidence and external joins, Directed parallel arc preservation with MultiDiGraph (+1 more)
 
-### Community 150 - "Territorial service capacity allocation"
+### Community 161 - "Managed graph read interface and traversal limits"
+Cohesion: 0.20
+Nodes (9): Limits of hub and component evidence for architectural claims, Undirected context traversal with a nonseed hub cutoff, Mutually exclusive fragment arguments and path manifest, Explicit relation selection for reverse impact analysis, Requested source coverage classified as covered, inventory-only or outside, Implied symbol-to-file containment hop in directed path search, Runtime failure before graph assessment, Validated in-memory reads without query stamps or learning sidecars (+1 more)
+
+### Community 162 - "Orchestration decision and evidence fixtures"
+Cohesion: 0.20
+Nodes (4): Codex decision criteria, Delegation decision criteria, Evidence and stopping, Orchestration checks
+
+### Community 163 - "Territorial service capacity allocation"
 Cohesion: 0.20
 Nodes (10): Allocate without double credit, Build actual route eligibility, Changed access, parcel or population, Contents, Define demand and capacity on the same basis, Derive a floor and site reservation for education, Fit the facility parcel and recount the quarter, Source boundary and related decisions (+2 more)
 
-### Community 151 - "Architectural presentation techniques"
+### Community 164 - "Architectural presentation techniques"
 Cohesion: 0.20
 Nodes (10): Choose a useful representation, Contents, Inspect and correct, Presentation and optional visual techniques, What do scale and precision actually promise?, What must the selected view reveal?, When raster is requested or used, When SVG is requested or used (+2 more)
 
-### Community 152 - "Applicability of Russian architectural requirements"
+### Community 166 - "Applicability of Russian architectural requirements"
 Cohesion: 0.20
 Nodes (10): Apply a verified seating provision, Apply the route to a bounded change, Choose the area and capacity basis, Classify use and works before applying a rule, Contents, Evidence limits for these adaptations, Resolve entrances, routes and mixed uses, Russian source selection (+2 more)
 
-### Community 153 - "Russian architecture normative catalog"
+### Community 167 - "Russian architecture normative catalog"
 Cohesion: 0.20
 Nodes (10): Contents, Coverage and date, Coverage matrix, Critical evidence dispositions, Maintain the catalog, Official discovery sources, Read a record, Russian normative catalog (+2 more)
 
-### Community 154 - "Daylight, views and occupied comfort"
+### Community 168 - "Daylight, views and occupied comfort"
 Cohesion: 0.20
 Nodes (10): Construct a finite-canopy ray check, Contents, Daylight, view and occupied comfort, Fit Russian room conditions without merging their tests, Generate room and section schemes, Occupied daylight, view and control, Provenance and use limits, Related decisions (+2 more)
 
-### Community 155 - "Multi-building direct-sun analysis"
+### Community 169 - "Multi-building direct-sun analysis"
 Cohesion: 0.20
 Nodes (10): Change height, position and resolution, Combine buildings and bound the result, Construct the shadow and test one ray, Contents, Define receivers, solids and time, Find complete intervals for a declared solar model, Multi-building shadows and direct-sun intervals, Propagate the architectural decision (+2 more)
 
-### Community 156 - "Markdown table continuity tests"
-Cohesion: 0.29
-Nodes (5): orphan_table_rows(), cells(), header_at(), outer_row(), TableContinuityTests
-
-### Community 157 - "Russian HVAC catalog for public and tall buildings"
+### Community 170 - "Russian HVAC catalog for public and tall buildings"
 Cohesion: 0.20
 Nodes (10): sp-117, sp-118, sp-152, sp-160, sp-267, sp-321, sp-400, sp-464 (+2 more)
 
-### Community 158 - "Technical regulations in the Russian HVAC catalog"
+### Community 171 - "Technical regulations in the Russian HVAC catalog"
 Cohesion: 0.20
 Nodes (10): tr-004, tr-010, tr-012, tr-016, tr-020, tr-032, tr-037, tr-043 (+2 more)
 
-### Community 159 - "CLI, MCP and Python integration profiles"
-Cohesion: 0.22
-Nodes (6): Command-line interface, Design for repeated calls, Enforce the advertised contract, MCP adapter, Use an existing server, Python profile
-
-### Community 160 - "PDF form preflight and filling"
+### Community 172 - "PDF form preflight and filling"
 Cohesion: 0.33
 Nodes (4): fields(), fill(), preflight(), forms()
 
-### Community 161 - "PDF page assembly and revision tests"
+### Community 173 - "PDF page assembly and revision tests"
 Cohesion: 0.28
 Nodes (6): assemble(), save(), summary(), album(), check(), geometry()
 
-### Community 162 - "Material and sheet fingerprints"
+### Community 174 - "Material and sheet fingerprints"
 Cohesion: 0.22
 Nodes (8): compare(), fingerprint(), Coordinated task drafts, Deletion, retry and download, Journal schema and ordinary publication, Materials, Select the operation and scope, Validate inputs and deduplicate
 
-### Community 163 - "PowerPoint research briefings"
+### Community 175 - "PowerPoint research briefings"
 Cohesion: 0.22
 Nodes (9): Adaptation, Composition, Dependencies, Parameters, Preview, Provenance, Purpose, Research briefing (+1 more)
 
-### Community 164 - "PowerPoint decision briefings"
+### Community 176 - "PowerPoint decision briefings"
 Cohesion: 0.22
 Nodes (9): Adaptation, Composition, Dependencies, Management report, Parameters, Preview, Provenance, Purpose (+1 more)
 
-### Community 165 - "PowerPoint single-measure comparisons"
+### Community 177 - "PowerPoint single-measure comparisons"
 Cohesion: 0.22
 Nodes (9): Adaptation, Composition, Dependencies, Parameters, Preview, Provenance, Purpose, Semantic roles (+1 more)
 
-### Community 166 - "PowerPoint engineering reviews"
+### Community 178 - "PowerPoint engineering reviews"
 Cohesion: 0.22
 Nodes (9): Adaptation, Composition, Dependencies, Parameters, Preview, Provenance, Purpose, Semantic roles (+1 more)
 
-### Community 167 - "Bounded graph traversal in Revit"
+### Community 179 - "Bounded graph traversal in Revit"
 Cohesion: 0.22
 Nodes (9): Adaptation and limits, Bounded graph traversal with shared ownership, Check coverage, Contents, Contract, Implementation, Inputs and outputs, Provenance (+1 more)
 
-### Community 168 - "Explicit CLR property access in Revit"
+### Community 180 - "Explicit CLR property access in Revit"
 Cohesion: 0.22
 Nodes (9): Adaptation and limits, Check coverage, CLR property access through an explicit declaration, Contents, Contract, Implementation, Inputs and outputs, Provenance (+1 more)
 
-### Community 169 - "Exact Revit family and type matching"
+### Community 181 - "Exact Revit family and type matching"
 Cohesion: 0.22
 Nodes (9): Adaptation and limits, Check coverage, Contents, Contract, Element identity and exact type lookup, Implementation, Inputs and outputs, Provenance (+1 more)
 
-### Community 170 - "Revit native transaction receipts"
+### Community 182 - "Revit native transaction receipts"
 Cohesion: 0.22
 Nodes (9): Adaptation and limits, Check coverage, Contents, Contract, Implementation, Inputs and outputs, Native transaction with verification receipt, Provenance (+1 more)
 
-### Community 171 - "Revit connector size signatures"
+### Community 183 - "Revit connector size signatures"
 Cohesion: 0.22
 Nodes (9): Adaptation and limits, Canonical connector size signatures, Check coverage, Contents, Contract, Implementation, Inputs and outputs, Provenance (+1 more)
 
-### Community 172 - "Revit MEP insulation and lining mapping"
+### Community 184 - "Revit MEP insulation and lining mapping"
 Cohesion: 0.22
 Nodes (9): Adaptation and limits, Check coverage, Contents, Contract, Implementation, Inputs and outputs, Map actual MEP insulation and lining, Provenance (+1 more)
 
-### Community 173 - "Revit insulation workset correction"
+### Community 185 - "Revit insulation workset correction"
 Cohesion: 0.22
 Nodes (9): Adaptation and limits, Check coverage, Contents, Contract, Correct insulation worksets through their hosts, Implementation, Inputs and outputs, Provenance (+1 more)
 
-### Community 174 - "Revit nested family hierarchy"
+### Community 186 - "Revit nested family hierarchy"
 Cohesion: 0.22
 Nodes (9): Adaptation and limits, Check coverage, Contents, Contract, Implementation, Inputs and outputs, Provenance, Purpose (+1 more)
 
-### Community 175 - "Revit reference level and absolute height"
+### Community 187 - "Revit surface foreground override preparation"
 Cohesion: 0.22
-Nodes (9): Adaptation and limits, Change reference level while preserving absolute height, Check coverage, Contents, Contract, Implementation, Inputs and outputs, Provenance (+1 more)
+Nodes (9): Adaptation and limits, Check coverage, Contents, Contract, Implementation, Inputs and outputs, Preserving graphic override preparation, Provenance (+1 more)
 
-### Community 176 - "Revit annotation preservation"
+### Community 188 - "Scoped Revit stable reference preflight"
 Cohesion: 0.22
-Nodes (8): Adaptation and limits, Check coverage, Contract, Dependent annotation state, Implementation, Inputs and outputs, Provenance, Purpose
+Nodes (9): Adaptation and limits, Check coverage, Contents, Contract, Implementation, Inputs and outputs, Provenance, Purpose (+1 more)
 
-### Community 177 - "Revit view-domain membership"
-Cohesion: 0.22
-Nodes (9): Adaptation and limits, Check coverage, Contents, Contract, Explicit view-domain membership, Implementation, Inputs and outputs, Provenance (+1 more)
-
-### Community 178 - "Excel research observations"
+### Community 189 - "Excel research observations"
 Cohesion: 0.22
 Nodes (9): Academic · research data, Adaptation, Composition, Dependencies, Parameters, Preview, Provenance, Purpose (+1 more)
 
-### Community 179 - "Excel management summaries"
+### Community 190 - "Excel management summaries"
 Cohesion: 0.22
 Nodes (9): Adaptation, Composition, Corporate · management report, Dependencies, Parameters, Preview, Provenance, Purpose (+1 more)
 
-### Community 180 - "Excel working tables"
+### Community 191 - "Excel working tables"
 Cohesion: 0.22
 Nodes (9): Adaptation, Composition, Dependencies, Minimal · working table, Parameters, Preview, Provenance, Purpose (+1 more)
 
-### Community 181 - "Excel engineering calculations"
+### Community 192 - "Excel engineering calculations"
 Cohesion: 0.22
 Nodes (9): Adaptation, Composition, Dependencies, Parameters, Preview, Provenance, Purpose, Semantic roles (+1 more)
 
-### Community 182 - "Graphify exports and namespace views"
+### Community 193 - "Graphify compatibility criteria"
 Cohesion: 0.22
-Nodes (9): Compose a scoped namespace view, Compose from immutable local Git inputs, Contents, Graphify: export and namespace interfaces, HTML and report, Managed separate views, Optional exporters, Source ledger (+1 more)
+Nodes (8): Assess Graphify compatibility, Conclude with current rights, Coverage fixtures and preservation at policy limits, Bidirectional native Linux and Windows checks, Separation of replay, reading and rendering evidence, Scope-specific compatibility verdicts, Recorded semantic integration fixtures, Select checks for the requested guarantees
 
-### Community 183 - "Graphify reuse and publication"
+### Community 194 - "Methodology investigation and evidence controls"
+Cohesion: 0.31
+Nodes (5): Explicit authorization for local cloud-content copies beyond permitted metadata inventory, Choice of diagnosis, transfer assessment, procedure evaluation or evidence interpretation, Agreed map and execution authority for migration, Separate choices for inventory, structure design, authorized migration and outcome review, Model verification and reproducible experiment controls for numerical claims
+
+### Community 195 - "Hermes specialist delegation and source-sharing cases"
 Cohesion: 0.22
-Nodes (9): Assess a previous immutable generation, Contents, Graphify: maintenance and publication interfaces, Input identity and reuse assessment, Portable state and validation API, Prepare exact inputs for publication, Publish a validated trio from an isolated clone, Sealing and publication model (+1 more)
+Nodes (9): C27, C28, C29, C30, C31, C39, C40, C41 (+1 more)
 
-### Community 185 - "Facade panel, joint and opening budget"
+### Community 196 - "Facade panel, joint and opening budget"
 Cohesion: 0.22
 Nodes (9): Carry the budget through the junction, Compare repairs at the actual interface, Contents, Define the protected opening and dimensional chain, Panel, joint and occupied-opening budget, Retest a changed opening, Source and completion boundary, Test installation error and service movement separately (+1 more)
 
-### Community 186 - "Roof span, structure and enclosure"
+### Community 197 - "Roof span, structure and enclosure"
 Cohesion: 0.22
 Nodes (9): Choose a spanning mechanism and its boundaries, Choose where the thermal boundary follows the roof, Contents, Distinguish a ridge board from a supported ridge, Keep the support system connected in three dimensions, Resolve roof water in plan and at the junction, Roof, span and support decisions, Source boundary (+1 more)
 
-### Community 187 - "Vehicle movement and parking geometry"
+### Community 198 - "Vehicle movement and parking geometry"
 Cohesion: 0.22
 Nodes (9): Carry the route through servicing and section, Changed vehicle and entry, Construct and verify a movement, Construct the parking module, Contents, Define the vehicle and the claim, Source boundary and related decisions, Vehicle routes and parking geometry (+1 more)
 
-### Community 188 - "Architectural option comparison"
+### Community 199 - "Architectural option comparison"
 Cohesion: 0.22
 Nodes (9): Check adjacency and access as separate relationships, Compare options consistently, Computational thinking for design decisions, Contents, Evidence and implementation, Frame the question, Generate controllable alternatives, Screen data before translating it into design (+1 more)
 
-### Community 189 - "Russian normative routes by architecture task"
+### Community 200 - "Russian normative routes by architecture task"
 Cohesion: 0.22
 Nodes (9): Contents, Documentation, Environment and interfaces, Existing premises, Russian task-to-record routes, Safety and access, Territory and protection, Use and area (+1 more)
 
-### Community 190 - "Natural exhaust topology"
+### Community 201 - "Natural exhaust topology"
 Cohesion: 0.22
 Nodes (9): Architectural topology of natural exhaust, Broken transfer, cross-connection and changed floor count, Construct supply, transfer and extract chains, Contents, Evidence and related decisions, Reserve shafts, top-floor and roof interfaces, Select the strategy and its boundaries, Separate paths and test possible reversals (+1 more)
 
-### Community 191 - "Exhibition planning and object replacement"
+### Community 202 - "Exhibition planning and object replacement"
 Cohesion: 0.22
 Nodes (9): Choose an object-specific light and enclosure response, Construct viewing and sequence, Contents, Derive the exhibit and audience commitments, Evidence and related decisions, Exhibition: objects, viewers, light and replacement, Original brief and spatial response, Test light exposure and a changed exhibit (+1 more)
 
-### Community 192 - "Housing access and court planning"
+### Community 203 - "Housing access and court planning"
 Cohesion: 0.22
 Nodes (9): Choose a dwelling and access family together, Connect home, court and servicing, Contents, Dwellings, access and the court, Give the dwelling an internal life, Read project examples as evidence, Related section and air decisions, Source boundary (+1 more)
 
-### Community 193 - "Residential section variants"
+### Community 204 - "Residential section variants"
 Cohesion: 0.22
 Nodes (9): Carry wet rooms, shafts and ground through levels, Common fitted unit and regular section, Contents, End variant and changed wall, Evidence and related decisions, Failed rotation and corrected turning section, Recover the baseline and its interfaces, Regular, turning and end residential sections (+1 more)
 
-### Community 194 - "Architecture source roles and authority"
+### Community 205 - "Architecture source roles and authority"
 Cohesion: 0.22
 Nodes (9): Contents, Locality and necessary external evidence, NOAA solar equations, Original local synthesis, Recovered local methods, Russian normative evidence, Source families and resource identities, Source homes (+1 more)
 
-### Community 195 - "Architecture third-party notices"
+### Community 206 - "Architecture third-party notices"
 Cohesion: 0.22
 Nodes (9): Applied site guidance, Claude-skills-for-Computational-Designers, Contents, Housing and exhaust sources, Selected Architecture library literature and course materials, Skills-Architects, Solar occlusion sources, Third-party notices (+1 more)
 
-### Community 196 - "Russian HVAC catalog for housing and accommodation"
+### Community 207 - "Russian HVAC catalog for housing and accommodation"
 Cohesion: 0.22
 Nodes (9): sp-257, sp-376, sp-379, sp-466, sp-54, sp-55, Жильё и размещение, Проверка охвата (+1 more)
 
-### Community 197 - "HVAC requirement selection and verification"
-Cohesion: 0.22
-Nodes (9): Check an air requirement, Choose the text, Extended reading when available, Identify the governing basis, Read and cite, Selecting HVAC requirements, Statutum for HVAC decisions, Turn a provision into a check (+1 more)
-
-### Community 198 - "Skills selection and integration rules"
-Cohesion: 0.25
-Nodes (8): Integration, Reuse and freshness, Skill composition, Skills, Templates, Usage, Verification material, Working on Skills itself
-
-### Community 199 - "Word design selection and typography"
+### Community 208 - "Word design selection and typography"
 Cohesion: 0.25
 Nodes (8): Color and printing, Design system, Font resolution, Four concrete systems, Page roles, Select a design, Type and roles, Typography and composition
 
-### Community 200 - "Word pagination and layout repair"
+### Community 209 - "Word pagination and layout repair"
 Cohesion: 0.25
 Nodes (8): Budget the page, Density, Image quality, Keep meaningful content, Page composition and repair, Reading order, Repair decisions, Select an archetype
 
-### Community 201 - "Revit checked edits and rollback"
+### Community 210 - "Revit checked edits and rollback"
 Cohesion: 0.25
 Nodes (8): Adaptation and limits, Check coverage, Contract, Implementation, Inputs and outputs, Provenance, Purpose, Verified model edits and rollback
 
-### Community 202 - "Revit physical port and joint checks"
+### Community 211 - "Revit physical port and joint checks"
 Cohesion: 0.25
 Nodes (8): Adaptation and limits, Check coverage, Contract, Implementation, Inputs and outputs, Provenance, Purpose, Verify a port or a physical pair
 
-### Community 203 - "Verified Revit parameter writes"
+### Community 212 - "Verified Revit parameter writes"
 Cohesion: 0.25
 Nodes (8): Adaptation and limits, Check coverage, Contents, Contract, Explicit parameter access and verified writes, Implementation, Provenance, Purpose
 
-### Community 204 - "Record interface readback tests"
+### Community 213 - "Record interface readback tests"
 Cohesion: 0.36
 Nodes (3): Inputs and outputs, Interfaces, readback()
 
-### Community 205 - "Revit verified HVAC topology"
+### Community 214 - "Revit verified HVAC topology"
 Cohesion: 0.25
 Nodes (8): Adaptation and limits, Check coverage, Contents, Contract, Implementation, Provenance, Purpose, Verified physical HVAC connectors
 
-### Community 206 - "Revit HVAC connector access"
+### Community 215 - "Revit HVAC connector access"
 Cohesion: 0.25
 Nodes (8): Adaptation and limits, Check coverage, Contract, Implementation, Inputs and outputs, Physical HVAC connectors, Provenance, Purpose
 
-### Community 207 - "Revit fitting verification"
+### Community 216 - "Revit physical port snapshots"
+Cohesion: 0.25
+Nodes (8): Adaptation and limits, Check coverage, Contract, Implementation, Inputs and outputs, Physical port snapshot, Provenance, Purpose
+
+### Community 217 - "Revit fitting verification"
 Cohesion: 0.25
 Nodes (8): Adaptation and limits, Check coverage, Contract, Fitting checks, Implementation, Inputs and outputs, Provenance, Purpose
 
-### Community 208 - "Revit takeoff alignment and location"
+### Community 218 - "Revit takeoff alignment and location"
 Cohesion: 0.25
 Nodes (8): Adaptation and limits, Check coverage, Contract, Implementation, Inputs and outputs, Provenance, Purpose, Takeoff alignment and station
 
-### Community 209 - "Revit direct duct attachment"
+### Community 219 - "Revit direct duct attachment"
 Cohesion: 0.25
 Nodes (8): Adaptation and limits, Check coverage, Contract, Direct duct attachment, Implementation, Inputs and outputs, Provenance, Purpose
 
-### Community 210 - "Native Revit C# fixtures"
+### Community 220 - "Native Revit C# fixtures"
 Cohesion: 0.25
 Nodes (8): Add a native smoke scenario, Baseline fixture, Compatibility and scope, Direct round duct air terminal fixture, Fixture checks, Native C# smoke checks in Revit, Reusing C# blocks, Three fixed joints
 
-### Community 211 - "Revit runtime and API compatibility"
+### Community 221 - "Revit runtime and API compatibility"
 Cohesion: 0.25
 Nodes (8): CLR property binding and inheritance, Compatibility, Evidence boundary, Execution profile, Host adapters, Primary API source, Runtime, Version-specific APIs
 
-### Community 214 - "Experiment design and evidence"
+### Community 225 - "Graph maintenance and Git publication procedure"
+Cohesion: 0.25
+Nodes (8): Assess a previous immutable generation, Contents, Graphify: maintenance and publication interfaces, Portable state and validation API, Prepare exact inputs for publication, Publish a validated trio from an isolated clone, Sealing and publication model, Source ledger
+
+### Community 226 - "Experiment design and evidence"
 Cohesion: 0.25
 Nodes (8): Comparing revisions of a working method, Design the smallest discriminating check, Establish the current operation, Evidence record, Execute or hand off the check, Experiment: design, execution, and evidence, Prepare reproducible execution, Verify data before interpretation
 
-### Community 215 - "Workflow assignment template"
+### Community 227 - "Hermes working-chat lifecycle scenarios"
+Cohesion: 0.25
+Nodes (8): O1, O2, O3, O4, O5, O6, O7, Working chat decisions
+
+### Community 228 - "Workflow assignment template"
 Cohesion: 0.25
 Nodes (8): Boundary, <Execution | Correction> — <Task | Subtask | Pass | Contribution>, Findings to address, Prerequisites, Responsibility and return, Sources, Verification, Work
 
-### Community 216 - "Workflow project template"
+### Community 229 - "Workflow project template"
 Cohesion: 0.25
 Nodes (7): Checkpoints and records, Goal, <Project name>, Responsibility, Result boundary, Scope and constraints, Tasks and sources
 
-### Community 217 - "Timber joints and weathering"
+### Community 230 - "Timber joints and weathering"
 Cohesion: 0.25
 Nodes (8): Choose support topology and visible expression together, Contents, Coordinate grain and differential movement, Keep exposed ends and bases able to shed water and dry, Reserve assembly and replacement access, Source boundary, Timber members, joints and weathering, Worked terrace revision
 
-### Community 218 - "Frame and vertical core coordination"
+### Community 231 - "Frame and vertical core coordination"
 Cohesion: 0.25
 Nodes (8): Carry core routes and support through every level, Choose frame and stability action with the plan, Contents, Fit vertical equipment and maintenance with the core, Frame action, component coordination and vertical cores, Separate coordination pitch, component and occupied clearance, Source boundary, Worked frame and core revision
 
-### Community 219 - "Walls, floors and structural openings"
+### Community 232 - "Walls, floors and structural openings"
 Cohesion: 0.25
 Nodes (8): Contents, Develop a wall opening as support and use, Let different materials move without losing separation, Make wall roles and floor direction agree, Place a floor opening without erasing its support, Source boundary, Walls, floors and openings, Worked revision of a two-storey learning house
 
-### Community 220 - "Building volume and boundary reconciliation"
+### Community 233 - "Building volume and boundary reconciliation"
 Cohesion: 0.25
 Nodes (8): Building volume: boundary, solids and reconciliation, Change the height or boundary, Construct mutually exclusive solids, Contents, Evidence and related decisions, Mixed roof, wing, basement and open court, Prism and clear-space counterexample, Select the requested volume
 
-### Community 221 - "Spatial relationships and movement"
+### Community 234 - "Spatial relationships and movement"
 Cohesion: 0.25
 Nodes (8): Choose how spaces meet, Compose for the actual approach and sequence, Contents, Give the linking space a program and a boundary, Place movement beside through or into a space, Source and use boundary, Spatial relationships and movement, Worked revision of a common room
 
-### Community 222 - "HVAC engineering records and handover"
+### Community 235 - "HVAC engineering records and handover"
 Cohesion: 0.25
 Nodes (8): Calculation record, Commissioning and handover, Drawings and annotations, Engineering records, review and handover, Interface assignments, Review and revision, Schedules and specifications, Two-revision release
 
-### Community 223 - "HVAC physical coordination and revisions"
+### Community 236 - "HVAC physical coordination and revisions"
 Cohesion: 0.25
 Nodes (8): Access and replacement, Bounded revision, Coordination and openings, Equipment arrangement, Insulation and drainage, Outdoor equipment revision, Route geometry, Routes, equipment and physical coordination
 
-### Community 224 - "HVAC air and water distribution networks"
+### Community 237 - "HVAC air and water distribution networks"
 Cohesion: 0.25
 Nodes (8): Air and water distribution networks, Balancing, Fan and pump selection, Flow sections, Junction and machine duty, Parallel paths, Pressure loss, Valve and pump iteration
 
-### Community 225 - "Visible PDF effect test"
+### Community 238 - "Visible PDF effect test"
 Cohesion: 0.39
 Nodes (4): check_move(), Delivery, inspect_output(), issue()
 
-### Community 226 - "Word templates and existing document editing"
+### Community 239 - "Word templates and existing document editing"
 Cohesion: 0.29
 Nodes (7): Content mapping, Facts versus design, Inspect before selecting an edit route, Preserve complex structures, Reuse styles safely, Templates and existing documents, Verify according to route
 
-### Community 227 - "Word visual acceptance"
+### Community 240 - "Word visual acceptance"
 Cohesion: 0.29
 Nodes (7): Content gate, Inspect all latest pages, Library sample verification, Render and verify, Render contract, Structural gate, Template application test
 
-### Community 228 - "Revit MEP installation and joints"
+### Community 241 - "Revit MEP installation and joints"
 Cohesion: 0.29
 Nodes (7): Continuous duct runs, Direct air terminals on round ducts, External joints, Fitting installation, MEP installation and joints, Size groups for connector-based operations, Takeoff alignment and attachment
 
-### Community 230 - "Graph staging workflow steps"
+### Community 245 - "Graph staging workflow steps"
 Cohesion: 0.29
 Nodes (7): steps, id, if, name, run, shell, uses
 
-### Community 231 - "Linux graph preparation and reuse"
+### Community 246 - "Directed Graphify paths and route regression checks"
 Cohesion: 0.29
-Nodes (7): Build a project graph on Linux or a cloud worker, Build and read in one Linux session, Contents, GitHub Actions, Prepare the host and choose the target, Retain the result and repeat work, Select a bounded project policy
+Nodes (3): directed_path(), Eight-hop limit on directed shortest paths, NativePathTests
 
-### Community 232 - "Graph refresh checkpoints"
+### Community 247 - "Graph refresh checkpoints"
 Cohesion: 0.29
 Nodes (7): Structural receipt and live source agreement before assembly, Community membership awaiting interpretation, Plan agreement with scope, authority sources and expected profile, refresh(), Early return before staging and separation from sources, previous trio and tools, Canonical trio and source snapshot checks in a fresh assembly directory, Structural baseline and profile awaiting semantic reading
 
-### Community 233 - "Hermes execution profiles and working chats"
+### Community 248 - "Methodology result template"
+Cohesion: 0.29
+Nodes (6): Basis, Conclusion on the question, Credibility, Further action, Observations, Result <check_id>: <name>
+
+### Community 249 - "Hermes execution profiles and working chats"
 Cohesion: 0.29
 Nodes (7): Choose the Hermes route, Context and evidence, Hermes Agent, Install or repair, Operate a same-profile minion, Select a route, Specialists and working chats
 
-### Community 234 - "Linear execution and responsibility"
+### Community 250 - "Linear execution and responsibility"
 Cohesion: 0.29
 Nodes (7): Apply a change, Automatic effects, Dependencies, Execution and responsibility, Parent and sub-issue defaults, Read the team's workflow, When the owner must act
 
-### Community 235 - "Quarter massing comparison"
+### Community 251 - "Quarter massing comparison"
 Cohesion: 0.29
 Nodes (7): A. Three corner buildings, B. Six straight buildings, Contents, Methods and provenance, Quarter massing at equal floor area and footprint, Reconcile the ground and test two changes, Shared geometry and area basis
 
-### Community 236 - "Casa Batlló architectural analysis"
+### Community 252 - "Casa Batlló architectural analysis"
 Cohesion: 0.29
 Nodes (7): A small changed brief, Casa Batlló: adapting a house through space and craft, Classification and historical context, Contents, Evidence and limits, Read the mechanisms and their limits, What was inspected
 
-### Community 237 - "San Carlo alle Quattro Fontane architectural analysis"
+### Community 253 - "San Carlo alle Quattro Fontane architectural analysis"
 Cohesion: 0.29
 Nodes (7): A small changed brief, Contents, Evidence and limits, Identity and historical limits, Interpretation and competing explanations, San Carlo alle Quattro Fontane: a bounded object reading, What the inspected material supports
 
-### Community 238 - "Pantheon architectural analysis"
+### Community 254 - "Pantheon architectural analysis"
 Cohesion: 0.29
 Nodes (7): Architectural interpretation, Arrangement observed in the inspected representations, Contents, Corrections and reuse limits, Identity and evidence, Original transfer, failed version and correction, Pantheon: a directed threshold and a central room
 
-### Community 239 - "Villa La Rotonda architectural analysis"
+### Community 255 - "Villa La Rotonda architectural analysis"
 Cohesion: 0.29
 Nodes (7): Architectural interpretation, Arrangement observed and reported, Contents, Corrections and reuse limits, Identity and evidence, Original transfer, failed version and correction, Villa La Rotonda: a common center and differentiated edges
 
-### Community 240 - "Architectural style and precedent transfer"
+### Community 256 - "Architectural style and precedent transfer"
 Cohesion: 0.29
 Nodes (7): Compare directions through the same brief, Contents, Read an object before classifying it, Separate a family from its variations, Sources and reproduction boundary, Style, precedent and adaptation, Transfer a mechanism into a changed brief
 
-### Community 241 - "Adaptation of existing buildings"
+### Community 257 - "Adaptation of existing buildings"
 Cohesion: 0.29
 Nodes (7): Choose retain, repair or replace against the changed use, Connect replacement work to the actual retained substrate, Contents, Existing buildings and constructive adaptation, Source boundary, Test occupied work as a succession of usable states, Turn partial survey into conditional commitments
 
-### Community 242 - "Basements and neighboring ground support"
+### Community 258 - "Basements and neighboring ground support"
 Cohesion: 0.29
 Nodes (7): Contents, Decide what actually needs to be below ground, Ground, basement and neighboring support, Keep support, soil retention and water control distinct, Map neighboring ground and construction dependencies, Source boundary, Worked revision of a sloping-site annex
 
-### Community 243 - "Architectural site and context"
+### Community 259 - "Architectural site and context"
 Cohesion: 0.29
 Nodes (7): Choose how the building meets its edges, Compose entrance, threshold and outdoor room, Contents, Let topography and servicing shape the section, Read the site as relationships, Site and context, Translate climate and parcel inputs into site moves
 
-### Community 244 - "Housing area and massing allocation"
+### Community 260 - "Housing area and massing allocation"
 Cohesion: 0.29
 Nodes (7): Allocate housing area to footprints and storeys, Allocate length and storeys, Contents, Establish the area target, Evidence and related decisions, Replace assumptions with section evidence, Worked mixed-height allocation
 
-### Community 245 - "Occupied room fit across changing states"
+### Community 261 - "Occupied room fit across changing states"
 Cohesion: 0.29
 Nodes (7): Contents, Correct an L-shaped studio without borrowing area, Define the geometry and the state, Evidence, related decisions and limits, Fit an occupied room across changing states, Retest time, fixed constraints and a changed load, Test containment, overlap and a complete move
 
-### Community 246 - "Architecture link checks"
-Cohesion: 0.38
-Nodes (3): anchors(), heading_bases(), prose()
-
-### Community 247 - "Architecture method selection"
+### Community 262 - "Architecture method selection"
 Cohesion: 0.29
 Nodes (7): Architecture, Choose the operation, Completion and integration, Contents, Load knowledge by question, Shared design contract, Tools
 
-### Community 248 - "HVAC demand, zoning and thermal loads"
+### Community 263 - "Preliminary HVAC calculation methods and verification"
+Cohesion: 0.29
+Nodes (7): peak, Preliminary HVAC calculators, return, section, state, Verification, water
+
+### Community 264 - "HVAC demand, zoning and thermal loads"
 Cohesion: 0.29
 Nodes (7): Choose the service arrangement, Coincident demand, Conditions at the receptor, Demand, zoning and thermal loads, Hourly load ledger, Use and availability, Zone heat balance
 
-### Community 249 - "Russian HVAC catalog for education"
+### Community 265 - "Russian HVAC catalog for education"
 Cohesion: 0.29
 Nodes (7): sp-251, sp-252, sp-278, sp-279, sp-460, sp-535, Образование
 
-### Community 250 - "Smoke control scenarios and acceptance"
+### Community 266 - "Smoke control scenarios and acceptance"
 Cohesion: 0.29
 Nodes (7): Controls and acceptance, Coupled levels and relief, Hot gas path and makeup, Pressure and door states, Scenario matrix, Smoke control, Smoke layer and exhaust
 
-### Community 251 - "Ventilation air paths and terminal selection"
+### Community 267 - "Ventilation air paths and terminal selection"
 Cohesion: 0.29
 Nodes (7): Capture and replacement air, Outdoor air and supply, Outlet selection across modes, Room air distribution, Transfer and natural driving pressure, Ventilation and room air distribution, Zones and air paths
 
-### Community 252 - "Word inspection and review"
+### Community 268 - "Word inspection and review"
 Cohesion: 0.33
 Nodes (6): Compare versions, Edit or review, Extract, Inspect and extract, Inspect, edit and review DOCX, Verify
 
-### Community 253 - "Markdown input to Word"
+### Community 269 - "Markdown input to Word"
 Cohesion: 0.33
 Nodes (5): Inventory and parser, Markdown as creation input, Semantic mapping, Unsupported content, Verify
 
-### Community 254 - "Word preset parameters"
+### Community 270 - "Word preset parameters"
 Cohesion: 0.33
 Nodes (6): Canonical parameter table, Capture status and review, Evolution, Sections, Single-file Markdown presets, mm()
 
-### Community 255 - "Project-space task and material actions"
+### Community 271 - "Project-space task and material actions"
 Cohesion: 0.33
 Nodes (6): Combined task and material operations, Project and topic actions, Projects, topics and task workflow, Task action mapping, Task content and deadlines, Workspace reporting
 
-### Community 256 - "Revit transaction ownership and receipts"
+### Community 274 - "Model formalization and verification"
 Cohesion: 0.33
-Nodes (6): One owner, Preview and rollback probes, Primary evidence, Readback and statuses, Receipt, Transactions and receipts
+Nodes (6): Choose sufficient rigor, Distinguish physical and technical factors, Establish the model's role, Make assumptions explicit, Model formalization and verification, Separate verification levels
 
-### Community 259 - "Directed path compatibility"
+### Community 275 - "Experiment and verification plan template"
 Cohesion: 0.33
-Nodes (3): directed_path(), Eight-hop limit on directed shortest paths, NativePathTests
+Nodes (5): Check <check_id>: <name>, Check plan, Execution and changes, Question and grounds, Reproduction and handoff
 
-### Community 260 - "Review and acceptance decisions"
+### Community 276 - "Review and acceptance decisions"
 Cohesion: 0.33
 Nodes (6): Acceptance, Complete work, Correct or reopen, Record a decision, Retain an accepted outcome, Review
 
-### Community 261 - "Resuming linked GitHub and Linear work"
-Cohesion: 0.27
-Nodes (6): Common arrangements, GitHub, Locate the record, Find the right record, Linear, Resume from either side
-
-### Community 262 - "Accepted result summary"
+### Community 277 - "Accepted result summary"
 Cohesion: 0.33
 Nodes (6): Corrections and accepted decisions, Problems and causes, Rejected approaches, Result, <Task | Subtask | Pass | Project> — accepted summary, Verification
 
-### Community 263 - "Task handoff evidence"
+### Community 278 - "Task handoff evidence"
 Cohesion: 0.33
 Nodes (6): Checks, Continue, Handoff — <Task | Subtask | Pass | Contribution>, Remaining work, Result, Revision and evidence
 
-### Community 264 - "Barbican pedestrian space"
+### Community 279 - "Barbican pedestrian space"
 Cohesion: 0.33
 Nodes (6): Barbican: a common pedestrian landscape with inhabited edges, Contents, Identity and evidence, Original bounded adaptation: a town learning hub, Provenance and rights, Reading the mechanism
 
-### Community 265 - "Chartres bays and routes"
+### Community 280 - "Chartres bays and routes"
 Cohesion: 0.33
 Nodes (6): Chartres Cathedral: hierarchy across bays, routes and historical layers, Contents, Correction of an attractive simplification, Identity and evidence, Original transfer, failed version and correction, Reported arrangement and architectural reading
 
-### Community 266 - "Villa Savoye promenade"
+### Community 281 - "Villa Savoye promenade"
 Cohesion: 0.33
 Nodes (6): Contents, Identity and evidence, Original bounded adaptation: a neighborhood workshop, Provenance and rights, Reading the mechanism, Villa Savoye: support order and an inhabited promenade
 
-### Community 267 - "Fallingwater and occupied edges"
+### Community 282 - "Fallingwater and occupied edges"
 Cohesion: 0.33
 Nodes (6): Contents, Fallingwater: anchoring rooms and extending their occupied edge, Identity and evidence, Original bounded adaptation: a woodland visitor shelter, Provenance and rights, Reading the mechanism
 
-### Community 268 - "Classical, Gothic and Renaissance design"
+### Community 283 - "Classical, Gothic and Renaissance design"
 Cohesion: 0.33
 Nodes (6): Classical, Gothic and Renaissance directions, Classical: order, depth and a legible whole, Contents, Gothic: repeated bays, sectional hierarchy and filtered light, Reading basis and limits, Renaissance: related rooms, articulated fronts and a measured whole
 
-### Community 269 - "Architectural precedent selection"
+### Community 284 - "Architectural precedent selection"
 Cohesion: 0.33
 Nodes (6): Contents, Declared perimeter, Select a direction and object, Select by the design question, Style directions and selected cases, Use a case without importing its project
 
-### Community 270 - "Modern, organic and Brutalist design"
+### Community 285 - "Modern, organic and Brutalist design"
 Cohesion: 0.33
 Nodes (6): Brutalism: articulated mass, construction and collective space, Contents, Evidence and limits, Modernism: frame, planes and a composed route, Modernism, organic architecture and Brutalism, Organic architecture: site, occupation and a coherent whole
 
-### Community 271 - "Architectural source navigation"
+### Community 286 - "Architectural source navigation"
 Cohesion: 0.33
 Nodes (6): Architectural knowledge: subjects, owners and coverage, Canonical owners and interfaces, Coverage and open gaps, Evidence and tools, Read a coupled decision without loading the corpus, Subject routes
 
-### Community 272 - "Architectural completion checks"
+### Community 287 - "Architectural completion checks"
 Cohesion: 0.33
 Nodes (6): Close the revision and state remaining conditions, Completion for the requested architectural use, Contents, Derive evidence for the requested use, Match precision to the decision, Reconcile schedule membership and field meaning
 
-### Community 273 - "Acoustics and ventilation modes"
+### Community 288 - "Acoustics and ventilation modes"
 Cohesion: 0.33
 Nodes (6): Acoustic paths and air modes, Acoustic paths and ventilation choices, Choose a credible operating mode, Make a spatial response to each path, Provenance and use limits, Related decisions
 
-### Community 274 - "Intervention cost over time"
+### Community 289 - "Intervention cost over time"
 Cohesion: 0.33
 Nodes (6): Compare equivalent function over time, Contents, Count the architectural work, Design for intervention over time, Operation and lifecycle, Trace a complete maintenance journey
 
-### Community 275 - "Area boundaries and geometry"
+### Community 290 - "Area boundaries and geometry"
 Cohesion: 0.33
 Nodes (6): Area boundary and ledger, Connect the ledger to geometry, Contents, How can areas be counted once and compared?, Provenance and use limits, Related decisions
 
-### Community 276 - "Stair walking envelope"
+### Community 291 - "Stair walking envelope"
 Cohesion: 0.33
 Nodes (6): Build and test the walking profile, Contents, Repair a conflict by changing the actual section, Source and completion boundary, Stair section and the walking envelope, Worked conditional section of a return stair
 
-### Community 277 - "Furnished dwelling fit"
+### Community 292 - "Furnished dwelling fit"
 Cohesion: 0.33
 Nodes (6): Contents, Furnished dwelling fit, Operating conditions and source boundary, Test a dwelling through its actual use, Worked family fit and the cost of a study place, Worked narrow compact fit and dining repair
 
-### Community 278 - "Moist air and coil selection"
+### Community 293 - "Moist air and coil selection"
 Cohesion: 0.33
 Nodes (6): Coil selection, Mixing and recovery, Moist air and air conditioning, Moist air properties, Part-load humidity, Surface cooling and moisture control
 
-### Community 279 - "Russian HVAC requirements"
+### Community 294 - "Russian HVAC requirements"
 Cohesion: 0.33
 Nodes (6): school, Как установить требование, Маршруты по задаче, Россия · выбор источников ОВиК, Сверка охвата, Территория
 
-### Community 280 - "Controls, energy and acoustic checks"
+### Community 295 - "Controls, energy and acoustic checks"
 Cohesion: 0.33
 Nodes (6): Control sequences, Controls, energy, sound and evidence, Energy and comparison, Model and measurement, Outlet noise budget, Sound and vibration
 
-### Community 281 - "Heating and cooling plant"
+### Community 296 - "Heating and cooling plant"
 Cohesion: 0.33
 Nodes (6): Active volume and recovery, Cooling and rejection, Heating, heat supply and cooling plant, Hydronic duty, Room heating, Source and standby
 
-### Community 282 - "Integration design sources"
+### Community 297 - "Integration design sources"
 Cohesion: 0.33
 Nodes (6): Additional design evidence, Backend comparison, Dependency and notice boundaries, Method transfer by operation, Primary method, Source and adaptation record
 
-### Community 283 - "Tool qualification"
+### Community 298 - "Tool qualification"
 Cohesion: 0.33
 Nodes (6): Compatibility and limits, Minimal consumer examples, Qualifying tooling, Repeatable coverage, Reproduce, Selection and transfer review
 
-### Community 284 - "DOCX agent metadata"
+### Community 299 - "DOCX agent metadata"
 Cohesion: 0.40
 Nodes (4): interface, default_prompt, display_name, short_description
 
-### Community 285 - "Applying a Word template"
+### Community 300 - "Applying a Word template"
 Cohesion: 0.40
 Nodes (5): Adaptation, Apply, Fill a structural template, Inspect and map, Verify and deliver
 
-### Community 286 - "Capturing a Word design"
+### Community 301 - "Capturing a Word design"
 Cohesion: 0.40
 Nodes (5): Borrowing, Capture, Inspect, Reproduce and review, Save
 
-### Community 287 - "PDF agent metadata"
+### Community 302 - "PDF agent metadata"
 Cohesion: 0.40
 Nodes (4): interface, default_prompt, display_name, short_description
 
-### Community 288 - "PowerPoint agent metadata"
+### Community 303 - "PowerPoint agent metadata"
 Cohesion: 0.40
 Nodes (4): interface, default_prompt, display_name, short_description
 
-### Community 289 - "Project-space operation routing"
+### Community 304 - "Project-space operation routing"
 Cohesion: 0.40
 Nodes (5): Establish the working context, Execute the user's operation, Project-space, Route by the requested result, Verify and report
 
-### Community 290 - "Revit agent metadata"
+### Community 305 - "Revit agent metadata"
 Cohesion: 0.40
 Nodes (4): interface, default_prompt, display_name, short_description
 
-### Community 293 - "Excel agent metadata"
+### Community 308 - "Excel agent metadata"
 Cohesion: 0.40
 Nodes (4): interface, default_prompt, display_name, short_description
 
-### Community 294 - "Graph workflow phases"
+### Community 309 - "Graph workflow phases"
 Cohesion: 0.40
 Nodes (5): phase, default, description, options, type
 
-### Community 295 - "Graph staging triggers"
+### Community 310 - "Graph staging triggers"
 Cohesion: 0.40
 Nodes (5): on, push, workflow_dispatch, branches, paths
 
-### Community 296 - "Graph construction stages"
+### Community 312 - "Graph reuse, deletion and invalidation assessment"
 Cohesion: 0.40
-Nodes (5): Assemble and interpret the mixed result, Build and inspect the structural baseline, Build graph evidence, Select and prepare the corpus, Semantic reading and reconciliation
+Nodes (4): assess_reuse(), Full extraction after profile, policy or source membership changes, Removal evidence tied to the prior source hash, Change propagation through source dependencies and owner shards
 
-### Community 298 - "Methodology agent metadata"
+### Community 313 - "Methodology agent metadata"
 Cohesion: 0.40
 Nodes (4): interface, default_prompt, display_name, short_description
 
-### Community 299 - "Codex execution routes"
+### Community 314 - "Investigate, compare and evaluate working methods"
 Cohesion: 0.40
-Nodes (5): Codex, Context and evidence, Independent working chats, Install or repair, Select a route
+Nodes (5): Compare prior work, Design or evaluate a working method, Diagnose a discrepancy, Interpret existing evidence, Investigate
 
-### Community 300 - "Assignment definition"
+### Community 315 - "Investigation evidence map template"
+Cohesion: 0.40
+Nodes (4): Claims and evidence, Evidence map: <question>, Implications for the investigation, Scope and coverage
+
+### Community 316 - "Assignment definition"
 Cohesion: 0.40
 Nodes (5): Amend a contract, Define the unit, Definition, Local task IDs, Prepare an assignment or correction
 
-### Community 301 - "Reconciliation and write recovery"
+### Community 317 - "Reconciliation and write recovery"
 Cohesion: 0.40
 Nodes (5): Decide what follows, Establish what still holds, If records exist, Reconcile the request and the result, Recover a partial or uncertain write
 
-### Community 302 - "GitHub operation access"
+### Community 318 - "GitHub operation access"
 Cohesion: 0.40
 Nodes (5): Check the live route, GitHub access by operation, Interface limitations, Issue routes, Project routes
 
-### Community 303 - "GitHub issue intake and state"
+### Community 319 - "GitHub issue intake and state"
 Cohesion: 0.40
 Nodes (5): Change work state, Choose the unit, Issues and related work, Optional filters, Triage and definition
 
-### Community 304 - "Work ownership and transfer"
+### Community 320 - "Work ownership and transfer"
 Cohesion: 0.40
 Nodes (5): Across units, Record the facts that change, Responsibility and transfer, Subtask completion, Working agreements
 
-### Community 305 - "Linear discussion and decisions"
+### Community 321 - "Linear discussion and decisions"
 Cohesion: 0.40
 Nodes (5): Choose the conversation, Discussions and retained decisions, Handoff and review, Recover partial work, Retain a decision
 
-### Community 306 - "Workflow recovery scenarios"
+### Community 322 - "Workflow recovery scenarios"
 Cohesion: 0.40
 Nodes (5): Optional reminder, Partial result and retry, Records and handoff, Scope and recovery, Workflow checks
 
-### Community 307 - "Architecture agent metadata"
+### Community 323 - "Architecture agent metadata"
 Cohesion: 0.40
 Nodes (4): interface, default_prompt, display_name, short_description
 
-### Community 308 - "Architectural concept scope"
+### Community 324 - "Housing yield across floor variants"
+Cohesion: 0.40
+Nodes (4): Count the actual floor variants, Evidence and use, Fix the definitions and starting allowance, Recount housing yield across different floors
+
+### Community 325 - "Architectural concept scope"
 Cohesion: 0.40
 Nodes (5): Concept, Inputs, Procedure, Result, Select the concept scope
 
-### Community 309 - "Design refinement"
+### Community 326 - "Design refinement"
 Cohesion: 0.40
 Nodes (5): Development, Inputs, Procedure, Result, Select the refinement
 
-### Community 310 - "Architectural documentation"
+### Community 327 - "Architectural documentation"
 Cohesion: 0.40
 Nodes (5): Coordinate a design issue, Documentation, Inputs, Procedure, Result
 
-### Community 311 - "Mass and void"
+### Community 328 - "Mass and void"
 Cohesion: 0.40
 Nodes (5): How should mass and void organize the site and rooms?, Mass, void and massing operations, Provenance and use limits, Related decisions, What the massing operations change
 
-### Community 312 - "Comparing architectural partis"
+### Community 329 - "Comparing architectural partis"
 Cohesion: 0.40
 Nodes (5): Generate and compare partis, How can different partis be generated and compared?, Organizational types are working hypotheses, Provenance and use limits, Related decisions
 
-### Community 313 - "Material expression"
+### Community 330 - "Material expression"
 Cohesion: 0.40
 Nodes (5): How should materials express and support the design?, Material and tectonic vocabulary, Material expression and tectonics, Provenance and use limits, Related decisions
 
-### Community 314 - "Style as design decisions"
+### Community 331 - "Style as design decisions"
 Cohesion: 0.40
 Nodes (5): Character and style decisions, Coherent character can be produced by different traits, How can a requested style become design decisions?, Provenance and use limits, Related decisions
 
-### Community 315 - "Bounded revisions"
+### Community 332 - "Bounded revisions"
 Cohesion: 0.40
 Nodes (5): Bounded revision and uncertainty, Communicate conditions and remaining decisions, How should a bounded revision or comparison be judged?, Provenance and use limits, Related decisions
 
-### Community 316 - "Concurrent activity demand"
+### Community 333 - "Concurrent activity demand"
 Cohesion: 0.40
 Nodes (5): Activity and concurrent demand, Provenance and use limits, Related decisions, Turn an incomplete brief into testable demand, What activities and capacity must the program accommodate?
 
-### Community 317 - "Program relationships"
+### Community 334 - "Program relationships"
 Cohesion: 0.40
 Nodes (5): Program relationships, Provenance and use limits, Related decisions, Turn relationships into an organizing scheme, Which relationships must the plan satisfy?
 
-### Community 318 - "Access zones and closure"
+### Community 335 - "Access zones and closure"
 Cohesion: 0.40
 Nodes (5): Access and complete closure, How do people and goods move through access zones?, Make a closed zone a complete boundary, Provenance and use limits, Related decisions
 
-### Community 319 - "Building use families"
+### Community 336 - "Building use families"
 Cohesion: 0.40
 Nodes (5): Building use families, Housing and cross-domain applications, Select a family by its operating commitments, Select a local family method, Source and applicability boundary
 
-### Community 320 - "Site planning evidence"
+### Community 337 - "Site planning evidence"
 Cohesion: 0.40
 Nodes (5): Building Bulletin 103, Manual for Streets 2007, Network capacity allocation, Selected primary evidence for applied site methods, Verification and authority limits
 
-### Community 321 - "Housing and exhaust evidence"
+### Community 338 - "Housing and exhaust evidence"
 Cohesion: 0.40
 Nodes (5): Dwelling ventilation interfaces, Housing design and actual fronts, Passive-stack mechanism, Selected evidence for housing variants and exhaust topology, Verification boundary
 
-### Community 322 - "Building volume and exhibition evidence"
+### Community 339 - "Building volume and exhibition evidence"
 Cohesion: 0.40
 Nodes (5): Boundaries, Collection light, Exhibition access and visibility, Selected evidence for building volume and exhibition decisions, Volume and measurement boundary
 
-### Community 323 - "HVAC evidence selection"
+### Community 340 - "HVAC evidence selection"
 Cohesion: 0.40
 Nodes (5): Evidence and applicability, Method ownership, Provenance and coverage, Select requirements, Separate the claims
 
-### Community 324 - "HVAC subject routes"
+### Community 341 - "HVAC subject routes"
 Cohesion: 0.40
 Nodes (5): Building interfaces, Demand and use, HVAC subject map, Shared methods, Systems
 
-### Community 325 - "HVAC operation scope"
+### Community 342 - "HVAC operation scope"
 Cohesion: 0.40
 Nodes (5): Choose an operation, Find a method, HVAC, Shared design contract, Whole systems and local changes
 
-### Community 326 - "HVAC source limits"
+### Community 343 - "HVAC source limits"
 Cohesion: 0.40
 Nodes (5): Applied methods and evidence boundaries, Engineering practice, Evidence limits, HVAC source decisions, Public comparisons
 
-### Community 327 - "Word document creation"
+### Community 344 - "Word document creation"
 Cohesion: 0.50
 Nodes (4): Author, Creation, Structure and select, Verify and deliver
 
-### Community 328 - "Presentation preset transfer"
+### Community 345 - "Presentation preset transfer"
 Cohesion: 0.50
 Nodes (4): Apply, Borrow and apply a design, Extract, Inspect
 
-### Community 329 - "Revit block catalog"
+### Community 346 - "Revit block catalog"
 Cohesion: 0.50
 Nodes (4): Block catalog, core, mep, views
 
-### Community 330 - "Revit block reuse"
+### Community 347 - "Revit physical MEP topology"
 Cohesion: 0.50
-Nodes (4): Reuse the block library, Revit, Shared contract, Technical methods
+Nodes (4): Internal passages, Network coverage, Physical MEP topology, Physical port pairs
 
-### Community 331 - "Workbook execution profiles"
+### Community 348 - "Workbook execution profiles"
 Cohesion: 0.50
 Nodes (4): Calculation and print probe, Execution profiles, Preserving editor, Static package inspection
 
-### Community 332 - "Graph evidence directory input"
+### Community 349 - "Graph evidence directory input"
 Cohesion: 0.50
 Nodes (4): default, description, type, evidence_path
 
-### Community 333 - "Arbiter responsibilities and chat limits"
+### Community 350 - "Working-method source provenance"
 Cohesion: 0.50
-Nodes (4): Arbitration, Count new working chats, Organize the contribution, Resolve cross-stream findings
+Nodes (3): Further design sources, Retained upstream MIT notice, Sources for evaluating working methods
 
-### Community 334 - "Agent dispatch checks"
-Cohesion: 0.50
-Nodes (4): Bind the package to live controls, Check and send, Dispatch, Prepare an accessible task package
-
-### Community 335 - "Hermes delegation setup"
-Cohesion: 0.50
-Nodes (3): Hermes delegation setup, Prepare the configuration, Qualify, then activate
-
-### Community 337 - "Execution and handoff"
+### Community 351 - "Execution and handoff"
 Cohesion: 0.50
 Nodes (4): Execution, Maintain the working record, Start or resume, Verify and hand off
 
-### Community 338 - "Project checkpoint assessment"
+### Community 352 - "Project checkpoint assessment"
 Cohesion: 0.50
 Nodes (4): Assess results, Establish scope, Projects and checkpoints, Relate work
 
-### Community 339 - "Ownership across records"
+### Community 353 - "Ownership across records"
 Cohesion: 0.50
 Nodes (4): Distinguish relationships, Information roles and links, Resolve ownership, Work across records
 
-### Community 340 - "GitHub review and summaries"
+### Community 354 - "GitHub review and summaries"
 Cohesion: 0.50
 Nodes (4): Continue work, Issue conversations and retained outcomes, Publish or correct a summary, Review and return
 
-### Community 341 - "GitHub milestones and projects"
+### Community 355 - "GitHub milestones and projects"
 Cohesion: 0.50
 Nodes (4): Fields and automation, Milestones and Projects, Select a checkpoint, Select a Project
 
-### Community 342 - "Linear issue intake"
+### Community 356 - "Linear issue intake"
 Cohesion: 0.50
 Nodes (4): Choose the unit, Define or amend, Intake, Issues and intake
 
-### Community 343 - "Workflow tool selection"
+### Community 357 - "Workflow tool selection"
 Cohesion: 0.50
 Nodes (4): Available profiles, Profile contract, Select a route, Tool modules
 
-### Community 344 - "Workflow operation selection"
+### Community 358 - "Workflow operation selection"
 Cohesion: 0.50
 Nodes (4): Authority and language, Continue and reconcile, Select an operation, Workflow
 
-### Community 345 - "Corner community building"
+### Community 359 - "Corner community building"
 Cohesion: 0.50
 Nodes (4): A corner community building: public presence and a quiet garden, Corner community building, Methods used in this study, Provenance and use limits
 
-### Community 346 - "Hall and service coordination"
+### Community 360 - "Hall and service coordination"
 Cohesion: 0.50
 Nodes (4): Hall with services, Methods used in this study, Provenance and use limits, Worked progression: hall overlaid with services
 
-### Community 347 - "Reading pavilions in two climates"
+### Community 361 - "Reading pavilions in two climates"
 Cohesion: 0.50
 Nodes (4): Methods used in this study, Provenance and use limits, Two Russian reading pavilions, Two Russian reading pavilions: climate and use change the edge
 
-### Community 348 - "Library on a slope"
-Cohesion: 0.50
-Nodes (4): A sloping library: shared reading, quiet work and an ordered facade, Methods used in this study, Provenance and use limits, Sloping library
-
-### Community 349 - "Street reading room"
-Cohesion: 0.50
-Nodes (4): Methods used in this study, Provenance and use limits, Street reading room, Worked progression: street reading room
-
-### Community 350 - "Architectural analysis"
+### Community 362 - "Architectural analysis"
 Cohesion: 0.50
 Nodes (4): Analysis, Inputs, Procedure, Result
 
-### Community 351 - "Architectural brief"
+### Community 363 - "Architectural brief"
 Cohesion: 0.50
 Nodes (4): Brief, Inputs, Procedure, Result
 
-### Community 352 - "Section as form generator"
+### Community 364 - "Architecture optimization operation"
 Cohesion: 0.50
-Nodes (4): How can section generate form?, Provenance and use limits, Related decisions, Section as a form generator
+Nodes (4): Inputs, Optimization, Procedure, Result
 
-### Community 353 - "Structural supports and plan"
+### Community 365 - "User-requested architectural presentation"
+Cohesion: 0.50
+Nodes (4): Inputs, Presentation, Procedure, Result
+
+### Community 366 - "Architectural review and correction"
+Cohesion: 0.50
+Nodes (4): Inputs, Procedure, Result, Review
+
+### Community 367 - "Structural supports and plan"
 Cohesion: 0.50
 Nodes (4): Choose support logic with the plan, Provenance and use limits, Related decisions, Support concepts with the plan
 
-### Community 354 - "Durability and maintenance"
+### Community 368 - "Site arrival and setting"
+Cohesion: 0.50
+Nodes (4): Arrival and setting, How should the design respond to site and arrival?, Provenance and use limits, Related decisions
+
+### Community 369 - "Durability and maintenance"
 Cohesion: 0.50
 Nodes (4): Durability and maintenance of materials, Exposure, durability and maintenance, Provenance and use limits, Related decisions
 
-### Community 355 - "Room demand and capacity"
+### Community 370 - "Room demand and capacity"
 Cohesion: 0.50
 Nodes (4): Capacity and room demand, Derive a provisional capacity and room envelope, Provenance and use limits, Related decisions
 
-### Community 356 - "Floor allocation over time"
+### Community 371 - "Floor allocation over time"
 Cohesion: 0.50
 Nodes (4): How should the program occupy floors and adapt over time?, Program by floor and over time, Provenance and use limits, Related decisions
 
-### Community 357 - "Shared use over time"
+### Community 372 - "Shared use over time"
 Cohesion: 0.50
 Nodes (4): Provenance and use limits, Related decisions, Shared use and resource timelines, Test shared use as an occupancy and resource timeline
 
-### Community 358 - "Supporting program"
+### Community 373 - "Supporting program"
 Cohesion: 0.50
 Nodes (4): Infer the missing program from the use, Provenance and use limits, Related decisions, Supporting program
 
-### Community 359 - "Inclusive access and fire coordination"
+### Community 374 - "Inclusive access and fire coordination"
 Cohesion: 0.50
 Nodes (4): Inclusive and emergency interfaces, Inclusive use and fire spatial coordination, Provenance and use limits, Related decisions
 
-### Community 360 - "Section and service space"
-Cohesion: 0.50
-Nodes (4): Budget the section and routes, Provenance and use limits, Related decisions, Section and services reservations
-
-### Community 361 - "Mixed-use interfaces"
+### Community 375 - "Mixed-use interfaces"
 Cohesion: 0.50
 Nodes (4): Combine families at an explicit interface, Combine families at an explicit interface — method, Evidence and applicability, Worked mixed-use correction
 
-### Community 362 - "Architectural precedents and rights"
+### Community 376 - "Architectural precedents and rights"
 Cohesion: 0.50
 Nodes (4): Contents, Precedents: primary evidence, interpretation and rights, Role and local use, Styles and identified objects
 
-### Community 363 - "HVAC coverage and reproduction"
+### Community 377 - "HVAC coverage and reproduction"
 Cohesion: 0.50
 Nodes (4): Cross-subject cases, HVAC coverage and verification, Reproduction and maintenance, Subject decisions
 
-### Community 364 - "HVAC decision acceptance"
+### Community 378 - "HVAC decision acceptance"
 Cohesion: 0.50
 Nodes (4): Applied decision checks, Decision coverage, Transfer from equipment, routing and schematic practice, Whole-task acceptance
 
-### Community 365 - "Two-zone air handler retrofit"
+### Community 379 - "Two-zone air handler retrofit"
 Cohesion: 0.50
 Nodes (4): Changing an air handler serving two zones, Filter change with fixed outer joints, Physical and documentary closure, Service and baseline
 
-### Community 366 - "HVAC field decisions"
+### Community 380 - "HVAC field decisions"
 Cohesion: 0.50
 Nodes (4): From a brief to a release decision, Jurisdiction changes, Occupied wing and evening kitchen, Retrofit with fixed interfaces
 
-### Community 368 - "Integration failure coverage"
+### Community 382 - "Integration failure coverage"
 Cohesion: 0.50
 Nodes (4): Before building, Choose tests by what can fail, Close the loop, From a request to evidence
 
-### Community 369 - "Delivered output verification"
+### Community 383 - "Delivered output verification"
 Cohesion: 0.50
 Nodes (4): Check effects in the delivered output, Map the pipeline, Preview for iterative work, Verify an effect independently
 
-### Community 370 - "Persistent tool state and edits"
-Cohesion: 0.50
-Nodes (4): Choose persistence deliberately, Commit a file-backed edit, Plan, preview and execute, State and lifecycle
-
-### Community 372 - "Word method routing"
+### Community 385 - "Word method routing"
 Cohesion: 0.67
 Nodes (3): Common principles, DOCX, Route and load
 
-### Community 374 - "Graph evidence repository input"
+### Community 386 - "Graph evidence repository input"
 Cohesion: 0.67
 Nodes (3): description, type, evidence_repository
 
-### Community 375 - "Graph selection policy input"
+### Community 387 - "Graph selection policy input"
 Cohesion: 0.67
 Nodes (3): policy, description, type
 
-### Community 376 - "Graph target revision input"
+### Community 388 - "Graph target revision input"
 Cohesion: 0.67
 Nodes (3): target_ref, description, type
 
-### Community 377 - "Graph target repository input"
+### Community 389 - "Graph target repository input"
 Cohesion: 0.67
 Nodes (3): target_repository, description, type
 
-### Community 378 - "Linear planning and progress"
+### Community 390 - "Methodology authority and forms"
+Cohesion: 0.67
+Nodes (3): Authority and access, Methodology, Optional forms
+
+### Community 391 - "GitHub record roles and ownership"
+Cohesion: 0.67
+Nodes (3): Common arrangements, GitHub, Locate the record
+
+### Community 392 - "Linear planning and progress"
 Cohesion: 0.67
 Nodes (3): Choose the planning object, Planning and progress, Report progress
 
-### Community 379 - "Readers and collections"
+### Community 393 - "Linear record routing and cross-record resume"
+Cohesion: 0.67
+Nodes (3): Find the right record, Linear, Resume from either side
+
+### Community 394 - "Learning clusters and preparation"
+Cohesion: 0.67
+Nodes (3): Evidence and applicability, Learning clusters and preparation, Learning clusters and preparation — method
+
+### Community 395 - "Readers and collections"
 Cohesion: 0.67
 Nodes (3): Evidence and applicability, Libraries as reader and collection systems, Libraries as reader and collection systems — method
 
-### Community 380 - "Short stays and service"
+### Community 396 - "Short stays and service"
 Cohesion: 0.67
 Nodes (3): Evidence and applicability, Short-stay rooms and recurring service, Short-stay rooms and recurring service — method
 
-### Community 382 - "Tooling assignment intake"
-Cohesion: 0.67
-Nodes (3): Choose the entry, Take the assignment, Tooling
-
 ## Knowledge Gaps
-- **2665 isolated node(s):** `Scenario`, `A-001`, `A-002`, `A-003`, `A-004` (+2660 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 3118 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **36 thin communities (<3 nodes) omitted from report** — use the managed launcher: `python "/absolute/context/tools/graphify_run.py" query --root "ROOT" --policy "POLICY" --trio "TRIO" --overview --community ID`. Use the matching source root, its owned policy, this checked trio directory and the stored community ID. Native `graphify query` is a low-level developer-only route that can attempt a query-stamp write.
+- **2662 isolated node(s):** `Scenario`, `A-001`, `A-002`, `A-003`, `A-004` (+2657 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 3115 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **30 thin communities (<3 nodes) omitted from report** — use the managed launcher: `python "/absolute/context/tools/graphify_run.py" query --root "ROOT" --policy "POLICY" --trio "TRIO" --overview --community ID`. Use the matching source root, its owned policy, this checked trio directory and the stored community ID. Native `graphify query` is a low-level developer-only route that can attempt a query-stamp write.
 ## Semantic scope, evidence and interpretation
 
-Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd07396`. Unknown usage is not zero. Scores are annotations, not calibrated probabilities. Omitted/unsupported input inventory is the D-staging observation; this phase rechecks the complete selected source inventory and explicit semantic scope. Text without a native extractor and native intentional skips remain distinguished from semantic reading. Current policy, historical proposals, observations and unresolved claims retain their source roles.
+Input identity: `6efffb9bf5278637d1ab94699c226ef4493a922755278bb48305e1d152b0154d`. Unknown usage is not zero. Scores are annotations, not calibrated probabilities. Omitted/unsupported input inventory is the D-staging observation; this phase rechecks the complete selected source inventory and explicit semantic scope. Text without a native extractor and native intentional skips remain distinguished from semantic reading. Current policy, historical proposals, observations and unresolved claims retain their source roles.
 
 ```json
 {
   "coverage": {
     "empty": 0,
-    "extracted": 471,
-    "native_candidates": 482,
+    "extracted": 470,
+    "native_candidates": 481,
     "omitted_entries": 12,
-    "selected_text": 492,
+    "selected_text": 491,
     "semantic_only": 10,
     "semantic_planned": 39,
     "semantic_read": 39,
-    "semantic_unread": 453,
+    "semantic_unread": 452,
     "skipped": 11,
     "unsupported_native_lines": 0
   },
@@ -1899,11 +1958,11 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
         "line_count": 50
       },
       "README.md": {
-        "sha256": "09d45f76d3012ca33602879e3e572eb3ef09baee29d1b452479caba1f0d1e25f",
+        "sha256": "85ea02e8da0fe5ba0874eb66e97fea11f613e0efafff94d87f1344606334d3cf",
         "line_count": 285
       },
       "forma/AGENTS.md": {
-        "sha256": "52d30e1d7fdcca574ddc3f07b3315dd85d77fa2291b8098bdc6e6ecad348c2e7",
+        "sha256": "f419d966e6a5a9eb6ba89a34dbd9de4dd94ccd6403f3329eb77eb6df270211f8",
         "line_count": 14
       },
       "forma/docx/SKILL.md": {
@@ -1971,7 +2030,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
         "line_count": 46
       },
       "nexus/context/references/repository.md": {
-        "sha256": "dfea2676b30191b45b73271b5cb9a64ddf0e0e3bd6519a1030fac81c426235e2",
+        "sha256": "a41a4e87377a0c68cbce67e0a357144107a66fdb844ec6610091bba4575a7f29",
         "line_count": 89
       },
       "nexus/context/tools/context_graph.py": {
@@ -2058,9 +2117,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 50,
           "sha256": "5276c2edb7814c1119a27a7d7c39d7ea2f67626c8dc39711ced7b1a0ec7d97fa",
-          "summary": "The request determines the required entries and the user retains control over permissions. Shared methods follow current main while each project retains its own evidence.",
+          "summary": "Root selection is task-scoped: project participants use all four Nexus entries; standalone work selects only applicable skills. Instructions follow verified main, destination knowledge remains local, and verification history belongs in authorized records.",
           "outcome": "findings",
-          "reason": "The cited passage directly establishes Four Nexus entries for every project participant, including workers, Optional Nexus selection for standalone questions in a project workspace, Combined subject expertise and application operations, Current main verification and selective reload of changed or missing instructions, Skills map, policy and generated graph together under Context references, Separate destinations for repeatable checks and individual run evidence, Completed adaptations at the target and original templates in Skills, Independent resolution of shared tools and project references under local access rules, Direct skill placement with existing destination maps and graphs preserved."
+          "reason": "Useful independent concepts are the project/standalone split, composition, freshness, ownership of the Skills map, verification material, templates, and adoption boundary. They are explicit in the cited provisions, not inferred dependencies."
         }
       ],
       "s1": [
@@ -2068,10 +2127,10 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "source_file": "README.md",
           "start": 1,
           "end": 285,
-          "sha256": "09d45f76d3012ca33602879e3e572eb3ef09baee29d1b452479caba1f0d1e25f",
-          "summary": "The inventory describes complementary skills, former identifiers and adoption checks. Projects can use shared methods directly while keeping local adaptations and verifying the migrated routes.",
+          "sha256": "85ea02e8da0fe5ba0874eb66e97fea11f613e0efafff94d87f1344606334d3cf",
+          "summary": "Inventory, license scope, method ownership and adoption are summarized here. Current migration guidance retains historical names and user grants while distinguishing shared reads from explicit standalone installation. Office presets and qualification now remain local to each format.",
           "outcome": "findings",
-          "reason": "The cited passage directly establishes MIT coverage of original material alongside separate third-party rights, Shared evidence and assignments across Nexus without a fixed call sequence, Three new minion chats per appointed arbiter and original assignment before further approval, Statutum reading with provision checks and primary publication fallback, Neutral example review before reuse of an extracted Office preset, Independent installation and environment checks for Ponytail, Active zone paths replacing numbered skill directories, Issue 28 placement of Skills knowledge under Context, Single DOCX activation after reconciling former Word presets, Retired research and restructure entries consolidated in Methodology, Orchestration migration preserving appointments, restrictions and Hermes settings, Behavior-based replacement of combined Revit calls, Selection tests across standalone and project requests in one conversation, Independent launcher, target root, policy and output paths for graph adoption, Fresh-session owner verification and dependency review for retiring a local adapter."
+          "reason": "The named concepts are durable navigation and adoption constraints grounded in the current overview. Neutral proof remains necessary for borrowed presets, but the former shared office exercise link is gone; line 189 now directly specifies per-format checks from a different working directory."
         }
       ],
       "s2": [
@@ -2079,10 +2138,10 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "source_file": "forma/AGENTS.md",
           "start": 1,
           "end": 14,
-          "sha256": "52d30e1d7fdcca574ddc3f07b3315dd85d77fa2291b8098bdc6e6ecad348c2e7",
-          "summary": "Forma requires an established application or format operation. A release spanning formats starts from verified data and each editable source retains responsibility for its own objects.",
+          "sha256": "f419d966e6a5a9eb6ba89a34dbd9de4dd94ccd6403f3329eb77eb6df270211f8",
+          "summary": "Forma requires both the established application or format and a requested operation. Subject expertise may be composed independently. Multi-format release checks start with verified canonical data, and the native format remains owner of its editable objects.",
           "outcome": "findings",
-          "reason": "The cited passage directly establishes Established target and operation as joint selection criteria, Subject expertise for design work in a named application, Canonical data and native source revision governing PDF export checks."
+          "reason": "The routing trigger, subject composition and release ownership are explicit. The release concept stays relevant after deletion of the cross-format test directory; no deleted path or example remains part of its evidence."
         }
       ],
       "s3": [
@@ -2091,9 +2150,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 31,
           "sha256": "02e7d73abcabc6d1b97747181d6d14b71e089b50b5fd6bad19740cfcf44d39b8",
-          "summary": "Word work preserves the chosen wording, design and native objects. A written candidate requires reopening, source checks and visual inspection of its latest pages.",
+          "summary": "DOCX routes extraction and local changes to review, borrowing/adaptation/creation to their own methods. The document’s protected stories, content and editable structures determine work on a copy; release requires reopening and inspecting every final page.",
           "outcome": "findings",
-          "reason": "The cited passage directly establishes Existing design retained during local edits and template filling, Embedded Word instructions treated as data with active content disabled, Pre-edit inventory of stories, fields, anchors and protected objects on a copy, Full-resolution inspection of every final page and separate PDF verification."
+          "reason": "The selected concepts express distinctions beyond an operation-directory inventory: when design is retained, how embedded data is handled, the before-edit inventory, and separate source/visual/export proof."
         }
       ],
       "s4": [
@@ -2102,9 +2161,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 19,
           "sha256": "60fb4a9f35025b404c66675bbe568e28e96c9da3d7957753056da8d36f0d577f",
-          "summary": "PDF operations start with a fingerprinted source and an isolated candidate. Drawing comparisons use the sheet procedure and editable calculations remain with the original application.",
+          "summary": "PDF work requires a known source and protected inventory, a distinct candidate and verification of every output. It covers selective extraction, drawing measurement, revision comparison and export QA without transferring ownership of source calculations.",
           "outcome": "findings",
-          "reason": "The cited passage directly establishes Fingerprinted original, separate candidate and inert embedded actions, Sheet comparison and drawing measurement route, Verification of all outputs with the editable original and calculations preserved."
+          "reason": "Explicit distinctions worth indexing are the fingerprint/candidate boundary, the sheet-specific operation, and the editable source’s retained authority; nothing in the entry implies permission to change that source."
         }
       ],
       "s5": [
@@ -2113,9 +2172,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 21,
           "sha256": "1be4e5e80354c4d4df84b8cd2a69fb10076dff22090ca2029f0deb94954da800",
-          "summary": "Slide changes preserve native editability and protected content. The task routes recalculation, export checks and template mapping to their respective owners.",
+          "summary": "PPTX operations route existing layout inheritance and content edits separately from creation. Content owners supply the checked data, with spreadsheet recalculation and PDF release as complementary workflows.",
           "outcome": "findings",
-          "reason": "The cited passage directly establishes Content owner for checked figures and spreadsheet workflow for recalculation, Master and layout mapping for template adaptation, Protected slide objects and verification after each write on a copy."
+          "reason": "The content authority, layout/master boundary and native editable preservation constraints are directly expressed and remain distinct from aesthetic decisions or application-specific implementation."
         }
       ],
       "s6": [
@@ -2124,9 +2183,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 53,
           "sha256": "69a3672de5a89053fd93da48ff75193d66830262dd66278881745df9b7a6b007",
-          "summary": "Project-space distinguishes mutable configuration from immutable business events. Identity, protocol compatibility, number reservation and replay checks govern publication and recovery.",
+          "summary": "Project-space has mutable configuration and immutable business events. The actual store, deployed protocol and Windows actor must be resolved before writes or activating reads; task numbering and replay have their own controlled sequences.",
           "outcome": "findings",
-          "reason": "The cited passage directly establishes Mutable configuration registry and immutable validated business events, Protocol checks and coordinated backup before reads that can activate task numbering, Current Windows process SID matched to registered employee and project rights, Windows locking and byte publication separate from business command validation, Synthetic validation of changed direct adapters before network writes, Stable task UUID alongside a registry-issued display number, Sealed pending creation bytes before global number reservation and publication, Production project creation restricted by DenyNewProjects, Final bytes, replay acceptance and visible state as independent mutation checks, Inspection of original event identity and bytes before retry."
+          "reason": "These concepts represent actionable boundaries rather than implying file access alone authorizes product operations: protocol upgrade, actor binding, transport versus validator, stable IDs, reservation, production creation gate, and observed replay/uncertain-write recovery."
         }
       ],
       "s7": [
@@ -2135,9 +2194,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 51,
           "sha256": "b2186c3276a103b2fd4c21d721048e1e956fb23be7b71e91ede67c85cbc55a99",
-          "summary": "Revit operations depend on the target release and runtime. The contract bounds host calls, identifies the transaction owner and distinguishes static, offline and native evidence for reusable blocks.",
+          "summary": "Revit chooses an operation based on the requested effect, then uses only technical references and relevant block dependencies. Its host profile controls transactions, sheet-call scope, atomic edits and recovery; static/offline/native checks differ.",
           "outcome": "findings",
-          "reason": "The cited passage directly establishes Typed MCP selection by document, release, operation and verification coverage, Declared transaction owner and native model readback for writes, Sequential processing of one sheet per host invocation, Atomic coupled edits and timeout resolution before further work, Canonical implementation fence and full reading of declared block dependencies, Source checks, offline logic tests and profile-specific native fixtures."
+          "reason": "The six extracted concepts describe explicit live tool and transaction requirements, one-sheet sequencing, timeout safety, the canonical fence, and the three evidence levels. They do not assert that a documented native fixture was executed."
         }
       ],
       "s8": [
@@ -2146,9 +2205,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 21,
           "sha256": "673c6bbc8029b3370d15362e551b8c7664a02012749996711de2a40711ebd306",
-          "summary": "Excel implementation uses domain assumptions and defined units. Verification separates saved workbook structure, calculation results and presentation.",
+          "summary": "XLSX connects an externally supplied calculation basis to an editable book. Verification routes saved package differences separately from calculation/printing; unrelated objects, links and authorized change boundaries remain protected.",
           "outcome": "findings",
-          "reason": "The cited passage directly establishes Domain ownership of model inputs, units and uncertainty, Package comparison and engine probes for recalculation or printing, Editable copy with explicit change limits and separate permissions for active operations."
+          "reason": "Three explicit concepts distinguish the subject specialist’s assumptions, engine evidence and permission-aware preservation. A static workbook inspection is not asserted to prove real recalculation."
         }
       ],
       "s9": [
@@ -2157,9 +2216,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 12,
           "sha256": "2651c734f9dcc5693ff52503b78e3959b0f60a11f8035db0d14db5cf81824763",
-          "summary": "Participation determines which Nexus entries apply. Procedures and arbitration have their own activation conditions.",
+          "summary": "Nexus applies all four entries to project work and only relevant entries outside projects. Reading contracts does not itself start procedures or make an agent arbiter.",
           "outcome": "findings",
-          "reason": "The cited passage directly establishes Complete project entry set and selective standalone use, User appointment required at every level of arbitration, Task-specific activation of investigation, tracking, graph and dispatch procedures."
+          "reason": "The three findings are direct activation boundaries: participant scope, source of appointment, and distinction between reading contracts and executing work."
         }
       ],
       "s10": [
@@ -2168,9 +2227,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 25,
           "sha256": "3142107b81f2c23aba586a89f2450087ba32adb9e86ed8928cee5f2832122e76",
-          "summary": "Context gathers evidence capable of changing a decision. After a handoff it verifies mutable facts and uncertain effects before returning the evidence to Workflow.",
-          "outcome": "findings",
-          "reason": "The cited passage directly establishes Distinction between user requirements, authoritative sources and observations, Decision impact and the smallest missing check for conflicting evidence, Live destination checks for uncertain writes after a handoff, Currency check, relevant graph query and verification at the source, Read-only assessment and separately authorized reference maintenance."
+          "summary": "Context separates user conditions, source authority and observations; stops investigation at decision sufficiency, verifies live writes after handoff, uses maps/graphs only with source confirmation, and respects maintenance permissions.",
+          "reason": "These five concepts define practical decision and recovery boundaries; the remaining project routing is represented by direct structural references.",
+          "outcome": "findings"
         }
       ],
       "s11": [
@@ -2179,9 +2238,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 52,
           "sha256": "9da9925a37e7be8f0a40f42092838bb9101a9893d707eceeb9281ce04e71ed8c",
-          "summary": "Plan full reading against a fixed structural baseline. Interpret groups using the exact mixed evidence, then recheck the assembled result.",
-          "outcome": "findings",
-          "reason": "The cited passage directly establishes Explicit boundaries for excluded and third-party inputs, Structural coverage and source-level inspection, Exact policy-bound reading plan, Full-range reading through truncation, Completed negative findings and failed work, Source anchors for directed claims, Cross-range ownership reconciliation, Interpretation bound to membership and evidence."
+          "summary": "Build requires a fresh fixed structural stage, explicit selection/omissions, source-backed semantic rereading and assembly; use separate publication authority.",
+          "reason": "Lines 9 and 17 set discovery and inspection boundaries; lines 29–37 distinguish policy-bound complete reading, finished negative outcomes, exact relation anchors and reconciled identities. L44 binds interpretation to members and actual evidence.",
+          "outcome": "findings"
         }
       ],
       "s12": [
@@ -2190,9 +2249,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 39,
           "sha256": "349df2cd6ba40b51ce2823e3362fc84206590110518bbbb3946ecb31ee38a248",
-          "summary": "Compatibility applies only to demonstrated operations in the specified environment. Different probes establish native extraction, assembly, lifecycle and presentation behavior.",
-          "outcome": "findings",
-          "reason": "The cited passage directly establishes Coverage fixtures and preservation at policy limits, Bidirectional native Linux and Windows checks, Scope-specific compatibility verdicts, Recorded semantic integration fixtures, Separation of replay, reading and rendering evidence."
+          "summary": "Compatibility is established per host and required operation; exercise native inputs as well as failure and transfer controls before reporting a qualified verdict.",
+          "reason": "L7 checks parser/semantic outcomes and over-limit preservation; L9 tests Linux/Windows round trips; L15–17 define the three qualified outcomes; L32 and L39 distinguish replay evidence from fresh reading and observed rendering.",
+          "outcome": "findings"
         }
       ],
       "s13": [
@@ -2201,9 +2260,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 31,
           "sha256": "be10991fa4e3aafddd339d5a6897430d3e4db8cf6741a71fea1b78dc123a83f8",
-          "summary": "Additional views have distinct destinations, loss modes and visual checks. A scoped composition preserves evidence and repository identities.",
-          "outcome": "findings",
-          "reason": "The cited passage directly establishes Fresh destinations and input fingerprints, Observed graph drawing and interaction, Aggregation losses and encoding limits, Immutable inputs for managed composition, Cross-project source identity after reload."
+          "summary": "Optional export is a separately scoped read/write operation. Check visual rendering or namespace composition only when requested and preserve the existing trio.",
+          "reason": "L7 requires fresh destinations and input bindings; L17 checks actual browser interactions; L19 describes lost evidence and visual encoding limits; L27–29 require immutable composition and preserve per-source repository identities after reload.",
+          "outcome": "findings"
         }
       ],
       "s14": [
@@ -2212,9 +2271,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 48,
           "sha256": "2aa7218328fa0c07394cd4b540fa41c3e606964eed1535e98842f1074ea0d1c3",
-          "summary": "Currentness determines rereading needs. Source verification and publication require separate evidence and a complete generation.",
-          "outcome": "findings",
-          "reason": "The cited passage directly establishes Canonical no-op and byte preservation, Full replan after selection or policy changes, Evidence for deletion and rename, Conservative dependency ownership, Replacement of stale findings by empty results, Exact artifact bytes from verified inputs, Remote inspection and forward-only recovery."
+          "summary": "Use validation and reasoned reuse decisions before rereading. Real source deletion requires proof and full reconsideration, not rehashing an old graph; seal and verify exactly the new authorized generation.",
+          "reason": "L17 and L19 separate byte-preserving no-op from full replan; L22 identifies removal evidence, with L26 bounding dependencies. L34 clears stale concepts via replacements; L44–46 bind exact blobs and recover forward without overwriting history.",
+          "outcome": "findings"
         }
       ],
       "s15": [
@@ -2223,9 +2282,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 29,
           "sha256": "0df9ddebda039fc5ffd64ffa579cb8f5fb368691222acb5443683fa677ebf33e",
-          "summary": "A bounded query locates evidence. Material conclusions require source checks, including direction and coverage.",
-          "outcome": "findings",
-          "reason": "The cited passage directly establishes Current generation and immutable artifact checks, Managed reads without learning sidecars, Directed paths and containment exceptions, Community rankings as navigation hints, Matched direct-source comparison."
+          "summary": "A checked current trio can serve bounded navigation or directed-path and impact questions; it is not itself canonical source authority.",
+          "reason": "L7 distinguishes checkout validation and immutable publication verification; L11 requires managed no-sidecar reads; L17 and L19 qualify direction and heuristics; L27 requires matched questions and independently established answers for comparisons.",
+          "outcome": "findings"
         }
       ],
       "s16": [
@@ -2234,9 +2293,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 76,
           "sha256": "e2dae632ed17bf9b433e5c94a82d75edebd316eb5fd24701be205b258a02be27",
-          "summary": "Move the project map alongside its maintained documentation. Preserve local rules, verify direct entry in isolation and check derived artifacts against final inputs.",
-          "outcome": "findings",
-          "reason": "The cited passage directly establishes Documentation-led placement at the appropriate scope, Project-specific policy and graph regeneration, Direct shared access without a local skill copy, Isolated verification before adapter removal, Preservation of local knowledge during refresh, Readback against representative project questions, One validated generation for final inputs."
+          "summary": "Maintain a target-owned map and any configured graph within the authorized scope. Preserve local information and defer removal of old routing until its replacement works.",
+          "reason": "L16–19 locate documentation and derive a project-owned policy, route directly to shared tools and independently verify adapter retirement. L38 requires small coherent edits; L64 checks saved map routes; L74 restricts promotion to one complete validated trio.",
+          "outcome": "findings"
         }
       ],
       "s17": [
@@ -2245,9 +2304,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 57,
           "sha256": "0705e07c6d3af94d1174bcaf28e2cfcb20a5a71c0cc60e644a1eb8e217a22513",
-          "summary": "Resolve the actual project and source role before using a map or graph. Verify consequential claims and stop when further reading has little value.",
-          "outcome": "findings",
-          "reason": "The cited passage directly establishes Target checkout and map identity, Provisional route without a map, Knowledge owner, evidence and correction destination, Resolution by scope and subject authority, Separate tools, root, policy and artifact paths, Direct-source recovery and bounded reuse, Decision-sensitive stopping rule."
+          "summary": "Read the actual scoped target and use the map only as routing support. Verify material facts and source roles, use direct fallback when graph evidence is unavailable, and stop at decision sufficiency.",
+          "reason": "L9–11 cover actual root and mapless fallback, L27–29 distinguish knowledge/evidence/update owners; L39 resolves conflicts by subject, L41 and L45 separate graph inputs and direct recovery; L57 expressly rejects blanket reading.",
+          "outcome": "findings"
         }
       ],
       "s18": [
@@ -2256,9 +2315,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 46,
           "sha256": "523d0d515e16b02cee81fe76dfeeda78a7a0782a43e241d4be6e8ef403b3ec86",
-          "summary": "Review uses independent questions and source answers, with bounded claims and separate authorization for corrections.",
-          "outcome": "findings",
-          "reason": "The cited passage directly establishes Representative questions before navigation, Preservation of local adaptations, Evidence limits of targeted sampling, Distinction between stale evidence and limited coverage, Semantic checks against actual text, Impact, location and destination of each defect, Boundaries of a review verdict."
+          "summary": "Review is an independent source-grounded assessment, not acceptance or editing authority. Bound conclusions to the checked material.",
+          "reason": "L9 preselects representative questions; L23 and L26 cover local adaptations and limits of sampling. L30 distinguishes stale evidence from limited coverage; L32 checks real semantic evidence; L42 and L44 prescribe practical findings and forbid closure based on review alone.",
+          "outcome": "findings"
         }
       ],
       "s19": [
@@ -2266,10 +2325,10 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "source_file": "nexus/context/references/repository.md",
           "start": 1,
           "end": 89,
-          "sha256": "dfea2676b30191b45b73271b5cb9a64ddf0e0e3bd6519a1030fac81c426235e2",
-          "summary": "The Skills map identifies owners for methods, execution evidence and project decisions. It explains how to query scoped graph evidence and check its interpretation against the actual sources.",
+          "sha256": "a41a4e87377a0c68cbce67e0a357144107a66fdb844ec6610091bba4575a7f29",
+          "summary": "The Skills project map names local owners, references, correction destinations and boundaries. It routes evidence through Context, Workflow, Methodology and Orchestration and keeps graph validity, actual source claims and runtime proof separate. Office composition now routes to Forma and general canonical-data cross-checks.",
           "outcome": "findings",
-          "reason": "The cited passage directly establishes Repository-root paths and map-relative links for Krankort224/Skills, Context evidence feeding Workflow reconciliation after handoff, Two revisions of one schedule checked across editable forms and PDF exports, Explicit retention of differences between skill contracts and observed behavior, Separate evidence for mechanical validation, fresh reading, browser inspection and host qualification, Project ownership of the map, selection policy and derived evidence, Integrated revision checks under Orchestration with acceptance assigned to Workflow, Preserved local knowledge and destination-derived graph inputs during adoption, Distinct native parser and semantic reading coverage under the project policy, Canonical source and reader evidence binding JSON, HTML and report to one generation, Independent checks of immutable Git provenance and current checkout compatibility, False inferred link between Revit runtime metadata and the launcher function."
+          "reason": "Preserve the map’s independently navigable correctness and ownership distinctions. The stable Office composition concept no longer asserts exactly two revisions or refers to the removed exercise; line 30 establishes native source/PDF consistency against verified canonical data. The homonym warning is affirmative evidence of a false navigation relation, not a claim about Revit runtime code."
         }
       ],
       "s20": [
@@ -2278,9 +2337,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 443,
           "sha256": "d486fae621a5595db4bc34d96a742522bef2afd2d3a3ac9d6684cf4807cd3387",
-          "summary": "The query interface distinguishes source selection from coverage, checks structural and published inputs separately, and limits directed paths, impact results and exported views.",
           "outcome": "findings",
-          "reason": "The cited passage directly establishes Outside, covered and inventory-only sources, Eight-hop limit on directed shortest paths, Seeded traversal with a 1,200-token budget, Impact results with depth and relation locations, Hubs, bridges, weak components and isolates, Structural evidence checks against policy, profile and stage receipt, Fresh export directory outside protected paths, Lossy HTML view with a node aggregation threshold, Current trio requirement for queries and exports."
+          "summary": "Context query and export wrapper distinguishes selected-but-inventory-only evidence from structural or semantic coverage; bounded directed paths, seeded traversal, reverse impact and overview resolve against inspected data. External stage uses verified identity binding; current trio gates ordinary investigation and export.",
+          "reason": "Retained locally implemented navigation, bounds, source coverage, currentness and external export isolation because they determine safe use. Each concept resolves to a function in the current structural baseline; no claims about actual publication or graph coverage inferred from code."
         }
       ],
       "s21": [
@@ -2289,9 +2348,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 17,
           "sha256": "0c9c9dcfa43dd1b087c737071b5596e8b0a3006f269b75a8b59d04647b40606c",
-          "summary": "Canonical UTF-8 input rejects NUL and converts CRLF pairs once. Splitting at LF retains each delimiter and preserves a final unterminated line.",
           "outcome": "findings",
-          "reason": "The cited passage directly establishes CRLF normalization with BOM and bare CR preservation, LF-delimited byte slices with the original line endings."
+          "summary": "UTF-8 canonicalization validates bytes, rejects NUL and replaces CRLF with LF once. LF slicing preserves delimiter bytes and a nonempty final unterminated tail, without inventing another line.",
+          "reason": "Both routines underpin graph source and evidence hashing. Clarify the line-boundaries label: preserved delimiters are those in the canonical byte stream, not the pre-normalization CRLF endings."
         }
       ],
       "s22": [
@@ -2300,9 +2359,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 480,
           "sha256": "900e97c34d1c1c0be5e7eac37a44e5d929a2d67b4ddfdd3e81fab53a4ca9f216",
-          "summary": "Native extraction records the outcome for each selected input. Mixed assembly validates all planned readings, binds community labels to the resulting evidence and checks that export preserves the directed graph.",
-          "outcome": "findings",
-          "reason": "The cited passage directly establishes Parser recovery as a barrier to sealing, Confidence by Markdown symbol qualification, Exact LF range coverage through EOF, including empty inputs, Per-range findings and reader provenance with nullable usage, Evidence from both sources for inferred and ambiguous links, Rejection of competing facts on one directed pair, Cross-shard reference checks against structural and semantic IDs, Community labels bound to input, evidence and exact membership, Generation markers before final sibling hashes in JSON, Directed evidence and embedded HTML checks after reload."
+          "summary": "Structural recipe preserves selection and parser diagnostics; plan/receipt/evidence validation covers complete canonical LF ranges, aggregate identities and single-pair conflicts; mixed build binds interpreted communities and seals sibling hashes before round-trip tests.",
+          "reason": "The native extraction and assembly contract supplies these explicit safeguards. Existing concepts still describe the actual read recipe and contract; AST and Markdown links retain lower-level operations.",
+          "outcome": "findings"
         }
       ],
       "s23": [
@@ -2311,9 +2370,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 172,
           "sha256": "9c210d7579d9688a092408981be20919f71a37817eca0a2de56d3b00112c7440",
-          "summary": "Optional views use separate destinations and have format-specific losses. Cross-repository composition verifies immutable inputs and preserves directed arcs with repository identities for source lookup.",
-          "outcome": "findings",
-          "reason": "The cited passage directly establishes Browser rendering dependencies on JavaScript and pinned vis-network, Loss of internal and opposing arcs in aggregate HTML, Degree-based node size and category-based edge width, GraphML omission of origin and conversion of nested evidence, Obsidian and wiki ownership of generated note destinations, Two to four tagged local Git inputs with explicit artifact commits, Source ancestry and artifact, source and configuration blob checks, Directed parallel arc preservation with MultiDiGraph, Repository and commit context for nested evidence and external joins."
+          "summary": "Canonical trio differs from optional derived views: HTML requires actual browser rendering; threshold aggregation loses direction; GraphML/notes omit details. Tagged immutable inputs bind ancestry and exact source blobs; separate multi-directed namespace preserves arcs but nested anchors require repository and commit.",
+          "reason": "These limitations and scope bindings are explicit and distinct from native exporter calls already represented structurally.",
+          "outcome": "findings"
         }
       ],
       "s24": [
@@ -2322,9 +2381,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 126,
           "sha256": "514b3b4d409f5555e7bf05d29919e888cd45e90e70d67ba18646a44f5a275be1",
-          "summary": "A Linux worker can run the launcher directly with local sources. The agent supplies the reading and interpretation between refresh calls, while Actions can transfer verified evidence between phases.",
-          "outcome": "findings",
-          "reason": "The cited passage directly establishes Installed CPython 3.12, Git and first-use package access, Resolved target commit and complete source bytes on the worker, Host-local runtime and validated transfer of a graph stage, Explicit handling of exit 2 to preserve the structural stage, Managed plan binding to policy authorities, scope and expected profile, Actions phase continuity through baseline IDs and evidence commit, Separate authorization and Git procedure for publishing the sealed trio."
+          "summary": "Linux/cloud preparation needs a verified target checkout, compatible base interpreter and writable host-local cache. The staged launcher hands semantic reading and interpretation to the agent; local output does not push.",
+          "reason": "L15 sets installed runtime prerequisites, L27 emphasizes complete materialized bytes, and L29 separates runtime from portable stage. L75 and L84 bind the exit-2 handoff and plan; L110 preserves Actions artifact/evidence identities; L114 separates publication.",
+          "outcome": "findings"
         }
       ],
       "s25": [
@@ -2333,9 +2392,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 352,
           "sha256": "14bcb66f72e79c6a44fe75b373c4924c94041e8cf7ce44c5a4908a01098a449e",
-          "summary": "Refresh compares snapshots and profiles, rebuilds structure after input changes and retains only eligible reading evidence. Publication checks the source tree, destination exclusion and branch tip before updating the remote.",
-          "outcome": "findings",
-          "reason": "The cited passage directly establishes Original payloads and dependency evidence retained inside the trio, Full structural rebuild after input changes, All-source dependencies by default and reviewed local exceptions, Whole-source invalidation propagated through semantic owners, Fresh structure plus the complete retained and new semantic set, Verified deletion or rename tied to the previous source hash, Local advisory locking and a Git lease for competing ref writers, Raw Git blob and canonical text checks before publication, Proof of inventory exclusion before acquiring the publication lock, Immutable trio verification and remote inspection after uncertain pushes."
+          "summary": "Maintenance retains original fragment provenance, requires fresh structural extraction and conservative rereads after inventory membership changes, verifies removal evidence, and commits a sealed trio atomically through an excluded target with source blob checks, locking, remote lease and postcondition.",
+          "reason": "The actual deletion in this task makes removal confirmation and full reread relevant; the described state, invalidation and publication conditions are explicit in the current owner.",
+          "outcome": "findings"
         }
       ],
       "s26": [
@@ -2344,9 +2403,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 150,
           "sha256": "18c73b3b9036f3f8b8144b38c5a6e9e5762fa5d5af58dfc57427e677f8a55e9f",
-          "summary": "Managed reads assess currentness and source coverage before resolving identities. Different query modes expose directional evidence, nearby context, candidate impact and stored communities with distinct limits.",
-          "outcome": "findings",
-          "reason": "The cited passage directly establishes Requested source coverage classified as covered, inventory-only or outside, Runtime failure before graph assessment, Mutually exclusive fragment arguments and path manifest, Validated in-memory reads without query stamps or learning sidecars, Whole-graph memory cost behind bounded output, Undirected context traversal with a nonseed hub cutoff, Implied symbol-to-file containment hop in directed path search, Explicit relation selection for reverse impact analysis, Limits of hub and component evidence for architectural claims."
+          "summary": "Managed read output distinguishes currentness and requested-owner coverage; explicit query modes have direction, evidence, depth, filter, and whole-graph memory limits. Refresh uses an explicit manifest and bounded stage.",
+          "reason": "L28 and L37 distinguish coverage and runtime failure; L59 describes fragment transport; L84–88 establish no-sidecar direct reads and whole-graph loads. L135–146 define native traversal limits and reject absence or architecture claims from filtered/heuristic results.",
+          "outcome": "findings"
         }
       ],
       "s27": [
@@ -2355,9 +2414,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 207,
           "sha256": "2d30470ffb418cfdd2a5f2be3d2701eb96092def7aacee32d092dfb53fafe1c8",
-          "summary": "The technical profile pins Graphify and supported Python environments, sets the source and coverage rules and separates portable input identity from runtime verification and publication.",
-          "outcome": "findings",
-          "reason": "The cited passage directly establishes Graphifyy 0.9.103 and the upstream commit behind the graphify CLI, Linux CPython 3.12 and Windows CPython 3.13 in UTF-8 mode, Project exclusions and Graphify ignore rules for first-party text, Authority retention under narrower semantic selection, Resource limits as policy inputs to reassessment, CRLF normalization with BOM, lone CR and final newline preservation, Native locator exclusion for residual carriage returns, Cross-host reuse tied to snapshot, profile and structural binding, Offline revalidation of the interpreter-specific managed runtime, Publication and rollback outside the managed launcher."
+          "summary": "The pinned profile governs eligible text, native and semantic selection, resource limits, exact canonical byte identity and runtime compatibility. Publication is a separate Git operation.",
+          "reason": "L17–20 pin distribution/commit/interpreters, L31–39 define inventory and authority/limit policy; L55–61 distinguish canonical CRLF normalization, lone-CR unsupported native extraction and cross-host equality; L70 verifies warm runtime and L82 denies managed publication.",
+          "outcome": "findings"
         }
       ],
       "s28": [
@@ -2366,9 +2425,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 315,
           "sha256": "08d1d248ba2f3931ed5feefd67435279d1c5dee005289de3248152e52cc01bc2",
-          "summary": "The launcher selects an installed base interpreter, isolates Graphify in a managed cache, verifies installed files and the extraction profile, and marks a replacement ready only after verification.",
           "outcome": "findings",
-          "reason": "The cited passage directly establishes Isolated virtual environment with an exact distribution inventory, Path, size and digest checks for hashed package files, Windows launcher inventory without automatic installation, Final CPython release outside a virtual environment, Cache separation from project, tools, staging and host environments, Fifteen-minute runtime preparation lock deadline, Pinned installation without dependency resolution and subsequent pip check, Runtime integrity and extraction profile verification, Cache key from base interpreter and canonical requirements, Retention of rejected environments and verified replacement."
+          "summary": "Managed operation dispatch finds an installed final CPython 3.12 on Linux or 3.13 on Windows, selects a separate cache and checks the isolated environment, expected distributions and hashed installed files. The cache slots are keyed by interpreter and pinned requirements, locked for preparation, checked before reuse and replaced without deleting rejected candidates; execution uses isolated scratch.",
+          "reason": "Retained the current runtime integrity, cache/venv isolation and recovery concepts anchored in module-integrity script and functions. These are execution constraints, not evidence that the selected machine has successfully installed or verified a runtime."
         }
       ],
       "s29": [
@@ -2377,9 +2436,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 172,
           "sha256": "ecfe8a2b31acbd3e98713562fbf95b949d89e64dd44b4b62aa40dda63066a6c2",
-          "summary": "Refresh returns early for current or blocked inputs. A new external stage holds the structural receipt, semantic plan inputs and community membership. Each labeled assembly is verified in its own directory.",
           "outcome": "findings",
-          "reason": "The cited passage directly establishes Exactly one named native recipe per invocation, Early return before staging and separation from sources, previous trio and tools, Structural receipt and live source agreement before assembly, Structural baseline and profile awaiting semantic reading, Plan agreement with scope, authority sources and expected profile, Community membership awaiting interpretation, Canonical trio and source snapshot checks in a fresh assembly directory, Fragment manifest with a 16 MiB limit and relative path resolution."
+          "summary": "Refresh asks the currentness assessor first, returns on current or blocked state and stages separately only when needed. Native recipes, structural receipt, source-policy-profile binding and fragment manifests define the semantic handoff and community interpretation. Each assembly attempt gets fresh output and validates the sealed trio against the live snapshot.",
+          "reason": "The existing concepts track the actual orchestration phases and repeated integrity gates; source-only assertions remain valid against this implementation. No publication action is claimed by this staging wrapper."
         }
       ],
       "s30": [
@@ -2388,9 +2447,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 921,
           "sha256": "a8cf1faa12652bbec4515a4282ec751734f188485d72973c099acf8ac23ed981",
-          "summary": "Validation checks planned coverage, exact evidence, reader provenance and graph identities. Portable maintenance tracks dependencies and source removals. Trio validation compares encoded artifacts, membership evidence and optionally the current worktree.",
           "outcome": "findings",
-          "reason": "The cited passage directly establishes Rejection of duplicate JSON keys and nonfinite numbers, Exact semantic selection and full structural inventory verification, Hashed reading ranges covering each source exactly through EOF, Range receipts with reading outcomes, provenance and unknown usage, Exact source quotes with a primary anchor inside the assigned location, Source-owned semantic IDs distinct from structural IDs, Confidence scores and rationale for inferred or ambiguous relations, Rejection of repeated directed endpoint pairs, Both endpoint sources required for cross-source inference, Extraction profile covering dependencies, implementation, recipes and contracts, Mandatory exclusions for conversion formats, submodules and derived paths, Canonical header and shebang probes in external scratch space, Exclusion of sensitive file names and contents, Bare CR restriction for native parsing and mandatory semantic coverage of authorities, Portable snapshots without previous status or omissions, Digest-checked canonical parser copies with dispatch verification, All-source dependencies by default and reviewed local exceptions, Removal evidence tied to the prior source hash, Full extraction after profile, policy or source membership changes, Change propagation through source dependencies and owner shards, Generation digest excluding itself and sibling artifact digests, Canonical LF bytes required for sealed publication, Shared generation markers and sibling digests, HTML node and edge agreement with JSON plus report count and usage checks, Community evidence identity and optional current worktree verification."
+          "summary": "Validator checks complete plan partition, canonical source/range identities, receipt provenance, evidence and directed endpoint uniqueness before semantics. Verified extraction profile, canonical snapshot and source-tier selection support the maintenance state. Missing input needs confirmation; membership or profile change forces full extraction; otherwise owner-dependent invalidation propagates. Generation and sibling digest bindings require exact canonical publication bytes, matching serialized HTML data and report metadata, and optional live currentness verification.",
+          "reason": "Retained the code's evidence, portable profile/inventory and maintenance mechanisms from exact source anchors, including default conservative dependencies and separately reviewed local exceptions. The validator checks contract consistency, not reader understanding, coordinator removal authority or browser rendering."
         }
       ],
       "s31": [
@@ -2399,9 +2458,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 33,
           "sha256": "39c757d752f4f467d871bfb0d696043e7bd693d5b1b4b0a85ae5b22aedc1e5cb",
-          "summary": "Methodology uses the requested decision to choose investigation, organization or verification. Existing evidence can support analysis while execution and local cloud copies require their own authority.",
+          "summary": "Methodology routes investigation and organization according to the desired outcome, with separate model and experiment evidence. Analytical conclusions and actual migration have different prerequisites, and reading cloud metadata is distinct from materialization.",
           "outcome": "findings",
-          "reason": "The cited passage directly establishes Choice of diagnosis, transfer assessment, procedure evaluation or evidence interpretation, Independent choices for inventory, structure design, migration and outcome review, Model verification and reproducible experiment controls for numerical claims, Agreed map and execution authority for migration, Explicit authorization for local copies beyond permitted cloud metadata inventory."
+          "reason": "The five concepts capture the selectable method families, numerical/experimental credibility, migration grant, and explicit access distinction. They are supported by the operation table and authority rules."
         }
       ],
       "s32": [
@@ -2410,9 +2469,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 17,
           "sha256": "ba399a0290484919b7e55fe15e3ce1f2e128041b414281fb6df1312980043534",
-          "summary": "The coordination role depends on the session and appointment. Dispatch checks live model controls, while control follows corrections and ownership changes.",
+          "summary": "Orchestration distinguishes session-local subagents, separate working chats, and explicit arbiters. The assigned role and live model controls determine dispatch, while Control handles recovery and ownership.",
           "outcome": "findings",
-          "reason": "The cited passage directly establishes Session-local subagents and separately addressable minion chats, User-appointed arbiter responsibility for integration and separate downstream appointments, Current main entry check each turn under a standing appointment, Model policy for new calls and reachable fallback routes, Control procedure for corrections, recovery and ownership changes."
+          "reason": "The concepts express channel and role definitions, per-turn freshness for standing appointments, model-policy scope and ownership recovery. No method selection alone supplies appointment or authority."
         }
       ],
       "s33": [
@@ -2421,9 +2480,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 32,
           "sha256": "b7b2871bae521f9aeea8df46049ee4295e898951a1200c363291099d7c2a8937",
-          "summary": "Workflow preserves the requested outcome, grants and corrections across turns. It checks delivery against the current request and keeps readiness, acceptance and closure distinct.",
+          "summary": "Workflow keeps original requirements and authority limits through resumption and delivery. Reconciliation compares actual results with the current request before any remaining authorized effects, and the observed result does not imply acceptance or closure.",
           "outcome": "findings",
-          "reason": "The cited passage directly establishes Persistence of permission limits across drafting, execution and publication, Action-specific authority for record creation, acceptance and closure, User language for task records with original identifiers and established document language preserved, Reconciliation after substantial changes and before handoff with inspection before retries, Destination verification and separate tracking of readiness, next actor and acceptance."
+          "reason": "The findings concern grant continuity, per-action authority, record language, reconciliation trigger points, and separation of actual delivery from readiness and acceptance. They are explicit rules, not a fixed lifecycle."
         }
       ],
       "s34": [
@@ -2432,9 +2491,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 9,
           "sha256": "d788c3c1c2a7caf54db4dc830cb875bbd01c575215c615de210a08cdb4b30937",
-          "summary": "Praxis selection depends on the disciplinary knowledge needed for a result. Routine software use is distinct from investigating or developing integrations.",
+          "summary": "Praxis is selected by the subject or integration expertise needed for a result. Routine use of an existing software tool does not itself activate Tooling, and the format operation remains an independent Forma choice.",
           "outcome": "findings",
-          "reason": "The cited passage directly establishes Selection by required expertise even without a named skill, Tooling for capability investigation and integrations beyond routine tool use."
+          "reason": "Selection by expertise and the threshold between routine execution and integration work are explicit and stable; the selected scope is not an action prohibition."
         }
       ],
       "s35": [
@@ -2443,9 +2502,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 84,
           "sha256": "c0b795911c74a59e255647f62fb746d5f65424a8115cfe119582ec6ba152f57f",
-          "summary": "Architecture selects operations by the brief and affected interfaces. It separates regulatory evidence, assumptions and judgment, with method-specific checks for the requested issue.",
-          "outcome": "findings",
-          "reason": "The cited passage directly establishes Coordinated program, plan, section, materials and interfaces for a whole design, Preservation of accepted decisions outside affected revision interfaces, Separate normative, project, assumption, calculation and judgment records, Defined area metrics and compatible units before comparison, User-selected deliverable with explicit diagrammatic or dimensional status, Jurisdiction selection and full reading of individual applicable normative records, Preliminary area, sun, glazing and homogeneous-layer thermal calculations, Hard constraint failures before ranking design preferences, Use-specific deliverability with conditional evidence for dependent decisions."
+          "summary": "Architecture chooses bounded operations while composing program, geometry, material and occupied conditions for whole-design work; evidence and normative applicability stay separate, metrics must be comparable, deliverables remain user-selected and issue readiness is use-specific.",
+          "reason": "The selected concepts capture practical constraints not represented merely by procedure links; calculator coverage is preliminary and not general simulation.",
+          "outcome": "findings"
         }
       ],
       "s36": [
@@ -2454,9 +2513,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 30,
           "sha256": "8c89afa8575c7f0d99cebbf8bc4f64cd596905b6266c13580eb10770029dc25c",
-          "summary": "The coverage guide ties each architectural method to its evidence limits. Verification includes conflicts, changes, full-extent checks and inspection of edited relationships.",
-          "outcome": "findings",
-          "reason": "The cited passage directly establishes Demand and shared-use inputs distinct from statutory occupancy, Portal and support journey tracing with separate fire and accessibility evidence, Geometric direct-sun hours distinct from legal insolation credit, Separate sizing and certification beyond support and enclosure continuity checks, Dedicated briefs and evidence for hospitals, specialist laboratories and industrial processes, Jurisdiction, edition, operative text and project authority for normative claims, Ordinary, conflicting and changed cases with full-extent tests of continuous claims, Rendered table and relationship review alongside structural and unit checks."
+          "summary": "Coverage table explicitly separates method claims from project fire/access, legal insolation, specialist sizing, typology and normative evidence; exercises validate ordinary, conflicting and changed conditions, continuous assertions through full extent and structural tests with inspection.",
+          "reason": "These nodes express material verification limits; other coverage rows remain locatable through structural evidence.",
+          "outcome": "findings"
         }
       ],
       "s37": [
@@ -2465,9 +2524,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 56,
           "sha256": "aed41f1e2425f4249fbd3441b6ec48a0c69db63f3dfb270310fee1fa0086b97c",
-          "summary": "HVAC evaluates service criteria across operating modes and connected equipment. Changes propagate through interfaces until the evidence supports stopping, with jurisdiction checked separately.",
-          "outcome": "findings",
-          "reason": "The cited passage directly establishes Required service and hard constraints before device selection or ranking, Time-aligned loads and control states within each governing boundary, Common input basis and uncertainty ranges capable of reversing a choice, Mass and energy residual tracing with attention to individual terminal shortfalls, Equipment and network operating point reconciled with delivered conditions and controls, Independent checks distinguishing predicted, installed, commissioned and observed performance, Evidence of valid dependent decisions and accepted interface ranges before stopping change propagation, Statutum revision checks and Russian catalog selection only for confirmed jurisdiction."
+          "summary": "HVAC selects requested operations independently of subject owners, defines service and governing conditions before devices, harmonizes quantities, balances mass/energy, reconciles operating points, challenges results and traces revision effects until proven within bounds. Normative routing remains jurisdiction-specific.",
+          "reason": "Contract paragraphs directly specify these individual checks and stop rules; the local procedures and calculators are linked structurally.",
+          "outcome": "findings"
         }
       ],
       "s38": [
@@ -2476,483 +2535,258 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
           "start": 1,
           "end": 34,
           "sha256": "68774ca3a7226ebe9a0a5a179ad4594fbb0f9f3b4b1e637dad7cc596994fc06a",
-          "summary": "Tooling connects investigation to a complete, verifiable workflow. Before implementation the assignment must identify both the adapter destination and its runtime.",
-          "outcome": "findings",
-          "reason": "The cited passage directly establishes Evidence and recommendation for investigation alone versus verification and handoff for a build, Explicit destination and execution environment before adapter changes, Connected operations for a typical complete workflow within the granted scope, One operation map and a repeatable check for each claimed effect, Domain criteria, native behavior and implementation at the selected target."
+          "summary": "Tooling distinguishes investigation and build, requires explicitly selected destination and runtime before adapter edits, follows a bounded workflow and repeatable proof of each effect; separates integration method from native behavior and domain evidence.",
+          "reason": "These practical routing and authorization decisions are explicit in the entry contract. Native operation links are represented by the structural tier.",
+          "outcome": "findings"
         }
       ]
     },
     "readers": {
       "s0": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/office_final_acceptance",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s1": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/office_final_acceptance",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s2": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/office_final_acceptance",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s3": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/office_final_acceptance",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s4": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/office_final_acceptance",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s5": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/office_final_acceptance",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s6": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/office_final_acceptance",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s7": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/office_final_acceptance",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s8": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/office_final_acceptance",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s9": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/office_final_acceptance",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s10": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "root agent /root",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s11": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/semantic_docs",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s12": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/semantic_docs",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s13": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/semantic_docs",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s14": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/semantic_docs",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s15": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/semantic_docs",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s16": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/semantic_docs",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s17": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/semantic_docs",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s18": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/semantic_docs",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s19": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/office_final_acceptance",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s20": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/semantic_code",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s21": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/semantic_code",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s22": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "root agent /root",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s23": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "root agent /root",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s24": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/semantic_docs",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s25": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "root agent /root",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s26": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/semantic_docs",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s27": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/semantic_docs",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s28": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/semantic_code",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s29": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/semantic_code",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s30": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/semantic_code",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s31": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/office_final_acceptance",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s32": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/office_final_acceptance",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s33": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/office_final_acceptance",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s34": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "subagent /root/office_final_acceptance",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s35": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "root agent /root",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s36": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "root agent /root",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s37": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "root agent /root",
+        "model": "GPT-6.2",
         "usage": null
       },
       "s38": {
-        "surface": "Codex",
-        "model": null,
+        "surface": "root agent /root",
+        "model": "GPT-6.2",
         "usage": null
       }
     },
     "fragment_hashes": {
-      "s0": "b92794356cf2cc3969278a93bc973bd51d0a67a432da3c66cde2e92c14d4c4da",
-      "s1": "79de6d2b1116935166bdb0440d4c3a2bc877e73d6e3d3629214de877e5df64a3",
-      "s2": "e8edd92692c22340e69e91f6aaaf15219f7bd79c6bbbcec477f5031d62047441",
-      "s3": "0955a387565bb0cc548346786f4f2b376d799f38511f26b8126ff821d5e6e454",
-      "s4": "b47d8aaebbe2ce56b472cdaaeb60a8428bcf018d1089120877c7ea780226e454",
-      "s5": "36ab88c1847798cc4975afac0ca7d0f82d3ba71966d1f8e4ec0818e939be41bc",
-      "s6": "cf50dd54e8dbebf782fa49088b63249f66168844f64d8ec1e2aeba085b2fc628",
-      "s7": "2b80a905c66161775105df4ad4bab396c596876cff561b8d5851289639781c6f",
-      "s8": "ace6360e3732f0e2494d0f57bdf1095b08fd9b70adf0990563c2d69b1579874d",
-      "s9": "6b968315136c24e55ff702b4ecfe98fd282fd4e6b6b1c28681bf8f0a021ea559",
-      "s10": "3f38e91ec295f1977b62031433a1cfca5ee835657eb2b0653b722b705dacb4e0",
-      "s11": "43dbafb21c00ca0aee30f392cc8282b89e4eaa30fd367cbec66d2d2159ea15f4",
-      "s12": "a925bd6fc54d215b2c12c33d525768fa7b922a20aa91f27bfb11cbda655924bc",
-      "s13": "88836a7d465ab8cf3380e365e4c560495ec99d5483167f6a2d413a239194e4c9",
-      "s14": "c9ef0f7e21d1bff9301be0986a8d78a58016ce9d85a5301363a1618f5ebd28c8",
-      "s15": "0462493d0f0a63e514938bc743b6c4bf6ce2f468ded81d165e96751f316f72b5",
-      "s16": "e5cdddbd240b94bfafd7b2196348835614f69e83df58755a570003b23352cffd",
-      "s17": "4ecb58bf20781a9fd90997f11e5710396a8de9c88955f40c8845f597b86b4b5c",
-      "s18": "6b9608f0df82f19a069c009ce6a87777d38195002a1e4308e833e48c163970d6",
-      "s19": "2d83ebc3323c49740644ff9033a324efd23255ef98737189611af94c67b8ba35",
-      "s20": "fbd5975d146cff7a942d64e1b7c7bd8e15d94667f515b4188f69d1f03d2429a7",
-      "s21": "b076ff0ea5d4a35bd2588052014d50df4cf7abfd30ef0c775ab758ad46d4ae5d",
-      "s22": "4f20f05438b00b21040f7bdb0678c9633d9274ce90621313f802a26bda5c2549",
-      "s23": "d8f1d8399fae850e48a480758dd7603de75f42c373ecf6f0807c1b77bdcae111",
-      "s24": "f7fa1f57109e31a7a65b4a2238587ba9c329efe8bcde0a1705e116e551b447d1",
-      "s25": "647a067c54853af7cdb626894851518a3d23582eb74c85dfd1f438efd845b307",
-      "s26": "69919318304865af4717b286b7fb88af2eeedeaa0b16381ae7c2ee2101691eb2",
-      "s27": "8b2d8fc2d585617a6d51f4457717e7fd8a95116609ba3169f6a727ef5ed6a83f",
-      "s28": "ff9e68c36083eea465ac017f95f35310919f87b9cbc92a64a348f87d22ec4dd5",
-      "s29": "7d8484b59b3dccd5d007a5da18f4e22e0d4f1e74daf39d190329c5926252ca36",
-      "s30": "054281af5610885c7f3117876f6d364838098495cff165ab88e952f4e1d54c76",
-      "s31": "ef239ecc9bb87c41d5e25e1226e2185b8a4094dcf3e694ad52603059fbca6446",
-      "s32": "9e02367f8f1a53b3dc8fce395047dfc681079ea591cf755b2db55ac419eeeb8c",
-      "s33": "c48c47d0235491c1c3a77515f37ffd4f8f262a1b0bc6ad6cbbad4987fad0d091",
-      "s34": "68028eb0a7bfcfa6102427fc8cd3f97e7b671d13a77577ccb9e82279d92b8aab",
-      "s35": "6756ef7bacf50b2767617881f8ce127b55b8f64343ccea4c9185fa98bd2a7876",
-      "s36": "ce4880df75d8d2f2305eba29162dc4912db3ff0d80ec272da16c329e146cc429",
-      "s37": "f7a7c11141a53ea014fed1829c923cf795e10f32437d2149c1fc03474a1d5797",
-      "s38": "7608f08880c8b794cefdbadae519287da4f75f967699d8b4a8d88bea66ccbf47"
+      "s0": "8bfb6a37349ebd8b835c8b040347c5eb5c3bad36068c7f8dc9409d4b50b1eb30",
+      "s1": "51a0acb10e7fcbf1074c13bf97ecea68956f32ba1a3cb7b68d928da653ce8632",
+      "s2": "a8783df6325996ed5d7d83cb72ede4c04564954f99e582bdf7df025a8984b0e3",
+      "s3": "45a9c92d72a5041cacff46c4272235dded478466b1df1e49cb9946f3e5691e4a",
+      "s4": "69e187eabdcd4441aab068b89aa97e884f75b84451151775642fb1095dd4d8be",
+      "s5": "18bf440c248e779db9f0431918e27202b131bc1bc2d6c1fbe7813ac6de375865",
+      "s6": "0b68063dc042c3a28c9c3dc3b2016561c3c67f46a95146b45860d4163d84d4ff",
+      "s7": "18283cb130ff5c306ba06569d8a9fe53a66af550f8e1e10323f80548213438e2",
+      "s8": "41841ab2742ea93d3ac87718bc21616ec64466c8cd4302db512fad19f66347ae",
+      "s9": "fff0e71cd908ff54dfb05cf579b3f85e96a4783a44e921a2260f2d26cd9329a6",
+      "s10": "61c52e43cff725d7563194203a710ff49be4616d029e8f864fbc7eef427d36d8",
+      "s11": "4d94ab2d15ecbac7ab213a057ab622e610327c67d989254f54c194c191bc1b08",
+      "s12": "2da7ad0a50ca8faace3e6ef9e622dddeaa269dcac4bd7af08f3b5e9bd3ed87ff",
+      "s13": "16c9483120ae303e35e5241aa4f342e03f34b88be7674f5919d6015a703a2451",
+      "s14": "b7e34ea9dbbc994ffca42f0fbd0e864eb026ea4f3acecf0c7bf8caa3955d832a",
+      "s15": "3e7b0d6121ca24dabdaaf7fc2cfa2f0efd67901efe176bf28c6fe8773d61a151",
+      "s16": "e8e43cf7549dd058a16798e64e5b2907eb5d69edaefeb3076d3dfbe5d02becb0",
+      "s17": "b5783d5b2c545250b93ce9574ae720ed94853ede96f7f6dcede37dfda3171fdc",
+      "s18": "7a028d3e8ca5ddf388dbee9c4aaf67cfe810f0ca3c6349fffdd1f93ad5c5051f",
+      "s19": "c67a6e69db0f59f724078bc4ced001225e3b792cfe0f3a90fd91b8b582a9c28b",
+      "s20": "c3326954f7db3c04acd63ecc28e63d991da93e0fb1775f5b929d00f58dc19681",
+      "s21": "aff9822229d9f5331d4a0dae363af9d6f8779598cf8562a0b158680091efd8ff",
+      "s22": "10c409c844ccb7c2aa3c0175da75c4c4fad1df926ab7c692f20e104383565541",
+      "s23": "611d6ab85d179e94c1200d94b298f979da81822ce8fb8b1dc78d3297c4274875",
+      "s24": "1863e1122a183ca19c3055668dbd09ca731ca1c24c76b27b9a1ef41bedfb5788",
+      "s25": "5c3cec77b65562ca772739f20f147c8dbfa3c8d44cdba058a41d65ff9b0eb1c2",
+      "s26": "a778b9edb5ee5ca33ba015a414ea52fa6ecce8defabedde4c87828f694a19a44",
+      "s27": "4e1fbf65140406b6dd2a9e1934016503fc909e5a05fa3551f193de5d8561c6e1",
+      "s28": "2cfedaac8cd50b3aceb7115a2520ac6ccd0f9c3750c513ceae698b9c72ce0f66",
+      "s29": "3219ca9ef5303839c6d1c75ead9c4a5823913f7a248c77a79eeb957931a11c54",
+      "s30": "875079f0d15e061af87596957ccff664b9773b9746f8f903929823883b6a667b",
+      "s31": "7d6bc0fd7c48433629273c8d4a2df8b9291f831b5beafb8182466f1000df278c",
+      "s32": "8c7e851878979e2525694fcf954c2a6dfec7ade41f64f1750641d602cd70680f",
+      "s33": "efe91330e75806b882a29d0369052701dcf2d479d203c2d50199d45fb6967d83",
+      "s34": "fb33803e80f9a5a9decfaf827c06c615b812f8a3c7640452683e8b28d831621a",
+      "s35": "23348cddcfada6ac33630af2366932eac55b6c89c0dd12ee633e5bfa1a93cafc",
+      "s36": "8eee90a3b44e11f597fb09d74482225b774f412b472ec5a626057ead74923280",
+      "s37": "455329990d642f6353cf717502dd7315e6504965fc83604eb7224ec6e5aeb149",
+      "s38": "158145f6e5fa08fbaa1978afd2d1951cb1838629694892df01f12745a16b01cc"
     },
-    "plan_sha256": "2d9ace73c21b42b0b56fd264ac626cb59fbf70c651e38677d3425fcf78df70bc",
-    "structural_sha256": "77b35bc52dccb6c22ebf7f468579dd1e764dbb5367d858a78bcd73483f1bfdd8",
+    "plan_sha256": "e1d076e8d0a68ca4de169ce047ce8886b5cd1a992de3ae8c782fd313712bf4ea",
+    "structural_sha256": "cc98f4aa8a6b19b799ebe80f3720fbbf4836b8544a37dee766719a5a04a0319b",
     "usage": null,
     "open_questions": [],
     "coverage_status": "complete for explicitly planned source ranges; model understanding requires source review"
   },
   "community_interpretation": {
     "0": {
-      "members": [
-        "ambiguous_python_import_15d5052bb585",
-        "ambiguous_python_import_44ef3cfd00eb",
-        "ambiguous_python_import_49db50810a5f",
-        "ambiguous_python_import_82cbf562c424",
-        "ambiguous_python_import_c786ca3ee8a8",
-        "collections",
-        "contextlib",
-        "errno",
-        "forma_docx_scripts_test_preset_view",
-        "forma_docx_scripts_test_preset_view_rationale_1",
-        "forma_docx_scripts_test_preset_view_run",
-        "forma_pdf_scripts_sheets",
-        "forma_pdf_scripts_sheets_box",
-        "forma_pdf_scripts_sheets_plain",
-        "forma_pdf_scripts_sheets_rationale_1",
-        "forma_pdf_scripts_sheets_rationale_18",
-        "forma_pdf_scripts_sheets_rationale_37",
-        "forma_pdf_scripts_sheets_rationale_80",
-        "forma_pdf_scripts_sheets_recognize",
-        "forma_pdf_scripts_sheets_survey",
-        "forma_pptx_tests_test_deck",
-        "forma_pptx_tests_test_deck_rationale_1",
-        "forma_pptx_tests_test_presets",
-        "forma_pptx_tests_test_presets_rationale_1",
-        "forma_project_space_scripts_test_file_transport",
-        "forma_project_space_scripts_test_file_transport_rationale_1",
-        "forma_revit_scripts_inspect_dyn",
-        "forma_revit_scripts_inspect_dyn_rationale_2",
-        "forma_revit_scripts_test_composer",
-        "forma_revit_scripts_test_composer_rationale_1",
-        "forma_revit_scripts_test_insulation_workset",
-        "forma_revit_scripts_test_insulation_workset_rationale_1",
-        "forma_revit_scripts_test_mep_blocks",
-        "forma_revit_scripts_test_mep_blocks_rationale_1",
-        "forma_revit_scripts_test_tools",
-        "forma_revit_scripts_test_tools_rationale_2",
-        "forma_revit_scripts_test_view_blocks",
-        "forma_revit_scripts_test_view_blocks_color",
-        "forma_revit_scripts_test_view_blocks_color_init",
-        "forma_revit_scripts_test_view_blocks_rationale_2",
-        "forma_xlsx_tests_test_presets",
-        "forma_xlsx_tests_test_presets_rationale_1",
-        "io",
-        "msvcrt",
-        "nexus_context_tools_graphify_run",
-        "nexus_context_tools_graphify_run_base_interpreter_eligibility",
-        "nexus_context_tools_graphify_run_base_python",
-        "nexus_context_tools_graphify_run_cache_child",
-        "nexus_context_tools_graphify_run_cache_root",
-        "nexus_context_tools_graphify_run_cache_separation",
-        "nexus_context_tools_graphify_run_cache_slot_identity",
-        "nexus_context_tools_graphify_run_diagnostic",
-        "nexus_context_tools_graphify_run_inspect_python",
-        "nexus_context_tools_graphify_run_install",
-        "nexus_context_tools_graphify_run_install_run",
-        "nexus_context_tools_graphify_run_installed_file_checks",
-        "nexus_context_tools_graphify_run_integrity_and_profile",
-        "nexus_context_tools_graphify_run_inventory_only_discovery",
-        "nexus_context_tools_graphify_run_isolated_package_inventory",
-        "nexus_context_tools_graphify_run_main",
-        "nexus_context_tools_graphify_run_operation",
-        "nexus_context_tools_graphify_run_overlaps",
-        "nexus_context_tools_graphify_run_path_programs",
-        "nexus_context_tools_graphify_run_pinned_environment_install",
-        "nexus_context_tools_graphify_run_preparation_lock",
-        "nexus_context_tools_graphify_run_preparation_lock_try_lock",
-        "nexus_context_tools_graphify_run_preparation_timeout",
-        "nexus_context_tools_graphify_run_process_environment",
-        "nexus_context_tools_graphify_run_rationale_1",
-        "nexus_context_tools_graphify_run_runtime",
-        "nexus_context_tools_graphify_run_venv_python",
-        "nexus_context_tools_graphify_run_verified_replacement",
-        "nexus_context_tools_graphify_run_verify_runtime",
-        "nexus_context_tools_probe_context_graph",
-        "nexus_context_tools_probe_context_graph_rationale_1",
-        "nexus_context_tools_probe_graphify_investigation",
-        "nexus_context_tools_probe_graphify_investigation_rationale_1",
-        "nexus_context_tools_refresh_context_graph_native",
-        "nexus_context_tools_refresh_context_graph_reviewed_recipe_selection",
-        "nexus_context_tools_test_graphify_run",
-        "nexus_context_tools_test_graphify_run_namespacetests",
-        "nexus_context_tools_test_graphify_run_namespacetests_test_compose_does_not_provision_inside_an_input_repository",
-        "nexus_context_tools_test_graphify_run_nativeprofiletests",
-        "nexus_context_tools_test_graphify_run_nativeprofiletests_test_native_launcher_ignores_ambient_python_home_and_path",
-        "nexus_context_tools_test_graphify_run_posixlauncherfixtures",
-        "nexus_context_tools_test_graphify_run_posixlauncherfixtures_test_exact_pip_headers_without_running_posix",
-        "nexus_context_tools_test_graphify_run_rationale_1",
-        "nexus_methodology_tests_prepare_fixture",
-        "nexus_methodology_tests_prepare_fixture_rationale_1",
-        "nexus_orchestration_tests_test_installation",
-        "nexus_orchestration_tests_test_installation_rationale_1",
-        "pathlib",
-        "pdfplumber",
-        "praxis_architecture_scripts_test_calculators",
-        "praxis_architecture_scripts_test_calculators_rationale_1",
-        "praxis_architecture_scripts_test_check_skill",
-        "praxis_hvac_scripts_test_calculators",
-        "praxis_hvac_scripts_test_calculators_rationale_1",
-        "praxis_tooling_fixtures_archive",
-        "praxis_tooling_fixtures_archive_bundle",
-        "praxis_tooling_fixtures_archive_bundle_run",
-        "praxis_tooling_fixtures_archive_py_path",
-        "praxis_tooling_fixtures_archive_rationale_1",
-        "praxis_tooling_tests_test_archive",
-        "praxis_tooling_tests_test_archive_rationale_1",
-        "praxis_tooling_tests_test_records",
-        "praxis_tooling_tests_test_records_rationale_1",
-        "pypdfium2",
-        "re",
-        "subprocess",
-        "sys",
-        "tempfile",
-        "types",
-        "unittest",
-        "unittest_mock"
-      ],
-      "label": "Graphify runtime and Python test harnesses",
-      "rationale": "The launcher selects CPython, locks the cache and verifies pinned packages. Shared Python imports also connect offline tests across Forma, Nexus and Praxis."
-    },
-    "1": {
-      "members": [
-        "fnmatch",
-        "forma_revit_assets_blocks_core_physical_connectors_inputs_and_outputs",
-        "graphify_detect",
-        "graphify_extract",
-        "graphify_ids",
-        "graphify_semantic_cleanup",
-        "graphify_validate",
-        "nexus_context_tools_context_text",
-        "nexus_context_tools_context_text_canonical_byte_rules",
-        "nexus_context_tools_context_text_canonical_utf8",
-        "nexus_context_tools_context_text_line_boundaries",
-        "nexus_context_tools_context_text_rationale_1",
-        "nexus_context_tools_context_text_rationale_15",
-        "nexus_context_tools_context_text_rationale_7",
-        "nexus_context_tools_context_text_source_lines",
-        "nexus_context_tools_graphify_build_plan_and_source_ranges",
-        "nexus_context_tools_test_graphify_portability_canonicaltexttests",
-        "nexus_context_tools_test_graphify_portability_canonicaltexttests_test_binary_bytes_cannot_obtain_utf8_text_identity",
-        "nexus_context_tools_test_graphify_portability_canonicaltexttests_test_only_crlf_changes_and_only_lf_separates_anchors",
-        "nexus_context_tools_test_graphify_portability_canonicaltexttests_test_runtime_cache_uses_the_same_slot_for_lf_and_crlf_requirements",
-        "nexus_context_tools_validate_context_fragments",
-        "nexus_context_tools_validate_context_fragments_assess_reuse",
-        "nexus_context_tools_validate_context_fragments_canonical",
-        "nexus_context_tools_validate_context_fragments_canonical_dispatch_probe",
-        "nexus_context_tools_validate_context_fragments_complete_inventory_check",
-        "nexus_context_tools_validate_context_fragments_confidence_rubric",
-        "nexus_context_tools_validate_context_fragments_digest",
-        "nexus_context_tools_validate_context_fragments_evidence_and_snapshot_check",
-        "nexus_context_tools_validate_context_fragments_exclusion_policy",
-        "nexus_context_tools_validate_context_fragments_extraction_fingerprint",
-        "nexus_context_tools_validate_context_fragments_full_rebuild_conditions",
-        "nexus_context_tools_validate_context_fragments_generation_identity",
-        "nexus_context_tools_validate_context_fragments_inferred_edge_anchors",
-        "nexus_context_tools_validate_context_fragments_main",
-        "nexus_context_tools_validate_context_fragments_make_state",
-        "nexus_context_tools_validate_context_fragments_mandatory_exclusions",
-        "nexus_context_tools_validate_context_fragments_materialize_extraction",
-        "nexus_context_tools_validate_context_fragments_missing_source_confirmation",
-        "nexus_context_tools_validate_context_fragments_native_extractors",
-        "nexus_context_tools_validate_context_fragments_native_policy_function",
-        "nexus_context_tools_validate_context_fragments_noncircular_generation_hash",
-        "nexus_context_tools_validate_context_fragments_portable_scope",
-        "nexus_context_tools_validate_context_fragments_portable_snapshot",
-        "nexus_context_tools_validate_context_fragments_private_parser_inputs",
-        "nexus_context_tools_validate_context_fragments_profile",
-        "nexus_context_tools_validate_context_fragments_publication_bytes",
-        "nexus_context_tools_validate_context_fragments_quote_ownership",
-        "nexus_context_tools_validate_context_fragments_range_partition",
-        "nexus_context_tools_validate_context_fragments_rationale_1",
-        "nexus_context_tools_validate_context_fragments_rationale_322",
-        "nexus_context_tools_validate_context_fragments_rationale_361",
-        "nexus_context_tools_validate_context_fragments_rationale_415",
-        "nexus_context_tools_validate_context_fragments_rationale_448",
-        "nexus_context_tools_validate_context_fragments_rationale_474",
-        "nexus_context_tools_validate_context_fragments_rationale_652",
-        "nexus_context_tools_validate_context_fragments_rationale_676",
-        "nexus_context_tools_validate_context_fragments_rationale_754",
-        "nexus_context_tools_validate_context_fragments_rationale_824",
-        "nexus_context_tools_validate_context_fragments_rationale_833",
-        "nexus_context_tools_validate_context_fragments_rationale_85",
-        "nexus_context_tools_validate_context_fragments_read_bounded",
-        "nexus_context_tools_validate_context_fragments_read_text_bytes",
-        "nexus_context_tools_validate_context_fragments_reading_receipt_contract",
-        "nexus_context_tools_validate_context_fragments_regular",
-        "nexus_context_tools_validate_context_fragments_reject_partial",
-        "nexus_context_tools_validate_context_fragments_relative",
-        "nexus_context_tools_validate_context_fragments_render_graph_json",
-        "nexus_context_tools_validate_context_fragments_rendered_graph_consistency",
-        "nexus_context_tools_validate_context_fragments_require",
-        "nexus_context_tools_validate_context_fragments_resolve_limits",
-        "nexus_context_tools_validate_context_fragments_reuse_dependency_scope",
-        "nexus_context_tools_validate_context_fragments_runtime_provenance",
-        "nexus_context_tools_validate_context_fragments_semantic_id_ownership",
-        "nexus_context_tools_validate_context_fragments_sensitive_path_omission",
-        "nexus_context_tools_validate_context_fragments_sha",
-        "nexus_context_tools_validate_context_fragments_sibling_binding",
-        "nexus_context_tools_validate_context_fragments_simple_graph_collision",
-        "nexus_context_tools_validate_context_fragments_snapshot",
-        "nexus_context_tools_validate_context_fragments_snapshot_checked_config",
-        "nexus_context_tools_validate_context_fragments_snapshot_derived_path",
-        "nexus_context_tools_validate_context_fragments_snapshot_omit",
-        "nexus_context_tools_validate_context_fragments_snapshot_walk_failure",
-        "nexus_context_tools_validate_context_fragments_source_tiers",
-        "nexus_context_tools_validate_context_fragments_strict_json",
-        "nexus_context_tools_validate_context_fragments_strict_json_bytes",
-        "nexus_context_tools_validate_context_fragments_strict_json_bytes_constant",
-        "nexus_context_tools_validate_context_fragments_strict_json_bytes_number",
-        "nexus_context_tools_validate_context_fragments_strict_json_bytes_pairs",
-        "nexus_context_tools_validate_context_fragments_strict_json_rules",
-        "nexus_context_tools_validate_context_fragments_transitive_invalidation",
-        "nexus_context_tools_validate_context_fragments_validate",
-        "nexus_context_tools_validate_context_fragments_validate_evidence",
-        "nexus_context_tools_validate_context_fragments_validate_interval",
-        "nexus_context_tools_validate_context_fragments_validate_source_path",
-        "nexus_context_tools_validate_context_fragments_validate_trio",
-        "nexus_context_tools_validate_context_fragments_validate_trio_embedded",
-        "nexus_context_tools_validate_context_fragments_validate_within",
-        "nexus_context_tools_validate_context_fragments_write_lf"
-      ],
-      "label": "Graphify text identity and evidence validation",
-      "rationale": "Canonical byte and line routines support checks on source inventories, reading receipts, exact quotes, dependency reuse and the sealed trio."
-    },
-    "2": {
       "members": [
         "praxis_architecture_sources_upstream_packs_a_001",
         "praxis_architecture_sources_upstream_packs_a_002",
@@ -3046,171 +2880,86 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Pinned architecture source locators",
       "rationale": "The 87 numbered locators identify individual files at the recorded revisions of architecture source packs A and C."
     },
-    "3": {
+    "1": {
       "members": [
-        "docx_enum_section",
-        "docx_enum_style",
-        "docx_enum_table",
-        "docx_oxml",
-        "docx_oxml_ns",
-        "docx_shared",
-        "forma_docx_references_toolkit_data_contracts",
-        "forma_docx_scripts_document_tool",
-        "forma_docx_scripts_document_tool_main",
-        "forma_docx_scripts_document_tool_rationale_1",
-        "forma_docx_scripts_document_tools",
-        "forma_docx_scripts_document_tools_add_data_table",
-        "forma_docx_scripts_document_tools_add_field",
-        "forma_docx_scripts_document_tools_add_figure",
-        "forma_docx_scripts_document_tools_add_layout_table",
-        "forma_docx_scripts_document_tools_add_list",
-        "forma_docx_scripts_document_tools_add_omml",
-        "forma_docx_scripts_document_tools_add_text",
-        "forma_docx_scripts_document_tools_apply_preset",
-        "forma_docx_scripts_document_tools_body_text",
-        "forma_docx_scripts_document_tools_create_numbering",
-        "forma_docx_scripts_document_tools_load_preset",
-        "forma_docx_scripts_document_tools_new_document",
-        "forma_docx_scripts_document_tools_next_id",
-        "forma_docx_scripts_document_tools_normalize_text",
-        "forma_docx_scripts_document_tools_package_report",
-        "forma_docx_scripts_document_tools_rationale_1",
-        "forma_docx_scripts_document_tools_rationale_100",
-        "forma_docx_scripts_document_tools_rationale_35",
-        "forma_docx_scripts_document_tools_rationale_44",
-        "forma_docx_scripts_document_tools_rationale_54",
-        "forma_docx_scripts_document_tools_resolve_fonts",
-        "forma_docx_scripts_document_tools_resolve_preset_path",
-        "forma_docx_scripts_document_tools_set_cell_padding",
-        "forma_docx_scripts_document_tools_set_table_borders",
-        "forma_docx_scripts_document_tools_set_widths",
-        "forma_docx_scripts_document_tools_source_coverage",
-        "forma_docx_scripts_document_tools_text_coverage",
-        "forma_docx_scripts_document_tools_text_coverage_counts",
-        "forma_docx_scripts_document_tools_texts",
-        "forma_docx_scripts_extract_preset",
-        "forma_docx_scripts_extract_preset_extract_preset",
-        "forma_docx_scripts_extract_preset_rationale_1",
-        "forma_docx_scripts_generate_examples",
-        "forma_docx_scripts_generate_examples_build",
-        "forma_docx_scripts_generate_examples_main",
-        "forma_docx_scripts_generate_examples_make_chart",
-        "forma_docx_scripts_generate_examples_rationale_1",
-        "forma_docx_scripts_preset_markdown",
-        "forma_docx_scripts_preset_markdown_cells",
-        "forma_docx_scripts_preset_markdown_escape",
-        "forma_docx_scripts_preset_markdown_flatten",
-        "forma_docx_scripts_preset_markdown_parameter_table",
-        "forma_docx_scripts_preset_markdown_parse_markdown",
-        "forma_docx_scripts_preset_markdown_rationale_1",
-        "forma_docx_scripts_preset_markdown_unit_for",
-        "forma_docx_scripts_preset_markdown_validate",
-        "forma_docx_scripts_preset_markdown_validate_require",
-        "forma_docx_scripts_preset_view",
-        "forma_docx_scripts_preset_view_headings",
-        "forma_docx_scripts_preset_view_outside_fences",
-        "forma_docx_scripts_preset_view_parameter_block",
-        "forma_docx_scripts_preset_view_rationale_1",
-        "forma_docx_scripts_preset_view_rationale_17",
-        "forma_docx_scripts_preset_view_rationale_34",
-        "forma_docx_scripts_preset_view_rationale_90",
-        "forma_docx_scripts_preset_view_selected_parameters",
-        "forma_docx_scripts_preset_view_selected_sections",
-        "forma_docx_scripts_preset_view_show_preset",
-        "forma_docx_scripts_test_toolkit",
-        "forma_docx_scripts_test_toolkit_rationale_1",
-        "forma_docx_scripts_test_toolkit_run",
-        "forma_docx_tests_flow",
-        "forma_docx_tests_flow_build",
-        "forma_docx_tests_flow_rationale_1",
-        "forma_docx_tests_test_review",
-        "forma_docx_tests_test_review_rationale_1",
-        "forma_xlsx_scripts_workbook",
-        "forma_xlsx_scripts_workbook_rationale_1",
-        "lxml",
-        "pil",
-        "review",
-        "zipfile"
+        "ambiguous_python_import_36c14132f080",
+        "ambiguous_python_import_7f1a6a5d5a6d",
+        "ambiguous_python_import_8009427bd960",
+        "ambiguous_python_import_9fc272ce7612",
+        "ambiguous_python_import_d0f4e3fe1367",
+        "collections",
+        "contextlib",
+        "forma_pptx_tests_test_deck",
+        "forma_pptx_tests_test_deck_rationale_1",
+        "forma_pptx_tests_test_presets",
+        "forma_pptx_tests_test_presets_rationale_1",
+        "forma_project_space_scripts_test_file_transport",
+        "forma_project_space_scripts_test_file_transport_rationale_1",
+        "forma_revit_scripts_inspect_dyn",
+        "forma_revit_scripts_inspect_dyn_rationale_2",
+        "forma_revit_scripts_test_composer",
+        "forma_revit_scripts_test_composer_rationale_1",
+        "forma_revit_scripts_test_insulation_workset",
+        "forma_revit_scripts_test_insulation_workset_rationale_1",
+        "forma_revit_scripts_test_mep_blocks",
+        "forma_revit_scripts_test_mep_blocks_rationale_1",
+        "forma_revit_scripts_test_tools",
+        "forma_revit_scripts_test_tools_rationale_2",
+        "forma_revit_scripts_test_view_blocks",
+        "forma_revit_scripts_test_view_blocks_collector",
+        "forma_revit_scripts_test_view_blocks_collector_init",
+        "forma_revit_scripts_test_view_blocks_collector_ofclass",
+        "forma_revit_scripts_test_view_blocks_color",
+        "forma_revit_scripts_test_view_blocks_color_init",
+        "forma_revit_scripts_test_view_blocks_rationale_2",
+        "forma_xlsx_scripts_calc_copy",
+        "forma_xlsx_scripts_calc_copy_convert",
+        "forma_xlsx_scripts_calc_copy_rationale_1",
+        "forma_xlsx_tests_test_presets",
+        "forma_xlsx_tests_test_presets_rationale_1",
+        "msvcrt",
+        "nexus_context_tools_probe_context_graph",
+        "nexus_context_tools_probe_context_graph_rationale_1",
+        "nexus_context_tools_test_graphify_run",
+        "nexus_context_tools_test_graphify_run_namespacetests",
+        "nexus_context_tools_test_graphify_run_namespacetests_test_compose_does_not_provision_inside_an_input_repository",
+        "nexus_context_tools_test_graphify_run_posixlauncherfixtures",
+        "nexus_context_tools_test_graphify_run_posixlauncherfixtures_test_exact_pip_headers_without_running_posix",
+        "nexus_context_tools_test_graphify_run_rationale_1",
+        "nexus_methodology_tests_prepare_fixture",
+        "nexus_methodology_tests_prepare_fixture_rationale_1",
+        "nexus_orchestration_tests_test_installation",
+        "nexus_orchestration_tests_test_installation_installationtests",
+        "nexus_orchestration_tests_test_installation_installationtests_test_case_pairs",
+        "nexus_orchestration_tests_test_installation_installationtests_test_independent_harness_modules",
+        "nexus_orchestration_tests_test_installation_installationtests_test_relocated_runtime_package",
+        "nexus_orchestration_tests_test_installation_rationale_1",
+        "pathlib",
+        "praxis_architecture_scripts_test_calculators",
+        "praxis_architecture_scripts_test_calculators_rationale_1",
+        "praxis_hvac_scripts_test_calculators",
+        "praxis_hvac_scripts_test_calculators_rationale_1",
+        "praxis_tooling_tests_run",
+        "praxis_tooling_tests_run_execute",
+        "praxis_tooling_tests_run_main",
+        "praxis_tooling_tests_run_rationale_1",
+        "praxis_tooling_tests_run_run_group",
+        "praxis_tooling_tests_test_archive",
+        "praxis_tooling_tests_test_archive_check",
+        "praxis_tooling_tests_test_archive_check_invoke",
+        "praxis_tooling_tests_test_archive_rationale_1",
+        "praxis_tooling_tests_test_records",
+        "praxis_tooling_tests_test_records_rationale_1",
+        "subprocess",
+        "sys",
+        "types",
+        "unittest",
+        "unittest_mock"
       ],
-      "label": "Editable DOCX components and Markdown presets",
-      "rationale": "The Word toolkit parses and previews presets, resolves fonts, builds tables, figures and equations, and checks package integrity and text coverage."
+      "label": "Independent tests and local execution helpers",
+      "rationale": "Fixtures for office formats, Revit, orchestration, context and Praxis share a community with Python standard-library symbols and execution helpers; unresolved imports and shared symbols do not establish common runtime dependencies."
     },
-    "4": {
-      "members": [
-        "nexus_context_operations_graphify_build",
-        "nexus_context_operations_graphify_build_explicit_omissions",
-        "nexus_context_operations_graphify_build_group_evidence",
-        "nexus_context_operations_graphify_build_native_ledger",
-        "nexus_context_operations_graphify_build_negative_receipts",
-        "nexus_context_operations_graphify_build_owner_reconciliation",
-        "nexus_context_operations_graphify_build_policy_plan",
-        "nexus_context_operations_graphify_build_range_completion",
-        "nexus_context_operations_graphify_build_relation_anchors",
-        "nexus_context_operations_graphify_compatibility",
-        "nexus_context_operations_graphify_compatibility_assess_graphify_compatibility",
-        "nexus_context_operations_graphify_compatibility_conclude_with_current_rights",
-        "nexus_context_operations_graphify_compatibility_coverage_ceiling",
-        "nexus_context_operations_graphify_compatibility_native_roundtrip",
-        "nexus_context_operations_graphify_compatibility_proof_limits",
-        "nexus_context_operations_graphify_compatibility_qualified_verdict",
-        "nexus_context_operations_graphify_compatibility_recorded_input",
-        "nexus_context_operations_graphify_compatibility_select_checks_for_the_requested_guarantees",
-        "nexus_context_tools_graphify",
-        "nexus_context_tools_graphify_build",
-        "nexus_context_tools_graphify_build_aggregate_id_resolution",
-        "nexus_context_tools_graphify_build_canonical_range_partition",
-        "nexus_context_tools_graphify_build_endpoint_evidence",
-        "nexus_context_tools_graphify_build_export_round_trip",
-        "nexus_context_tools_graphify_build_generation_seal_order",
-        "nexus_context_tools_graphify_build_interpretation_binding",
-        "nexus_context_tools_graphify_build_markdown_resolution_confidence",
-        "nexus_context_tools_graphify_build_parser_recovery_block",
-        "nexus_context_tools_graphify_build_receipt_provenance",
-        "nexus_context_tools_graphify_build_semantic_pair_collision",
-        "nexus_context_tools_graphify_canonical_byte_identity",
-        "nexus_context_tools_graphify_cross_host_reuse",
-        "nexus_context_tools_graphify_first_party_inventory",
-        "nexus_context_tools_graphify_linux",
-        "nexus_context_tools_graphify_linux_actions_evidence_transfer",
-        "nexus_context_tools_graphify_linux_exit_two_handoff",
-        "nexus_context_tools_graphify_linux_linux_runtime_requirements",
-        "nexus_context_tools_graphify_linux_local_result_boundary",
-        "nexus_context_tools_graphify_linux_managed_plan_profile",
-        "nexus_context_tools_graphify_linux_source_materialization",
-        "nexus_context_tools_graphify_linux_worker_stage_portability",
-        "nexus_context_tools_graphify_maintenance",
-        "nexus_context_tools_graphify_maintenance_dependency_review_scope",
-        "nexus_context_tools_graphify_maintenance_destination_exclusion_proof",
-        "nexus_context_tools_graphify_maintenance_exact_publication_inputs",
-        "nexus_context_tools_graphify_maintenance_fresh_tier_assembly",
-        "nexus_context_tools_graphify_maintenance_full_structural_refresh",
-        "nexus_context_tools_graphify_maintenance_portable_fragment_state",
-        "nexus_context_tools_graphify_maintenance_publication_concurrency",
-        "nexus_context_tools_graphify_maintenance_publication_recovery",
-        "nexus_context_tools_graphify_maintenance_removal_evidence",
-        "nexus_context_tools_graphify_maintenance_transitive_invalidation",
-        "nexus_context_tools_graphify_pinned_distribution",
-        "nexus_context_tools_graphify_platform_interpreter_pins",
-        "nexus_context_tools_graphify_publisher_separation",
-        "nexus_context_tools_graphify_read",
-        "nexus_context_tools_graphify_read_community_inference_limits",
-        "nexus_context_tools_graphify_read_context_hub_cutoff",
-        "nexus_context_tools_graphify_read_fragment_transport",
-        "nexus_context_tools_graphify_read_impact_filter_scope",
-        "nexus_context_tools_graphify_read_requested_owner_coverage",
-        "nexus_context_tools_graphify_read_reverse_containment",
-        "nexus_context_tools_graphify_read_runtime_block_scope",
-        "nexus_context_tools_graphify_read_validated_dict_isolation",
-        "nexus_context_tools_graphify_read_whole_graph_loading",
-        "nexus_context_tools_graphify_residual_cr_coverage",
-        "nexus_context_tools_graphify_resource_policy_identity",
-        "nexus_context_tools_graphify_semantic_authority_retention",
-        "nexus_context_tools_graphify_warm_runtime_verification"
-      ],
-      "label": "Graphify build and compatibility guidance",
-      "rationale": "The build contracts cover structural extraction, full semantic reading and community interpretation. The host and maintenance guides address portability, reuse and publication."
-    },
-    "5": {
+    "2": {
       "members": [
         "ast",
         "dataclasses",
@@ -3280,7 +3029,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Revit block validation and C# composition",
       "rationale": "The library checker and smoke composer inspect Markdown contracts, dependency order, source hashes and scenario declarations. Tests cover cycles, missing IDs and language conflicts."
     },
-    "6": {
+    "3": {
       "members": [
         "action",
         "document",
@@ -3347,7 +3096,139 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Native Revit MEP smoke scenarios",
       "rationale": "The native C# scenarios exercise ducts, fittings, terminals, and accessories with transaction handling and connection or parameter readback."
     },
-    "7": {
+    "4": {
+      "members": [
+        "praxis_tooling_operations_adapt",
+        "praxis_tooling_operations_adapt_refine_from_actual_coverage",
+        "praxis_tooling_operations_adapt_reuse_and_adapt",
+        "praxis_tooling_operations_design",
+        "praxis_tooling_operations_design_choose_an_integration",
+        "praxis_tooling_operations_design_define_the_minimum_complete_workflow",
+        "praxis_tooling_operations_diagnose",
+        "praxis_tooling_operations_diagnose_diagnose_a_broken_integration",
+        "praxis_tooling_operations_discover",
+        "praxis_tooling_operations_discover_discover_a_capability",
+        "praxis_tooling_operations_discover_reconstruct_an_unfamiliar_workflow",
+        "praxis_tooling_operations_implement",
+        "praxis_tooling_operations_implement_build_the_adapter",
+        "praxis_tooling_operations_verify",
+        "praxis_tooling_operations_verify_reconcile_before_delivery",
+        "praxis_tooling_operations_verify_verify_and_hand_off",
+        "praxis_tooling_profiles_api",
+        "praxis_tooling_profiles_api_programmatic_interfaces",
+        "praxis_tooling_profiles_cli",
+        "praxis_tooling_profiles_cli_command_line_interface",
+        "praxis_tooling_profiles_cli_design_for_repeated_calls",
+        "praxis_tooling_profiles_dotnet",
+        "praxis_tooling_profiles_dotnet_net_profile",
+        "praxis_tooling_profiles_mcp",
+        "praxis_tooling_profiles_mcp_enforce_the_advertised_contract",
+        "praxis_tooling_profiles_mcp_mcp_adapter",
+        "praxis_tooling_profiles_mcp_use_an_existing_server",
+        "praxis_tooling_profiles_python",
+        "praxis_tooling_profiles_python_python_profile",
+        "praxis_tooling_profiles_rust",
+        "praxis_tooling_profiles_rust_rust_profile",
+        "praxis_tooling_profiles_typescript",
+        "praxis_tooling_profiles_typescript_typescript_profile",
+        "praxis_tooling_references_authorization",
+        "praxis_tooling_references_authorization_authority_and_trust_boundaries",
+        "praxis_tooling_references_coverage",
+        "praxis_tooling_references_deployment",
+        "praxis_tooling_references_deployment_delivery_in_the_selected_environment",
+        "praxis_tooling_references_deployment_make_the_delivered_tool_discoverable",
+        "praxis_tooling_references_integration_methods",
+        "praxis_tooling_references_integration_methods_mechanism_selection",
+        "praxis_tooling_references_interface_design",
+        "praxis_tooling_references_interface_design_interface_contract",
+        "praxis_tooling_references_interface_design_test_the_boundary_before_the_first_write",
+        "praxis_tooling_references_output",
+        "praxis_tooling_references_sources",
+        "praxis_tooling_references_state_and_lifecycle",
+        "praxis_tooling_references_state_and_lifecycle_choose_persistence_deliberately",
+        "praxis_tooling_references_state_and_lifecycle_commit_a_file_backed_edit",
+        "praxis_tooling_references_state_and_lifecycle_plan_preview_and_execute",
+        "praxis_tooling_references_state_and_lifecycle_state_and_lifecycle",
+        "praxis_tooling_skill",
+        "praxis_tooling_skill_choose_the_entry",
+        "praxis_tooling_skill_deployment_choices",
+        "praxis_tooling_skill_integration_ownership",
+        "praxis_tooling_skill_investigation_boundary",
+        "praxis_tooling_skill_operation_traceability",
+        "praxis_tooling_skill_take_the_assignment",
+        "praxis_tooling_skill_tooling",
+        "praxis_tooling_skill_workflow_scope",
+        "praxis_tooling_tests_readme"
+      ],
+      "label": "Tool integration workflow and profiles",
+      "rationale": "Tooling entry, operations and references connect discovery, implementation, deployment decisions, authorization, native execution and effect verification."
+    },
+    "5": {
+      "members": [
+        "nexus_context_references_repository",
+        "nexus_context_references_repository_behavior_discrepancies",
+        "nexus_context_references_repository_coverage_accounting",
+        "nexus_context_references_repository_destination_inputs",
+        "nexus_context_references_repository_evidence_handoff",
+        "nexus_context_references_repository_generation_binding",
+        "nexus_context_references_repository_git_worktree_distinction",
+        "nexus_context_references_repository_graph_proof_limits",
+        "nexus_context_references_repository_map_scope",
+        "nexus_context_references_repository_office_revision_consistency",
+        "nexus_context_references_repository_project_knowledge_custody",
+        "nexus_context_references_repository_review_responsibility",
+        "nexus_context_references_repository_runtime_homonym",
+        "nexus_orchestration_operations_arbitration",
+        "nexus_orchestration_operations_arbitration_arbitration",
+        "nexus_orchestration_operations_arbitration_count_new_working_chats",
+        "nexus_orchestration_operations_arbitration_organize_the_contribution",
+        "nexus_orchestration_operations_arbitration_resolve_cross_stream_findings",
+        "nexus_orchestration_operations_control",
+        "nexus_orchestration_operations_control_control",
+        "nexus_orchestration_operations_control_recover_or_transfer",
+        "nexus_orchestration_operations_control_verify_the_combined_result",
+        "nexus_orchestration_operations_delegation",
+        "nexus_orchestration_operations_delegation_delegation",
+        "nexus_orchestration_operations_dispatch",
+        "nexus_orchestration_operations_dispatch_bind_the_package_to_live_controls",
+        "nexus_orchestration_operations_dispatch_check_and_send",
+        "nexus_orchestration_operations_dispatch_dispatch",
+        "nexus_orchestration_operations_dispatch_prepare_an_accessible_task_package",
+        "nexus_orchestration_references_codex_profile",
+        "nexus_orchestration_references_codex_setup",
+        "nexus_orchestration_references_codex_setup_codex_role_setup",
+        "nexus_orchestration_references_codex_setup_install_and_discover",
+        "nexus_orchestration_references_codex_setup_verify_model_capability",
+        "nexus_orchestration_references_hermes_profile",
+        "nexus_orchestration_references_hermes_setup",
+        "nexus_orchestration_references_hermes_setup_hermes_delegation_setup",
+        "nexus_orchestration_references_hermes_setup_prepare_the_configuration",
+        "nexus_orchestration_references_hermes_setup_qualify_then_activate",
+        "nexus_orchestration_references_models",
+        "nexus_orchestration_references_models_caller_ceiling",
+        "nexus_orchestration_references_models_model_selection",
+        "nexus_orchestration_references_models_route_selection",
+        "nexus_orchestration_skill",
+        "nexus_orchestration_skill_contribution_channels",
+        "nexus_orchestration_skill_dispatch_model_scope",
+        "nexus_orchestration_skill_integrated_responsibility",
+        "nexus_orchestration_skill_orchestration",
+        "nexus_orchestration_skill_ownership_recovery",
+        "nexus_orchestration_skill_standing_appointment_check",
+        "nexus_orchestration_tests_common",
+        "nexus_orchestration_tests_common_apply_the_cases",
+        "nexus_orchestration_tests_common_common_decision_criteria",
+        "nexus_orchestration_tests_common_protected_decisions",
+        "nexus_orchestration_tests_hermes",
+        "nexus_orchestration_tests_hermes_hermes_decision_criteria",
+        "nexus_orchestration_tests_hermes_native_package_check",
+        "nexus_orchestration_tests_inputs_common",
+        "nexus_orchestration_tests_inputs_hermes"
+      ],
+      "label": "Orchestration and integrated project context",
+      "rationale": "The Skills map and orchestration entry describe project ownership, dispatch, worker roles, correction and integration; Codex and Hermes setup, model routes and test criteria support those operations without conferring additional acceptance authority."
+    },
+    "6": {
       "members": [
         "forma_revit_references_parameters_and_units_built_in_parameter_reference",
         "forma_revit_references_parameters_and_units_identity_and_scope",
@@ -3411,10 +3292,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Revit parameters and insulation worksets",
       "rationale": "Parameter guidance covers identity, units, and writes, and offline insulation-workset tests cover host checks, rollback, and post-commit readback."
     },
-    "8": {
+    "7": {
       "members": [
-        "ambiguous_python_import_21bbec96874f",
-        "forma_project_space_scripts_file_transport_sha256",
+        "ambiguous_python_import_70274b907453",
         "forma_xlsx_scripts_preset",
         "forma_xlsx_scripts_preset_address",
         "forma_xlsx_scripts_preset_append",
@@ -3435,12 +3315,14 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
         "forma_xlsx_scripts_preset_style",
         "forma_xlsx_scripts_preset_transfer",
         "forma_xlsx_scripts_preset_validate",
+        "forma_xlsx_scripts_workbook",
         "forma_xlsx_scripts_workbook_changed",
         "forma_xlsx_scripts_workbook_compact",
         "forma_xlsx_scripts_workbook_compare",
         "forma_xlsx_scripts_workbook_inspect",
         "forma_xlsx_scripts_workbook_inspect_package",
         "forma_xlsx_scripts_workbook_parts",
+        "forma_xlsx_scripts_workbook_rationale_1",
         "forma_xlsx_scripts_workbook_string_value",
         "forma_xlsx_scripts_workbook_summary",
         "forma_xlsx_scripts_workbook_tree",
@@ -3469,71 +3351,69 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
         "forma_xlsx_tests_test_presets_presets_test_xml_comments_do_not_shift_indices",
         "xlsxwriter"
       ],
-      "label": "XLSX style transfer and workbook checks",
-      "rationale": "Preset tools transfer direct cell formatting and inspect workbook parts. The synthetic flow tests protected content, stale values and recalculation."
+      "label": "XLSX preset transfer and workbook controls",
+      "rationale": "The XLSX preset and workbook implementations are grouped with tests of style capture and application, package inspection and recalculation controls."
+    },
+    "8": {
+      "members": [
+        "forma_revit_assets_blocks_core_coordinate_frames_adaptation_and_limits",
+        "forma_revit_assets_blocks_core_coordinate_frames_check_coverage",
+        "forma_revit_assets_blocks_core_coordinate_frames_contents",
+        "forma_revit_assets_blocks_core_coordinate_frames_contract",
+        "forma_revit_assets_blocks_core_coordinate_frames_explicit_view_frames_and_linked_bounding_boxes",
+        "forma_revit_assets_blocks_core_coordinate_frames_implementation",
+        "forma_revit_assets_blocks_core_coordinate_frames_inputs_and_outputs",
+        "forma_revit_assets_blocks_core_coordinate_frames_provenance",
+        "forma_revit_assets_blocks_core_coordinate_frames_purpose",
+        "github_scripts_context_graph_assemble_repository",
+        "nexus_context_tools_graphify_export_bind_cross_repository_inputs_to_commits",
+        "nexus_context_tools_graphify_export_compose_a_scoped_namespace_view",
+        "nexus_context_tools_graphify_export_compose_from_immutable_local_git_inputs",
+        "nexus_context_tools_graphify_export_contents",
+        "nexus_context_tools_graphify_export_graphify_export_and_namespace_interfaces",
+        "nexus_context_tools_graphify_export_html_and_report",
+        "nexus_context_tools_graphify_export_managed_separate_views",
+        "nexus_context_tools_graphify_export_optional_exporters",
+        "nexus_context_tools_graphify_export_source_ledger",
+        "nexus_context_tools_graphify_export_visual_encoding_and_annotation",
+        "nexus_context_tools_probe_graphify_investigation",
+        "nexus_context_tools_probe_graphify_investigation_block",
+        "nexus_context_tools_probe_graphify_investigation_check_cross_guards",
+        "nexus_context_tools_probe_graphify_investigation_check_cross_guards_checked",
+        "nexus_context_tools_probe_graphify_investigation_check_cross_guards_pair",
+        "nexus_context_tools_probe_graphify_investigation_check_guide_cross",
+        "nexus_context_tools_probe_graphify_investigation_check_investigation",
+        "nexus_context_tools_probe_graphify_investigation_check_investigation_snap",
+        "nexus_context_tools_probe_graphify_investigation_check_presentation",
+        "nexus_context_tools_probe_graphify_investigation_check_presentation_embedded",
+        "nexus_context_tools_probe_graphify_investigation_collision_graph",
+        "nexus_context_tools_probe_graphify_investigation_dump",
+        "nexus_context_tools_probe_graphify_investigation_exporttests",
+        "nexus_context_tools_probe_graphify_investigation_exporttests_teardownclass",
+        "nexus_context_tools_probe_graphify_investigation_exporttests_test_01_identity",
+        "nexus_context_tools_probe_graphify_investigation_exporttests_test_02_mixed_graphml",
+        "nexus_context_tools_probe_graphify_investigation_exporttests_test_03_multigraph_graphml_types",
+        "nexus_context_tools_probe_graphify_investigation_exporttests_test_04_undirected_direction_loss",
+        "nexus_context_tools_probe_graphify_investigation_exporttests_test_05_obsidian_mixed_and_ownership",
+        "nexus_context_tools_probe_graphify_investigation_exporttests_test_06_wiki_mixed_and_owned_directory",
+        "nexus_context_tools_probe_graphify_investigation_exporttests_test_07_native_prefix_exact_composition",
+        "nexus_context_tools_probe_graphify_investigation_exporttests_test_08_native_cli_loss_control",
+        "nexus_context_tools_probe_graphify_investigation_exporttests_test_09_svg_optional_dependency_gate",
+        "nexus_context_tools_probe_graphify_investigation_exporttests_test_10_actual_versioned_input_view",
+        "nexus_context_tools_probe_graphify_investigation_exporttests_test_11_obsidian_collision_is_partial",
+        "nexus_context_tools_probe_graphify_investigation_exporttests_test_12_obsidian_frontmatter_adoption",
+        "nexus_context_tools_probe_graphify_investigation_forbidden",
+        "nexus_context_tools_probe_graphify_investigation_graph_data",
+        "nexus_context_tools_probe_graphify_investigation_main",
+        "nexus_context_tools_probe_graphify_investigation_mixed",
+        "nexus_context_tools_probe_graphify_investigation_module",
+        "nexus_context_tools_probe_graphify_investigation_rationale_1",
+        "praxis_architecture_scripts_check_skill_validate_error"
+      ],
+      "label": "Graph export and namespace tests with coordinate-frame context",
+      "rationale": "Graph export documentation and fixture probes cover identity, GraphML, note ownership, native namespace and SVG gates. A Revit coordinate-frame document and a checker symbol also cluster here; membership alone does not establish a dependency."
     },
     "9": {
-      "members": [
-        "decimal",
-        "forma_pptx_scripts_deck",
-        "forma_pptx_scripts_deck_audit",
-        "forma_pptx_scripts_deck_check_axes",
-        "forma_pptx_scripts_deck_check_range",
-        "forma_pptx_scripts_deck_check_tables",
-        "forma_pptx_scripts_deck_diff",
-        "forma_pptx_scripts_deck_edit",
-        "forma_pptx_scripts_deck_inventory",
-        "forma_pptx_scripts_deck_main",
-        "forma_pptx_scripts_deck_parse",
-        "forma_pptx_scripts_deck_rationale_1",
-        "forma_pptx_scripts_deck_rationale_119",
-        "forma_pptx_scripts_deck_rationale_178",
-        "forma_pptx_scripts_deck_rationale_279",
-        "forma_pptx_scripts_deck_read",
-        "forma_pptx_scripts_deck_relations",
-        "forma_pptx_scripts_deck_require",
-        "forma_pptx_scripts_deck_resolve",
-        "forma_pptx_scripts_deck_shapes",
-        "forma_pptx_scripts_deck_slides",
-        "forma_pptx_scripts_deck_summary",
-        "forma_pptx_scripts_deck_write",
-        "forma_pptx_scripts_preset",
-        "forma_pptx_scripts_preset_chain",
-        "forma_pptx_scripts_preset_draft",
-        "forma_pptx_scripts_preset_load",
-        "forma_pptx_scripts_preset_load_unique",
-        "forma_pptx_scripts_preset_main",
-        "forma_pptx_scripts_preset_placeholders",
-        "forma_pptx_scripts_preset_rationale_1",
-        "forma_pptx_scripts_preset_rationale_284",
-        "forma_pptx_scripts_preset_rationale_99",
-        "forma_pptx_scripts_preset_restyle",
-        "forma_pptx_scripts_preset_roles",
-        "forma_pptx_scripts_preset_sample",
-        "forma_pptx_scripts_preset_sample_color",
-        "forma_pptx_scripts_preset_sample_inches",
-        "forma_pptx_scripts_preset_sample_observe",
-        "forma_pptx_scripts_preset_sample_points",
-        "forma_pptx_scripts_preset_show_preset",
-        "forma_pptx_scripts_preset_valid",
-        "nexus_context_tools_view_legend",
-        "nexus_context_tools_view_legend_html_key",
-        "nexus_context_tools_view_legend_rationale_1",
-        "nexus_context_tools_view_legend_rationale_17",
-        "nexus_context_tools_view_legend_rationale_35",
-        "nexus_context_tools_view_legend_svg_key",
-        "nexus_workflow_references_linear_access_establish_the_route",
-        "nexus_workflow_references_linear_access_evidence_boundary",
-        "nexus_workflow_references_linear_access_graphql_and_recovery",
-        "nexus_workflow_references_linear_access_limits_and_visibility",
-        "nexus_workflow_references_linear_access_linear_access_by_operation",
-        "nexus_workflow_references_linear_access_operation_routes",
-        "xml_etree_elementtree"
-      ],
-      "label": "PPTX package audits and layout presets",
-      "rationale": "Deck tools inspect slides, tables and chart axes, compare copies and apply text styles to mapped placeholders. The group also includes a static view legend and Linear access headings."
-    },
-    "10": {
       "members": [
         "praxis_architecture_sources_precedents_primary_resource_locators",
         "praxis_architecture_sources_precedents_w_001",
@@ -3592,64 +3472,65 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Architecture precedent source locators",
       "rationale": "Numbered precedent entries identify primary visual, object, heritage, and interpretation sources used by local architecture studies."
     },
-    "11": {
+    "10": {
       "members": [
-        "nexus_methodology_operations_investigate",
-        "nexus_methodology_operations_investigate_compare_prior_work",
-        "nexus_methodology_operations_investigate_design_or_evaluate_a_working_method",
-        "nexus_methodology_operations_investigate_diagnose_a_discrepancy",
-        "nexus_methodology_operations_investigate_interpret_existing_evidence",
-        "nexus_methodology_operations_investigate_investigate",
-        "nexus_methodology_operations_organize",
-        "nexus_methodology_operations_organize_design_the_structure",
-        "nexus_methodology_operations_organize_execute_an_agreed_migration",
-        "nexus_methodology_operations_organize_inventory_existing_material",
-        "nexus_methodology_operations_organize_organize_existing_material",
-        "nexus_methodology_operations_organize_review_an_existing_result",
-        "nexus_methodology_references_experiments",
-        "nexus_methodology_references_method_evaluation_sources",
-        "nexus_methodology_references_method_evaluation_sources_further_design_sources",
-        "nexus_methodology_references_method_evaluation_sources_retained_upstream_mit_notice",
-        "nexus_methodology_references_method_evaluation_sources_sources_for_evaluating_working_methods",
-        "nexus_methodology_references_models",
-        "nexus_methodology_references_models_choose_sufficient_rigor",
-        "nexus_methodology_references_models_distinguish_physical_and_technical_factors",
-        "nexus_methodology_references_models_establish_the_model_s_role",
-        "nexus_methodology_references_models_make_assumptions_explicit",
-        "nexus_methodology_references_models_model_formalization_and_verification",
-        "nexus_methodology_references_models_separate_verification_levels",
-        "nexus_methodology_skill",
-        "nexus_methodology_skill_authority_and_access",
-        "nexus_methodology_skill_cloud_inventory_boundary",
-        "nexus_methodology_skill_investigation_outputs",
-        "nexus_methodology_skill_methodology",
-        "nexus_methodology_skill_migration_grant",
-        "nexus_methodology_skill_migration_stages",
-        "nexus_methodology_skill_numerical_credibility",
-        "nexus_methodology_skill_optional_forms",
-        "nexus_methodology_templates_evidence_map_template",
-        "nexus_methodology_templates_evidence_map_template_claims_and_evidence",
-        "nexus_methodology_templates_evidence_map_template_evidence_map_question",
-        "nexus_methodology_templates_evidence_map_template_implications_for_the_investigation",
-        "nexus_methodology_templates_evidence_map_template_scope_and_coverage",
-        "nexus_methodology_templates_experiment_template",
-        "nexus_methodology_templates_experiment_template_check_check_id_name",
-        "nexus_methodology_templates_experiment_template_check_plan",
-        "nexus_methodology_templates_experiment_template_execution_and_changes",
-        "nexus_methodology_templates_experiment_template_question_and_grounds",
-        "nexus_methodology_templates_experiment_template_reproduction_and_handoff",
-        "nexus_methodology_templates_result_template",
-        "nexus_methodology_templates_result_template_basis",
-        "nexus_methodology_templates_result_template_conclusion_on_the_question",
-        "nexus_methodology_templates_result_template_credibility",
-        "nexus_methodology_templates_result_template_further_action",
-        "nexus_methodology_templates_result_template_observations",
-        "nexus_methodology_templates_result_template_result_check_id_name"
+        "docx_enum_section",
+        "docx_enum_table",
+        "docx_oxml",
+        "docx_oxml_ns",
+        "docx_shared",
+        "forma_docx_references_toolkit_data_contracts",
+        "forma_docx_scripts_document_tool",
+        "forma_docx_scripts_document_tool_main",
+        "forma_docx_scripts_document_tool_rationale_1",
+        "forma_docx_scripts_document_tools",
+        "forma_docx_scripts_document_tools_add_data_table",
+        "forma_docx_scripts_document_tools_add_field",
+        "forma_docx_scripts_document_tools_add_figure",
+        "forma_docx_scripts_document_tools_add_layout_table",
+        "forma_docx_scripts_document_tools_add_list",
+        "forma_docx_scripts_document_tools_add_omml",
+        "forma_docx_scripts_document_tools_add_text",
+        "forma_docx_scripts_document_tools_apply_preset",
+        "forma_docx_scripts_document_tools_body_text",
+        "forma_docx_scripts_document_tools_create_numbering",
+        "forma_docx_scripts_document_tools_new_document",
+        "forma_docx_scripts_document_tools_next_id",
+        "forma_docx_scripts_document_tools_normalize_text",
+        "forma_docx_scripts_document_tools_package_report",
+        "forma_docx_scripts_document_tools_paragraph_text",
+        "forma_docx_scripts_document_tools_rationale_1",
+        "forma_docx_scripts_document_tools_rationale_100",
+        "forma_docx_scripts_document_tools_rationale_311",
+        "forma_docx_scripts_document_tools_rationale_35",
+        "forma_docx_scripts_document_tools_resolve_fonts",
+        "forma_docx_scripts_document_tools_set_cell_padding",
+        "forma_docx_scripts_document_tools_set_table_borders",
+        "forma_docx_scripts_document_tools_set_widths",
+        "forma_docx_scripts_document_tools_source_coverage",
+        "forma_docx_scripts_document_tools_text_coverage",
+        "forma_docx_scripts_document_tools_text_coverage_counts",
+        "forma_docx_scripts_document_tools_texts",
+        "forma_docx_scripts_generate_examples",
+        "forma_docx_scripts_generate_examples_build",
+        "forma_docx_scripts_generate_examples_rationale_1",
+        "forma_docx_scripts_test_toolkit",
+        "forma_docx_scripts_test_toolkit_rationale_1",
+        "forma_docx_scripts_test_toolkit_run",
+        "forma_docx_tests_flow",
+        "forma_docx_tests_flow_build",
+        "forma_docx_tests_flow_rationale_1",
+        "forma_docx_tests_test_review",
+        "forma_docx_tests_test_review_rationale_1",
+        "lxml",
+        "pil",
+        "review",
+        "zipfile"
       ],
-      "label": "Investigation and material organization",
-      "rationale": "Methodology separates diagnosis and method evaluation from inventory, migration and review. Model checks and experiment templates document assumptions and evidence."
+      "label": "Editable Word construction and package checks",
+      "rationale": "The Word toolkit exposes native components, text and font handling, preset application and package/source coverage checks. Synthetic document builders and offline tests exercise these components."
     },
-    "12": {
+    "11": {
       "members": [
         "nexus_workflow_operations_acceptance",
         "nexus_workflow_operations_definition",
@@ -3692,6 +3573,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
         "readme_methodology_predecessors",
         "readme_nexus_composition",
         "readme_normative_reading",
+        "readme_office_format_qualification",
         "readme_office_preset_review",
         "readme_ponytail_availability",
         "readme_revit_behavior_migration",
@@ -3700,83 +3582,83 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
         "readme_working_chat_allowance",
         "readme_zone_path_mapping"
       ],
-      "label": "Nexus workflow and Skills adoption",
-      "rationale": "Assignment, execution, reconciliation and acceptance procedures connect GitHub and Linear records to handoff templates. The README records skill adoption and migration decisions."
+      "label": "Workflow lifecycle and shared repository adoption",
+      "rationale": "Workflow sources cover planning, task and issue operations, records, access and handoff scenarios; the repository README also describes adoption of the shared skill system."
+    },
+    "12": {
+      "members": [
+        "forma_pptx_scripts_deck",
+        "forma_pptx_scripts_deck_audit",
+        "forma_pptx_scripts_deck_check_axes",
+        "forma_pptx_scripts_deck_check_range",
+        "forma_pptx_scripts_deck_check_tables",
+        "forma_pptx_scripts_deck_diff",
+        "forma_pptx_scripts_deck_edit",
+        "forma_pptx_scripts_deck_inventory",
+        "forma_pptx_scripts_deck_main",
+        "forma_pptx_scripts_deck_parse",
+        "forma_pptx_scripts_deck_rationale_1",
+        "forma_pptx_scripts_deck_rationale_119",
+        "forma_pptx_scripts_deck_rationale_178",
+        "forma_pptx_scripts_deck_rationale_279",
+        "forma_pptx_scripts_deck_read",
+        "forma_pptx_scripts_deck_relations",
+        "forma_pptx_scripts_deck_require",
+        "forma_pptx_scripts_deck_resolve",
+        "forma_pptx_scripts_deck_shapes",
+        "forma_pptx_scripts_deck_slides",
+        "forma_pptx_scripts_deck_summary",
+        "forma_pptx_scripts_deck_write",
+        "forma_pptx_scripts_preset",
+        "forma_pptx_scripts_preset_chain",
+        "forma_pptx_scripts_preset_draft",
+        "forma_pptx_scripts_preset_load",
+        "forma_pptx_scripts_preset_load_unique",
+        "forma_pptx_scripts_preset_main",
+        "forma_pptx_scripts_preset_placeholders",
+        "forma_pptx_scripts_preset_rationale_1",
+        "forma_pptx_scripts_preset_rationale_284",
+        "forma_pptx_scripts_preset_rationale_99",
+        "forma_pptx_scripts_preset_restyle",
+        "forma_pptx_scripts_preset_roles",
+        "forma_pptx_scripts_preset_sample",
+        "forma_pptx_scripts_preset_sample_color",
+        "forma_pptx_scripts_preset_sample_inches",
+        "forma_pptx_scripts_preset_sample_observe",
+        "forma_pptx_scripts_preset_sample_points",
+        "forma_pptx_scripts_preset_show_preset",
+        "forma_pptx_scripts_preset_valid",
+        "nexus_workflow_references_linear_access_establish_the_route",
+        "nexus_workflow_references_linear_access_evidence_boundary",
+        "nexus_workflow_references_linear_access_graphql_and_recovery",
+        "nexus_workflow_references_linear_access_limits_and_visibility",
+        "nexus_workflow_references_linear_access_linear_access_by_operation",
+        "nexus_workflow_references_linear_access_operation_routes"
+      ],
+      "label": "PPTX package editor and preset utilities",
+      "rationale": "Deck inventory, audit, edit and difference functions cluster with preset sample, role and restyle utilities; Linear operation access headings are separate navigation context."
     },
     "13": {
       "members": [
-        "forma_revit_assets_blocks_core_clr_property_access",
-        "forma_revit_assets_blocks_core_element_identity",
-        "forma_revit_assets_blocks_core_parameter_access",
-        "forma_revit_assets_blocks_core_transaction_receipt",
-        "forma_revit_assets_blocks_mep_reference_level",
-        "forma_revit_operations_creation",
-        "forma_revit_operations_creation_creation",
-        "forma_revit_operations_creation_inputs",
-        "forma_revit_operations_creation_procedure",
-        "forma_revit_operations_creation_result_and_completion",
-        "forma_revit_operations_modeling",
-        "forma_revit_operations_modeling_edit_and_verify",
-        "forma_revit_operations_modeling_inspect",
-        "forma_revit_operations_modeling_modeling_and_inspection",
-        "forma_revit_references_api",
-        "forma_revit_references_api_follow_the_subject",
-        "forma_revit_references_api_resolve_an_unfamiliar_or_version_sensitive_call",
-        "forma_revit_references_api_revit_api_contracts",
-        "forma_revit_references_execution",
-        "forma_revit_references_execution_add_in_boundary",
-        "forma_revit_references_execution_choose_a_route",
-        "forma_revit_references_execution_execution_choices",
-        "forma_revit_references_execution_transfer_between_hosts",
-        "forma_revit_references_lookup_tables",
-        "forma_revit_references_lookup_tables_compatibility_and_limits",
-        "forma_revit_references_lookup_tables_define_additions_or_reductions",
-        "forma_revit_references_lookup_tables_embedded_lookup_tables",
-        "forma_revit_references_lookup_tables_export_and_understand_the_loaded_data",
-        "forma_revit_references_lookup_tables_import_and_verify",
-        "forma_revit_references_mcp_operations",
-        "forma_revit_references_mcp_operations_batch_sizing_and_recovery",
-        "forma_revit_references_mcp_operations_family_reload",
-        "forma_revit_references_mcp_operations_in_flight_operations",
-        "forma_revit_references_mcp_operations_invocation_boundaries",
-        "forma_revit_references_mcp_operations_mcp_session_operations",
-        "forma_revit_references_mcp_operations_operation_types",
-        "forma_revit_references_mcp_operations_target_document_and_execution",
-        "forma_revit_references_parameters_and_units",
-        "forma_revit_references_runtime",
-        "forma_revit_references_transactions",
-        "forma_revit_skill",
-        "forma_revit_skill_block_evidence_levels",
-        "forma_revit_skill_canonical_block_source",
-        "forma_revit_skill_invocation_recovery",
-        "forma_revit_skill_live_tool_selection",
-        "forma_revit_skill_sheet_invocation",
-        "forma_revit_skill_transaction_readback"
-      ],
-      "label": "Revit modeling and execution contracts",
-      "rationale": "Creation and inspection procedures reference document identity, parameter access, transaction ownership, MCP invocation limits and verification in the target model."
-    },
-    "14": {
-      "members": [
+        "praxis_architecture_assets_studies_street_reading_room",
+        "praxis_architecture_assets_studies_street_reading_room_methods_used_in_this_study",
+        "praxis_architecture_assets_studies_street_reading_room_provenance_and_use_limits",
+        "praxis_architecture_assets_studies_street_reading_room_street_reading_room",
+        "praxis_architecture_assets_studies_street_reading_room_worked_progression_street_reading_room",
+        "praxis_architecture_maintenance_knowledge_design",
+        "praxis_architecture_maintenance_knowledge_inventory",
+        "praxis_architecture_maintenance_knowledge_inventory_architecture_knowledge_inventory_criteria",
+        "praxis_architecture_maintenance_knowledge_inventory_inventory_method",
+        "praxis_architecture_maintenance_knowledge_inventory_six_pdf_dispositions",
+        "praxis_architecture_maintenance_migration_map",
         "praxis_architecture_operations_analysis",
         "praxis_architecture_operations_development",
         "praxis_architecture_operations_documentation",
         "praxis_architecture_operations_optimization",
-        "praxis_architecture_operations_optimization_inputs",
-        "praxis_architecture_operations_optimization_optimization",
-        "praxis_architecture_operations_optimization_procedure",
-        "praxis_architecture_operations_optimization_result",
         "praxis_architecture_operations_presentation",
-        "praxis_architecture_operations_presentation_inputs",
-        "praxis_architecture_operations_presentation_presentation",
-        "praxis_architecture_operations_presentation_procedure",
-        "praxis_architecture_operations_presentation_result",
         "praxis_architecture_operations_review",
-        "praxis_architecture_operations_review_inputs",
-        "praxis_architecture_operations_review_procedure",
-        "praxis_architecture_operations_review_result",
-        "praxis_architecture_operations_review_review",
         "praxis_architecture_references_calculators",
+        "praxis_architecture_references_construction_envelope_assemblies",
         "praxis_architecture_references_index",
         "praxis_architecture_references_methods_bounded_revision",
         "praxis_architecture_references_methods_comparison",
@@ -3785,16 +3667,16 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
         "praxis_architecture_references_methods_index",
         "praxis_architecture_references_methods_index_methods_decisions_development_and_requested_use_evidence",
         "praxis_architecture_references_methods_visual_delivery",
-        "praxis_architecture_references_normative_index",
-        "praxis_architecture_references_normative_index_normative_jurisdiction_modules",
-        "praxis_architecture_references_normative_ru_applicability",
-        "praxis_architecture_references_normative_ru_building_typologies",
-        "praxis_architecture_references_normative_ru_environment_and_interfaces",
-        "praxis_architecture_references_normative_ru_federal_framework",
-        "praxis_architecture_references_normative_ru_fire_and_accessibility",
-        "praxis_architecture_references_normative_ru_index",
-        "praxis_architecture_references_normative_ru_routes",
-        "praxis_architecture_references_normative_ru_territory_and_special_conditions",
+        "praxis_architecture_references_performance_index",
+        "praxis_architecture_references_performance_index_performance_occupied_conditions_and_lifecycle",
+        "praxis_architecture_references_performance_index_worked_progressions",
+        "praxis_architecture_references_performance_lifecycle_durability",
+        "praxis_architecture_references_performance_lifecycle_intervention_and_cost",
+        "praxis_architecture_references_space_vertical_section_and_services",
+        "praxis_architecture_references_space_vertical_section_and_services_budget_the_section_and_routes",
+        "praxis_architecture_references_space_vertical_section_and_services_provenance_and_use_limits",
+        "praxis_architecture_references_space_vertical_section_and_services_related_decisions",
+        "praxis_architecture_references_space_vertical_section_and_services_section_and_services_reservations",
         "praxis_architecture_skill",
         "praxis_architecture_skill_area_comparability",
         "praxis_architecture_skill_calculator_limits",
@@ -3806,10 +3688,10 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
         "praxis_architecture_skill_revision_baseline",
         "praxis_architecture_skill_whole_design_synthesis"
       ],
-      "label": "Architectural decisions and design review",
-      "rationale": "Design development, optimization and delivery methods cover comparable area metrics, hard constraints and bounded revisions. The jurisdiction references identify applicable requirements."
+      "label": "Architectural decisions and delivery methods",
+      "rationale": "The architecture entry and selected operations cover bounded revisions, whole-design coordination, evidence comparisons, requested-use deliverability and worked studies; references include section interfaces, assemblies and lifecycle performance."
     },
-    "15": {
+    "14": {
       "members": [
         "concurrent_futures",
         "forma_project_space_references_publication_prepare_one_workflow_event",
@@ -3861,7 +3743,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Graphify maintenance and publication tests",
       "rationale": "Recorded fragments drive local Git fixtures for lock exclusion, competing writers, label binding, worktrees and publication recovery. Project-space headings address workflow event replay separately."
     },
-    "16": {
+    "15": {
       "members": [
         "praxis_hvac_references_normative_ru_systems_sp_124",
         "praxis_hvac_references_normative_ru_systems_sp_131",
@@ -3913,56 +3795,206 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Russian HVAC system standards",
       "rationale": "The system reference indexes Russian codes of practice on climate, networks, plant, internal systems, installation, and operation."
     },
+    "16": {
+      "members": [
+        "ambiguous_python_import_66d8e9fa1012",
+        "copy",
+        "forma_xlsx_tests_test_flow",
+        "forma_xlsx_tests_test_flow_rationale_1",
+        "github_scripts_context_graph_evidence",
+        "github_scripts_context_graph_evidence_rationale_1",
+        "hashlib",
+        "importlib_util",
+        "nexus_context_tools_probe_graphify",
+        "nexus_context_tools_probe_graphify_main",
+        "nexus_context_tools_probe_graphify_main_no_network",
+        "nexus_context_tools_probe_graphify_rationale_1",
+        "nexus_context_tools_probe_graphify_semantic",
+        "nexus_context_tools_probe_graphify_semantic_check_profile_contracts",
+        "nexus_context_tools_probe_graphify_semantic_check_profile_contracts_assessment",
+        "nexus_context_tools_probe_graphify_semantic_dump",
+        "nexus_context_tools_probe_graphify_semantic_main",
+        "nexus_context_tools_probe_graphify_semantic_main_ast_pair",
+        "nexus_context_tools_probe_graphify_semantic_main_bad_hyperedge",
+        "nexus_context_tools_probe_graphify_semantic_main_refusal",
+        "nexus_context_tools_probe_graphify_semantic_rationale_1",
+        "nexus_context_tools_probe_graphify_semantic_rationale_38",
+        "nexus_context_tools_probe_graphify_structure",
+        "nexus_context_tools_probe_graphify_structure_execute",
+        "nexus_context_tools_probe_graphify_structure_main",
+        "nexus_context_tools_probe_graphify_structure_main_stage_environment",
+        "nexus_context_tools_probe_graphify_structure_mutate_after_extraction",
+        "nexus_context_tools_probe_graphify_structure_rationale_1",
+        "nexus_context_tools_probe_graphify_structure_run",
+        "nexus_context_tools_probe_graphify_structure_snapshot",
+        "nexus_context_tools_probe_view_legend",
+        "nexus_context_tools_probe_view_legend_main",
+        "nexus_context_tools_probe_view_legend_main_embedded",
+        "nexus_context_tools_probe_view_legend_main_forbidden",
+        "nexus_context_tools_probe_view_legend_main_tree",
+        "nexus_context_tools_probe_view_legend_rationale_1",
+        "os",
+        "praxis_tooling_fixtures_archive",
+        "praxis_tooling_fixtures_archive_bundle",
+        "praxis_tooling_fixtures_archive_bundle_run",
+        "praxis_tooling_fixtures_archive_py_path",
+        "praxis_tooling_fixtures_archive_rationale_1",
+        "socket",
+        "tempfile",
+        "textwrap"
+      ],
+      "label": "Graph verification and offline test helpers",
+      "rationale": "The graph probes address structure, semantic replay, view legend and no-network boundaries. XLSX static and Calc controls, a tooling archive fixture and shared import nodes are adjacent, not a common workflow."
+    },
     "17": {
       "members": [
-        "praxis_architecture_assets_studies_housing_yield_recount",
-        "praxis_architecture_assets_studies_housing_yield_recount_count_the_actual_floor_variants",
-        "praxis_architecture_assets_studies_housing_yield_recount_evidence_and_use",
-        "praxis_architecture_assets_studies_housing_yield_recount_fix_the_definitions_and_starting_allowance",
-        "praxis_architecture_assets_studies_housing_yield_recount_recount_housing_yield_across_different_floors",
-        "praxis_architecture_assets_studies_quarter_massing_comparison",
-        "praxis_architecture_maintenance_coverage_and_verification",
-        "praxis_architecture_maintenance_coverage_and_verification_architectural_method_coverage_and_limits",
-        "praxis_architecture_maintenance_coverage_and_verification_check_a_method_or_a_change",
-        "praxis_architecture_maintenance_coverage_and_verification_method_boundaries",
-        "praxis_architecture_maintenance_coverage_and_verification_method_stress_cases",
-        "praxis_architecture_maintenance_coverage_and_verification_operative_requirements",
-        "praxis_architecture_maintenance_coverage_and_verification_portal_coverage",
-        "praxis_architecture_maintenance_coverage_and_verification_semantic_inspection",
-        "praxis_architecture_maintenance_coverage_and_verification_solar_evidence_limits",
-        "praxis_architecture_maintenance_coverage_and_verification_specialist_sizing",
-        "praxis_architecture_maintenance_coverage_and_verification_specialist_typologies",
-        "praxis_architecture_maintenance_coverage_and_verification_statutory_occupancy",
-        "praxis_architecture_maintenance_knowledge_design",
-        "praxis_architecture_maintenance_knowledge_inventory",
-        "praxis_architecture_maintenance_knowledge_inventory_architecture_knowledge_inventory_criteria",
-        "praxis_architecture_maintenance_knowledge_inventory_inventory_method",
-        "praxis_architecture_maintenance_knowledge_inventory_six_pdf_dispositions",
-        "praxis_architecture_maintenance_migration_map",
-        "praxis_architecture_references_context_index",
-        "praxis_architecture_references_context_index_context_urban_and_site_relationships",
-        "praxis_architecture_references_context_site_site_and_context",
-        "praxis_architecture_references_context_urban_quarter_and_public_space",
-        "praxis_architecture_references_context_urban_service_capacity_allocation",
-        "praxis_architecture_references_context_urban_vehicle_and_parking_geometry",
-        "praxis_architecture_references_performance_comfort_multi_building_sun",
-        "praxis_architecture_references_program_area_to_massing",
-        "praxis_architecture_references_typologies_housing_section_variants",
-        "praxis_architecture_sources_applied_site_methods",
-        "praxis_architecture_sources_housing_and_exhaust",
-        "praxis_architecture_sources_index",
-        "praxis_architecture_sources_solar_occlusion",
-        "praxis_architecture_sources_solar_occlusion_primary_evidence_for_geometric_solar_occlusion",
-        "praxis_architecture_sources_solar_occlusion_ray_and_box_intersection",
-        "praxis_architecture_sources_solar_occlusion_solar_geometry_and_time_basis",
-        "praxis_architecture_sources_solar_occlusion_verification_extent",
-        "praxis_architecture_sources_volume_and_exhibition",
-        "praxis_architecture_third_party_notices"
+        "agents",
+        "agents_domain_format_pairing",
+        "agents_instruction_currency",
+        "agents_integration",
+        "agents_local_transfer_scope",
+        "agents_project_participation",
+        "agents_reuse_and_freshness",
+        "agents_shared_reference_resolution",
+        "agents_skill_composition",
+        "agents_skills",
+        "agents_skills_reference_root",
+        "agents_standalone_scope",
+        "agents_template_retention",
+        "agents_templates",
+        "agents_test_provenance",
+        "agents_usage",
+        "agents_verification_material",
+        "agents_working_on_skills_itself",
+        "forma_agents",
+        "forma_agents_forma",
+        "forma_agents_operation_trigger",
+        "forma_agents_release_authority",
+        "forma_agents_subject_pairing",
+        "nexus_context_operations_maintain",
+        "nexus_context_operations_maintain_1_establish_the_authorized_change",
+        "nexus_context_operations_maintain_2_initialize_a_meaningful_map",
+        "nexus_context_operations_maintain_3_refresh_without_erasing_local_knowledge",
+        "nexus_context_operations_maintain_4_validate_the_proposed_map_and_write_it",
+        "nexus_context_operations_maintain_5_validate_the_graph_against_the_final_inputs",
+        "nexus_context_operations_maintain_adapter_retirement",
+        "nexus_context_operations_maintain_adopt_or_move_project_references",
+        "nexus_context_operations_maintain_final_trio",
+        "nexus_context_operations_maintain_local_preservation",
+        "nexus_context_operations_maintain_maintain_project_references",
+        "nexus_context_operations_maintain_placement_rule",
+        "nexus_context_operations_maintain_project_owned",
+        "nexus_context_operations_maintain_saved_map_review",
+        "nexus_context_operations_maintain_shared_entry",
+        "nexus_context_references_agents_template",
+        "nexus_context_references_agents_template_project_entry_example",
+        "praxis_agents",
+        "praxis_agents_expertise_trigger",
+        "praxis_agents_integration_threshold",
+        "praxis_agents_praxis"
       ],
-      "label": "Architectural site studies and method limits",
-      "rationale": "Housing yield, quarter massing, parking, service allocation and solar occlusion studies sit alongside source records and checks distinguishing geometric results from regulatory claims."
+      "label": "Skill integration and project reference ownership",
+      "rationale": "Root and zone instructions, the project entry template and Context maintenance describe selection, source/destination identity, independent skill placement, preserved local knowledge and verified project-owned graphs."
     },
     "18": {
+      "members": [
+        "ctypes",
+        "forma_project_space_references_configuration_configuration_edits",
+        "forma_project_space_references_configuration_employee_access_registry",
+        "forma_project_space_references_configuration_identify_the_file_authority",
+        "forma_project_space_references_configuration_local_settings",
+        "forma_project_space_references_configuration_registry_transaction",
+        "forma_project_space_references_publication_publish_immutable_bytes",
+        "forma_project_space_scripts_file_transport",
+        "forma_project_space_scripts_file_transport_checked_metadata",
+        "forma_project_space_scripts_file_transport_checked_path",
+        "forma_project_space_scripts_file_transport_kernel",
+        "forma_project_space_scripts_file_transport_new_id",
+        "forma_project_space_scripts_file_transport_open_regular",
+        "forma_project_space_scripts_file_transport_overlapped",
+        "forma_project_space_scripts_file_transport_persistent_lock",
+        "forma_project_space_scripts_file_transport_publish_immutable",
+        "forma_project_space_scripts_file_transport_rationale_1",
+        "forma_project_space_scripts_file_transport_rationale_119",
+        "forma_project_space_scripts_file_transport_rationale_146",
+        "forma_project_space_scripts_file_transport_rationale_183",
+        "forma_project_space_scripts_file_transport_rationale_20",
+        "forma_project_space_scripts_file_transport_rationale_66",
+        "forma_project_space_scripts_file_transport_read_final",
+        "forma_project_space_scripts_file_transport_sha256",
+        "forma_project_space_scripts_test_file_transport_transporttests",
+        "forma_project_space_scripts_test_file_transport_transporttests_setup",
+        "forma_project_space_scripts_test_file_transport_transporttests_test_failed_flush_never_exposes_final",
+        "forma_project_space_scripts_test_file_transport_transporttests_test_immutable_publish_confirmation_and_collision",
+        "forma_project_space_scripts_test_file_transport_transporttests_test_path_escape_and_non_file_are_rejected",
+        "forma_project_space_scripts_test_file_transport_transporttests_test_persistent_lock_exclusion_release_and_contents",
+        "forma_project_space_scripts_test_file_transport_transporttests_test_process_crash_releases_both_lock_types",
+        "forma_project_space_scripts_test_file_transport_transporttests_test_topic_lock_interoperates_with_windows_byte_range_lock",
+        "forma_project_space_scripts_test_file_transport_transporttests_test_uncertain_success_confirms_original_bytes",
+        "forma_project_space_scripts_test_file_transport_transporttests_test_uncertain_success_confirms_original_bytes_getattr",
+        "forma_project_space_scripts_test_file_transport_transporttests_test_uncertain_success_confirms_original_bytes_movefileexw",
+        "forma_project_space_scripts_test_file_transport_transporttests_test_uuid_version_variant_and_uniqueness",
+        "nexus_context_tools_graphify_run_preparation_lock",
+        "nexus_context_tools_graphify_run_preparation_lock_try_lock",
+        "nexus_context_tools_graphify_run_preparation_timeout",
+        "secrets",
+        "stat",
+        "time",
+        "uuid"
+      ],
+      "label": "File transport and lock mechanics",
+      "rationale": "Project-space references and Windows transport code cover trusted paths, immutable publication, retries, IDs and persistent lock tests. Graphify's bounded preparation lock is a separate member group; co-location does not establish a shared implementation."
+    },
+    "19": {
+      "members": [
+        "forma_revit_assets_blocks_core_clr_property_access",
+        "forma_revit_assets_blocks_core_element_identity",
+        "forma_revit_assets_blocks_core_table_payload",
+        "forma_revit_assets_blocks_mep_insulation_workset",
+        "forma_revit_operations_adaptation",
+        "forma_revit_operations_adaptation_adaptation",
+        "forma_revit_operations_adaptation_inputs",
+        "forma_revit_operations_adaptation_procedure",
+        "forma_revit_operations_adaptation_result_and_completion",
+        "forma_revit_operations_creation",
+        "forma_revit_operations_creation_creation",
+        "forma_revit_operations_creation_inputs",
+        "forma_revit_operations_creation_procedure",
+        "forma_revit_operations_creation_result_and_completion",
+        "forma_revit_operations_diagnostics",
+        "forma_revit_operations_diagnostics_diagnostics",
+        "forma_revit_operations_diagnostics_inputs",
+        "forma_revit_operations_diagnostics_procedure",
+        "forma_revit_operations_diagnostics_result_and_completion",
+        "forma_revit_references_api",
+        "forma_revit_references_api_follow_the_subject",
+        "forma_revit_references_api_resolve_an_unfamiliar_or_version_sensitive_call",
+        "forma_revit_references_api_revit_api_contracts",
+        "forma_revit_references_dynamo",
+        "forma_revit_references_error_patterns",
+        "forma_revit_references_error_patterns_error_patterns",
+        "forma_revit_references_execution",
+        "forma_revit_references_execution_add_in_boundary",
+        "forma_revit_references_execution_choose_a_route",
+        "forma_revit_references_execution_execution_choices",
+        "forma_revit_references_execution_transfer_between_hosts",
+        "forma_revit_references_runtime",
+        "forma_revit_skill",
+        "forma_revit_skill_block_evidence_levels",
+        "forma_revit_skill_canonical_block_source",
+        "forma_revit_skill_invocation_recovery",
+        "forma_revit_skill_live_tool_selection",
+        "forma_revit_skill_reuse_the_block_library",
+        "forma_revit_skill_revit",
+        "forma_revit_skill_shared_contract",
+        "forma_revit_skill_sheet_invocation",
+        "forma_revit_skill_technical_methods",
+        "forma_revit_skill_transaction_readback"
+      ],
+      "label": "Revit execution profiles and automation contracts",
+      "rationale": "The Revit skill and its runtime, API, Dynamo and diagnostics guidance describe host and transaction boundaries; related blocks cover CLR access, identity, table payloads and insulation or workset operations."
+    },
+    "20": {
       "members": [
         "github_workflows_context_portability",
         "github_workflows_context_portability_build_if",
@@ -4010,7 +4042,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Graphify portability CI workflow",
       "rationale": "The workflow builds and seals fixtures on Linux and Windows, exchanges the two artifacts, and checks the peer generation on each host."
     },
-    "19": {
+    "21": {
       "members": [
         "praxis_hvac_references_normative_ru_fire_sp_1",
         "praxis_hvac_references_normative_ru_fire_sp_12",
@@ -4058,189 +4090,188 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Russian fire requirements for HVAC",
       "rationale": "The fire reference groups Russian codes of practice by fire systems and barriers, building conditions, transport and process facilities, and related engineering constraints."
     },
-    "20": {
-      "members": [
-        "agents",
-        "agents_domain_format_pairing",
-        "agents_instruction_currency",
-        "agents_local_transfer_scope",
-        "agents_project_participation",
-        "agents_shared_reference_resolution",
-        "agents_skills_reference_root",
-        "agents_standalone_scope",
-        "agents_template_retention",
-        "agents_test_provenance",
-        "forma_agents",
-        "forma_agents_forma",
-        "forma_agents_operation_trigger",
-        "forma_agents_release_authority",
-        "forma_agents_subject_pairing",
-        "forma_tests_office",
-        "forma_tests_office_independent_comparison",
-        "forma_tests_office_paired_example",
-        "forma_tests_office_qualify_an_office_release",
-        "forma_tests_office_routing_probes",
-        "forma_tests_office_shared_source_and_standalone_copies",
-        "nexus_context_references_agents_template",
-        "nexus_context_references_agents_template_project_entry_example",
-        "nexus_context_references_repository",
-        "nexus_context_references_repository_behavior_discrepancies",
-        "nexus_context_references_repository_coverage_accounting",
-        "nexus_context_references_repository_destination_inputs",
-        "nexus_context_references_repository_evidence_handoff",
-        "nexus_context_references_repository_generation_binding",
-        "nexus_context_references_repository_git_worktree_distinction",
-        "nexus_context_references_repository_graph_proof_limits",
-        "nexus_context_references_repository_map_scope",
-        "nexus_context_references_repository_office_revision_consistency",
-        "nexus_context_references_repository_project_knowledge_custody",
-        "nexus_context_references_repository_review_responsibility",
-        "nexus_context_references_repository_runtime_homonym",
-        "praxis_agents",
-        "praxis_agents_expertise_trigger",
-        "praxis_agents_integration_threshold",
-        "praxis_agents_praxis"
-      ],
-      "label": "Skills routing and project knowledge ownership",
-      "rationale": "Root and zone entries govern selection and reuse. The Skills map identifies owners for project references and graph evidence, with Office tests covering comparisons across formats."
-    },
-    "21": {
-      "members": [
-        "datetime",
-        "forma_docx_scripts_document_tools_paragraph_text",
-        "forma_docx_scripts_document_tools_rationale_311",
-        "forma_docx_scripts_review",
-        "forma_docx_scripts_review_comment",
-        "forma_docx_scripts_review_compare",
-        "forma_docx_scripts_review_compare_signature",
-        "forma_docx_scripts_review_edit",
-        "forma_docx_scripts_review_encoded",
-        "forma_docx_scripts_review_extract",
-        "forma_docx_scripts_review_extract_table",
-        "forma_docx_scripts_review_main",
-        "forma_docx_scripts_review_rationale_1",
-        "forma_docx_scripts_review_rationale_103",
-        "forma_docx_scripts_review_rationale_122",
-        "forma_docx_scripts_review_rationale_155",
-        "forma_docx_scripts_review_rationale_192",
-        "forma_docx_scripts_review_rationale_258",
-        "forma_docx_scripts_review_rationale_59",
-        "forma_docx_scripts_review_read",
-        "forma_docx_scripts_review_story_data",
-        "forma_docx_scripts_review_table_rows",
-        "forma_docx_scripts_review_verify",
-        "forma_docx_scripts_review_visible",
-        "forma_docx_scripts_review_write",
-        "forma_docx_scripts_review_xml",
-        "nexus_context_tools_graphify_build_assemble_interpret_and_verify_a_fresh_mixed_trio",
-        "nexus_context_tools_graphify_build_bounded_structural_stage_query",
-        "nexus_context_tools_graphify_build_build_and_inspect_structural_evidence",
-        "nexus_context_tools_graphify_build_contents",
-        "nexus_context_tools_graphify_build_direct_structural_recipe",
-        "nexus_context_tools_graphify_build_fragment_and_receipt_schema",
-        "nexus_context_tools_graphify_build_graphify_build_interfaces_and_recipes",
-        "nexus_context_tools_graphify_build_native_extraction_behavior",
-        "nexus_context_tools_graphify_build_records_identity_and_evidence",
-        "nexus_context_tools_graphify_build_semantic_protocol",
-        "nexus_context_tools_graphify_build_source_ledger",
-        "nexus_context_tools_graphify_build_validator_boundary",
-        "nexus_context_tools_test_graphify_run_nativepathtests_test_query_source_extraction_has_no_unbound_namespace",
-        "posixpath"
-      ],
-      "label": "DOCX revision checks and Graphify build references",
-      "rationale": "Word review functions extract stories and physical cells, compare package parts and verify single-run edits. Separate Graphify headings cover structural staging and semantic receipts."
-    },
     "22": {
       "members": [
-        "praxis_architecture_assets_studies_corner_community_building",
-        "praxis_architecture_assets_studies_hall_services",
-        "praxis_architecture_assets_studies_reading_pavilions",
-        "praxis_architecture_assets_studies_sloping_library",
-        "praxis_architecture_assets_studies_street_reading_room",
-        "praxis_architecture_operations_concept",
-        "praxis_architecture_references_composition_facade_hierarchy_and_rhythm",
-        "praxis_architecture_references_composition_facade_hierarchy_and_rhythm_how_can_scale_hierarchy_and_rhythm_support_the_idea",
-        "praxis_architecture_references_composition_facade_hierarchy_and_rhythm_provenance_and_use_limits",
-        "praxis_architecture_references_composition_facade_hierarchy_and_rhythm_related_decisions",
-        "praxis_architecture_references_composition_facade_hierarchy_and_rhythm_scale_hierarchy_and_rhythm",
-        "praxis_architecture_references_composition_facade_occupied_bays",
-        "praxis_architecture_references_composition_facade_occupied_bays_derive_an_elevation_from_occupied_bays",
-        "praxis_architecture_references_composition_facade_occupied_bays_occupied_bays_and_facade_order",
-        "praxis_architecture_references_composition_facade_occupied_bays_provenance_and_use_limits",
-        "praxis_architecture_references_composition_facade_occupied_bays_related_decisions",
-        "praxis_architecture_references_composition_facade_panel_and_joint_budget",
-        "praxis_architecture_references_composition_index",
-        "praxis_architecture_references_composition_index_composition_setting_form_and_expression",
-        "praxis_architecture_references_composition_index_worked_progressions",
-        "praxis_architecture_references_composition_massing_mass_and_void",
-        "praxis_architecture_references_composition_massing_parti",
-        "praxis_architecture_references_composition_massing_section_form",
-        "praxis_architecture_references_composition_material_expression",
-        "praxis_architecture_references_composition_styles_character_to_decisions",
-        "praxis_architecture_references_construction_structure_support_concepts",
-        "praxis_architecture_references_context_site_arrival_and_setting",
-        "praxis_architecture_references_performance_comfort_acoustics_and_air",
-        "praxis_architecture_references_performance_comfort_daylight_view",
-        "praxis_architecture_references_performance_comfort_natural_exhaust_topology",
-        "praxis_architecture_references_performance_comfort_operating_states",
-        "praxis_architecture_references_performance_index",
-        "praxis_architecture_references_performance_index_performance_occupied_conditions_and_lifecycle",
-        "praxis_architecture_references_performance_index_worked_progressions",
-        "praxis_architecture_references_performance_lifecycle_durability",
-        "praxis_architecture_references_performance_lifecycle_intervention_and_cost",
-        "praxis_architecture_references_requirements",
-        "praxis_architecture_references_space_circulation_inclusive_and_emergency_interfaces",
-        "praxis_architecture_references_space_vertical_section_and_services",
-        "praxis_architecture_sources_upstream_packs"
+        "decimal",
+        "docx_enum_style",
+        "forma_docx_scripts_document_tools_load_preset",
+        "forma_docx_scripts_document_tools_rationale_44",
+        "forma_docx_scripts_document_tools_rationale_54",
+        "forma_docx_scripts_document_tools_resolve_preset_path",
+        "forma_docx_scripts_extract_preset",
+        "forma_docx_scripts_extract_preset_extract_preset",
+        "forma_docx_scripts_extract_preset_rationale_1",
+        "forma_docx_scripts_preset_markdown",
+        "forma_docx_scripts_preset_markdown_cells",
+        "forma_docx_scripts_preset_markdown_escape",
+        "forma_docx_scripts_preset_markdown_flatten",
+        "forma_docx_scripts_preset_markdown_parameter_table",
+        "forma_docx_scripts_preset_markdown_parse_markdown",
+        "forma_docx_scripts_preset_markdown_rationale_1",
+        "forma_docx_scripts_preset_markdown_unit_for",
+        "forma_docx_scripts_preset_markdown_validate",
+        "forma_docx_scripts_preset_markdown_validate_require",
+        "forma_docx_scripts_preset_view",
+        "forma_docx_scripts_preset_view_headings",
+        "forma_docx_scripts_preset_view_outside_fences",
+        "forma_docx_scripts_preset_view_parameter_block",
+        "forma_docx_scripts_preset_view_rationale_1",
+        "forma_docx_scripts_preset_view_rationale_17",
+        "forma_docx_scripts_preset_view_rationale_34",
+        "forma_docx_scripts_preset_view_rationale_90",
+        "forma_docx_scripts_preset_view_selected_parameters",
+        "forma_docx_scripts_preset_view_selected_sections",
+        "forma_docx_scripts_preset_view_show_preset",
+        "forma_docx_scripts_test_preset_view",
+        "forma_docx_scripts_test_preset_view_rationale_1",
+        "forma_docx_scripts_test_preset_view_run",
+        "nexus_context_tools_view_legend",
+        "nexus_context_tools_view_legend_html_key",
+        "nexus_context_tools_view_legend_rationale_1",
+        "nexus_context_tools_view_legend_rationale_17",
+        "nexus_context_tools_view_legend_rationale_35",
+        "nexus_context_tools_view_legend_svg_key",
+        "re",
+        "xml_etree_elementtree"
       ],
-      "label": "Architectural form and occupied conditions",
-      "rationale": "Library and community building studies connect massing, section, facade rhythm and material choices to daylight, airflow, circulation and service interfaces."
+      "label": "Word preset capture and selective views; Graphify legend",
+      "rationale": "The Word modules load and validate Markdown presets, capture bounded styling drafts and expose selective read-only views, with focused tests. A separate Graphify utility formats a static visual key."
     },
     "23": {
       "members": [
-        "ctypes",
-        "forma_project_space_references_configuration_configuration_edits",
-        "forma_project_space_references_configuration_employee_access_registry",
-        "forma_project_space_references_configuration_identify_the_file_authority",
-        "forma_project_space_references_configuration_local_settings",
-        "forma_project_space_references_configuration_registry_transaction",
-        "forma_project_space_references_publication_publish_immutable_bytes",
-        "forma_project_space_scripts_file_transport",
-        "forma_project_space_scripts_file_transport_checked_metadata",
-        "forma_project_space_scripts_file_transport_checked_path",
-        "forma_project_space_scripts_file_transport_kernel",
-        "forma_project_space_scripts_file_transport_new_id",
-        "forma_project_space_scripts_file_transport_open_regular",
-        "forma_project_space_scripts_file_transport_overlapped",
-        "forma_project_space_scripts_file_transport_persistent_lock",
-        "forma_project_space_scripts_file_transport_publish_immutable",
-        "forma_project_space_scripts_file_transport_rationale_1",
-        "forma_project_space_scripts_file_transport_rationale_119",
-        "forma_project_space_scripts_file_transport_rationale_146",
-        "forma_project_space_scripts_file_transport_rationale_183",
-        "forma_project_space_scripts_file_transport_rationale_20",
-        "forma_project_space_scripts_file_transport_rationale_66",
-        "forma_project_space_scripts_file_transport_read_final",
-        "forma_project_space_scripts_test_file_transport_transporttests",
-        "forma_project_space_scripts_test_file_transport_transporttests_setup",
-        "forma_project_space_scripts_test_file_transport_transporttests_test_failed_flush_never_exposes_final",
-        "forma_project_space_scripts_test_file_transport_transporttests_test_immutable_publish_confirmation_and_collision",
-        "forma_project_space_scripts_test_file_transport_transporttests_test_path_escape_and_non_file_are_rejected",
-        "forma_project_space_scripts_test_file_transport_transporttests_test_persistent_lock_exclusion_release_and_contents",
-        "forma_project_space_scripts_test_file_transport_transporttests_test_process_crash_releases_both_lock_types",
-        "forma_project_space_scripts_test_file_transport_transporttests_test_topic_lock_interoperates_with_windows_byte_range_lock",
-        "forma_project_space_scripts_test_file_transport_transporttests_test_uncertain_success_confirms_original_bytes",
-        "forma_project_space_scripts_test_file_transport_transporttests_test_uncertain_success_confirms_original_bytes_getattr",
-        "forma_project_space_scripts_test_file_transport_transporttests_test_uncertain_success_confirms_original_bytes_movefileexw",
-        "forma_project_space_scripts_test_file_transport_transporttests_test_uuid_version_variant_and_uniqueness",
-        "secrets",
-        "time",
-        "uuid"
+        "errno",
+        "nexus_context_tools_context_text",
+        "nexus_context_tools_context_text_canonical_byte_rules",
+        "nexus_context_tools_context_text_canonical_utf8",
+        "nexus_context_tools_context_text_rationale_1",
+        "nexus_context_tools_context_text_rationale_7",
+        "nexus_context_tools_graphify_run",
+        "nexus_context_tools_graphify_run_base_interpreter_eligibility",
+        "nexus_context_tools_graphify_run_base_python",
+        "nexus_context_tools_graphify_run_cache_child",
+        "nexus_context_tools_graphify_run_cache_root",
+        "nexus_context_tools_graphify_run_cache_separation",
+        "nexus_context_tools_graphify_run_cache_slot_identity",
+        "nexus_context_tools_graphify_run_diagnostic",
+        "nexus_context_tools_graphify_run_inspect_python",
+        "nexus_context_tools_graphify_run_install",
+        "nexus_context_tools_graphify_run_install_run",
+        "nexus_context_tools_graphify_run_installed_file_checks",
+        "nexus_context_tools_graphify_run_integrity_and_profile",
+        "nexus_context_tools_graphify_run_inventory_only_discovery",
+        "nexus_context_tools_graphify_run_isolated_package_inventory",
+        "nexus_context_tools_graphify_run_main",
+        "nexus_context_tools_graphify_run_operation",
+        "nexus_context_tools_graphify_run_overlaps",
+        "nexus_context_tools_graphify_run_path_programs",
+        "nexus_context_tools_graphify_run_pinned_environment_install",
+        "nexus_context_tools_graphify_run_process_environment",
+        "nexus_context_tools_graphify_run_rationale_1",
+        "nexus_context_tools_graphify_run_runtime",
+        "nexus_context_tools_graphify_run_venv_python",
+        "nexus_context_tools_graphify_run_verified_replacement",
+        "nexus_context_tools_graphify_run_verify_runtime",
+        "nexus_context_tools_refresh_context_graph_native",
+        "nexus_context_tools_refresh_context_graph_reviewed_recipe_selection",
+        "nexus_context_tools_test_graphify_portability_canonicaltexttests",
+        "nexus_context_tools_test_graphify_portability_canonicaltexttests_test_binary_bytes_cannot_obtain_utf8_text_identity",
+        "nexus_context_tools_test_graphify_portability_canonicaltexttests_test_only_crlf_changes_and_only_lf_separates_anchors",
+        "nexus_context_tools_test_graphify_portability_canonicaltexttests_test_runtime_cache_uses_the_same_slot_for_lf_and_crlf_requirements",
+        "nexus_context_tools_test_graphify_run_nativeprofiletests",
+        "nexus_context_tools_test_graphify_run_nativeprofiletests_test_native_launcher_ignores_ambient_python_home_and_path"
       ],
-      "label": "Project-space file locks and immutable publication",
-      "rationale": "Windows handle checks and persistent locks support immutable writes. Tests cover path escapes, collisions, crash recovery and confirmation after uncertain publication."
+      "label": "Graphify managed runtime and canonical source bytes",
+      "rationale": "The launcher, context text helpers, runtime verification and portability tests concern pinned execution, isolated environments and cache paths, and canonical CRLF handling that preserves other source distinctions. The refresh recipe is also represented."
     },
     "24": {
+      "members": [
+        "praxis_architecture_assets_studies_corner_community_building",
+        "praxis_architecture_assets_studies_hall_services",
+        "praxis_architecture_assets_studies_quarter_massing_comparison",
+        "praxis_architecture_assets_studies_reading_pavilions",
+        "praxis_architecture_operations_brief",
+        "praxis_architecture_references_composition_massing_mass_and_void",
+        "praxis_architecture_references_composition_massing_parti",
+        "praxis_architecture_references_context_index",
+        "praxis_architecture_references_context_index_context_urban_and_site_relationships",
+        "praxis_architecture_references_context_site_arrival_and_setting",
+        "praxis_architecture_references_context_site_site_and_context",
+        "praxis_architecture_references_context_urban_quarter_and_public_space",
+        "praxis_architecture_references_context_urban_service_capacity_allocation",
+        "praxis_architecture_references_context_urban_vehicle_and_parking_geometry",
+        "praxis_architecture_references_performance_comfort_acoustics_and_air",
+        "praxis_architecture_references_performance_comfort_multi_building_sun",
+        "praxis_architecture_references_program_area_ledger",
+        "praxis_architecture_references_program_area_to_massing",
+        "praxis_architecture_references_program_capacity_and_room_demand",
+        "praxis_architecture_references_program_demand",
+        "praxis_architecture_references_program_floors_and_change",
+        "praxis_architecture_references_program_index",
+        "praxis_architecture_references_program_index_program_demand_resources_and_allocation",
+        "praxis_architecture_references_program_relationships",
+        "praxis_architecture_references_program_shared_use",
+        "praxis_architecture_references_program_support_program",
+        "praxis_architecture_references_requirements",
+        "praxis_architecture_references_space_circulation_access_and_closure",
+        "praxis_architecture_references_space_circulation_inclusive_and_emergency_interfaces",
+        "praxis_architecture_references_space_planning_occupied_state_fit",
+        "praxis_architecture_references_space_planning_room_floor_and_section",
+        "praxis_architecture_references_space_planning_spatial_relationships",
+        "praxis_architecture_references_typologies_learning",
+        "praxis_architecture_references_typologies_libraries",
+        "praxis_architecture_references_typologies_mixed_use",
+        "praxis_architecture_references_typologies_short_stay",
+        "praxis_architecture_sources_applied_site_methods",
+        "praxis_architecture_sources_upstream_packs"
+      ],
+      "label": "Architecture program, context and occupied planning",
+      "rationale": "Architecture references and studies route from demand, capacity and area allocations to site access, massing, occupied fit, typologies and environmental conditions."
+    },
+    "25": {
+      "members": [
+        "praxis_architecture_maintenance_coverage_and_verification",
+        "praxis_architecture_maintenance_coverage_and_verification_architectural_method_coverage_and_limits",
+        "praxis_architecture_maintenance_coverage_and_verification_check_a_method_or_a_change",
+        "praxis_architecture_maintenance_coverage_and_verification_method_boundaries",
+        "praxis_architecture_maintenance_coverage_and_verification_method_stress_cases",
+        "praxis_architecture_maintenance_coverage_and_verification_operative_requirements",
+        "praxis_architecture_maintenance_coverage_and_verification_portal_coverage",
+        "praxis_architecture_maintenance_coverage_and_verification_semantic_inspection",
+        "praxis_architecture_maintenance_coverage_and_verification_solar_evidence_limits",
+        "praxis_architecture_maintenance_coverage_and_verification_specialist_sizing",
+        "praxis_architecture_maintenance_coverage_and_verification_specialist_typologies",
+        "praxis_architecture_maintenance_coverage_and_verification_statutory_occupancy",
+        "praxis_architecture_maintenance_exercises",
+        "praxis_architecture_references_construction_existing_adaptation",
+        "praxis_architecture_references_construction_index",
+        "praxis_architecture_references_construction_index_construction_support_enclosure_and_intervention",
+        "praxis_architecture_references_construction_materials_timber_and_joints",
+        "praxis_architecture_references_construction_structure_frame_and_core",
+        "praxis_architecture_references_construction_structure_ground_and_basement",
+        "praxis_architecture_references_construction_structure_roof_and_span",
+        "praxis_architecture_references_construction_structure_support_concepts",
+        "praxis_architecture_references_construction_structure_walls_floors_openings",
+        "praxis_architecture_references_performance_comfort_natural_exhaust_topology",
+        "praxis_architecture_references_program_building_volume",
+        "praxis_architecture_references_space_index",
+        "praxis_architecture_references_space_index_space_occupied_geometry_and_journeys",
+        "praxis_architecture_references_space_vertical_stair_section",
+        "praxis_architecture_references_typologies_exhibition",
+        "praxis_architecture_references_typologies_housing_access_and_court",
+        "praxis_architecture_references_typologies_housing_dwelling_fit",
+        "praxis_architecture_references_typologies_housing_section_variants",
+        "praxis_architecture_references_typologies_housing_shared_domestic",
+        "praxis_architecture_references_typologies_housing_shared_domestic_evidence_and_applicability",
+        "praxis_architecture_references_typologies_housing_shared_domestic_housing_and_shared_domestic_support",
+        "praxis_architecture_references_typologies_housing_shared_domestic_housing_and_shared_domestic_support_method",
+        "praxis_architecture_references_typologies_index",
+        "praxis_architecture_sources_housing_and_exhaust",
+        "praxis_architecture_sources_library"
+      ],
+      "label": "Architecture method coverage and physical interfaces",
+      "rationale": "Coverage guidance and housing, exhibition, structure, space and environmental references distinguish bounded geometry, support and enclosure, journeys and occupied use from separate statutory, specialist and certification evidence."
+    },
+    "26": {
       "members": [
         "praxis_hvac_maintenance_coverage",
         "praxis_hvac_maintenance_verification",
@@ -4284,53 +4315,48 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "HVAC design and performance verification",
       "rationale": "The operations connect loads, equipment, networks and controls to delivered conditions. Diagnostic and verification guidance tracks residuals, terminal shortfalls and observed performance."
     },
-    "25": {
+    "27": {
       "members": [
-        "nexus_context_operations_graphify_maintain",
-        "nexus_context_operations_graphify_maintain_assess_the_previous_generation",
-        "nexus_context_operations_graphify_maintain_blob_checks",
-        "nexus_context_operations_graphify_maintain_dependency_scope",
-        "nexus_context_operations_graphify_maintain_forward_recovery",
-        "nexus_context_operations_graphify_maintain_full_replan",
-        "nexus_context_operations_graphify_maintain_maintain_graph_evidence",
-        "nexus_context_operations_graphify_maintain_noop_bytes",
-        "nexus_context_operations_graphify_maintain_re_read_and_reconcile_current_evidence",
-        "nexus_context_operations_graphify_maintain_removal_proof",
-        "nexus_context_operations_graphify_maintain_seal_publish_and_recover",
-        "nexus_context_operations_graphify_maintain_zero_replacement",
-        "nexus_context_operations_graphify_read",
-        "nexus_context_operations_graphify_read_choose_the_method_that_answers_the_question",
-        "nexus_context_operations_graphify_read_directed_lookup",
-        "nexus_context_operations_graphify_read_follow_sources_and_answer",
-        "nexus_context_operations_graphify_read_matched_questions",
-        "nexus_context_operations_graphify_read_navigation_limits",
-        "nexus_context_operations_graphify_read_read_graph_evidence",
-        "nexus_context_operations_graphify_read_select_a_verified_input",
-        "nexus_context_operations_graphify_read_sidecar_free",
-        "nexus_context_operations_graphify_read_verified_inputs",
-        "nexus_context_operations_read",
-        "nexus_context_operations_read_1_locate_the_task_and_current_scope",
-        "nexus_context_operations_read_2_form_a_useful_project_view",
-        "nexus_context_operations_read_3_follow_the_authoritative_route",
-        "nexus_context_operations_read_4_resolve_contradictions_and_derived_evidence",
-        "nexus_context_operations_read_5_stop_at_sufficient_context_and_answer",
-        "nexus_context_operations_read_authority_roles",
-        "nexus_context_operations_read_conflict_scope",
-        "nexus_context_operations_read_direct_recovery",
-        "nexus_context_operations_read_four_paths",
-        "nexus_context_operations_read_map_scope",
-        "nexus_context_operations_read_mapless_route",
-        "nexus_context_operations_read_read_project_context",
-        "nexus_context_operations_read_stop_rule"
+        "praxis_architecture_scripts_check_skill",
+        "praxis_architecture_scripts_check_skill_anchors",
+        "praxis_architecture_scripts_check_skill_document_role",
+        "praxis_architecture_scripts_check_skill_heading_bases",
+        "praxis_architecture_scripts_check_skill_orphan_table_rows",
+        "praxis_architecture_scripts_check_skill_orphan_table_rows_cells",
+        "praxis_architecture_scripts_check_skill_orphan_table_rows_header_at",
+        "praxis_architecture_scripts_check_skill_orphan_table_rows_outer_row",
+        "praxis_architecture_scripts_check_skill_prose",
+        "praxis_architecture_scripts_check_skill_rationale_2",
+        "praxis_architecture_scripts_check_skill_rationale_29",
+        "praxis_architecture_scripts_check_skill_rationale_76",
+        "praxis_architecture_scripts_check_skill_rationale_88",
+        "praxis_architecture_scripts_check_skill_reachable",
+        "praxis_architecture_scripts_check_skill_validate",
+        "praxis_architecture_scripts_test_check_skill",
+        "praxis_architecture_scripts_test_check_skill_graphintegritytests",
+        "praxis_architecture_scripts_test_check_skill_graphintegritytests_test_duplicate_heading_bases_are_reported_without_rejecting_fenced_titles",
+        "praxis_architecture_scripts_test_check_skill_graphintegritytests_test_provenance_or_maintenance_cannot_be_the_only_runtime_route",
+        "praxis_architecture_scripts_test_check_skill_graphintegritytests_test_reciprocal_graph_and_selected_loading_have_no_hop_quota",
+        "praxis_architecture_scripts_test_check_skill_graphintegritytests_test_reference_links_and_fenced_examples",
+        "praxis_architecture_scripts_test_check_skill_graphintegritytests_test_reference_links_and_fenced_examples_errors",
+        "praxis_architecture_scripts_test_check_skill_multilinelinktests",
+        "praxis_architecture_scripts_test_check_skill_multilinelinktests_test_missing_target_or_fragment_in_multiline_links",
+        "praxis_architecture_scripts_test_check_skill_multilinelinktests_test_valid_multiline_links_and_fenced_examples",
+        "praxis_architecture_scripts_test_check_skill_pilotroutetests",
+        "praxis_architecture_scripts_test_check_skill_pilotroutetests_test_migrated_selectors_replace_flat_requirements",
+        "praxis_architecture_scripts_test_check_skill_pilotroutetests_test_selector_checks_target_and_fragment_not_just_file_presence",
+        "praxis_architecture_scripts_test_check_skill_tablecontinuitytests",
+        "praxis_architecture_scripts_test_check_skill_tablecontinuitytests_test_blank_breaks_leave_provenance_rows_outside_table",
+        "praxis_architecture_scripts_test_check_skill_tablecontinuitytests_test_fenced_code_and_inline_code_are_not_orphans",
+        "praxis_architecture_scripts_test_check_skill_tablecontinuitytests_test_valid_separate_tables_and_prose",
+        "praxis_architecture_scripts_test_check_skill_tablecontinuitytests_test_validator_reports_file_and_actual_line",
+        "urllib_parse"
       ],
-      "label": "Project evidence reading and graph maintenance",
-      "rationale": "Reading procedures trace graph answers to authoritative sources. Maintenance covers unchanged inputs, removal evidence, dependency review and recovery after uncertain publication."
+      "label": "Structural checks for repository documentation",
+      "rationale": "The architecture checker and its tests cover structural links, heading anchors, route selection, tables and fenced content; these checks do not establish semantic correctness."
     },
-    "26": {
+    "28": {
       "members": [
-        "forma_xlsx_scripts_calc_copy",
-        "forma_xlsx_scripts_calc_copy_convert",
-        "forma_xlsx_scripts_calc_copy_rationale_1",
         "nexus_context_tools_check_graphify_portability",
         "nexus_context_tools_check_graphify_portability_build",
         "nexus_context_tools_check_graphify_portability_extraction",
@@ -4364,163 +4390,10 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
         "nexus_context_tools_test_graphify_portability_rationale_1",
         "shutil"
       ],
-      "label": "Graphify portability and recorded replay",
-      "rationale": "Linux and Windows exchange fixtures test line endings, source spelling, sealed bytes and invalidation after changes. Replay helpers adapt recorded evidence to the fixture."
-    },
-    "27": {
-      "members": [
-        "hashlib",
-        "json",
-        "nexus_context_tools_check_graphify_linux",
-        "nexus_context_tools_check_graphify_linux_digest",
-        "nexus_context_tools_check_graphify_linux_dump",
-        "nexus_context_tools_check_graphify_linux_inventory",
-        "nexus_context_tools_check_graphify_linux_main",
-        "nexus_context_tools_check_graphify_linux_rationale_1",
-        "nexus_context_tools_check_graphify_linux_read",
-        "nexus_context_tools_check_graphify_linux_trial",
-        "nexus_context_tools_check_graphify_linux_trial_managed",
-        "nexus_context_tools_probe_graphify_coverage",
-        "nexus_context_tools_probe_graphify_coverage_directed_evidence",
-        "nexus_context_tools_probe_graphify_coverage_exercise",
-        "nexus_context_tools_probe_graphify_coverage_interpretations",
-        "nexus_context_tools_probe_graphify_coverage_main",
-        "nexus_context_tools_probe_graphify_coverage_rationale_1",
-        "nexus_context_tools_probe_graphify_coverage_run_tool",
-        "nexus_context_tools_probe_graphify_coverage_standalone_receipt",
-        "nexus_context_tools_probe_graphify_coverage_write_json",
-        "nexus_context_tools_probe_graphify_coverage_write_sources",
-        "nexus_context_tools_probe_graphify_structure",
-        "nexus_context_tools_probe_graphify_structure_execute",
-        "nexus_context_tools_probe_graphify_structure_main",
-        "nexus_context_tools_probe_graphify_structure_main_stage_environment",
-        "nexus_context_tools_probe_graphify_structure_mutate_after_extraction",
-        "nexus_context_tools_probe_graphify_structure_rationale_1",
-        "nexus_context_tools_probe_graphify_structure_run",
-        "nexus_context_tools_probe_graphify_structure_snapshot",
-        "nexus_orchestration_tests_test_harness_pools",
-        "nexus_orchestration_tests_test_harness_pools_rationale_1",
-        "textwrap",
-        "tomllib"
-      ],
-      "label": "Graphify Linux setup and extraction probes",
-      "rationale": "The Linux check exercises a cold refresh and recorded replay. Structural and coverage probes test source changes during extraction, directed evidence and graph size."
-    },
-    "28": {
-      "members": [
-        "forma_revit_scripts_test_clr_property_access",
-        "forma_revit_scripts_test_clr_property_access_identitypropertytests",
-        "forma_revit_scripts_test_clr_property_access_identitypropertytests_native_type",
-        "forma_revit_scripts_test_clr_property_access_identitypropertytests_test_empty_null_and_family_object_precedence",
-        "forma_revit_scripts_test_clr_property_access_identitypropertytests_test_failed_type_name_and_parameter_error_are_structured",
-        "forma_revit_scripts_test_clr_property_access_identitypropertytests_test_failed_type_name_and_parameter_error_are_structured_broken",
-        "forma_revit_scripts_test_clr_property_access_identitypropertytests_test_incomplete_candidate_prevents_unique_and_missing",
-        "forma_revit_scripts_test_clr_property_access_identitypropertytests_test_type_resolution_document_and_64bit_guards",
-        "forma_revit_scripts_test_clr_property_access_identitypropertytests_test_type_resolution_document_and_64bit_guards_integervalue",
-        "forma_revit_scripts_test_clr_property_access_rationale_1",
-        "forma_revit_scripts_test_composition_parametercompositiontests",
-        "forma_revit_scripts_test_composition_parametercompositiontests_setup",
-        "forma_revit_scripts_test_composition_parametercompositiontests_test_stale_value_and_rebound_type_do_not_call_setter",
-        "forma_revit_scripts_test_core_blocks",
-        "forma_revit_scripts_test_core_blocks_declaredmetadata",
-        "forma_revit_scripts_test_core_blocks_declaredmetadata_getproperty",
-        "forma_revit_scripts_test_core_blocks_declaredmetadata_init",
-        "forma_revit_scripts_test_core_blocks_element",
-        "forma_revit_scripts_test_core_blocks_elementnamedescriptor",
-        "forma_revit_scripts_test_core_blocks_elementnamedescriptor_get",
-        "forma_revit_scripts_test_core_blocks_elementnamedescriptor_getvalue",
-        "forma_revit_scripts_test_core_blocks_id",
-        "forma_revit_scripts_test_core_blocks_id_init",
-        "forma_revit_scripts_test_core_blocks_propertymetadata",
-        "forma_revit_scripts_test_core_blocks_propertymetadata_getgetmethod",
-        "forma_revit_scripts_test_core_blocks_propertymetadata_getindexparameters",
-        "forma_revit_scripts_test_core_blocks_propertymetadata_init",
-        "forma_revit_scripts_test_core_blocks_py_object",
-        "forma_revit_scripts_test_core_blocks_rationale_1",
-        "forma_revit_scripts_test_core_blocks_reflectionflags",
-        "forma_revit_scripts_test_core_blocks_type",
-        "forma_revit_scripts_test_core_blocks_type_init"
-      ],
-      "label": "Revit property and identity test doubles",
-      "rationale": "Offline CLR descriptors and property metadata exercise type resolution, incomplete identity candidates, 64-bit IDs and stale parameter writes."
+      "label": "Graph portability and canonical text checks",
+      "rationale": "Portability fixtures verify Linux/Windows exchange and line-ending variants, recorded replay and legacy-state rejection; shared test helpers support the checks."
     },
     "29": {
-      "members": [
-        "nexus_orchestration_operations_arbitration",
-        "nexus_orchestration_operations_control",
-        "nexus_orchestration_operations_control_control",
-        "nexus_orchestration_operations_control_recover_or_transfer",
-        "nexus_orchestration_operations_control_verify_the_combined_result",
-        "nexus_orchestration_operations_delegation",
-        "nexus_orchestration_operations_delegation_delegation",
-        "nexus_orchestration_operations_dispatch",
-        "nexus_orchestration_references_codex_profile",
-        "nexus_orchestration_references_codex_setup",
-        "nexus_orchestration_references_codex_setup_codex_role_setup",
-        "nexus_orchestration_references_codex_setup_install_and_discover",
-        "nexus_orchestration_references_codex_setup_verify_model_capability",
-        "nexus_orchestration_references_hermes_profile",
-        "nexus_orchestration_references_models",
-        "nexus_orchestration_references_models_caller_ceiling",
-        "nexus_orchestration_references_models_model_selection",
-        "nexus_orchestration_references_models_route_selection",
-        "nexus_orchestration_skill",
-        "nexus_orchestration_skill_contribution_channels",
-        "nexus_orchestration_skill_dispatch_model_scope",
-        "nexus_orchestration_skill_integrated_responsibility",
-        "nexus_orchestration_skill_orchestration",
-        "nexus_orchestration_skill_ownership_recovery",
-        "nexus_orchestration_skill_standing_appointment_check",
-        "nexus_orchestration_tests_common",
-        "nexus_orchestration_tests_common_apply_the_cases",
-        "nexus_orchestration_tests_common_common_decision_criteria",
-        "nexus_orchestration_tests_common_protected_decisions",
-        "nexus_orchestration_tests_hermes",
-        "nexus_orchestration_tests_hermes_hermes_decision_criteria",
-        "nexus_orchestration_tests_hermes_native_package_check"
-      ],
-      "label": "Agent delegation and orchestration controls",
-      "rationale": "Dispatch and recovery procedures distinguish local subagents, working chats and appointed arbiters. Codex and Hermes references cover model routes, fallback limits and integration checks."
-    },
-    "30": {
-      "members": [
-        "praxis_architecture_operations_brief",
-        "praxis_architecture_references_program_area_ledger",
-        "praxis_architecture_references_program_capacity_and_room_demand",
-        "praxis_architecture_references_program_demand",
-        "praxis_architecture_references_program_floors_and_change",
-        "praxis_architecture_references_program_index",
-        "praxis_architecture_references_program_index_program_demand_resources_and_allocation",
-        "praxis_architecture_references_program_relationships",
-        "praxis_architecture_references_program_shared_use",
-        "praxis_architecture_references_program_support_program",
-        "praxis_architecture_references_space_circulation_access_and_closure",
-        "praxis_architecture_references_space_index",
-        "praxis_architecture_references_space_index_space_occupied_geometry_and_journeys",
-        "praxis_architecture_references_space_planning_occupied_state_fit",
-        "praxis_architecture_references_space_planning_room_floor_and_section",
-        "praxis_architecture_references_space_planning_spatial_relationships",
-        "praxis_architecture_references_typologies_exhibition",
-        "praxis_architecture_references_typologies_housing_access_and_court",
-        "praxis_architecture_references_typologies_housing_dwelling_fit",
-        "praxis_architecture_references_typologies_housing_shared_domestic",
-        "praxis_architecture_references_typologies_housing_shared_domestic_evidence_and_applicability",
-        "praxis_architecture_references_typologies_housing_shared_domestic_housing_and_shared_domestic_support",
-        "praxis_architecture_references_typologies_housing_shared_domestic_housing_and_shared_domestic_support_method",
-        "praxis_architecture_references_typologies_index",
-        "praxis_architecture_references_typologies_learning",
-        "praxis_architecture_references_typologies_learning_evidence_and_applicability",
-        "praxis_architecture_references_typologies_learning_learning_clusters_and_preparation",
-        "praxis_architecture_references_typologies_learning_learning_clusters_and_preparation_method",
-        "praxis_architecture_references_typologies_libraries",
-        "praxis_architecture_references_typologies_mixed_use",
-        "praxis_architecture_references_typologies_short_stay",
-        "praxis_architecture_sources_library"
-      ],
-      "label": "Architectural programming and spatial fit",
-      "rationale": "Demand, shared use, area ledgers and room relationships feed occupied layout and circulation checks across housing, learning spaces, libraries and other building types."
-    },
-    "31": {
       "members": [
         "readme_adopting_methodology",
         "readme_adopting_office_formats",
@@ -4555,117 +4428,116 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
         "readme_workflow",
         "readme_xlsx"
       ],
-      "label": "Skills inventory and migration guide",
-      "rationale": "README sections identify Nexus, Praxis and Forma skills, shared use, local adaptation, third-party material and migration from earlier layouts."
+      "label": "Skills inventory and adoption guide",
+      "rationale": "README sections identify Nexus, Praxis and Forma capabilities, shared use, migrations and local adaptations; standalone office skills keep their own dependencies and checks."
+    },
+    "30": {
+      "members": [
+        "nexus_context_tools_graphify_maintenance_input_identity_and_reuse_assessment",
+        "nexus_context_tools_validate_context_fragments_canonical_dispatch_probe",
+        "nexus_context_tools_validate_context_fragments_exclusion_policy",
+        "nexus_context_tools_validate_context_fragments_mandatory_exclusions",
+        "nexus_context_tools_validate_context_fragments_materialize_extraction",
+        "nexus_context_tools_validate_context_fragments_native_extractors",
+        "nexus_context_tools_validate_context_fragments_private_parser_inputs",
+        "nexus_context_tools_validate_context_fragments_rationale_415",
+        "nexus_context_tools_validate_context_fragments_rationale_448",
+        "nexus_context_tools_validate_context_fragments_rationale_474",
+        "nexus_context_tools_validate_context_fragments_rationale_652",
+        "nexus_context_tools_validate_context_fragments_read_bounded",
+        "nexus_context_tools_validate_context_fragments_read_text_bytes",
+        "nexus_context_tools_validate_context_fragments_regular",
+        "nexus_context_tools_validate_context_fragments_relative",
+        "nexus_context_tools_validate_context_fragments_require",
+        "nexus_context_tools_validate_context_fragments_resolve_limits",
+        "nexus_context_tools_validate_context_fragments_sensitive_path_omission",
+        "nexus_context_tools_validate_context_fragments_snapshot",
+        "nexus_context_tools_validate_context_fragments_snapshot_checked_config",
+        "nexus_context_tools_validate_context_fragments_snapshot_derived_path",
+        "nexus_context_tools_validate_context_fragments_snapshot_omit",
+        "nexus_context_tools_validate_context_fragments_snapshot_walk_failure",
+        "nexus_context_tools_validate_context_fragments_source_tiers",
+        "nexus_context_tools_validate_context_fragments_strict_json_bytes",
+        "nexus_context_tools_validate_context_fragments_strict_json_bytes_constant",
+        "nexus_context_tools_validate_context_fragments_strict_json_bytes_number",
+        "nexus_context_tools_validate_context_fragments_strict_json_bytes_pairs",
+        "nexus_context_tools_validate_context_fragments_strict_json_rules",
+        "nexus_context_tools_validate_context_fragments_validate_source_path"
+      ],
+      "label": "Graphify source inventory and canonical parser inputs",
+      "rationale": "Maintenance guidance and validator functions cover exclusions, native dispatch, bounded canonical UTF-8 reads, strict JSON handling, selected source tiers, sensitive path omission and digest-checked private parser copies."
+    },
+    "31": {
+      "members": [
+        "argparse",
+        "forma_docx_scripts_generate_examples_main",
+        "forma_docx_scripts_generate_examples_make_chart",
+        "json",
+        "nexus_context_tools_check_graphify_linux",
+        "nexus_context_tools_check_graphify_linux_digest",
+        "nexus_context_tools_check_graphify_linux_dump",
+        "nexus_context_tools_check_graphify_linux_inventory",
+        "nexus_context_tools_check_graphify_linux_main",
+        "nexus_context_tools_check_graphify_linux_rationale_1",
+        "nexus_context_tools_check_graphify_linux_read",
+        "nexus_context_tools_check_graphify_linux_trial",
+        "nexus_context_tools_check_graphify_linux_trial_managed",
+        "nexus_context_tools_probe_graphify_coverage",
+        "nexus_context_tools_probe_graphify_coverage_directed_evidence",
+        "nexus_context_tools_probe_graphify_coverage_exercise",
+        "nexus_context_tools_probe_graphify_coverage_interpretations",
+        "nexus_context_tools_probe_graphify_coverage_main",
+        "nexus_context_tools_probe_graphify_coverage_rationale_1",
+        "nexus_context_tools_probe_graphify_coverage_run_tool",
+        "nexus_context_tools_probe_graphify_coverage_standalone_receipt",
+        "nexus_context_tools_probe_graphify_coverage_write_json",
+        "nexus_context_tools_probe_graphify_coverage_write_sources",
+        "nexus_context_tools_refresh_context_graph",
+        "nexus_context_tools_refresh_context_graph_main",
+        "nexus_context_tools_refresh_context_graph_manifest_transport",
+        "nexus_context_tools_refresh_context_graph_parse_args",
+        "nexus_context_tools_refresh_context_graph_rationale_1",
+        "nexus_context_tools_validate_context_fragments_main"
+      ],
+      "label": "Graph refresh and coverage command entry points",
+      "rationale": "Most members concern graph refresh, Linux checks, coverage probes and fragment validation entry points. DOCX example generation and generic command-line or serialization symbols are also present, without establishing a dependency between the workflows."
     },
     "32": {
       "members": [
-        "ambiguous_python_import_9ad522fd7aa1",
-        "copy",
-        "forma_xlsx_tests_test_flow",
-        "forma_xlsx_tests_test_flow_rationale_1",
-        "github_scripts_context_graph_evidence",
-        "github_scripts_context_graph_evidence_rationale_1",
-        "importlib_metadata",
-        "importlib_util",
-        "nexus_context_tools_probe_graphify",
-        "nexus_context_tools_probe_graphify_main",
-        "nexus_context_tools_probe_graphify_main_no_network",
-        "nexus_context_tools_probe_graphify_rationale_1",
-        "nexus_context_tools_probe_graphify_semantic",
-        "nexus_context_tools_probe_graphify_semantic_check_profile_contracts",
-        "nexus_context_tools_probe_graphify_semantic_check_profile_contracts_assessment",
-        "nexus_context_tools_probe_graphify_semantic_dump",
-        "nexus_context_tools_probe_graphify_semantic_main",
-        "nexus_context_tools_probe_graphify_semantic_main_ast_pair",
-        "nexus_context_tools_probe_graphify_semantic_main_bad_hyperedge",
-        "nexus_context_tools_probe_graphify_semantic_main_refusal",
-        "nexus_context_tools_probe_graphify_semantic_rationale_1",
-        "nexus_context_tools_probe_graphify_semantic_rationale_38",
-        "nexus_context_tools_probe_view_legend",
-        "nexus_context_tools_probe_view_legend_main",
-        "nexus_context_tools_probe_view_legend_main_embedded",
-        "nexus_context_tools_probe_view_legend_main_forbidden",
-        "nexus_context_tools_probe_view_legend_main_tree",
-        "nexus_context_tools_probe_view_legend_rationale_1",
-        "os",
-        "socket"
+        "nexus_context_tools_graphify_read_bounded_context_impact_and_communities",
+        "nexus_context_tools_graphify_read_check_and_query_a_project_graph",
+        "nexus_context_tools_graphify_read_contents",
+        "nexus_context_tools_graphify_read_directed_path_and_separate_graphml_view",
+        "nexus_context_tools_graphify_read_graphify_native_read_interfaces",
+        "nexus_context_tools_graphify_read_read_effects_and_memory_boundary",
+        "nexus_context_tools_graphify_read_refresh_into_an_external_stage",
+        "nexus_context_tools_graphify_read_source_ledger",
+        "nexus_context_tools_graphify_read_traversal_and_analysis_limits",
+        "nexus_context_tools_graphify_read_validated_graph_recipe",
+        "praxis_architecture_scripts_test_housing_air_interfaces",
+        "praxis_architecture_scripts_test_housing_air_interfaces_air_graph",
+        "praxis_architecture_scripts_test_housing_air_interfaces_air_graph_edge",
+        "praxis_architecture_scripts_test_housing_air_interfaces_area",
+        "praxis_architecture_scripts_test_housing_air_interfaces_contains",
+        "praxis_architecture_scripts_test_housing_air_interfaces_housingairinterfacestests",
+        "praxis_architecture_scripts_test_housing_air_interfaces_housingairinterfacestests_test_channel_growth_bath_refit_and_pressure_boundary",
+        "praxis_architecture_scripts_test_housing_air_interfaces_housingairinterfacestests_test_fitted_unit_end_wall_and_room_ledger",
+        "praxis_architecture_scripts_test_housing_air_interfaces_housingairinterfacestests_test_ground_bypass_portals_section_and_changed_obstruction",
+        "praxis_architecture_scripts_test_housing_air_interfaces_housingairinterfacestests_test_ground_bypass_portals_section_and_changed_obstruction_covered",
+        "praxis_architecture_scripts_test_housing_air_interfaces_housingairinterfacestests_test_ground_bypass_portals_section_and_changed_obstruction_joins",
+        "praxis_architecture_scripts_test_housing_air_interfaces_housingairinterfacestests_test_regular_turn_end_and_changed_view_requirement",
+        "praxis_architecture_scripts_test_housing_air_interfaces_housingairinterfacestests_test_supply_transfer_roof_and_cross_dwelling_isolation",
+        "praxis_architecture_scripts_test_housing_air_interfaces_interior_components",
+        "praxis_architecture_scripts_test_housing_air_interfaces_overlap",
+        "praxis_architecture_scripts_test_housing_air_interfaces_rationale_1",
+        "praxis_architecture_scripts_test_housing_air_interfaces_rationale_20",
+        "praxis_architecture_scripts_test_housing_air_interfaces_reachable",
+        "praxis_architecture_scripts_test_housing_air_interfaces_transformed"
       ],
-      "label": "Graphify interface and semantic regression probes",
-      "rationale": "Probe scripts check offline interfaces, recorded semantic fragments, rejected hyperedges and HTML or SVG legend fidelity. A Windows runner captures structural evidence."
+      "label": "Graph reading and housing geometry fixtures",
+      "rationale": "Graph read sections define currency, bounded traversal, path and refresh. Housing fixtures separately check portal, pressure boundary, ground and changed-space cases; the cluster is not proof of common domain logic."
     },
     "33": {
-      "members": [
-        "forma_revit_assets_blocks_views_graphic_overrides",
-        "forma_revit_assets_blocks_views_graphic_overrides_adaptation_and_limits",
-        "forma_revit_assets_blocks_views_graphic_overrides_check_coverage",
-        "forma_revit_assets_blocks_views_graphic_overrides_contents",
-        "forma_revit_assets_blocks_views_graphic_overrides_contract",
-        "forma_revit_assets_blocks_views_graphic_overrides_implementation",
-        "forma_revit_assets_blocks_views_graphic_overrides_inputs_and_outputs",
-        "forma_revit_assets_blocks_views_graphic_overrides_preserving_graphic_override_preparation",
-        "forma_revit_assets_blocks_views_graphic_overrides_provenance",
-        "forma_revit_assets_blocks_views_graphic_overrides_purpose",
-        "forma_revit_assets_blocks_views_stable_reference_preflight",
-        "forma_revit_assets_blocks_views_stable_reference_preflight_adaptation_and_limits",
-        "forma_revit_assets_blocks_views_stable_reference_preflight_check_coverage",
-        "forma_revit_assets_blocks_views_stable_reference_preflight_contents",
-        "forma_revit_assets_blocks_views_stable_reference_preflight_contract",
-        "forma_revit_assets_blocks_views_stable_reference_preflight_implementation",
-        "forma_revit_assets_blocks_views_stable_reference_preflight_inputs_and_outputs",
-        "forma_revit_assets_blocks_views_stable_reference_preflight_provenance",
-        "forma_revit_assets_blocks_views_stable_reference_preflight_purpose",
-        "forma_revit_assets_blocks_views_stable_reference_preflight_scoped_stable_reference_preflight",
-        "forma_revit_references_annotations_and_references",
-        "forma_revit_references_annotations_and_references_annotation_state",
-        "forma_revit_references_annotations_and_references_domains_and_layout",
-        "forma_revit_references_annotations_and_references_linear_dimensions",
-        "forma_revit_references_annotations_and_references_model_and_annotation_crops",
-        "forma_revit_references_annotations_and_references_native_references",
-        "forma_revit_references_annotations_and_references_overrides",
-        "forma_revit_references_annotations_and_references_sheet_layout",
-        "forma_revit_references_annotations_and_references_tag_applicability_and_placement",
-        "forma_revit_references_annotations_and_references_views_annotations_and_references"
-      ],
-      "label": "Revit view overrides and stable references",
-      "rationale": "Two view blocks document override preparation and scoped reference checks. The annotation guide covers dimensions, tags, crop regions and sheet layout."
-    },
-    "34": {
-      "members": [
-        "forma_revit_scripts_test_clr_property_access_clrpropertytests_setup",
-        "forma_revit_scripts_test_clr_property_access_identitypropertytests_setup",
-        "forma_revit_scripts_test_composition_portcompositiontests_setup",
-        "forma_revit_scripts_test_core_blocks_coretests",
-        "forma_revit_scripts_test_core_blocks_coretests_parameter_context",
-        "forma_revit_scripts_test_core_blocks_coretests_test_document_identity_and_64bit_id",
-        "forma_revit_scripts_test_core_blocks_coretests_test_document_identity_and_64bit_id_integervalue",
-        "forma_revit_scripts_test_core_blocks_coretests_test_frames_and_bbox",
-        "forma_revit_scripts_test_core_blocks_coretests_test_graph_cycles_shared_boundaries_caps",
-        "forma_revit_scripts_test_core_blocks_coretests_test_identity_unique_ambiguous_missing",
-        "forma_revit_scripts_test_core_blocks_coretests_test_nonfinite_tolerance_conversion_and_readback",
-        "forma_revit_scripts_test_core_blocks_coretests_test_parameter_conversion_failed_readback_and_guards",
-        "forma_revit_scripts_test_core_blocks_coretests_test_parameter_statuses_and_scope",
-        "forma_revit_scripts_test_core_blocks_coretests_test_physical_graph_mixed_document_and_large_ids",
-        "forma_revit_scripts_test_core_blocks_coretests_test_physical_graph_mixed_document_and_large_ids_integervalue",
-        "forma_revit_scripts_test_core_blocks_coretests_test_tables",
-        "forma_revit_scripts_test_core_blocks_coretests_test_throwing_connector_filter_warns_about_partial_graph",
-        "forma_revit_scripts_test_core_blocks_coretests_test_throwing_connector_filter_warns_about_partial_graph_domain",
-        "forma_revit_scripts_test_core_blocks_install_clr_mock",
-        "forma_revit_scripts_test_core_blocks_load",
-        "forma_revit_scripts_test_core_blocks_parameter",
-        "forma_revit_scripts_test_core_blocks_parameter_asdouble",
-        "forma_revit_scripts_test_core_blocks_parameter_aselementid",
-        "forma_revit_scripts_test_core_blocks_parameter_asinteger",
-        "forma_revit_scripts_test_core_blocks_parameter_asstring",
-        "forma_revit_scripts_test_core_blocks_parameter_getunittypeid",
-        "forma_revit_scripts_test_core_blocks_parameter_init",
-        "forma_revit_scripts_test_core_blocks_parameter_set",
-        "forma_revit_scripts_test_core_blocks_rationale_51"
-      ],
-      "label": "Revit core block regression tests",
-      "rationale": "Mock parameters and connector fixtures test conversions, readback, document scope, frame geometry, graph cycles and warnings for incomplete traversal."
-    },
-    "35": {
       "members": [
         "praxis_hvac_references_normative_ru_basis_fz_116",
         "praxis_hvac_references_normative_ru_basis_fz_123",
@@ -4700,41 +4572,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Russian federal and sanitary HVAC sources",
       "rationale": "The reference indexes laws and subordinate acts on construction documentation, safety, heat supply, and sanitary conditions."
     },
-    "36": {
-      "members": [
-        "nexus_agents",
-        "nexus_agents_appointment_origin",
-        "nexus_agents_nexus",
-        "nexus_agents_participant_scope",
-        "nexus_agents_procedure_activation",
-        "nexus_context_operations_review",
-        "nexus_context_operations_review_1_set_review_scope_and_evidence",
-        "nexus_context_operations_review_2_check_usefulness_and_accuracy",
-        "nexus_context_operations_review_3_review_graph_currency_coverage_and_a_representative_answer",
-        "nexus_context_operations_review_4_return_actionable_findings",
-        "nexus_context_operations_review_acceptance_limit",
-        "nexus_context_operations_review_adaptation_check",
-        "nexus_context_operations_review_currency_vs_coverage",
-        "nexus_context_operations_review_direct_control",
-        "nexus_context_operations_review_finding_content",
-        "nexus_context_operations_review_review_project_references",
-        "nexus_context_operations_review_sample_limits",
-        "nexus_context_operations_review_semantic_sampling",
-        "nexus_context_skill",
-        "nexus_context_skill_context",
-        "nexus_context_skill_decide_what_is_sufficient",
-        "nexus_context_skill_graph_verification",
-        "nexus_context_skill_handoff_recovery",
-        "nexus_context_skill_project_graph_in_everyday_work",
-        "nexus_context_skill_reference_authority",
-        "nexus_context_skill_resume",
-        "nexus_context_skill_search_threshold",
-        "nexus_context_skill_source_roles"
-      ],
-      "label": "Nexus context selection and reference review",
-      "rationale": "The entries define when to consult project evidence and how to resume. Review steps check representative answers against source text and separate currency from coverage."
-    },
-    "37": {
+    "34": {
       "members": [
         "nexus_context_tools_context_graph",
         "nexus_context_tools_context_graph_communities_of",
@@ -4768,41 +4606,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Graphify query and export implementation",
       "rationale": "The context_graph module checks input currency and staged bindings, reports source coverage, investigates impact and communities, and writes separate export views."
     },
-    "38": {
-      "members": [
-        "nexus_context_tools_graphify_read_bounded_context_impact_and_communities",
-        "nexus_context_tools_graphify_read_check_and_query_a_project_graph",
-        "nexus_context_tools_graphify_read_contents",
-        "nexus_context_tools_graphify_read_directed_path_and_separate_graphml_view",
-        "nexus_context_tools_graphify_read_graphify_native_read_interfaces",
-        "nexus_context_tools_graphify_read_refresh_into_an_external_stage",
-        "nexus_context_tools_graphify_read_source_ledger",
-        "nexus_context_tools_graphify_read_traversal_and_analysis_limits",
-        "nexus_context_tools_graphify_read_validated_graph_recipe",
-        "praxis_architecture_scripts_test_housing_air_interfaces",
-        "praxis_architecture_scripts_test_housing_air_interfaces_air_graph",
-        "praxis_architecture_scripts_test_housing_air_interfaces_air_graph_edge",
-        "praxis_architecture_scripts_test_housing_air_interfaces_area",
-        "praxis_architecture_scripts_test_housing_air_interfaces_contains",
-        "praxis_architecture_scripts_test_housing_air_interfaces_housingairinterfacestests",
-        "praxis_architecture_scripts_test_housing_air_interfaces_housingairinterfacestests_test_channel_growth_bath_refit_and_pressure_boundary",
-        "praxis_architecture_scripts_test_housing_air_interfaces_housingairinterfacestests_test_fitted_unit_end_wall_and_room_ledger",
-        "praxis_architecture_scripts_test_housing_air_interfaces_housingairinterfacestests_test_ground_bypass_portals_section_and_changed_obstruction",
-        "praxis_architecture_scripts_test_housing_air_interfaces_housingairinterfacestests_test_ground_bypass_portals_section_and_changed_obstruction_covered",
-        "praxis_architecture_scripts_test_housing_air_interfaces_housingairinterfacestests_test_ground_bypass_portals_section_and_changed_obstruction_joins",
-        "praxis_architecture_scripts_test_housing_air_interfaces_housingairinterfacestests_test_regular_turn_end_and_changed_view_requirement",
-        "praxis_architecture_scripts_test_housing_air_interfaces_housingairinterfacestests_test_supply_transfer_roof_and_cross_dwelling_isolation",
-        "praxis_architecture_scripts_test_housing_air_interfaces_interior_components",
-        "praxis_architecture_scripts_test_housing_air_interfaces_overlap",
-        "praxis_architecture_scripts_test_housing_air_interfaces_rationale_1",
-        "praxis_architecture_scripts_test_housing_air_interfaces_rationale_20",
-        "praxis_architecture_scripts_test_housing_air_interfaces_reachable",
-        "praxis_architecture_scripts_test_housing_air_interfaces_transformed"
-      ],
-      "label": "Graph queries and housing airflow tests",
-      "rationale": "Graphify headings cover bounded traversal and directed paths. Independent housing fixtures use geometry and reachability checks for room fit, airflow routes and dwelling isolation."
-    },
-    "39": {
+    "35": {
       "members": [
         "forma_pdf_operations_extract",
         "forma_pdf_operations_extract_read_and_extract",
@@ -4832,43 +4636,10 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
         "forma_pdf_tests_readme",
         "forma_pdf_tests_readme_pdf_controls"
       ],
-      "label": "PDF extraction, sheet comparison and release",
-      "rationale": "PDF operations establish sheet geometry and alignment, preserve the original, prepare separate candidates and verify reopened outputs against the editable source."
+      "label": "PDF extraction, sheet comparison and release verification",
+      "rationale": "The PDF skill, profiles, extraction and writing procedures, sheet comparison, tests and provenance guidance describe format-local work, candidate ownership and independent verification, including geometry and alignment where applicable."
     },
-    "40": {
-      "members": [
-        "forma_revit_scripts_test_mep_blocks_doc",
-        "forma_revit_scripts_test_mep_blocks_doc_getelement",
-        "forma_revit_scripts_test_mep_blocks_doc_regenerate",
-        "forma_revit_scripts_test_mep_blocks_failureandscopetests",
-        "forma_revit_scripts_test_mep_blocks_failureandscopetests_cover_api_modules",
-        "forma_revit_scripts_test_mep_blocks_failureandscopetests_execute",
-        "forma_revit_scripts_test_mep_blocks_failureandscopetests_setup",
-        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_different_document_with_same_project_uid_rejected",
-        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_foreign_level_rejected_during_plan",
-        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_invalid_candidate_hides_second_match",
-        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_invalid_candidate_without_match_is_unsafe",
-        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_missing_candidate_identity_is_unsafe",
-        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_native_commit_rollback_is_confirmed",
-        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_native_commit_rollback_is_confirmed_commit",
-        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_native_cover_collector_foreign_cover_rejected",
-        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_native_cover_collector_foreign_host_rejected",
-        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_pending_commit_keeps_owner_handle",
-        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_pending_commit_keeps_owner_handle_commit",
-        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_rollback_exception_keeps_handle_and_error",
-        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_rollback_exception_keeps_handle_and_error_rollback",
-        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_start_rejection_is_transaction_failed",
-        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_start_rejection_is_transaction_failed_start",
-        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_unconfirmed_rollback_keeps_active_handle",
-        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_unconfirmed_rollback_keeps_active_handle_rollback",
-        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_unknown_native_status_never_disposes",
-        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_unknown_native_status_never_disposes_getstatus",
-        "forma_revit_scripts_test_mep_blocks_referenceleveltests_setup"
-      ],
-      "label": "Revit MEP scope and transaction failure tests",
-      "rationale": "Document and level fixtures test foreign elements and unsafe matches. Simulated commits and rollbacks check handle retention when transaction status remains uncertain."
-    },
-    "41": {
+    "36": {
       "members": [
         "nexus_orchestration_tests_inputs_delegation_d01",
         "nexus_orchestration_tests_inputs_delegation_d02",
@@ -4901,7 +4672,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Delegation decision scenarios",
       "rationale": "Cases D01 through D26 include direct execution, independent checks, model eligibility, depth limits and reassignment when a previous writer may still be active."
     },
-    "42": {
+    "37": {
       "members": [
         "praxis_hvac_references_normative_ru_products_gost_10616_2015",
         "praxis_hvac_references_normative_ru_products_gost_10921_2017",
@@ -4934,69 +4705,101 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Russian air systems and fan standards",
       "rationale": "The HVAC products catalog groups GOST records for air distribution, air-handling equipment, fan ratings and fan testing."
     },
-    "43": {
+    "38": {
       "members": [
-        "forma_xlsx_assets_presets_academic",
-        "forma_xlsx_assets_presets_corporate",
-        "forma_xlsx_assets_presets_minimal",
-        "forma_xlsx_assets_presets_technical",
-        "forma_xlsx_operations_design",
-        "forma_xlsx_operations_design_create_borrow_adapt_and_visualize",
-        "forma_xlsx_operations_edit",
-        "forma_xlsx_operations_edit_edit_with_a_preservation_plan",
-        "forma_xlsx_operations_edit_insertion_deletion_and_moves",
-        "forma_xlsx_operations_inspect",
-        "forma_xlsx_operations_inspect_inspect_and_extract",
-        "forma_xlsx_operations_presets",
-        "forma_xlsx_operations_verify",
-        "forma_xlsx_operations_verify_compare_verify_and_release",
-        "forma_xlsx_references_profiles",
-        "forma_xlsx_references_sources",
-        "forma_xlsx_references_sources_method_and_source_boundaries",
-        "forma_xlsx_skill",
-        "forma_xlsx_skill_calculation_basis",
-        "forma_xlsx_skill_engine_evidence",
-        "forma_xlsx_skill_workbook_safeguards",
-        "forma_xlsx_skill_xlsx",
-        "forma_xlsx_tests_readme",
-        "forma_xlsx_tests_readme_additional_native_cases",
-        "forma_xlsx_tests_readme_synthetic_branch_schedule"
+        "praxis_architecture_assets_studies_sloping_library",
+        "praxis_architecture_assets_studies_sloping_library_a_sloping_library_shared_reading_quiet_work_and_an_ordered_facade",
+        "praxis_architecture_assets_studies_sloping_library_methods_used_in_this_study",
+        "praxis_architecture_assets_studies_sloping_library_provenance_and_use_limits",
+        "praxis_architecture_assets_studies_sloping_library_sloping_library",
+        "praxis_architecture_references_composition_facade_hierarchy_and_rhythm",
+        "praxis_architecture_references_composition_facade_hierarchy_and_rhythm_how_can_scale_hierarchy_and_rhythm_support_the_idea",
+        "praxis_architecture_references_composition_facade_hierarchy_and_rhythm_provenance_and_use_limits",
+        "praxis_architecture_references_composition_facade_hierarchy_and_rhythm_related_decisions",
+        "praxis_architecture_references_composition_facade_hierarchy_and_rhythm_scale_hierarchy_and_rhythm",
+        "praxis_architecture_references_composition_facade_occupied_bays",
+        "praxis_architecture_references_composition_facade_occupied_bays_derive_an_elevation_from_occupied_bays",
+        "praxis_architecture_references_composition_facade_occupied_bays_occupied_bays_and_facade_order",
+        "praxis_architecture_references_composition_facade_occupied_bays_provenance_and_use_limits",
+        "praxis_architecture_references_composition_facade_occupied_bays_related_decisions",
+        "praxis_architecture_references_composition_facade_panel_and_joint_budget",
+        "praxis_architecture_references_composition_index",
+        "praxis_architecture_references_composition_index_composition_setting_form_and_expression",
+        "praxis_architecture_references_composition_index_worked_progressions",
+        "praxis_architecture_references_composition_massing_section_form",
+        "praxis_architecture_references_composition_massing_section_form_how_can_section_generate_form",
+        "praxis_architecture_references_composition_massing_section_form_provenance_and_use_limits",
+        "praxis_architecture_references_composition_massing_section_form_related_decisions",
+        "praxis_architecture_references_composition_massing_section_form_section_as_a_form_generator",
+        "praxis_architecture_references_composition_material_expression",
+        "praxis_architecture_references_performance_comfort_daylight_view"
       ],
-      "label": "XLSX design, preservation and release",
-      "rationale": "Four workbook presets accompany inspection and editing procedures. Verification covers package differences, recalculation and printing with a synthetic branch schedule."
+      "label": "Architectural form, occupied facade and expression",
+      "rationale": "Composition guides and the sloping-library study address facade hierarchy, occupied bays, panel joints, section-driven form and material expression; daylight and view guidance is another member."
     },
-    "44": {
+    "39": {
+      "members": [
+        "datetime",
+        "forma_docx_scripts_review",
+        "forma_docx_scripts_review_comment",
+        "forma_docx_scripts_review_compare",
+        "forma_docx_scripts_review_compare_signature",
+        "forma_docx_scripts_review_edit",
+        "forma_docx_scripts_review_encoded",
+        "forma_docx_scripts_review_extract",
+        "forma_docx_scripts_review_extract_table",
+        "forma_docx_scripts_review_main",
+        "forma_docx_scripts_review_rationale_1",
+        "forma_docx_scripts_review_rationale_103",
+        "forma_docx_scripts_review_rationale_122",
+        "forma_docx_scripts_review_rationale_155",
+        "forma_docx_scripts_review_rationale_192",
+        "forma_docx_scripts_review_rationale_258",
+        "forma_docx_scripts_review_rationale_59",
+        "forma_docx_scripts_review_read",
+        "forma_docx_scripts_review_story_data",
+        "forma_docx_scripts_review_table_rows",
+        "forma_docx_scripts_review_verify",
+        "forma_docx_scripts_review_visible",
+        "forma_docx_scripts_review_write",
+        "forma_docx_scripts_review_xml",
+        "posixpath"
+      ],
+      "label": "DOCX review and bounded package editing",
+      "rationale": "The review implementation contains bounded story and table extraction, exact plain-run editing with review markup considerations, comment and tracked-change projections, and exact package comparisons."
+    },
+    "40": {
       "members": [
         "github_scripts_context_graph_evidence_main",
-        "http_server",
-        "nexus_context_tools_check_graphify_windows",
-        "nexus_context_tools_check_graphify_windows_assert_runtime_refusal",
-        "nexus_context_tools_check_graphify_windows_digest",
-        "nexus_context_tools_check_graphify_windows_dump",
-        "nexus_context_tools_check_graphify_windows_inventory",
-        "nexus_context_tools_check_graphify_windows_main",
-        "nexus_context_tools_check_graphify_windows_managed_env",
-        "nexus_context_tools_check_graphify_windows_offline_proxy",
-        "nexus_context_tools_check_graphify_windows_offline_proxy_do_connect",
-        "nexus_context_tools_check_graphify_windows_offline_proxy_log_request",
-        "nexus_context_tools_check_graphify_windows_rationale_1",
-        "nexus_context_tools_check_graphify_windows_read_json",
-        "nexus_context_tools_check_graphify_windows_ready_record",
-        "nexus_context_tools_check_graphify_windows_receipts",
-        "nexus_context_tools_check_graphify_windows_receipts_finish",
-        "nexus_context_tools_check_graphify_windows_receipts_init",
-        "nexus_context_tools_check_graphify_windows_receipts_run",
-        "nexus_context_tools_check_graphify_windows_receipts_start",
-        "nexus_context_tools_check_graphify_windows_receipts_stop",
-        "nexus_context_tools_check_graphify_windows_require_unittest_pass",
-        "nexus_context_tools_check_graphify_windows_trial",
-        "threading",
-        "traceback"
+        "nexus_context_tools_context_namespace",
+        "nexus_context_tools_context_namespace_attach_checked_hyperedges",
+        "nexus_context_tools_context_namespace_bind",
+        "nexus_context_tools_context_namespace_commit_id",
+        "nexus_context_tools_context_namespace_compose",
+        "nexus_context_tools_context_namespace_git_objects",
+        "nexus_context_tools_context_namespace_git_objects_git",
+        "nexus_context_tools_context_namespace_inputs",
+        "nexus_context_tools_context_namespace_inputs_unique",
+        "nexus_context_tools_context_namespace_prefix_checked_graph",
+        "nexus_context_tools_context_namespace_rationale_1",
+        "nexus_context_tools_context_namespace_regular_blob",
+        "nexus_context_tools_context_namespace_relative",
+        "nexus_context_tools_context_source_view",
+        "nexus_context_tools_context_source_view_portable",
+        "nexus_context_tools_context_source_view_rationale_1",
+        "nexus_context_tools_context_source_view_rationale_106",
+        "nexus_context_tools_context_source_view_rationale_78",
+        "nexus_context_tools_context_source_view_regular",
+        "nexus_context_tools_context_source_view_verify_build",
+        "nexus_context_tools_context_source_view_verify_inputs",
+        "nexus_context_tools_context_source_view_verify_view",
+        "nexus_context_tools_context_source_view_verify_view_walk_error",
+        "praxis_hvac_references_calculators_invocation_and_scope"
       ],
-      "label": "Windows Graphify trials and receipts",
-      "rationale": "The Windows runner records managed runtime checks, offline proxy trials and refusal cases. The evidence script uses its Receipts helper for source and build checks."
+      "label": "Immutable graph source and namespace verification",
+      "rationale": "Namespace and source-view modules validate local Git inputs, commits, source trees and directed composition. Other members include a graph evidence entry and an HVAC calculator section."
     },
-    "45": {
+    "41": {
       "members": [
         "github_workflows_context_windows",
         "github_workflows_context_windows_graphify_if",
@@ -5027,38 +4830,38 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Windows Graphify CI",
       "rationale": "The main-branch workflow selects Windows CPython interpreters, exercises managed runtime isolation and coverage, builds a structural baseline and uploads evidence."
     },
-    "46": {
+    "42": {
       "members": [
-        "nexus_context_operations_maintain",
-        "nexus_context_operations_maintain_1_establish_the_authorized_change",
-        "nexus_context_operations_maintain_2_initialize_a_meaningful_map",
-        "nexus_context_operations_maintain_3_refresh_without_erasing_local_knowledge",
-        "nexus_context_operations_maintain_4_validate_the_proposed_map_and_write_it",
-        "nexus_context_operations_maintain_5_validate_the_graph_against_the_final_inputs",
-        "nexus_context_operations_maintain_adapter_retirement",
-        "nexus_context_operations_maintain_adopt_or_move_project_references",
-        "nexus_context_operations_maintain_final_trio",
-        "nexus_context_operations_maintain_local_preservation",
-        "nexus_context_operations_maintain_maintain_project_references",
-        "nexus_context_operations_maintain_placement_rule",
-        "nexus_context_operations_maintain_project_owned",
-        "nexus_context_operations_maintain_saved_map_review",
-        "nexus_context_operations_maintain_shared_entry",
-        "nexus_context_references_repository_template",
-        "nexus_context_references_repository_template_components_and_relationships",
-        "nexus_context_references_repository_template_knowledge_ownership_and_authority",
-        "nexus_context_references_repository_template_material_scopes_and_constraints",
-        "nexus_context_references_repository_template_project_context_project_name",
-        "nexus_context_references_repository_template_purpose_and_project_view",
-        "nexus_context_references_repository_template_reading_routes",
-        "nexus_context_references_repository_template_real_project_question_or_task",
-        "nexus_context_references_repository_template_reference_evidence_and_material_gaps",
-        "nexus_context_references_repository_template_sufficient_context"
+        "praxis_architecture_assets_styles_art_nouveau_casa_batllo_analysis",
+        "praxis_architecture_assets_styles_baroque_san_carlo_alle_quattro_fontane_analysis",
+        "praxis_architecture_assets_styles_brutalism_barbican_analysis",
+        "praxis_architecture_assets_styles_classical_pantheon_analysis",
+        "praxis_architecture_assets_styles_gothic_chartres_cathedral_analysis",
+        "praxis_architecture_assets_styles_modernism_villa_savoye_analysis",
+        "praxis_architecture_assets_styles_organic_fallingwater_analysis",
+        "praxis_architecture_assets_styles_renaissance_villa_rotonda_analysis",
+        "praxis_architecture_operations_concept",
+        "praxis_architecture_references_composition_styles_baroque_art_nouveau",
+        "praxis_architecture_references_composition_styles_character_to_decisions",
+        "praxis_architecture_references_composition_styles_classical_gothic_renaissance",
+        "praxis_architecture_references_composition_styles_index",
+        "praxis_architecture_references_composition_styles_modern_organic_brutalist",
+        "praxis_architecture_references_composition_styles_precedent_transfer",
+        "praxis_architecture_references_performance_comfort_operating_states",
+        "praxis_architecture_sources_index",
+        "praxis_architecture_sources_precedents",
+        "praxis_architecture_sources_solar_occlusion",
+        "praxis_architecture_sources_solar_occlusion_primary_evidence_for_geometric_solar_occlusion",
+        "praxis_architecture_sources_solar_occlusion_ray_and_box_intersection",
+        "praxis_architecture_sources_solar_occlusion_solar_geometry_and_time_basis",
+        "praxis_architecture_sources_solar_occlusion_verification_extent",
+        "praxis_architecture_sources_volume_and_exhibition",
+        "praxis_architecture_third_party_notices"
       ],
-      "label": "Project map adoption and maintenance",
-      "rationale": "The map template organizes ownership, scope and reading routes. Maintenance covers placement, preserving local knowledge, testing entry points without the old adapter and checking the graph against final inputs."
+      "label": "Architectural precedent analysis and transfer evidence",
+      "rationale": "The style guides and eight named precedent studies cover identifying design character and transferring mechanisms. Separate source records concern solar occlusion and exhibition/volume, and notices identify attribution; this cluster does not make all sources interchangeable."
     },
-    "47": {
+    "43": {
       "members": [
         "praxis_hvac_references_normative_ru_interfaces_sp_126",
         "praxis_hvac_references_normative_ru_interfaces_sp_134",
@@ -5089,19 +4892,20 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Russian HVAC design and installation interfaces",
       "rationale": "The catalog records construction control, equipment geometry and supports, insulation, electrical and dispatch interfaces, and accessibility of mechanical spaces."
     },
-    "48": {
+    "44": {
       "members": [
         "forma_revit_assets_blocks_catalog",
         "forma_revit_assets_blocks_core_bounded_graph",
         "forma_revit_assets_blocks_core_checked_model_edit",
         "forma_revit_assets_blocks_core_joint_check",
+        "forma_revit_assets_blocks_core_parameter_access",
         "forma_revit_assets_blocks_core_physical_connectors",
         "forma_revit_assets_blocks_core_physical_hvac",
         "forma_revit_assets_blocks_core_port_snapshot",
+        "forma_revit_assets_blocks_core_transaction_receipt",
         "forma_revit_assets_blocks_mep_connector_size_signature",
         "forma_revit_assets_blocks_mep_fitting_check",
         "forma_revit_assets_blocks_mep_host_cover_map",
-        "forma_revit_assets_blocks_mep_insulation_workset",
         "forma_revit_assets_blocks_mep_nested_hierarchy",
         "forma_revit_assets_blocks_mep_takeoff_geometry",
         "forma_revit_assets_blocks_mep_terminal_attachment",
@@ -5110,46 +4914,45 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
         "forma_revit_references_dependency_transfer_dependency_transfer",
         "forma_revit_references_dependency_transfer_dependent_state",
         "forma_revit_references_dependency_transfer_host_correspondence",
-        "forma_revit_references_error_patterns",
-        "forma_revit_references_error_patterns_error_patterns",
         "forma_revit_references_installation_and_joints",
         "forma_revit_references_native_smoke",
+        "forma_revit_references_parameters_and_units",
         "forma_revit_references_physical_topology"
       ],
-      "label": "Revit MEP block catalog and dependencies",
-      "rationale": "Catalog links lead to physical connectors, port snapshots, joints, fittings, terminal attachments and insulation. Companion references cover host correspondence, dependent state and native checks."
+      "label": "Revit reusable blocks and preservation interfaces",
+      "rationale": "Block catalog entries cover identity, parameters, transaction receipts, connectors, topology, joints and MEP objects; borrowing and dependency transfer references describe reuse and retained state."
     },
-    "49": {
+    "45": {
       "members": [
-        "forma_revit_scripts_test_clr_property_access_identitypropertytests_test_identity_uses_selected_element_name_and_bip_precedence",
-        "forma_revit_scripts_test_clr_property_access_identitypropertytests_test_identity_uses_selected_element_name_and_bip_precedence_name",
-        "forma_revit_scripts_test_composition_connector",
-        "forma_revit_scripts_test_composition_connector_init",
-        "forma_revit_scripts_test_composition_connector_isconnected",
-        "forma_revit_scripts_test_composition_connector_isconnectedto",
-        "forma_revit_scripts_test_composition_parametercompositiontests_test_exact_native_element_id_and_failed_setter_result",
-        "forma_revit_scripts_test_composition_parametercompositiontests_test_exact_native_element_id_and_failed_setter_result_init",
-        "forma_revit_scripts_test_composition_parametercompositiontests_test_exact_native_element_id_and_failed_setter_result_integervalue",
-        "forma_revit_scripts_test_composition_parametercompositiontests_test_exact_native_element_id_and_failed_setter_result_reject_after_setting",
-        "forma_revit_scripts_test_composition_xyz",
-        "forma_revit_scripts_test_core_blocks_coretests_test_commit_finalizer_status_is_not_assumed",
-        "forma_revit_scripts_test_core_blocks_coretests_test_commit_finalizer_status_is_not_assumed_commit",
-        "forma_revit_scripts_test_core_blocks_coretests_test_commit_finalizer_status_is_not_assumed_dispose",
-        "forma_revit_scripts_test_core_blocks_coretests_test_commit_finalizer_status_is_not_assumed_getfailurehandlingoptions",
-        "forma_revit_scripts_test_core_blocks_coretests_test_commit_finalizer_status_is_not_assumed_getstatus",
-        "forma_revit_scripts_test_core_blocks_coretests_test_commit_finalizer_status_is_not_assumed_init",
-        "forma_revit_scripts_test_core_blocks_coretests_test_commit_finalizer_status_is_not_assumed_setfailurehandlingoptions",
-        "forma_revit_scripts_test_core_blocks_coretests_test_commit_finalizer_status_is_not_assumed_start",
-        "forma_revit_scripts_test_core_blocks_coretests_test_connectors",
-        "forma_revit_scripts_test_core_blocks_coretests_test_connectors_connector",
-        "forma_revit_scripts_test_core_blocks_obj",
-        "forma_revit_scripts_test_core_blocks_obj_init",
-        "forma_revit_scripts_test_core_blocks_type_get_parameter"
+        "http_server",
+        "nexus_context_tools_check_graphify_windows",
+        "nexus_context_tools_check_graphify_windows_assert_runtime_refusal",
+        "nexus_context_tools_check_graphify_windows_digest",
+        "nexus_context_tools_check_graphify_windows_dump",
+        "nexus_context_tools_check_graphify_windows_inventory",
+        "nexus_context_tools_check_graphify_windows_main",
+        "nexus_context_tools_check_graphify_windows_managed_env",
+        "nexus_context_tools_check_graphify_windows_offline_proxy",
+        "nexus_context_tools_check_graphify_windows_offline_proxy_do_connect",
+        "nexus_context_tools_check_graphify_windows_offline_proxy_log_request",
+        "nexus_context_tools_check_graphify_windows_rationale_1",
+        "nexus_context_tools_check_graphify_windows_read_json",
+        "nexus_context_tools_check_graphify_windows_ready_record",
+        "nexus_context_tools_check_graphify_windows_receipts",
+        "nexus_context_tools_check_graphify_windows_receipts_finish",
+        "nexus_context_tools_check_graphify_windows_receipts_init",
+        "nexus_context_tools_check_graphify_windows_receipts_run",
+        "nexus_context_tools_check_graphify_windows_receipts_start",
+        "nexus_context_tools_check_graphify_windows_receipts_stop",
+        "nexus_context_tools_check_graphify_windows_require_unittest_pass",
+        "nexus_context_tools_check_graphify_windows_trial",
+        "threading",
+        "traceback"
       ],
-      "label": "Revit connector and transaction test doubles",
-      "rationale": "The shared Obj fixture supports connector and parameter tests. Related doubles expose connection state, native element identity, setter failures and transaction status after commit."
+      "label": "Windows Graphify runtime qualification",
+      "rationale": "The Windows check script defines disposable trials, readiness and refusal checks, an offline proxy, inventory, command receipts and unittest assertions; membership does not itself prove a successful run."
     },
-    "50": {
+    "46": {
       "members": [
         "praxis_hvac_references_normative_ru_products_gost_10704_91",
         "praxis_hvac_references_normative_ru_products_gost_10944_2019",
@@ -5179,7 +4982,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Russian heating and hydronic equipment standards",
       "rationale": "The HVAC products catalog groups GOST records for heat sources, radiators, piping, valves, pumps and hydraulic test methods."
     },
-    "51": {
+    "47": {
       "members": [
         "forma_revit_scripts_inspect_dyn_extract_graphs",
         "forma_revit_scripts_inspect_dyn_inspectionerror",
@@ -5208,35 +5011,35 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Dynamo archive inspection and extraction",
       "rationale": "Inspector tests exercise ZIP path rejection, colliding names, malformed graph data, wiring diagnostics and preservation of empty, missing or Unicode node code during extraction."
     },
-    "52": {
+    "48": {
       "members": [
-        "math",
-        "praxis_hvac_scripts_calculators",
-        "praxis_hvac_scripts_calculators_air",
-        "praxis_hvac_scripts_calculators_array",
-        "praxis_hvac_scripts_calculators_calculate",
-        "praxis_hvac_scripts_calculators_fields",
-        "praxis_hvac_scripts_calculators_inlet",
-        "praxis_hvac_scripts_calculators_main",
-        "praxis_hvac_scripts_calculators_mix",
-        "praxis_hvac_scripts_calculators_mixed_return",
-        "praxis_hvac_scripts_calculators_number",
-        "praxis_hvac_scripts_calculators_parse_float",
-        "praxis_hvac_scripts_calculators_peak",
-        "praxis_hvac_scripts_calculators_rationale_2",
-        "praxis_hvac_scripts_calculators_saturation",
-        "praxis_hvac_scripts_calculators_section",
-        "praxis_hvac_scripts_calculators_state",
-        "praxis_hvac_scripts_calculators_unique_fields",
-        "praxis_hvac_scripts_calculators_water",
-        "praxis_hvac_scripts_calculators_weighted_mean",
-        "praxis_hvac_scripts_test_decisions",
-        "praxis_hvac_scripts_test_decisions_rationale_1"
+        "forma_revit_scripts_test_composition_portcompositiontests_setup",
+        "forma_revit_scripts_test_core_blocks_coretests",
+        "forma_revit_scripts_test_core_blocks_coretests_parameter_context",
+        "forma_revit_scripts_test_core_blocks_coretests_test_document_identity_and_64bit_id",
+        "forma_revit_scripts_test_core_blocks_coretests_test_document_identity_and_64bit_id_integervalue",
+        "forma_revit_scripts_test_core_blocks_coretests_test_frames_and_bbox",
+        "forma_revit_scripts_test_core_blocks_coretests_test_graph_cycles_shared_boundaries_caps",
+        "forma_revit_scripts_test_core_blocks_coretests_test_nonfinite_tolerance_conversion_and_readback",
+        "forma_revit_scripts_test_core_blocks_coretests_test_parameter_conversion_failed_readback_and_guards",
+        "forma_revit_scripts_test_core_blocks_coretests_test_parameter_statuses_and_scope",
+        "forma_revit_scripts_test_core_blocks_coretests_test_physical_graph_mixed_document_and_large_ids",
+        "forma_revit_scripts_test_core_blocks_coretests_test_physical_graph_mixed_document_and_large_ids_integervalue",
+        "forma_revit_scripts_test_core_blocks_coretests_test_tables",
+        "forma_revit_scripts_test_core_blocks_coretests_test_throwing_connector_filter_warns_about_partial_graph",
+        "forma_revit_scripts_test_core_blocks_coretests_test_throwing_connector_filter_warns_about_partial_graph_domain",
+        "forma_revit_scripts_test_core_blocks_load",
+        "forma_revit_scripts_test_core_blocks_parameter",
+        "forma_revit_scripts_test_core_blocks_parameter_asdouble",
+        "forma_revit_scripts_test_core_blocks_parameter_asinteger",
+        "forma_revit_scripts_test_core_blocks_parameter_asstring",
+        "forma_revit_scripts_test_core_blocks_parameter_getunittypeid",
+        "forma_revit_scripts_test_core_blocks_parameter_set"
       ],
-      "label": "Preliminary HVAC calculations in SI units",
-      "rationale": "The calculator dispatches moist-air, mixed return, water, peak and section calculations. Numeric parsing and field checks guard the inputs used in synthetic decision cases."
+      "label": "Revit core block and API test doubles",
+      "rationale": "Core tests exercise identities, frames, graphs, parameter failures, tables and connector filtering, with mocked typed parameters and setup."
     },
-    "53": {
+    "49": {
       "members": [
         "praxis_architecture_references_calculators_area",
         "praxis_architecture_references_calculators_calculator_audit_and_supported_interface",
@@ -5264,7 +5067,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Preliminary architecture calculators",
       "rationale": "The shared Python interface and calculator reference define inputs, calculations and limitations for area, daylight geometry, solar position and thermal transmittance."
     },
-    "54": {
+    "50": {
       "members": [
         "praxis_architecture_scripts_test_calculators_calculatortests",
         "praxis_architecture_scripts_test_calculators_calculatortests_run_cli",
@@ -5292,7 +5095,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Architecture calculator regression checks",
       "rationale": "The tests cover known area, solar and thermal results, daylight fit, and refusal of invalid geometry, invalid JSON, nonfinite values and overflow."
     },
-    "55": {
+    "51": {
       "members": [
         "praxis_hvac_references_normative_ru_products_gost_12_2_233_2012",
         "praxis_hvac_references_normative_ru_products_gost_32969_2014",
@@ -5320,7 +5123,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Russian refrigeration and heat pump standards",
       "rationale": "The HVAC products catalog groups refrigerant classification, system safety, pressure protection and equipment performance records for refrigeration, air conditioning and heat pumps."
     },
-    "56": {
+    "52": {
       "members": [
         "praxis_hvac_references_normative_ru_products_gost_12_3_018_79",
         "praxis_hvac_references_normative_ru_products_gost_34058_2021",
@@ -5348,34 +5151,88 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Russian HVAC installation and commissioning standards",
       "rationale": "The HVAC products catalog groups standards for installation, acceptance testing, adjustment and servicing, including distinct editions of GOST 34060."
     },
-    "57": {
+    "53": {
       "members": [
-        "nexus_context_tools_context_namespace",
-        "nexus_context_tools_context_namespace_attach_checked_hyperedges",
-        "nexus_context_tools_context_namespace_bind",
-        "nexus_context_tools_context_namespace_commit_id",
-        "nexus_context_tools_context_namespace_compose",
-        "nexus_context_tools_context_namespace_git_objects",
-        "nexus_context_tools_context_namespace_git_objects_git",
-        "nexus_context_tools_context_namespace_prefix_checked_graph",
-        "nexus_context_tools_context_namespace_rationale_1",
-        "nexus_context_tools_context_namespace_regular_blob",
-        "nexus_context_tools_context_source_view",
-        "nexus_context_tools_context_source_view_portable",
-        "nexus_context_tools_context_source_view_rationale_1",
-        "nexus_context_tools_context_source_view_rationale_106",
-        "nexus_context_tools_context_source_view_rationale_78",
-        "nexus_context_tools_context_source_view_regular",
-        "nexus_context_tools_context_source_view_verify_build",
-        "nexus_context_tools_context_source_view_verify_inputs",
-        "nexus_context_tools_context_source_view_verify_view",
-        "nexus_context_tools_context_source_view_verify_view_walk_error",
-        "stat"
+        "forma_revit_assets_blocks_views_annotation_state",
+        "forma_revit_assets_blocks_views_annotation_state_adaptation_and_limits",
+        "forma_revit_assets_blocks_views_annotation_state_check_coverage",
+        "forma_revit_assets_blocks_views_annotation_state_contract",
+        "forma_revit_assets_blocks_views_annotation_state_dependent_annotation_state",
+        "forma_revit_assets_blocks_views_annotation_state_implementation",
+        "forma_revit_assets_blocks_views_annotation_state_inputs_and_outputs",
+        "forma_revit_assets_blocks_views_annotation_state_provenance",
+        "forma_revit_assets_blocks_views_annotation_state_purpose",
+        "forma_revit_assets_blocks_views_graphic_overrides",
+        "forma_revit_assets_blocks_views_stable_reference_preflight",
+        "forma_revit_references_annotations_and_references",
+        "forma_revit_references_annotations_and_references_annotation_state",
+        "forma_revit_references_annotations_and_references_domains_and_layout",
+        "forma_revit_references_annotations_and_references_linear_dimensions",
+        "forma_revit_references_annotations_and_references_model_and_annotation_crops",
+        "forma_revit_references_annotations_and_references_native_references",
+        "forma_revit_references_annotations_and_references_overrides",
+        "forma_revit_references_annotations_and_references_sheet_layout",
+        "forma_revit_references_annotations_and_references_tag_applicability_and_placement",
+        "forma_revit_references_annotations_and_references_views_annotations_and_references"
       ],
-      "label": "Git source verification and graph namespaces",
-      "rationale": "The source verifier uses the namespace module’s commit and blob readers to check materialized inputs. Composition prefixes local graph identities and checks hyperedges."
+      "label": "Revit annotation and reference behavior",
+      "rationale": "Annotation-state and reference guides group view and sheet domains, tags, dimensions, crop handling, native references and overrides, with separately owned preflight and state blocks."
     },
-    "58": {
+    "54": {
+      "members": [
+        "forma_revit_assets_blocks_views_view_domain_adaptation_and_limits",
+        "forma_revit_assets_blocks_views_view_domain_check_coverage",
+        "forma_revit_assets_blocks_views_view_domain_contents",
+        "forma_revit_assets_blocks_views_view_domain_contract",
+        "forma_revit_assets_blocks_views_view_domain_explicit_view_domain_membership",
+        "forma_revit_assets_blocks_views_view_domain_implementation",
+        "forma_revit_assets_blocks_views_view_domain_inputs_and_outputs",
+        "forma_revit_assets_blocks_views_view_domain_provenance",
+        "forma_revit_assets_blocks_views_view_domain_purpose",
+        "praxis_hvac_references_calculators_mix",
+        "praxis_hvac_references_requirements_check_an_air_requirement",
+        "praxis_hvac_references_requirements_choose_the_text",
+        "praxis_hvac_references_requirements_extended_reading_when_available",
+        "praxis_hvac_references_requirements_identify_the_governing_basis",
+        "praxis_hvac_references_requirements_read_and_cite",
+        "praxis_hvac_references_requirements_selecting_hvac_requirements",
+        "praxis_hvac_references_requirements_statutum_for_hvac_decisions",
+        "praxis_hvac_references_requirements_turn_a_provision_into_a_check",
+        "praxis_hvac_references_requirements_worked_selection",
+        "praxis_hvac_scripts_calculators_state",
+        "praxis_hvac_scripts_test_decisions_decisions_test_surface_and_condensate"
+      ],
+      "label": "View-domain boundaries and HVAC source selection",
+      "rationale": "A Revit block specifies explicit view-domain membership. Separately, HVAC requirement-selection guidance and small calculation/test members cover checking a governing basis and air or surface conditions."
+    },
+    "55": {
+      "members": [
+        "math",
+        "praxis_hvac_scripts_calculators",
+        "praxis_hvac_scripts_calculators_air",
+        "praxis_hvac_scripts_calculators_array",
+        "praxis_hvac_scripts_calculators_calculate",
+        "praxis_hvac_scripts_calculators_fields",
+        "praxis_hvac_scripts_calculators_inlet",
+        "praxis_hvac_scripts_calculators_main",
+        "praxis_hvac_scripts_calculators_mix",
+        "praxis_hvac_scripts_calculators_mixed_return",
+        "praxis_hvac_scripts_calculators_number",
+        "praxis_hvac_scripts_calculators_parse_float",
+        "praxis_hvac_scripts_calculators_peak",
+        "praxis_hvac_scripts_calculators_rationale_2",
+        "praxis_hvac_scripts_calculators_saturation",
+        "praxis_hvac_scripts_calculators_section",
+        "praxis_hvac_scripts_calculators_unique_fields",
+        "praxis_hvac_scripts_calculators_water",
+        "praxis_hvac_scripts_calculators_weighted_mean",
+        "praxis_hvac_scripts_test_decisions",
+        "praxis_hvac_scripts_test_decisions_rationale_1"
+      ],
+      "label": "Preliminary HVAC calculator implementation and controls",
+      "rationale": "The calculator implementation covers moist air, mixing, water, thermal peak, section and mixed-return calculations with explicit units, parsing and input checks; related test symbols identify decision cases."
+    },
+    "56": {
       "members": [
         "praxis_architecture_references_normative_ru_fire_and_accessibility_contents",
         "praxis_architecture_references_normative_ru_fire_and_accessibility_coverage_and_evidence",
@@ -5402,7 +5259,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Russian fire safety and accessibility sources",
       "rationale": "The architecture register maps federal laws, codes of practice and standards for fire protection, evacuation, disabled access and special-object discovery."
     },
-    "59": {
+    "57": {
       "members": [
         "forma_pptx_scripts_flow",
         "forma_pptx_scripts_flow_addpair",
@@ -5428,59 +5285,59 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "PPTX layouts and flow chart fixtures",
       "rationale": "The gallery and flow scripts use shared deck and page builders. The flow example adds a slide pair and uses JSZip to normalize the embedded chart workbook."
     },
+    "58": {
+      "members": [
+        "forma_revit_scripts_test_composition",
+        "forma_revit_scripts_test_composition_network",
+        "forma_revit_scripts_test_composition_network_add_port",
+        "forma_revit_scripts_test_composition_network_init",
+        "forma_revit_scripts_test_composition_passage",
+        "forma_revit_scripts_test_composition_portcompositiontests",
+        "forma_revit_scripts_test_composition_portcompositiontests_capture",
+        "forma_revit_scripts_test_composition_portcompositiontests_reached",
+        "forma_revit_scripts_test_composition_portcompositiontests_test_branch_swap_changes_exact_pairs_with_same_reachability",
+        "forma_revit_scripts_test_composition_portcompositiontests_test_explicit_passage_connects_the_two_physical_joints",
+        "forma_revit_scripts_test_composition_portcompositiontests_test_incomplete_reference_or_state_read_does_not_report_open",
+        "forma_revit_scripts_test_composition_portcompositiontests_test_missing_profile_reads_are_distinct_from_missing_joints",
+        "forma_revit_scripts_test_composition_portcompositiontests_test_missing_profile_reads_are_distinct_from_missing_joints_width",
+        "forma_revit_scripts_test_composition_portcompositiontests_test_snapshot_axes_native_dimensions_and_boundary",
+        "forma_revit_scripts_test_composition_portcompositiontests_test_two_circuits_on_one_owner_and_invalid_declarations",
+        "forma_revit_scripts_test_composition_rationale_1",
+        "forma_revit_scripts_test_core_blocks_id",
+        "forma_revit_scripts_test_core_blocks_id_init",
+        "forma_revit_scripts_test_core_blocks_parameter_aselementid",
+        "forma_revit_scripts_test_core_blocks_type_init"
+      ],
+      "label": "Offline Revit port and circuit composition checks",
+      "rationale": "The test fixture composes canonical block fences and exercises reciprocal joints, passages, circuits, native dimensions and incomplete reads. Offline identity doubles appear as supporting test members."
+    },
+    "59": {
+      "members": [
+        "forma_revit_scripts_test_mep_blocks_failureandscopetests",
+        "forma_revit_scripts_test_mep_blocks_failureandscopetests_cover_api_modules",
+        "forma_revit_scripts_test_mep_blocks_failureandscopetests_execute",
+        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_invalid_candidate_hides_second_match",
+        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_invalid_candidate_without_match_is_unsafe",
+        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_missing_candidate_identity_is_unsafe",
+        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_native_commit_rollback_is_confirmed",
+        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_native_commit_rollback_is_confirmed_commit",
+        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_native_cover_collector_foreign_cover_rejected",
+        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_native_cover_collector_foreign_host_rejected",
+        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_pending_commit_keeps_owner_handle",
+        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_pending_commit_keeps_owner_handle_commit",
+        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_rollback_exception_keeps_handle_and_error",
+        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_rollback_exception_keeps_handle_and_error_rollback",
+        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_start_rejection_is_transaction_failed",
+        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_start_rejection_is_transaction_failed_start",
+        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_unconfirmed_rollback_keeps_active_handle",
+        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_unconfirmed_rollback_keeps_active_handle_rollback",
+        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_unknown_native_status_never_disposes",
+        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_unknown_native_status_never_disposes_getstatus"
+      ],
+      "label": "Revit MEP failure and execution-scope tests",
+      "rationale": "The failure and scope cases exercise invalid, missing or foreign candidates and transaction status handling, including commit, pending, unknown-status and rollback failure paths."
+    },
     "60": {
-      "members": [
-        "nexus_context_operations_graphify_export",
-        "nexus_context_operations_graphify_export_aggregation_limits",
-        "nexus_context_operations_graphify_export_browser_drawing",
-        "nexus_context_operations_graphify_export_compose_binding",
-        "nexus_context_operations_graphify_export_create_a_scoped_cross_repository_view",
-        "nexus_context_operations_graphify_export_inspect_and_export_graph_views",
-        "nexus_context_operations_graphify_export_inspect_presentation_against_evidence",
-        "nexus_context_operations_graphify_export_namespace_limits",
-        "nexus_context_operations_graphify_export_output_ownership",
-        "nexus_context_operations_graphify_export_select_the_view_and_destination",
-        "nexus_context_tools_graphify_export",
-        "nexus_context_tools_graphify_export_aggregation_direction_loss",
-        "nexus_context_tools_graphify_export_browser_dependencies",
-        "nexus_context_tools_graphify_export_commit_evidence_binding",
-        "nexus_context_tools_graphify_export_generated_note_ownership",
-        "nexus_context_tools_graphify_export_graphml_attribute_loss",
-        "nexus_context_tools_graphify_export_immutable_input_manifest",
-        "nexus_context_tools_graphify_export_namespace_resolution",
-        "nexus_context_tools_graphify_export_parallel_arc_preservation",
-        "nexus_context_tools_graphify_export_visual_degree_encoding"
-      ],
-      "label": "Graph view fidelity and repository identity",
-      "rationale": "The export procedure and format reference cover visual checks, HTML aggregation losses, generated note ownership and directed composition from tagged Git commits."
-    },
-    "61": {
-      "members": [
-        "nexus_context_tools_graphify_read_read_effects_and_memory_boundary",
-        "praxis_hvac_scripts_test_decisions_balance",
-        "praxis_hvac_scripts_test_decisions_decisions",
-        "praxis_hvac_scripts_test_decisions_decisions_test_junction_reference_and_standby",
-        "praxis_hvac_scripts_test_decisions_decisions_test_junction_reference_and_standby_loss",
-        "praxis_hvac_scripts_test_decisions_decisions_test_junction_reference_and_standby_residual",
-        "praxis_hvac_scripts_test_decisions_decisions_test_mounts_and_unavailable_water",
-        "praxis_hvac_scripts_test_decisions_decisions_test_opening_reverses_second_path",
-        "praxis_hvac_scripts_test_decisions_decisions_test_opening_reverses_second_path_path",
-        "praxis_hvac_scripts_test_decisions_decisions_test_opening_reverses_second_path_solve",
-        "praxis_hvac_scripts_test_decisions_decisions_test_opening_reverses_second_path_solve_residual",
-        "praxis_hvac_scripts_test_decisions_decisions_test_opening_reverses_second_path_supply",
-        "praxis_hvac_scripts_test_decisions_decisions_test_outlets_and_receiver",
-        "praxis_hvac_scripts_test_decisions_decisions_test_radiant_delay_and_winter_boundary",
-        "praxis_hvac_scripts_test_decisions_decisions_test_revision_by_endpoint",
-        "praxis_hvac_scripts_test_decisions_decisions_test_source_and_dirty_transfer",
-        "praxis_hvac_scripts_test_decisions_decisions_test_surface_and_condensate",
-        "praxis_hvac_scripts_test_decisions_decisions_test_valve_and_pump",
-        "praxis_hvac_scripts_test_decisions_rationale_9",
-        "praxis_tooling_tests_test_records_protocol_test_read_only_consumer_run"
-      ],
-      "label": "HVAC decision and balance tests",
-      "rationale": "Synthetic cases check pump and valve duty, delayed loads, condensation and airflow reversal. The local pressure path function shares a name with unrelated graph and records references."
-    },
-    "62": {
       "members": [
         "nexus_methodology_tests_method_review",
         "nexus_methodology_tests_method_review_grade_the_requests",
@@ -5506,35 +5363,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Methodology benchmark requests",
       "rationale": "Trial requests and comparison procedures test discovery, file organization, method selection and faithful use of inherited instructions."
     },
-    "63": {
+    "61": {
       "members": [
-        "nexus_orchestration_tests_inputs_common",
-        "nexus_orchestration_tests_inputs_common_c10",
-        "nexus_orchestration_tests_inputs_common_c12",
-        "nexus_orchestration_tests_inputs_common_c13",
-        "nexus_orchestration_tests_inputs_common_c14",
-        "nexus_orchestration_tests_inputs_common_c17",
-        "nexus_orchestration_tests_inputs_common_c18",
-        "nexus_orchestration_tests_inputs_common_c21",
-        "nexus_orchestration_tests_inputs_common_c22",
-        "nexus_orchestration_tests_inputs_common_c23",
-        "nexus_orchestration_tests_inputs_common_c24",
-        "nexus_orchestration_tests_inputs_common_c32",
-        "nexus_orchestration_tests_inputs_common_c33",
-        "nexus_orchestration_tests_inputs_common_c35",
-        "nexus_orchestration_tests_inputs_common_c36",
-        "nexus_orchestration_tests_inputs_common_c37",
-        "nexus_orchestration_tests_inputs_common_c38",
-        "nexus_orchestration_tests_inputs_common_c5",
-        "nexus_orchestration_tests_inputs_common_c6",
-        "nexus_orchestration_tests_inputs_common_common_raw_cases"
-      ],
-      "label": "Shared orchestration test cases",
-      "rationale": "The common C-series scenarios cover evidence handoffs, independent review, scope and acceptance limits, access failures and continuity after interruption."
-    },
-    "64": {
-      "members": [
-        "ambiguous_python_import_78bc1c050f2b",
+        "ambiguous_python_import_ac5596946ea3",
         "itertools",
         "praxis_architecture_scripts_test_sun_intervals",
         "praxis_architecture_scripts_test_sun_intervals_blocked_intervals",
@@ -5554,10 +5385,10 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
         "praxis_architecture_scripts_test_sun_intervals_sunintervaltests_test_union_height_position_and_near_grid_transition",
         "praxis_architecture_scripts_test_sun_intervals_value"
       ],
-      "label": "Solar obstruction interval tests",
-      "rationale": "The bounded box model partitions events using roots and ray hits. Tests compare rotated obstacles with projected silhouettes and check tangency, overlap and near-grid transitions."
+      "label": "Analytic sun-interval verification",
+      "rationale": "The sun-interval tests model rotated box geometry, ray hits, projected silhouettes and event roots, including tangency, union and changed-position cases; the fixture is not a general solar engine."
     },
-    "65": {
+    "62": {
       "members": [
         "basemodel",
         "calltoolresult",
@@ -5582,7 +5413,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "MCP records server and data contracts",
       "rationale": "The stdio server dispatches typed scan and put requests. The contracts define ascending record IDs, row data and operator-enabled quantity changes."
     },
-    "66": {
+    "63": {
       "members": [
         "forma_docx_tests_test_review_reviewtests",
         "forma_docx_tests_test_review_reviewtests_cli",
@@ -5607,7 +5438,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "DOCX review and extraction tests",
       "rationale": "ReviewTests covers annotations, stories, table selection, revision deltas and diagnostic reports. Its Document import comes from python-docx, separate from the Revit test double grouped here."
     },
-    "67": {
+    "64": {
       "members": [
         "forma_revit_scripts_test_mep_blocks_doc_init",
         "forma_revit_scripts_test_mep_blocks_familyinstance",
@@ -5632,7 +5463,57 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Revit MEP level and subtransaction fixtures",
       "rationale": "The MEP test module provides level, family-instance and parameter doubles plus native-style subtransaction states for selection and failure cases."
     },
-    "68": {
+    "65": {
+      "members": [
+        "nexus_context_tools_validate_context_fragments_canonical",
+        "nexus_context_tools_validate_context_fragments_digest",
+        "nexus_context_tools_validate_context_fragments_evidence_and_snapshot_check",
+        "nexus_context_tools_validate_context_fragments_generation_identity",
+        "nexus_context_tools_validate_context_fragments_make_state",
+        "nexus_context_tools_validate_context_fragments_noncircular_generation_hash",
+        "nexus_context_tools_validate_context_fragments_portable_scope",
+        "nexus_context_tools_validate_context_fragments_portable_snapshot",
+        "nexus_context_tools_validate_context_fragments_publication_bytes",
+        "nexus_context_tools_validate_context_fragments_rationale_322",
+        "nexus_context_tools_validate_context_fragments_rationale_676",
+        "nexus_context_tools_validate_context_fragments_rationale_824",
+        "nexus_context_tools_validate_context_fragments_rationale_833",
+        "nexus_context_tools_validate_context_fragments_render_graph_json",
+        "nexus_context_tools_validate_context_fragments_rendered_graph_consistency",
+        "nexus_context_tools_validate_context_fragments_reuse_dependency_scope",
+        "nexus_context_tools_validate_context_fragments_sibling_binding",
+        "nexus_context_tools_validate_context_fragments_validate_trio",
+        "nexus_context_tools_validate_context_fragments_validate_trio_embedded"
+      ],
+      "label": "Graph generation identity and trio validation",
+      "rationale": "Validator symbols and semantic records cover stable canonical digests, dependency-bearing state, noncircular generation identities and exact trio/sibling agreement, including JSON/HTML/report checks and current source validation."
+    },
+    "66": {
+      "members": [
+        "nexus_orchestration_tests_inputs_common_c10",
+        "nexus_orchestration_tests_inputs_common_c12",
+        "nexus_orchestration_tests_inputs_common_c13",
+        "nexus_orchestration_tests_inputs_common_c14",
+        "nexus_orchestration_tests_inputs_common_c17",
+        "nexus_orchestration_tests_inputs_common_c18",
+        "nexus_orchestration_tests_inputs_common_c21",
+        "nexus_orchestration_tests_inputs_common_c22",
+        "nexus_orchestration_tests_inputs_common_c23",
+        "nexus_orchestration_tests_inputs_common_c24",
+        "nexus_orchestration_tests_inputs_common_c32",
+        "nexus_orchestration_tests_inputs_common_c33",
+        "nexus_orchestration_tests_inputs_common_c35",
+        "nexus_orchestration_tests_inputs_common_c36",
+        "nexus_orchestration_tests_inputs_common_c37",
+        "nexus_orchestration_tests_inputs_common_c38",
+        "nexus_orchestration_tests_inputs_common_c5",
+        "nexus_orchestration_tests_inputs_common_c6",
+        "nexus_orchestration_tests_inputs_common_common_raw_cases"
+      ],
+      "label": "Common orchestration scenario inputs",
+      "rationale": "The raw C-series cases give assignment, concurrent edit, evidence, handoff and intermediate acceptance situations without their answer key; they are inputs rather than observed agent performance."
+    },
+    "67": {
       "members": [
         "praxis_architecture_references_normative_ru_environment_and_interfaces_2026_sector_rule_discovery",
         "praxis_architecture_references_normative_ru_environment_and_interfaces_contents",
@@ -5657,7 +5538,79 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Russian environmental and engineering sources",
       "rationale": "The architecture register covers sanitary requirements, climate, loads and foundations, thermal and acoustic conditions, lighting, utilities and sector-specific discovery."
     },
+    "68": {
+      "members": [
+        "fnmatch",
+        "graphify_detect",
+        "graphify_extract",
+        "graphify_ids",
+        "graphify_semantic_cleanup",
+        "graphify_validate",
+        "importlib_metadata",
+        "nexus_context_tools_validate_context_fragments",
+        "nexus_context_tools_validate_context_fragments_extraction_fingerprint",
+        "nexus_context_tools_validate_context_fragments_native_policy_function",
+        "nexus_context_tools_validate_context_fragments_profile",
+        "nexus_context_tools_validate_context_fragments_rationale_1",
+        "nexus_context_tools_validate_context_fragments_rationale_361",
+        "nexus_context_tools_validate_context_fragments_rationale_85",
+        "nexus_context_tools_validate_context_fragments_runtime_provenance",
+        "nexus_context_tools_validate_context_fragments_sha",
+        "nexus_context_tools_validate_context_fragments_strict_json",
+        "nexus_context_tools_validate_context_fragments_write_lf"
+      ],
+      "label": "Graph extraction profile and validator infrastructure",
+      "rationale": "The validator binds runtime dependencies and versions, canonical artifact writes and strict JSON parsing. Imported native Graphify symbols are navigation endpoints, not locally owned implementations."
+    },
     "69": {
+      "members": [
+        "forma_revit_operations_modeling",
+        "forma_revit_operations_modeling_edit_and_verify",
+        "forma_revit_operations_modeling_inspect",
+        "forma_revit_operations_modeling_modeling_and_inspection",
+        "forma_revit_references_lookup_tables",
+        "forma_revit_references_lookup_tables_compatibility_and_limits",
+        "forma_revit_references_lookup_tables_define_additions_or_reductions",
+        "forma_revit_references_lookup_tables_embedded_lookup_tables",
+        "forma_revit_references_lookup_tables_export_and_understand_the_loaded_data",
+        "forma_revit_references_lookup_tables_import_and_verify",
+        "forma_revit_references_mcp_operations",
+        "forma_revit_references_mcp_operations_batch_sizing_and_recovery",
+        "forma_revit_references_mcp_operations_family_reload",
+        "forma_revit_references_mcp_operations_in_flight_operations",
+        "forma_revit_references_mcp_operations_invocation_boundaries",
+        "forma_revit_references_mcp_operations_mcp_session_operations",
+        "forma_revit_references_mcp_operations_operation_types",
+        "forma_revit_references_mcp_operations_target_document_and_execution"
+      ],
+      "label": "Revit model editing and MCP boundaries",
+      "rationale": "The modeling, lookup table and MCP references distinguish inspection, export/import and verification from writes, live session invocation, target-document identity, batch control and recovery."
+    },
+    "70": {
+      "members": [
+        "forma_revit_scripts_test_clr_property_access",
+        "forma_revit_scripts_test_clr_property_access_identitypropertytests",
+        "forma_revit_scripts_test_clr_property_access_identitypropertytests_native_type",
+        "forma_revit_scripts_test_clr_property_access_identitypropertytests_setup",
+        "forma_revit_scripts_test_clr_property_access_identitypropertytests_test_empty_null_and_family_object_precedence",
+        "forma_revit_scripts_test_clr_property_access_identitypropertytests_test_failed_type_name_and_parameter_error_are_structured",
+        "forma_revit_scripts_test_clr_property_access_identitypropertytests_test_failed_type_name_and_parameter_error_are_structured_broken",
+        "forma_revit_scripts_test_clr_property_access_identitypropertytests_test_incomplete_candidate_prevents_unique_and_missing",
+        "forma_revit_scripts_test_clr_property_access_identitypropertytests_test_type_resolution_document_and_64bit_guards",
+        "forma_revit_scripts_test_clr_property_access_identitypropertytests_test_type_resolution_document_and_64bit_guards_integervalue",
+        "forma_revit_scripts_test_clr_property_access_rationale_1",
+        "forma_revit_scripts_test_core_blocks",
+        "forma_revit_scripts_test_core_blocks_coretests_test_identity_unique_ambiguous_missing",
+        "forma_revit_scripts_test_core_blocks_element",
+        "forma_revit_scripts_test_core_blocks_install_clr_mock",
+        "forma_revit_scripts_test_core_blocks_rationale_1",
+        "forma_revit_scripts_test_core_blocks_rationale_51",
+        "forma_revit_scripts_test_core_blocks_type"
+      ],
+      "label": "Offline CLR identity and property access tests",
+      "rationale": "Tests exercise property/name precedence, incomplete candidates, guarded type and identity resolution and failure results. The scoped CLR metadata mock supplies protocol coverage rather than native runtime evidence."
+    },
+    "71": {
       "members": [
         "fractions",
         "praxis_architecture_scripts_test_volume_exhibition",
@@ -5681,79 +5634,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Volume and exhibition geometry verification",
       "rationale": "The fixtures use exact subdivision and horizontal sections to test area, sliced volume, exposure and public connections in worked architectural studies."
     },
-    "70": {
-      "members": [
-        "nexus_context_tools_probe_graphify_investigation_collision_graph",
-        "nexus_context_tools_probe_graphify_investigation_dump",
-        "nexus_context_tools_probe_graphify_investigation_exporttests",
-        "nexus_context_tools_probe_graphify_investigation_exporttests_teardownclass",
-        "nexus_context_tools_probe_graphify_investigation_exporttests_test_01_identity",
-        "nexus_context_tools_probe_graphify_investigation_exporttests_test_02_mixed_graphml",
-        "nexus_context_tools_probe_graphify_investigation_exporttests_test_03_multigraph_graphml_types",
-        "nexus_context_tools_probe_graphify_investigation_exporttests_test_04_undirected_direction_loss",
-        "nexus_context_tools_probe_graphify_investigation_exporttests_test_05_obsidian_mixed_and_ownership",
-        "nexus_context_tools_probe_graphify_investigation_exporttests_test_06_wiki_mixed_and_owned_directory",
-        "nexus_context_tools_probe_graphify_investigation_exporttests_test_07_native_prefix_exact_composition",
-        "nexus_context_tools_probe_graphify_investigation_exporttests_test_08_native_cli_loss_control",
-        "nexus_context_tools_probe_graphify_investigation_exporttests_test_09_svg_optional_dependency_gate",
-        "nexus_context_tools_probe_graphify_investigation_exporttests_test_10_actual_versioned_input_view",
-        "nexus_context_tools_probe_graphify_investigation_exporttests_test_11_obsidian_collision_is_partial",
-        "nexus_context_tools_probe_graphify_investigation_exporttests_test_12_obsidian_frontmatter_adoption",
-        "nexus_context_tools_probe_graphify_investigation_graph_data",
-        "nexus_context_tools_probe_graphify_investigation_mixed"
-      ],
-      "label": "Graphify export regression tests",
-      "rationale": "ExportTests checks GraphML direction and parallel arcs, wiki and Obsidian ownership, namespace collisions, versioned inputs and the optional SVG dependency."
-    },
-    "71": {
-      "members": [
-        "nexus_orchestration_tests_codex",
-        "nexus_orchestration_tests_codex_codex_decision_criteria",
-        "nexus_orchestration_tests_delegation",
-        "nexus_orchestration_tests_delegation_delegation_decision_criteria",
-        "nexus_orchestration_tests_delegation_evidence_and_stopping",
-        "nexus_orchestration_tests_inputs_codex",
-        "nexus_orchestration_tests_inputs_delegation",
-        "nexus_orchestration_tests_inputs_scenarios",
-        "nexus_orchestration_tests_inputs_scenarios_o1",
-        "nexus_orchestration_tests_inputs_scenarios_o2",
-        "nexus_orchestration_tests_inputs_scenarios_o3",
-        "nexus_orchestration_tests_inputs_scenarios_o4",
-        "nexus_orchestration_tests_inputs_scenarios_o5",
-        "nexus_orchestration_tests_inputs_scenarios_o6",
-        "nexus_orchestration_tests_inputs_scenarios_o7",
-        "nexus_orchestration_tests_inputs_scenarios_working_chat_decisions",
-        "nexus_orchestration_tests_scenarios",
-        "nexus_orchestration_tests_scenarios_orchestration_checks"
-      ],
-      "label": "Delegation and working chat scenarios",
-      "rationale": "Cases O1–O7 and the Codex and delegation inputs exercise creation limits, owner reuse, authorized routes, independent checking and stopping decisions."
-    },
     "72": {
-      "members": [
-        "praxis_architecture_assets_styles_art_nouveau_casa_batllo_analysis",
-        "praxis_architecture_assets_styles_baroque_san_carlo_alle_quattro_fontane_analysis",
-        "praxis_architecture_assets_styles_brutalism_barbican_analysis",
-        "praxis_architecture_assets_styles_classical_pantheon_analysis",
-        "praxis_architecture_assets_styles_gothic_chartres_cathedral_analysis",
-        "praxis_architecture_assets_styles_modernism_villa_savoye_analysis",
-        "praxis_architecture_assets_styles_organic_fallingwater_analysis",
-        "praxis_architecture_assets_styles_renaissance_villa_rotonda_analysis",
-        "praxis_architecture_references_composition_styles_baroque_art_nouveau",
-        "praxis_architecture_references_composition_styles_classical_gothic_renaissance",
-        "praxis_architecture_references_composition_styles_index",
-        "praxis_architecture_references_composition_styles_modern_organic_brutalist",
-        "praxis_architecture_references_composition_styles_precedent_transfer",
-        "praxis_architecture_references_context_site_arrival_and_setting_arrival_and_setting",
-        "praxis_architecture_references_context_site_arrival_and_setting_how_should_the_design_respond_to_site_and_arrival",
-        "praxis_architecture_references_context_site_arrival_and_setting_provenance_and_use_limits",
-        "praxis_architecture_references_context_site_arrival_and_setting_related_decisions",
-        "praxis_architecture_sources_precedents"
-      ],
-      "label": "Architectural precedents and design transfer",
-      "rationale": "Eight building analyses link style profiles to source records and transfer guidance. The site material adds questions about arrival and setting."
-    },
-    "73": {
       "members": [
         "praxis_architecture_maintenance_knowledge_design_architecture_knowledge_design",
         "praxis_architecture_maintenance_knowledge_design_contents",
@@ -5777,7 +5658,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Architecture knowledge organization",
       "rationale": "The maintenance design specifies subject ownership, evidence locality, progressive reading and seven acceptance scenarios spanning design and jurisdiction."
     },
-    "74": {
+    "73": {
       "members": [
         "praxis_hvac_references_normative_ru_products_gost_12_1_005_88",
         "praxis_hvac_references_normative_ru_products_gost_12_1_007_76",
@@ -5801,7 +5682,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Russian indoor climate and energy assessment standards",
       "rationale": "The HVAC products catalog groups indoor air and comfort criteria, building surveys, envelope diagnostics and measured or calculated energy performance."
     },
-    "75": {
+    "74": {
       "members": [
         "praxis_hvac_references_normative_ru_products_gost_12_4_026_2015",
         "praxis_hvac_references_normative_ru_products_gost_30244_94",
@@ -5825,7 +5706,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Russian smoke control and fire resistance standards",
       "rationale": "The HVAC products catalog groups smoke extraction tests, fire-resistant components and ducts, combustion classifications and special environments."
     },
-    "76": {
+    "75": {
       "members": [
         "praxis_hvac_references_normative_ru_products_gost_30528_97",
         "praxis_hvac_references_normative_ru_products_gost_r_52539_2006",
@@ -5848,6 +5729,30 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       ],
       "label": "Russian filtration and cleanroom standards",
       "rationale": "The HVAC products catalog groups filter and cleanroom records for classification, monitoring, test methods and operating conditions."
+    },
+    "76": {
+      "members": [
+        "praxis_hvac_scripts_test_decisions_balance",
+        "praxis_hvac_scripts_test_decisions_decisions",
+        "praxis_hvac_scripts_test_decisions_decisions_test_junction_reference_and_standby",
+        "praxis_hvac_scripts_test_decisions_decisions_test_junction_reference_and_standby_loss",
+        "praxis_hvac_scripts_test_decisions_decisions_test_junction_reference_and_standby_residual",
+        "praxis_hvac_scripts_test_decisions_decisions_test_mounts_and_unavailable_water",
+        "praxis_hvac_scripts_test_decisions_decisions_test_opening_reverses_second_path",
+        "praxis_hvac_scripts_test_decisions_decisions_test_opening_reverses_second_path_path",
+        "praxis_hvac_scripts_test_decisions_decisions_test_opening_reverses_second_path_solve",
+        "praxis_hvac_scripts_test_decisions_decisions_test_opening_reverses_second_path_solve_residual",
+        "praxis_hvac_scripts_test_decisions_decisions_test_opening_reverses_second_path_supply",
+        "praxis_hvac_scripts_test_decisions_decisions_test_outlets_and_receiver",
+        "praxis_hvac_scripts_test_decisions_decisions_test_radiant_delay_and_winter_boundary",
+        "praxis_hvac_scripts_test_decisions_decisions_test_revision_by_endpoint",
+        "praxis_hvac_scripts_test_decisions_decisions_test_source_and_dirty_transfer",
+        "praxis_hvac_scripts_test_decisions_decisions_test_valve_and_pump",
+        "praxis_hvac_scripts_test_decisions_rationale_9",
+        "praxis_tooling_tests_test_records_protocol_test_read_only_consumer_run"
+      ],
+      "label": "HVAC decision regression fixtures",
+      "rationale": "HVAC cases exercise balances, path residuals, reversible flow, outlet and emitter constraints, valves and pumps and endpoint revisions; a tooling test runner appears separately."
     },
     "77": {
       "members": [
@@ -5892,8 +5797,8 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
         "forma_docx_skill_passive_document_content",
         "forma_docx_skill_story_preservation"
       ],
-      "label": "Word editing and page verification",
-      "rationale": "The DOCX entry connects creation, design capture, template adaptation and review with pre-edit inventory, retention of existing formatting and inspection of every rendered page."
+      "label": "Word operations, retention and final-page verification",
+      "rationale": "The DOCX entry and operation/reference set cover creating and borrowing designs, adapting originals, inspecting protected objects and treating embedded instructions as data. Local edits retain style; every final page and requested PDF exports are verified separately."
     },
     "79": {
       "members": [
@@ -5920,26 +5825,26 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
     },
     "80": {
       "members": [
-        "forma_revit_assets_blocks_core_table_payload",
-        "forma_revit_assets_blocks_core_table_payload_adaptation_and_limits",
-        "forma_revit_assets_blocks_core_table_payload_check_coverage",
-        "forma_revit_assets_blocks_core_table_payload_contents",
-        "forma_revit_assets_blocks_core_table_payload_contract",
-        "forma_revit_assets_blocks_core_table_payload_implementation",
-        "forma_revit_assets_blocks_core_table_payload_inputs_and_outputs",
-        "forma_revit_assets_blocks_core_table_payload_named_table_payload_validation",
-        "forma_revit_assets_blocks_core_table_payload_provenance",
-        "forma_revit_assets_blocks_core_table_payload_purpose",
-        "forma_revit_references_dynamo",
-        "forma_revit_references_dynamo_diagnostic_evidence",
-        "forma_revit_references_dynamo_dynamo_contracts",
-        "forma_revit_references_dynamo_example",
-        "forma_revit_references_dynamo_inspection",
-        "forma_revit_references_dynamo_native_run_coverage",
-        "forma_revit_references_dynamo_ports_and_payloads"
+        "forma_revit_assets_blocks_mep_reference_level",
+        "forma_revit_assets_blocks_mep_reference_level_adaptation_and_limits",
+        "forma_revit_assets_blocks_mep_reference_level_change_reference_level_while_preserving_absolute_height",
+        "forma_revit_assets_blocks_mep_reference_level_check_coverage",
+        "forma_revit_assets_blocks_mep_reference_level_contents",
+        "forma_revit_assets_blocks_mep_reference_level_contract",
+        "forma_revit_assets_blocks_mep_reference_level_implementation",
+        "forma_revit_assets_blocks_mep_reference_level_inputs_and_outputs",
+        "forma_revit_assets_blocks_mep_reference_level_provenance",
+        "forma_revit_assets_blocks_mep_reference_level_purpose",
+        "forma_revit_references_transactions",
+        "forma_revit_references_transactions_one_owner",
+        "forma_revit_references_transactions_preview_and_rollback_probes",
+        "forma_revit_references_transactions_primary_evidence",
+        "forma_revit_references_transactions_readback_and_statuses",
+        "forma_revit_references_transactions_receipt",
+        "forma_revit_references_transactions_transactions_and_receipts"
       ],
-      "label": "Dynamo table payload validation",
-      "rationale": "The Dynamo reference connects port inspection to a named table contract. The block checks headers and rectangular rows for plain tables and report envelopes."
+      "label": "Revit reference-level changes and transaction contract",
+      "rationale": "A reference-level block preserves absolute height; transaction reference headings distinguish ownership, preview and rollback, evidence, readback and receipts."
     },
     "81": {
       "members": [
@@ -6012,47 +5917,47 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
     },
     "84": {
       "members": [
-        "forma_revit_scripts_test_composition",
-        "forma_revit_scripts_test_composition_network",
-        "forma_revit_scripts_test_composition_network_add_port",
-        "forma_revit_scripts_test_composition_network_init",
-        "forma_revit_scripts_test_composition_passage",
-        "forma_revit_scripts_test_composition_portcompositiontests",
-        "forma_revit_scripts_test_composition_portcompositiontests_capture",
-        "forma_revit_scripts_test_composition_portcompositiontests_reached",
-        "forma_revit_scripts_test_composition_portcompositiontests_test_branch_swap_changes_exact_pairs_with_same_reachability",
-        "forma_revit_scripts_test_composition_portcompositiontests_test_explicit_passage_connects_the_two_physical_joints",
-        "forma_revit_scripts_test_composition_portcompositiontests_test_incomplete_reference_or_state_read_does_not_report_open",
-        "forma_revit_scripts_test_composition_portcompositiontests_test_missing_profile_reads_are_distinct_from_missing_joints",
-        "forma_revit_scripts_test_composition_portcompositiontests_test_missing_profile_reads_are_distinct_from_missing_joints_width",
-        "forma_revit_scripts_test_composition_portcompositiontests_test_snapshot_axes_native_dimensions_and_boundary",
-        "forma_revit_scripts_test_composition_portcompositiontests_test_two_circuits_on_one_owner_and_invalid_declarations",
-        "forma_revit_scripts_test_composition_rationale_1"
+        "forma_revit_scripts_test_clr_property_access_clrpropertytests",
+        "forma_revit_scripts_test_clr_property_access_clrpropertytests_setup",
+        "forma_revit_scripts_test_clr_property_access_clrpropertytests_test_absence_unavailable_and_throwing_getter_are_distinct",
+        "forma_revit_scripts_test_clr_property_access_clrpropertytests_test_direct_attribute_error_is_uncertain_and_called_once",
+        "forma_revit_scripts_test_clr_property_access_clrpropertytests_test_direct_attribute_error_is_uncertain_and_called_once_name",
+        "forma_revit_scripts_test_clr_property_access_clrpropertytests_test_explicit_selection_ignores_shadowed_and_wrong_dynamic_value",
+        "forma_revit_scripts_test_clr_property_access_clrpropertytests_test_explicit_selection_ignores_shadowed_and_wrong_dynamic_value_name",
+        "forma_revit_scripts_test_clr_property_access_clrpropertytests_test_metadata_descriptor_lookup_and_configuration_errors",
+        "forma_revit_scripts_test_clr_property_access_clrpropertytests_test_metadata_descriptor_lookup_and_configuration_errors_contains",
+        "forma_revit_scripts_test_clr_property_access_clrpropertytests_test_values_and_no_fallback_after_explicit_failure",
+        "forma_revit_scripts_test_clr_property_access_clrpropertytests_test_values_and_no_fallback_after_explicit_failure_name",
+        "forma_revit_scripts_test_clr_property_access_contract",
+        "forma_revit_scripts_test_clr_property_access_descriptor",
+        "forma_revit_scripts_test_clr_property_access_descriptor_getvalue",
+        "forma_revit_scripts_test_clr_property_access_descriptor_init",
+        "forma_revit_scripts_test_clr_property_access_py_object"
       ],
-      "label": "Revit port graph composition tests",
-      "rationale": "Offline network fixtures compare exact joint pairs with reachability, exercise explicit passages and separate circuits, and distinguish incomplete reads from open ports."
+      "label": "CLR property access and failure tests",
+      "rationale": "Test doubles and cases distinguish absent or throwing properties, shadowed values, metadata descriptor lookup and no fallback after a requested getter fails."
     },
     "85": {
       "members": [
-        "praxis_architecture_scripts_check_skill_document_role",
-        "praxis_architecture_scripts_check_skill_rationale_76",
-        "praxis_architecture_scripts_check_skill_reachable",
-        "praxis_architecture_scripts_check_skill_validate",
-        "praxis_architecture_scripts_test_check_skill_graphintegritytests",
-        "praxis_architecture_scripts_test_check_skill_graphintegritytests_test_duplicate_heading_bases_are_reported_without_rejecting_fenced_titles",
-        "praxis_architecture_scripts_test_check_skill_graphintegritytests_test_provenance_or_maintenance_cannot_be_the_only_runtime_route",
-        "praxis_architecture_scripts_test_check_skill_graphintegritytests_test_reciprocal_graph_and_selected_loading_have_no_hop_quota",
-        "praxis_architecture_scripts_test_check_skill_graphintegritytests_test_reference_links_and_fenced_examples",
-        "praxis_architecture_scripts_test_check_skill_graphintegritytests_test_reference_links_and_fenced_examples_errors",
-        "praxis_architecture_scripts_test_check_skill_multilinelinktests",
-        "praxis_architecture_scripts_test_check_skill_multilinelinktests_test_missing_target_or_fragment_in_multiline_links",
-        "praxis_architecture_scripts_test_check_skill_multilinelinktests_test_valid_multiline_links_and_fenced_examples",
-        "praxis_architecture_scripts_test_check_skill_pilotroutetests",
-        "praxis_architecture_scripts_test_check_skill_pilotroutetests_test_migrated_selectors_replace_flat_requirements",
-        "praxis_architecture_scripts_test_check_skill_pilotroutetests_test_selector_checks_target_and_fragment_not_just_file_presence"
+        "nexus_context_tools_context_text_line_boundaries",
+        "nexus_context_tools_context_text_rationale_15",
+        "nexus_context_tools_context_text_source_lines",
+        "nexus_context_tools_graphify_build_assemble_interpret_and_verify_a_fresh_mixed_trio",
+        "nexus_context_tools_graphify_build_bounded_structural_stage_query",
+        "nexus_context_tools_graphify_build_build_and_inspect_structural_evidence",
+        "nexus_context_tools_graphify_build_contents",
+        "nexus_context_tools_graphify_build_direct_structural_recipe",
+        "nexus_context_tools_graphify_build_fragment_and_receipt_schema",
+        "nexus_context_tools_graphify_build_graphify_build_interfaces_and_recipes",
+        "nexus_context_tools_graphify_build_native_extraction_behavior",
+        "nexus_context_tools_graphify_build_plan_and_source_ranges",
+        "nexus_context_tools_graphify_build_records_identity_and_evidence",
+        "nexus_context_tools_graphify_build_semantic_protocol",
+        "nexus_context_tools_graphify_build_source_ledger",
+        "nexus_context_tools_graphify_build_validator_boundary"
       ],
-      "label": "Architecture documentation link and route checks",
-      "rationale": "The validator and its tests cover multiline links, fragment targets, duplicate headings and selector migration. Reachability checks detect runtime routes that rely solely on maintenance or provenance pages."
+      "label": "Structural and semantic graph build contract",
+      "rationale": "The build technical reference specifies baseline, source ranges, fragment receipts, evidence schema and assembly; the canonical text helper retains LF delimiters for exact source slices."
     },
     "86": {
       "members": [
@@ -6116,52 +6021,94 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
         "forma_project_space_skill_transport_boundary",
         "forma_project_space_skill_uncertain_event_recovery"
       ],
-      "label": "Project-space access and event publication",
-      "rationale": "The entry and workflow references connect Windows actor rights, task number reservation and material updates to immutable events, replay checks and recovery after uncertain writes."
+      "label": "Project-space actor rights and event publication",
+      "rationale": "The skill separates configuration from immutable validated business events, binds Windows actor rights and task number reservation, and requires final bytes, replay and visible effect checks before declaring mutation complete."
     },
     "89": {
       "members": [
-        "forma_revit_scripts_test_clr_property_access_clrpropertytests",
-        "forma_revit_scripts_test_clr_property_access_clrpropertytests_test_absence_unavailable_and_throwing_getter_are_distinct",
-        "forma_revit_scripts_test_clr_property_access_clrpropertytests_test_direct_attribute_error_is_uncertain_and_called_once",
-        "forma_revit_scripts_test_clr_property_access_clrpropertytests_test_direct_attribute_error_is_uncertain_and_called_once_name",
-        "forma_revit_scripts_test_clr_property_access_clrpropertytests_test_explicit_selection_ignores_shadowed_and_wrong_dynamic_value",
-        "forma_revit_scripts_test_clr_property_access_clrpropertytests_test_explicit_selection_ignores_shadowed_and_wrong_dynamic_value_name",
-        "forma_revit_scripts_test_clr_property_access_clrpropertytests_test_metadata_descriptor_lookup_and_configuration_errors",
-        "forma_revit_scripts_test_clr_property_access_clrpropertytests_test_metadata_descriptor_lookup_and_configuration_errors_contains",
-        "forma_revit_scripts_test_clr_property_access_clrpropertytests_test_values_and_no_fallback_after_explicit_failure",
-        "forma_revit_scripts_test_clr_property_access_clrpropertytests_test_values_and_no_fallback_after_explicit_failure_name",
-        "forma_revit_scripts_test_clr_property_access_contract",
-        "forma_revit_scripts_test_clr_property_access_descriptor",
-        "forma_revit_scripts_test_clr_property_access_descriptor_getvalue",
-        "forma_revit_scripts_test_clr_property_access_descriptor_init",
-        "forma_revit_scripts_test_clr_property_access_py_object"
+        "forma_revit_assets_blocks_core_table_payload_adaptation_and_limits",
+        "forma_revit_assets_blocks_core_table_payload_check_coverage",
+        "forma_revit_assets_blocks_core_table_payload_contents",
+        "forma_revit_assets_blocks_core_table_payload_contract",
+        "forma_revit_assets_blocks_core_table_payload_implementation",
+        "forma_revit_assets_blocks_core_table_payload_inputs_and_outputs",
+        "forma_revit_assets_blocks_core_table_payload_named_table_payload_validation",
+        "forma_revit_assets_blocks_core_table_payload_provenance",
+        "forma_revit_assets_blocks_core_table_payload_purpose",
+        "forma_revit_references_dynamo_diagnostic_evidence",
+        "forma_revit_references_dynamo_dynamo_contracts",
+        "forma_revit_references_dynamo_example",
+        "forma_revit_references_dynamo_inspection",
+        "forma_revit_references_dynamo_native_run_coverage",
+        "forma_revit_references_dynamo_ports_and_payloads"
       ],
-      "label": "CLR property access tests for Revit",
-      "rationale": "Descriptor doubles test explicit getter selection when a derived property shadows a name. Cases distinguish absent metadata, inaccessible values and throwing getters while checking call counts."
+      "label": "Dynamo named table payloads",
+      "rationale": "The table-payload block and Dynamo guide specify named table inputs and outputs, ports, inspection, contract and diagnostic scope; native run coverage remains a separate check."
     },
     "90": {
       "members": [
-        "github_scripts_context_graph_assemble",
-        "github_scripts_context_graph_assemble_baseline_receipt",
-        "github_scripts_context_graph_assemble_commit",
-        "github_scripts_context_graph_assemble_copy_paths",
-        "github_scripts_context_graph_assemble_git",
-        "github_scripts_context_graph_assemble_main",
-        "github_scripts_context_graph_assemble_rationale_1",
-        "github_scripts_context_graph_assemble_real_path",
-        "github_scripts_context_graph_assemble_relative",
-        "github_scripts_context_graph_assemble_repository",
-        "github_scripts_context_graph_assemble_selection",
-        "github_scripts_context_graph_assemble_sha256",
-        "github_scripts_context_graph_assemble_stage_refresh",
-        "github_scripts_context_graph_assemble_text",
-        "github_scripts_context_graph_assemble_write_json"
+        "forma_xlsx_operations_edit",
+        "forma_xlsx_operations_edit_edit_with_a_preservation_plan",
+        "forma_xlsx_operations_edit_insertion_deletion_and_moves",
+        "forma_xlsx_operations_inspect",
+        "forma_xlsx_operations_inspect_inspect_and_extract",
+        "forma_xlsx_operations_verify",
+        "forma_xlsx_operations_verify_compare_verify_and_release",
+        "forma_xlsx_references_profiles",
+        "forma_xlsx_references_sources",
+        "forma_xlsx_references_sources_method_and_source_boundaries",
+        "forma_xlsx_skill",
+        "forma_xlsx_skill_calculation_basis",
+        "forma_xlsx_skill_engine_evidence",
+        "forma_xlsx_skill_workbook_safeguards",
+        "forma_xlsx_skill_xlsx"
       ],
-      "label": "GitHub Actions graph assembly",
-      "rationale": "The assembly script resolves repositories, commits and paths, computes file digests and records the baseline before continuing a managed refresh with reviewed evidence."
+      "label": "Excel inspection, preservation and release",
+      "rationale": "XLSX entry and operations route inspection, bounded editable-copy changes, formula and package checks, engine probes and release. Model units/uncertainty and active-operation authority remain explicit."
     },
     "91": {
+      "members": [
+        "nexus_agents",
+        "nexus_agents_appointment_origin",
+        "nexus_agents_nexus",
+        "nexus_agents_participant_scope",
+        "nexus_agents_procedure_activation",
+        "nexus_context_skill",
+        "nexus_context_skill_context",
+        "nexus_context_skill_decide_what_is_sufficient",
+        "nexus_context_skill_graph_verification",
+        "nexus_context_skill_handoff_recovery",
+        "nexus_context_skill_project_graph_in_everyday_work",
+        "nexus_context_skill_reference_authority",
+        "nexus_context_skill_resume",
+        "nexus_context_skill_search_threshold",
+        "nexus_context_skill_source_roles"
+      ],
+      "label": "Nexus routing and Context evidence boundaries",
+      "rationale": "The Nexus router distinguishes project work, standalone requests and user-appointed roles; Context guidance constrains graph currency and source evidence, including readback after uncertain handoff outcomes."
+    },
+    "92": {
+      "members": [
+        "nexus_context_tools_graphify_linux",
+        "nexus_context_tools_graphify_linux_actions_evidence_transfer",
+        "nexus_context_tools_graphify_linux_build_a_project_graph_on_linux_or_a_cloud_worker",
+        "nexus_context_tools_graphify_linux_build_and_read_in_one_linux_session",
+        "nexus_context_tools_graphify_linux_contents",
+        "nexus_context_tools_graphify_linux_exit_two_handoff",
+        "nexus_context_tools_graphify_linux_github_actions",
+        "nexus_context_tools_graphify_linux_linux_runtime_requirements",
+        "nexus_context_tools_graphify_linux_local_result_boundary",
+        "nexus_context_tools_graphify_linux_managed_plan_profile",
+        "nexus_context_tools_graphify_linux_prepare_the_host_and_choose_the_target",
+        "nexus_context_tools_graphify_linux_retain_the_result_and_repeat_work",
+        "nexus_context_tools_graphify_linux_select_a_bounded_project_policy",
+        "nexus_context_tools_graphify_linux_source_materialization",
+        "nexus_context_tools_graphify_linux_worker_stage_portability"
+      ],
+      "label": "Graphify on Linux, cloud workers and Actions",
+      "rationale": "The Linux reference binds exact source commit, runtime selection and package access, managed staging and plan, inter-stage continuity and separate authorized publication."
+    },
+    "93": {
       "members": [
         "nexus_workflow_templates_task_acceptance_target",
         "nexus_workflow_templates_task_dependencies",
@@ -6182,7 +6129,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Workflow task template",
       "rationale": "The template records a task's goal, inherited baseline, scope and exclusions, planned passes, dependencies and acceptance target."
     },
-    "92": {
+    "94": {
       "members": [
         "praxis_architecture_references_requirements_accessibility_and_inclusive_use",
         "praxis_architecture_references_requirements_check_an_accessible_route",
@@ -6203,7 +6150,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Architectural requirements and jurisdiction",
       "rationale": "The requirements guide covers selection of applicable primary texts and the evidence needed for decisions on access, fire safety and unresolved project issues."
     },
-    "93": {
+    "95": {
       "members": [
         "praxis_architecture_references_space_planning_room_floor_and_section_a_fixed_shell_housing_above_quiet_work_revised_by_frontage_and_section",
         "praxis_architecture_references_space_planning_room_floor_and_section_a_public_learning_house_with_a_quiet_upper_floor",
@@ -6224,28 +6171,27 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Architectural planning and section studies",
       "rationale": "Worked cases carry room relationships and area through occupied states, floor planning, cores, service depth and section across several building uses."
     },
-    "94": {
+    "96": {
       "members": [
-        "praxis_tooling_operations_adapt",
-        "praxis_tooling_operations_design",
-        "praxis_tooling_operations_discover",
-        "praxis_tooling_operations_verify",
-        "praxis_tooling_references_coverage",
-        "praxis_tooling_references_deployment",
-        "praxis_tooling_references_output",
-        "praxis_tooling_references_sources",
-        "praxis_tooling_references_state_and_lifecycle",
-        "praxis_tooling_skill",
-        "praxis_tooling_skill_deployment_choices",
-        "praxis_tooling_skill_integration_ownership",
-        "praxis_tooling_skill_investigation_boundary",
-        "praxis_tooling_skill_operation_traceability",
-        "praxis_tooling_skill_workflow_scope"
+        "forma_revit_assets_blocks_core_physical_connectors_inputs_and_outputs",
+        "nexus_context_tools_validate_context_fragments_complete_inventory_check",
+        "nexus_context_tools_validate_context_fragments_confidence_rubric",
+        "nexus_context_tools_validate_context_fragments_inferred_edge_anchors",
+        "nexus_context_tools_validate_context_fragments_quote_ownership",
+        "nexus_context_tools_validate_context_fragments_range_partition",
+        "nexus_context_tools_validate_context_fragments_reading_receipt_contract",
+        "nexus_context_tools_validate_context_fragments_reject_partial",
+        "nexus_context_tools_validate_context_fragments_semantic_id_ownership",
+        "nexus_context_tools_validate_context_fragments_simple_graph_collision",
+        "nexus_context_tools_validate_context_fragments_validate",
+        "nexus_context_tools_validate_context_fragments_validate_evidence",
+        "nexus_context_tools_validate_context_fragments_validate_interval",
+        "nexus_context_tools_validate_context_fragments_validate_within"
       ],
-      "label": "Adapter design and workflow verification",
-      "rationale": "Discovery, design, adaptation and verification share an operation map. The entry requires the intended destination and runtime for changes and a repeatable check for each claimed effect."
+      "label": "Graphify semantic fragment validation",
+      "rationale": "The validator checks complete selection and LF range coverage, exact quotes, reader provenance, source-owned IDs, confidence, both endpoints for inference and directed pair collisions. A physical-connector heading is an incidental cluster member."
     },
-    "95": {
+    "97": {
       "members": [
         "forma_revit_scripts_test_view_blocks_document_add",
         "forma_revit_scripts_test_view_blocks_document_init",
@@ -6265,7 +6211,27 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Revit graphic override tests",
       "rationale": "Element ID and fill pattern doubles support checks for invalid records, unsupported scope and empty inputs. The tests verify preservation of unrelated settings and absence of document writes."
     },
-    "96": {
+    "98": {
+      "members": [
+        "github_scripts_context_graph_assemble",
+        "github_scripts_context_graph_assemble_baseline_receipt",
+        "github_scripts_context_graph_assemble_commit",
+        "github_scripts_context_graph_assemble_copy_paths",
+        "github_scripts_context_graph_assemble_git",
+        "github_scripts_context_graph_assemble_main",
+        "github_scripts_context_graph_assemble_rationale_1",
+        "github_scripts_context_graph_assemble_real_path",
+        "github_scripts_context_graph_assemble_relative",
+        "github_scripts_context_graph_assemble_selection",
+        "github_scripts_context_graph_assemble_sha256",
+        "github_scripts_context_graph_assemble_stage_refresh",
+        "github_scripts_context_graph_assemble_text",
+        "github_scripts_context_graph_assemble_write_json"
+      ],
+      "label": "GitHub Actions graph staging adapter",
+      "rationale": "The workflow helper resolves selected paths and commits, computes receipts, stages a managed Graphify refresh and writes JSON bindings for reviewed evidence."
+    },
+    "99": {
       "members": [
         "github_workflows_context_graph_baseline_artifact_default",
         "github_workflows_context_graph_baseline_artifact_description",
@@ -6285,7 +6251,47 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Graph staging workflow inputs",
       "rationale": "The Actions dispatch schema identifies the target and prior trio, and ties membership and sealing runs to an exact baseline artifact and evidence commit."
     },
-    "97": {
+    "100": {
+      "members": [
+        "nexus_context_operations_graphify_build",
+        "nexus_context_operations_graphify_build_assemble_and_interpret_the_mixed_result",
+        "nexus_context_operations_graphify_build_build_and_inspect_the_structural_baseline",
+        "nexus_context_operations_graphify_build_build_graph_evidence",
+        "nexus_context_operations_graphify_build_explicit_omissions",
+        "nexus_context_operations_graphify_build_group_evidence",
+        "nexus_context_operations_graphify_build_native_ledger",
+        "nexus_context_operations_graphify_build_negative_receipts",
+        "nexus_context_operations_graphify_build_owner_reconciliation",
+        "nexus_context_operations_graphify_build_policy_plan",
+        "nexus_context_operations_graphify_build_range_completion",
+        "nexus_context_operations_graphify_build_relation_anchors",
+        "nexus_context_operations_graphify_build_select_and_prepare_the_corpus",
+        "nexus_context_operations_graphify_build_semantic_reading_and_reconciliation"
+      ],
+      "label": "Graph construction and semantic evidence procedure",
+      "rationale": "Build headings and concepts cover explicit selection, structural inspection, complete range reading, evidence and negative findings, reconciliation and interpretation bound to membership."
+    },
+    "101": {
+      "members": [
+        "nexus_context_operations_read",
+        "nexus_context_operations_read_1_locate_the_task_and_current_scope",
+        "nexus_context_operations_read_2_form_a_useful_project_view",
+        "nexus_context_operations_read_3_follow_the_authoritative_route",
+        "nexus_context_operations_read_4_resolve_contradictions_and_derived_evidence",
+        "nexus_context_operations_read_5_stop_at_sufficient_context_and_answer",
+        "nexus_context_operations_read_authority_roles",
+        "nexus_context_operations_read_conflict_scope",
+        "nexus_context_operations_read_direct_recovery",
+        "nexus_context_operations_read_four_paths",
+        "nexus_context_operations_read_map_scope",
+        "nexus_context_operations_read_mapless_route",
+        "nexus_context_operations_read_read_project_context",
+        "nexus_context_operations_read_stop_rule"
+      ],
+      "label": "Project context and source ownership",
+      "rationale": "The project read operation resolves the actual target and map, knowledge and evidence owners, conflicts, four independent graph paths, direct fallback and the stopping rule."
+    },
+    "102": {
       "members": [
         "praxis_architecture_references_construction_envelope_assemblies_adapt_the_family_to_climate_use_and_works",
         "praxis_architecture_references_construction_envelope_assemblies_assign_control_functions_before_drawing_layer_order",
@@ -6305,7 +6311,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Envelope assemblies and connected junctions",
       "rationale": "The envelope guide connects climate and control-layer choices to ground, opening, floor-edge and roof junctions while checking movement and replaceability."
     },
-    "98": {
+    "103": {
       "members": [
         "praxis_hvac_references_normative_ru_products_gost_12_1_003_2014",
         "praxis_hvac_references_normative_ru_products_gost_12_1_012_2004",
@@ -6325,26 +6331,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Russian noise and vibration standards",
       "rationale": "The HVAC products catalog groups standards for workplace noise and vibration, building measurements and the applicable test conditions."
     },
-    "99": {
-      "members": [
-        "argparse",
-        "nexus_context_tools_refresh_context_graph",
-        "nexus_context_tools_refresh_context_graph_main",
-        "nexus_context_tools_refresh_context_graph_manifest_transport",
-        "nexus_context_tools_refresh_context_graph_parse_args",
-        "nexus_context_tools_refresh_context_graph_rationale_1",
-        "praxis_tooling_tests_run",
-        "praxis_tooling_tests_run_execute",
-        "praxis_tooling_tests_run_main",
-        "praxis_tooling_tests_run_rationale_1",
-        "praxis_tooling_tests_run_run_group",
-        "praxis_tooling_tests_test_archive_check",
-        "praxis_tooling_tests_test_archive_check_invoke"
-      ],
-      "label": "Graph refresh and local test command lines",
-      "rationale": "Two argparse entry points appear together. Refresh accepts a bounded fragment manifest, while the tooling runner invokes archive checks on a fresh copy and reports JSON."
-    },
-    "100": {
+    "104": {
       "members": [
         "forma_pptx_tests_test_deck_decktest",
         "forma_pptx_tests_test_deck_decktest_saved",
@@ -6363,7 +6350,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "PPTX package regression tests",
       "rationale": "Deck fixtures check chart axes and cached values, embedded tables, isolated text edits, slide reordering and notes or layout relationships."
     },
-    "101": {
+    "105": {
       "members": [
         "forma_revit_operations_borrowing_borrowing",
         "forma_revit_operations_borrowing_canonical_block_structure",
@@ -6382,7 +6369,45 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Revit block reuse and spreadsheet presets",
       "rationale": "Revit borrowing defines block provenance, migration and contract fields. Spreadsheet presets describe formatting roles. Both use the term result independently of the graph validator helper."
     },
-    "102": {
+    "106": {
+      "members": [
+        "forma_revit_scripts_test_clr_property_access_identitypropertytests_test_identity_uses_selected_element_name_and_bip_precedence",
+        "forma_revit_scripts_test_clr_property_access_identitypropertytests_test_identity_uses_selected_element_name_and_bip_precedence_name",
+        "forma_revit_scripts_test_composition_connector",
+        "forma_revit_scripts_test_composition_connector_init",
+        "forma_revit_scripts_test_composition_connector_isconnected",
+        "forma_revit_scripts_test_composition_connector_isconnectedto",
+        "forma_revit_scripts_test_composition_xyz",
+        "forma_revit_scripts_test_core_blocks_coretests_test_connectors",
+        "forma_revit_scripts_test_core_blocks_coretests_test_connectors_connector",
+        "forma_revit_scripts_test_core_blocks_obj",
+        "forma_revit_scripts_test_core_blocks_obj_init",
+        "forma_revit_scripts_test_core_blocks_parameter_init",
+        "forma_revit_scripts_test_core_blocks_type_get_parameter"
+      ],
+      "label": "Revit connector and identity test fixtures",
+      "rationale": "Offline tests use connector geometry/connectivity and parameter/identity name doubles. Their presence does not prove native Revit execution."
+    },
+    "107": {
+      "members": [
+        "nexus_context_operations_review",
+        "nexus_context_operations_review_1_set_review_scope_and_evidence",
+        "nexus_context_operations_review_2_check_usefulness_and_accuracy",
+        "nexus_context_operations_review_3_review_graph_currency_coverage_and_a_representative_answer",
+        "nexus_context_operations_review_4_return_actionable_findings",
+        "nexus_context_operations_review_acceptance_limit",
+        "nexus_context_operations_review_adaptation_check",
+        "nexus_context_operations_review_currency_vs_coverage",
+        "nexus_context_operations_review_direct_control",
+        "nexus_context_operations_review_finding_content",
+        "nexus_context_operations_review_review_project_references",
+        "nexus_context_operations_review_sample_limits",
+        "nexus_context_operations_review_semantic_sampling"
+      ],
+      "label": "Context review and graph evidence sampling",
+      "rationale": "The review procedure addresses targeted checks, map usefulness, graph currency and representative coverage, semantic verification against sources, defect impact and destination, and local adaptations."
+    },
+    "108": {
       "members": [
         "nexus_context_tools_test_graphify_run_entrypointtests",
         "nexus_context_tools_test_graphify_run_entrypointtests_assert_blocked",
@@ -6401,7 +6426,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Managed Graphify launcher tests",
       "rationale": "Entry point tests cover help without a runtime, incompatible interpreters, cache placement and specialist operations. Further cases check Windows launcher inventory and missing native HTML output."
     },
-    "103": {
+    "109": {
       "members": [
         "nexus_orchestration_references_hermes_api_config",
         "nexus_orchestration_references_hermes_api_config_backends_model_map",
@@ -6420,7 +6445,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Hermes API delegation map",
       "rationale": "The standalone Hermes API YAML defines the OpenAI API provider, task-specific model and effort options, a default route and empty fallback lists."
     },
-    "104": {
+    "110": {
       "members": [
         "nexus_orchestration_references_hermes_config",
         "nexus_orchestration_references_hermes_config_backends_model_map",
@@ -6439,7 +6464,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Hermes subscription delegation map",
       "rationale": "The standalone Hermes subscription YAML defines the OpenAI Codex provider, task-specific model and effort options, a default route and empty fallback lists."
     },
-    "105": {
+    "111": {
       "members": [
         "praxis_architecture_maintenance_migration_map_action_meanings",
         "praxis_architecture_maintenance_migration_map_architecture_path_and_section_migration_map",
@@ -6458,7 +6483,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Architecture source migration map",
       "rationale": "The map records file dispositions and section moves across architecture topics while preserving ownership and locators for sources and worked cases."
     },
-    "106": {
+    "112": {
       "members": [
         "praxis_architecture_references_normative_ru_territory_and_special_conditions_contents",
         "praxis_architecture_references_normative_ru_territory_and_special_conditions_coverage_and_unresolved_branches",
@@ -6477,7 +6502,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Russian territory and special-condition sources",
       "rationale": "The architecture register identifies planning, streets and site improvement, seismic design, heritage, protected land, and environmental and water restrictions."
     },
-    "107": {
+    "113": {
       "members": [
         "praxis_architecture_references_performance_comfort_operating_states_check_the_retained_interface_and_its_limits",
         "praxis_architecture_references_performance_comfort_operating_states_compare_physical_alternatives",
@@ -6496,7 +6521,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Occupied environmental operating states",
       "rationale": "The comfort guide tests feasible combinations of plan, section and environmental controls through a shared advisory room and its partial-closure conditions."
     },
-    "108": {
+    "114": {
       "members": [
         "praxis_hvac_references_normative_ru_buildings_sp_303",
         "praxis_hvac_references_normative_ru_buildings_sp_306",
@@ -6515,7 +6540,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Russian HVAC operation and repair sources",
       "rationale": "The HVAC buildings catalog groups codes of practice for operation and repair, including residential capital repair and verification of existing ventilation and heating."
     },
-    "109": {
+    "115": {
       "members": [
         "anyio",
         "mcp_client_stdio",
@@ -6533,7 +6558,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "MCP snapshot and pagination checks",
       "rationale": "The read-only client verifies the scan catalogue and collects typed pages over stdio. Protocol tests reject incompatible schemas, malformed pages and invalid pagination."
     },
-    "110": {
+    "116": {
       "members": [
         "forma_docx_references_toolkit_apply_preset",
         "forma_docx_references_toolkit_cli",
@@ -6551,43 +6576,61 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "DOCX toolkit commands and helpers",
       "rationale": "The reference describes importable helpers and CLI commands for document creation, inspection, preset extraction and application, validation and maintenance checks."
     },
-    "111": {
+    "117": {
       "members": [
-        "forma_revit_assets_blocks_core_coordinate_frames_adaptation_and_limits",
-        "forma_revit_assets_blocks_core_coordinate_frames_check_coverage",
-        "forma_revit_assets_blocks_core_coordinate_frames_contents",
-        "forma_revit_assets_blocks_core_coordinate_frames_contract",
-        "forma_revit_assets_blocks_core_coordinate_frames_explicit_view_frames_and_linked_bounding_boxes",
-        "forma_revit_assets_blocks_core_coordinate_frames_implementation",
-        "forma_revit_assets_blocks_core_coordinate_frames_inputs_and_outputs",
-        "forma_revit_assets_blocks_core_coordinate_frames_provenance",
-        "forma_revit_assets_blocks_core_coordinate_frames_purpose",
-        "nexus_context_tools_probe_graphify_investigation_check_presentation",
-        "nexus_context_tools_probe_graphify_investigation_check_presentation_embedded",
-        "praxis_architecture_scripts_check_skill_validate_error"
+        "forma_pdf_scripts_sheets",
+        "forma_pdf_scripts_sheets_box",
+        "forma_pdf_scripts_sheets_plain",
+        "forma_pdf_scripts_sheets_rationale_1",
+        "forma_pdf_scripts_sheets_rationale_18",
+        "forma_pdf_scripts_sheets_rationale_37",
+        "forma_pdf_scripts_sheets_rationale_80",
+        "forma_pdf_scripts_sheets_recognize",
+        "forma_pdf_scripts_sheets_survey",
+        "io",
+        "pdfplumber",
+        "pypdfium2"
       ],
-      "label": "Revit view frames and linked box transforms",
-      "rationale": "The block defines an orthogonal basis and transforms all eight bounding-box corners into host coordinates. Its error result shares a term with unrelated presentation and architecture checks."
+      "label": "PDF survey and region extraction",
+      "rationale": "The PDF survey script and parser symbols cover selected source pages, geometry, simple dictionaries, OCR region mapping and read-only evidence; no inference of native content beyond the survey contract is implied."
     },
-    "112": {
+    "118": {
       "members": [
-        "forma_revit_assets_blocks_core_port_snapshot_adaptation_and_limits",
-        "forma_revit_assets_blocks_core_port_snapshot_check_coverage",
-        "forma_revit_assets_blocks_core_port_snapshot_contract",
-        "forma_revit_assets_blocks_core_port_snapshot_implementation",
-        "forma_revit_assets_blocks_core_port_snapshot_inputs_and_outputs",
-        "forma_revit_assets_blocks_core_port_snapshot_physical_port_snapshot",
-        "forma_revit_assets_blocks_core_port_snapshot_provenance",
-        "forma_revit_assets_blocks_core_port_snapshot_purpose",
-        "forma_revit_references_physical_topology_internal_passages",
-        "forma_revit_references_physical_topology_network_coverage",
-        "forma_revit_references_physical_topology_physical_mep_topology",
-        "forma_revit_references_physical_topology_physical_port_pairs"
+        "forma_revit_scripts_test_core_blocks_declaredmetadata",
+        "forma_revit_scripts_test_core_blocks_declaredmetadata_getproperty",
+        "forma_revit_scripts_test_core_blocks_declaredmetadata_init",
+        "forma_revit_scripts_test_core_blocks_elementnamedescriptor",
+        "forma_revit_scripts_test_core_blocks_elementnamedescriptor_get",
+        "forma_revit_scripts_test_core_blocks_elementnamedescriptor_getvalue",
+        "forma_revit_scripts_test_core_blocks_propertymetadata",
+        "forma_revit_scripts_test_core_blocks_propertymetadata_getgetmethod",
+        "forma_revit_scripts_test_core_blocks_propertymetadata_getindexparameters",
+        "forma_revit_scripts_test_core_blocks_propertymetadata_init",
+        "forma_revit_scripts_test_core_blocks_py_object",
+        "forma_revit_scripts_test_core_blocks_reflectionflags"
       ],
-      "label": "Physical HVAC ports and network passages",
-      "rationale": "The snapshot captures detached port geometry, peers and read errors. The topology reference distinguishes physical pairs between owners from verified passages within an owner for network traversal."
+      "label": "Revit CLR reflection test doubles",
+      "rationale": "The test module models declared property metadata, indexed getter access and name descriptors using offline objects and reflection flags."
     },
-    "113": {
+    "119": {
+      "members": [
+        "nexus_context_operations_graphify_maintain",
+        "nexus_context_operations_graphify_maintain_assess_the_previous_generation",
+        "nexus_context_operations_graphify_maintain_blob_checks",
+        "nexus_context_operations_graphify_maintain_dependency_scope",
+        "nexus_context_operations_graphify_maintain_forward_recovery",
+        "nexus_context_operations_graphify_maintain_full_replan",
+        "nexus_context_operations_graphify_maintain_maintain_graph_evidence",
+        "nexus_context_operations_graphify_maintain_noop_bytes",
+        "nexus_context_operations_graphify_maintain_re_read_and_reconcile_current_evidence",
+        "nexus_context_operations_graphify_maintain_removal_proof",
+        "nexus_context_operations_graphify_maintain_seal_publish_and_recover",
+        "nexus_context_operations_graphify_maintain_zero_replacement"
+      ],
+      "label": "Graph maintenance, replanning and recovery",
+      "rationale": "The maintenance guide describes previous-generation identity, deletion and rename handling, conservative ownership, byte-exact no-op checks, empty results, sealing and forward-only recovery."
+    },
+    "120": {
       "members": [
         "nexus_context_references_repository_adopt_or_update_context_in_another_project",
         "nexus_context_references_repository_change_a_shared_method_or_investigate_a_tool_failure",
@@ -6603,45 +6646,27 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
         "nexus_context_references_repository_understand_or_maintain_a_project_graph"
       ],
       "label": "Skills repository ownership and reading routes",
-      "rationale": "The project map assigns component responsibilities and evidence owners, then routes questions about skill selection, coordination, adoption, tool failures, project graphs and accepted work."
+      "rationale": "The current project map identifies component roles and project-reading routes; office composition now routes to Forma and the checked canonical data rather than a separate root test."
     },
-    "114": {
+    "121": {
       "members": [
-        "nexus_context_tools_context_namespace_inputs",
-        "nexus_context_tools_context_namespace_inputs_unique",
-        "nexus_context_tools_context_namespace_relative",
-        "praxis_hvac_references_calculators_invocation_and_scope",
-        "praxis_hvac_references_calculators_mix",
-        "praxis_hvac_references_calculators_peak",
-        "praxis_hvac_references_calculators_preliminary_hvac_calculators",
-        "praxis_hvac_references_calculators_return",
-        "praxis_hvac_references_calculators_section",
-        "praxis_hvac_references_calculators_state",
-        "praxis_hvac_references_calculators_verification",
-        "praxis_hvac_references_calculators_water"
+        "nexus_orchestration_tests_test_harness_pools",
+        "nexus_orchestration_tests_test_harness_pools_harnesspooltest",
+        "nexus_orchestration_tests_test_harness_pools_harnesspooltest_check_payload",
+        "nexus_orchestration_tests_test_harness_pools_harnesspooltest_check_payload_receive",
+        "nexus_orchestration_tests_test_harness_pools_harnesspooltest_test_caller_ceiling_matrix",
+        "nexus_orchestration_tests_test_harness_pools_harnesspooltest_test_codex_roles",
+        "nexus_orchestration_tests_test_harness_pools_harnesspooltest_test_hermes_responses_payload",
+        "nexus_orchestration_tests_test_harness_pools_harnesspooltest_test_hermes_routes",
+        "nexus_orchestration_tests_test_harness_pools_hermes_map",
+        "nexus_orchestration_tests_test_harness_pools_rationale_1",
+        "tomllib",
+        "yaml"
       ],
-      "label": "HVAC calculator inputs and verification",
-      "rationale": "The reference covers moist air, water, return mixing, simultaneous peak and section checks. Its JSON inputs field is independent of the similarly named graph namespace manifest reader."
+      "label": "Native orchestration route checks",
+      "rationale": "Harness-pool tests check caller ceilings and Codex/Hermes native role, route and payload representations using TOML and YAML inputs."
     },
-    "115": {
-      "members": [
-        "praxis_architecture_maintenance_exercises",
-        "praxis_architecture_references_construction_envelope_assemblies",
-        "praxis_architecture_references_construction_existing_adaptation",
-        "praxis_architecture_references_construction_index",
-        "praxis_architecture_references_construction_index_construction_support_enclosure_and_intervention",
-        "praxis_architecture_references_construction_materials_timber_and_joints",
-        "praxis_architecture_references_construction_structure_frame_and_core",
-        "praxis_architecture_references_construction_structure_ground_and_basement",
-        "praxis_architecture_references_construction_structure_roof_and_span",
-        "praxis_architecture_references_construction_structure_walls_floors_openings",
-        "praxis_architecture_references_program_building_volume",
-        "praxis_architecture_references_space_vertical_stair_section"
-      ],
-      "label": "Architectural support and enclosure",
-      "rationale": "The construction index and exercises connect frames, foundations, roofs, openings and timber joints to volume, stair sections and work on existing fabric."
-    },
-    "116": {
+    "122": {
       "members": [
         "praxis_architecture_maintenance_exercises_architecture_method_exercises",
         "praxis_architecture_maintenance_exercises_changed_input_exercises",
@@ -6659,7 +6684,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Architecture method exercises",
       "rationale": "The exercises use pavilion, house, apartment building and quarter examples to practice navigation and test changes to cores, ground routes and solar obstructions."
     },
-    "117": {
+    "123": {
       "members": [
         "praxis_architecture_references_composition_styles_baroque_art_nouveau_adapt_the_direction_to_another_commission",
         "praxis_architecture_references_composition_styles_baroque_art_nouveau_adaptation_by_use_site_and_means",
@@ -6677,7 +6702,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Baroque and Art Nouveau design methods",
       "rationale": "The style reference compares the two directions and uses spatial composition and continuous detail families to adapt precedents to another use or site."
     },
-    "118": {
+    "124": {
       "members": [
         "praxis_architecture_references_methods_design_development_carry_the_idea_into_spatial_decisions",
         "praxis_architecture_references_methods_design_development_choose_sections_that_test_the_solution",
@@ -6695,7 +6720,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Architectural design development and correction",
       "rationale": "Worked progressions carry plan critique and changed constraints through spatial decisions, datums, sections, elevations and assembly intent."
     },
-    "119": {
+    "125": {
       "members": [
         "praxis_architecture_references_normative_ru_federal_framework_contents",
         "praxis_architecture_references_normative_ru_federal_framework_coverage_and_application_mechanism",
@@ -6713,7 +6738,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Russian architectural documentation framework",
       "rationale": "The federal reference groups architectural activity, safety, alterations, requirements registers, project documentation and drawing standards by their application basis."
     },
-    "120": {
+    "126": {
       "members": [
         "praxis_architecture_sources_upstream_packs_comparison_and_data",
         "praxis_architecture_sources_upstream_packs_composition_and_style",
@@ -6731,7 +6756,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Pinned architecture sources",
       "rationale": "The adoption ledger groups selections from Packs A and C by design subject, preserves their role and reading limits, and records excluded material."
     },
-    "121": {
+    "127": {
       "members": [
         "praxis_hvac_references_normative_ru_buildings_sp_113",
         "praxis_hvac_references_normative_ru_buildings_sp_120",
@@ -6749,7 +6774,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Russian HVAC catalog for transport and underground facilities",
       "rationale": "The building catalog groups design records for parking, passenger terminals, rail and road tunnels, metro systems, fire stations and protected structures."
     },
-    "122": {
+    "128": {
       "members": [
         "praxis_hvac_references_normative_ru_buildings_sp_141",
         "praxis_hvac_references_normative_ru_buildings_sp_142",
@@ -6767,7 +6792,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Russian HVAC catalog for healthcare and social care",
       "rationale": "The catalog groups records for medical facilities, social care, geriatric and hospice facilities, accessible activity spaces and rehabilitation centers."
     },
-    "123": {
+    "129": {
       "members": [
         "praxis_hvac_scripts_test_calculators_engineeringtests",
         "praxis_hvac_scripts_test_calculators_engineeringtests_test_dry_and_saturated_limits",
@@ -6785,25 +6810,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "HVAC calculator engineering tests",
       "rationale": "The fixtures check moisture and energy conservation, pressure and flow relations, load coincidence, limiting cases and rejection of invalid inputs."
     },
-    "124": {
-      "members": [
-        "praxis_tooling_operations_diagnose",
-        "praxis_tooling_operations_diagnose_diagnose_a_broken_integration",
-        "praxis_tooling_operations_implement",
-        "praxis_tooling_operations_implement_build_the_adapter",
-        "praxis_tooling_profiles_api",
-        "praxis_tooling_profiles_api_programmatic_interfaces",
-        "praxis_tooling_profiles_dotnet",
-        "praxis_tooling_profiles_dotnet_net_profile",
-        "praxis_tooling_profiles_rust",
-        "praxis_tooling_profiles_rust_rust_profile",
-        "praxis_tooling_profiles_typescript",
-        "praxis_tooling_profiles_typescript_typescript_profile"
-      ],
-      "label": "Integration implementation and diagnostics profiles",
-      "rationale": "Adapter construction and failure diagnosis appear with programmatic interface profiles for .NET, Rust and TypeScript."
-    },
-    "125": {
+    "130": {
       "members": [
         "forma_docx_references_components_appendices_and_wide_material",
         "forma_docx_references_components_data_tables",
@@ -6820,7 +6827,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Editable Word document components",
       "rationale": "The reference covers native headings, lists, equations and fields, distinguishes data from layout tables and pairs images with captions."
     },
-    "126": {
+    "131": {
       "members": [
         "forma_docx_references_docx_mechanics_docx_mechanics",
         "forma_docx_references_docx_mechanics_fields_bookmarks_and_equations",
@@ -6837,7 +6844,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Native DOCX mechanics",
       "rationale": "The reference covers package relationships, editable structures, sections and revisions, with source-aware validation and explicit unsupported operations."
     },
-    "127": {
+    "132": {
       "members": [
         "forma_pdf_tests_check",
         "forma_pdf_tests_check_pdf_dict",
@@ -6854,7 +6861,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Synthetic PDF scale fixtures",
       "rationale": "The test script imports ReportLab drawing and font tools and builds PDF viewport dictionaries with explicit measurement units and scale ratios."
     },
-    "128": {
+    "133": {
       "members": [
         "forma_pptx_operations_edit",
         "forma_pptx_operations_edit_targeted_edits",
@@ -6868,10 +6875,10 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
         "forma_pptx_skill_slide_fidelity",
         "forma_pptx_skill_template_inheritance"
       ],
-      "label": "PowerPoint source mapping and edits",
-      "rationale": "The entry and editing guides trace slides to layouts and masters, preserve protected objects and assign figure checks and recalculation to their respective owners."
+      "label": "PowerPoint template mapping and protected edits",
+      "rationale": "The PPTX entry and operations map slides to masters and layouts, preserve protected objects on separate copies and verify every write; content, recalculation and PDF export evidence have distinct owning routes."
     },
-    "129": {
+    "134": {
       "members": [
         "github_workflows_context_graph_env_graph_baseline_artifact",
         "github_workflows_context_graph_env_graph_baseline_run",
@@ -6888,24 +6895,75 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Graph workflow input bindings",
       "rationale": "Environment entries identify the workflow phase, target repository and ref, graph policy and output trio, baseline artifact, and evidence checkout."
     },
-    "130": {
+    "135": {
       "members": [
-        "nexus_context_tools_graphify_export_bind_cross_repository_inputs_to_commits",
-        "nexus_context_tools_probe_graphify_investigation_block",
-        "nexus_context_tools_probe_graphify_investigation_check_cross_guards",
-        "nexus_context_tools_probe_graphify_investigation_check_cross_guards_checked",
-        "nexus_context_tools_probe_graphify_investigation_check_cross_guards_pair",
-        "nexus_context_tools_probe_graphify_investigation_check_guide_cross",
-        "nexus_context_tools_probe_graphify_investigation_check_investigation",
-        "nexus_context_tools_probe_graphify_investigation_check_investigation_snap",
-        "nexus_context_tools_probe_graphify_investigation_forbidden",
-        "nexus_context_tools_probe_graphify_investigation_main",
-        "nexus_context_tools_probe_graphify_investigation_module"
+        "nexus_context_tools_graphify",
+        "nexus_context_tools_graphify_canonical_byte_identity",
+        "nexus_context_tools_graphify_cross_host_reuse",
+        "nexus_context_tools_graphify_first_party_inventory",
+        "nexus_context_tools_graphify_pinned_distribution",
+        "nexus_context_tools_graphify_platform_interpreter_pins",
+        "nexus_context_tools_graphify_publisher_separation",
+        "nexus_context_tools_graphify_residual_cr_coverage",
+        "nexus_context_tools_graphify_resource_policy_identity",
+        "nexus_context_tools_graphify_semantic_authority_retention",
+        "nexus_context_tools_graphify_warm_runtime_verification"
       ],
-      "label": "Cross-repository graph integrity probes",
-      "rationale": "The export guide binds inputs to commits. The probes inspect graph queries and test namespace collisions, hyperedge identity and preservation of directed parallel edges."
+      "label": "Graphify runtime and publication profile",
+      "rationale": "The tool profile specifies pinned graphifyy execution, supported platforms and interpreter, canonical source identity, exclusions, compatibility and currency limits, and separates runtime launching from publication."
     },
-    "131": {
+    "136": {
+      "members": [
+        "nexus_context_tools_graphify_build",
+        "nexus_context_tools_graphify_build_aggregate_id_resolution",
+        "nexus_context_tools_graphify_build_canonical_range_partition",
+        "nexus_context_tools_graphify_build_endpoint_evidence",
+        "nexus_context_tools_graphify_build_export_round_trip",
+        "nexus_context_tools_graphify_build_generation_seal_order",
+        "nexus_context_tools_graphify_build_interpretation_binding",
+        "nexus_context_tools_graphify_build_markdown_resolution_confidence",
+        "nexus_context_tools_graphify_build_parser_recovery_block",
+        "nexus_context_tools_graphify_build_receipt_provenance",
+        "nexus_context_tools_graphify_build_semantic_pair_collision"
+      ],
+      "label": "Graphify build contract and sealing checks",
+      "rationale": "This source defines native parser barriers, canonical LF coverage, exact receipt evidence, aggregate ID resolution, collision limits, community interpretation and sibling hash sealing."
+    },
+    "137": {
+      "members": [
+        "nexus_context_tools_graphify_maintenance",
+        "nexus_context_tools_graphify_maintenance_dependency_review_scope",
+        "nexus_context_tools_graphify_maintenance_destination_exclusion_proof",
+        "nexus_context_tools_graphify_maintenance_exact_publication_inputs",
+        "nexus_context_tools_graphify_maintenance_fresh_tier_assembly",
+        "nexus_context_tools_graphify_maintenance_full_structural_refresh",
+        "nexus_context_tools_graphify_maintenance_portable_fragment_state",
+        "nexus_context_tools_graphify_maintenance_publication_concurrency",
+        "nexus_context_tools_graphify_maintenance_publication_recovery",
+        "nexus_context_tools_graphify_maintenance_removal_evidence",
+        "nexus_context_tools_graphify_maintenance_transitive_invalidation"
+      ],
+      "label": "Graph refresh, deletion evidence and publication checks",
+      "rationale": "The maintenance reference records whole-source invalidation, verified deletion/rename, conservative dependencies, fresh structure with complete semantic payloads, exact source/blob binding and guarded publication with remote recovery."
+    },
+    "138": {
+      "members": [
+        "nexus_methodology_operations_organize",
+        "nexus_methodology_operations_organize_design_the_structure",
+        "nexus_methodology_operations_organize_execute_an_agreed_migration",
+        "nexus_methodology_operations_organize_inventory_existing_material",
+        "nexus_methodology_operations_organize_organize_existing_material",
+        "nexus_methodology_operations_organize_review_an_existing_result",
+        "nexus_orchestration_references_codex_profile_codex",
+        "nexus_orchestration_references_codex_profile_context_and_evidence",
+        "nexus_orchestration_references_codex_profile_independent_working_chats",
+        "nexus_orchestration_references_codex_profile_install_or_repair",
+        "nexus_orchestration_references_codex_profile_select_a_route"
+      ],
+      "label": "Material organization and Codex work routing",
+      "rationale": "The methodology operation separates inventory, structure design, authorized migration and review. The Codex profile independently defines routing, context/evidence, independent chats and setup."
+    },
+    "139": {
       "members": [
         "praxis_architecture_references_context_urban_quarter_and_public_space_contents",
         "praxis_architecture_references_context_urban_quarter_and_public_space_fit_outdoor_play_and_sport",
@@ -6922,7 +6980,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Quarter and public-space design",
       "rationale": "The method coordinates plot addresses, public and service journeys, ground allocation, outdoor uses and phased operation across several buildings."
     },
-    "132": {
+    "140": {
       "members": [
         "praxis_architecture_scripts_test_site_methods",
         "praxis_architecture_scripts_test_site_methods_point_segment_distance",
@@ -6939,7 +6997,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Site method geometry tests",
       "rationale": "The test helpers and cases independently check parking arcs, vehicle clearance, parcel allocation and facility reassignment."
     },
-    "133": {
+    "141": {
       "members": [
         "praxis_architecture_sources_library_architecture_library_selected_content",
         "praxis_architecture_sources_library_constructive_environmental_and_operational_continuation",
@@ -6956,7 +7014,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Selected architecture library readings",
       "rationale": "The library ledger traces selected programming, dwellings, ground, frame, roof and enclosure material to inspected portions and adoption limits."
     },
-    "134": {
+    "142": {
       "members": [
         "praxis_hvac_references_normative_ru_buildings_sp_105",
         "praxis_hvac_references_normative_ru_buildings_sp_106",
@@ -6973,7 +7031,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Russian HVAC catalog for industry and storage",
       "rationale": "Records cover production buildings, cold stores, agricultural processing, hazardous storage, livestock facilities and greenhouses."
     },
-    "135": {
+    "143": {
       "members": [
         "praxis_hvac_references_normative_ru_buildings_sp_285",
         "praxis_hvac_references_normative_ru_buildings_sp_309",
@@ -6990,7 +7048,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Russian HVAC catalog for cultural and sports venues",
       "rationale": "Records cover performance venues, religious buildings, pools, stadiums and specialized sports facilities."
     },
-    "136": {
+    "144": {
       "members": [
         "praxis_hvac_references_normative_ru_products_gost_en_50491_4_1_2018",
         "praxis_hvac_references_normative_ru_products_gost_en_50491_5_1_2015",
@@ -7007,7 +7065,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Russian heat metering and controls records",
       "rationale": "The equipment catalog groups heat meter and building control standards and records its sampling limits."
     },
-    "137": {
+    "145": {
       "members": [
         "forma_docx_assets_presets_academic",
         "forma_docx_assets_presets_academic_academic_style_preset",
@@ -7023,7 +7081,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Academic Word typography",
       "rationale": "The academic preset specifies serif body text and generous line spacing, with named roles, font substitution checks and a rendered preview."
     },
-    "138": {
+    "146": {
       "members": [
         "forma_docx_assets_presets_corporate",
         "forma_docx_assets_presets_corporate_adaptation",
@@ -7039,7 +7097,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Corporate Word reports",
       "rationale": "The report preset pairs prominent headings with dark blue table headers and records layout parameters, named styles and adaptation checks."
     },
-    "139": {
+    "147": {
       "members": [
         "forma_docx_assets_presets_minimal",
         "forma_docx_assets_presets_minimal_adaptation",
@@ -7055,7 +7113,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Minimal Word styling",
       "rationale": "This preset uses grayscale tables and a restrained heading hierarchy. Its parameters and preview support adaptation to other documents."
     },
-    "140": {
+    "148": {
       "members": [
         "forma_docx_assets_presets_technical",
         "forma_docx_assets_presets_technical_adaptation",
@@ -7071,7 +7129,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Technical Word reports",
       "rationale": "The engineering preset uses a compact hierarchy and restrained blue accents for reports and notes, with named paragraph styles and configurable table spacing."
     },
-    "141": {
+    "149": {
       "members": [
         "forma_pptx_assets_presets_academic",
         "forma_pptx_assets_presets_corporate",
@@ -7087,7 +7145,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "PowerPoint design and release checks",
       "rationale": "The four preset files connect slide creation and style transfer to execution profiles, repeatable tests and comparisons of saved packages and chart data."
     },
-    "142": {
+    "150": {
       "members": [
         "forma_pptx_tests_test_presets_presentationstyletests",
         "forma_pptx_tests_test_presets_presentationstyletests_cli",
@@ -7103,23 +7161,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "PowerPoint preset regression tests",
       "rationale": "PresentationStyleTests exercises gallery generation, draft application, layout inheritance, shared chart relationships and rejection of ambiguous preset Markdown."
     },
-    "143": {
-      "members": [
-        "forma_revit_operations_adaptation",
-        "forma_revit_operations_adaptation_adaptation",
-        "forma_revit_operations_adaptation_inputs",
-        "forma_revit_operations_adaptation_procedure",
-        "forma_revit_operations_adaptation_result_and_completion",
-        "forma_revit_operations_diagnostics",
-        "forma_revit_operations_diagnostics_diagnostics",
-        "forma_revit_operations_diagnostics_inputs",
-        "forma_revit_operations_diagnostics_procedure",
-        "forma_revit_operations_diagnostics_result_and_completion"
-      ],
-      "label": "Revit automation diagnosis and repair",
-      "rationale": "Diagnostics isolates the failure from runtime and input evidence. Adaptation checks a scoped change against the baseline and affected caller interfaces."
-    },
-    "144": {
+    "151": {
       "members": [
         "forma_revit_scripts_test_core_blocks_coretests_test_transaction_receipts",
         "forma_revit_scripts_test_core_blocks_coretests_test_transaction_receipts_broken",
@@ -7135,7 +7177,23 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Revit transaction receipt tests",
       "rationale": "A transaction mock exposes start, commit, status, rollback and disposal to verify how the receipt reports distinct outcomes."
     },
-    "145": {
+    "152": {
+      "members": [
+        "forma_xlsx_assets_presets_academic",
+        "forma_xlsx_assets_presets_corporate",
+        "forma_xlsx_assets_presets_minimal",
+        "forma_xlsx_assets_presets_technical",
+        "forma_xlsx_operations_design",
+        "forma_xlsx_operations_design_create_borrow_adapt_and_visualize",
+        "forma_xlsx_operations_presets",
+        "forma_xlsx_tests_readme",
+        "forma_xlsx_tests_readme_additional_native_cases",
+        "forma_xlsx_tests_readme_synthetic_branch_schedule"
+      ],
+      "label": "Workbook design and local format tests",
+      "rationale": "XLSX references select or adapt the four workbook presets; the format-local test README describes the synthetic branch schedule and additional native cases."
+    },
+    "153": {
       "members": [
         "forma_xlsx_tests_test_flow_flow",
         "forma_xlsx_tests_test_flow_flow_setup",
@@ -7151,7 +7209,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Excel calculation and fidelity fixtures",
       "rationale": "The tests exercise stale caches, incomplete sums, input validity, numeric tolerance and workbook structures, with an optional Calc zero-boundary check."
     },
-    "146": {
+    "154": {
       "members": [
         "github_workflows_context_graph",
         "github_workflows_context_graph_jobs",
@@ -7167,7 +7225,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Graph staging job controls",
       "rationale": "The workflow defines a main-branch Ubuntu staging job with read permissions and a fixed timeout."
     },
-    "147": {
+    "155": {
       "members": [
         "github_workflows_context_graph_steps_with",
         "github_workflows_context_graph_with_digest_mismatch",
@@ -7183,7 +7241,55 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Graph artifact and checkout options",
       "rationale": "Step parameters identify checkout revisions and paths, disable saved credentials, bind baseline downloads to an exact run, and specify digest and upload behavior."
     },
-    "148": {
+    "156": {
+      "members": [
+        "nexus_context_operations_graphify_export",
+        "nexus_context_operations_graphify_export_aggregation_limits",
+        "nexus_context_operations_graphify_export_browser_drawing",
+        "nexus_context_operations_graphify_export_compose_binding",
+        "nexus_context_operations_graphify_export_create_a_scoped_cross_repository_view",
+        "nexus_context_operations_graphify_export_inspect_and_export_graph_views",
+        "nexus_context_operations_graphify_export_inspect_presentation_against_evidence",
+        "nexus_context_operations_graphify_export_namespace_limits",
+        "nexus_context_operations_graphify_export_output_ownership",
+        "nexus_context_operations_graphify_export_select_the_view_and_destination"
+      ],
+      "label": "Graph view selection and separate export",
+      "rationale": "The export procedure selects destinations and checks actual presentation, aggregation loss, immutable cross-repository identity and fresh-output fingerprints."
+    },
+    "157": {
+      "members": [
+        "nexus_context_operations_graphify_read",
+        "nexus_context_operations_graphify_read_choose_the_method_that_answers_the_question",
+        "nexus_context_operations_graphify_read_directed_lookup",
+        "nexus_context_operations_graphify_read_follow_sources_and_answer",
+        "nexus_context_operations_graphify_read_matched_questions",
+        "nexus_context_operations_graphify_read_navigation_limits",
+        "nexus_context_operations_graphify_read_read_graph_evidence",
+        "nexus_context_operations_graphify_read_select_a_verified_input",
+        "nexus_context_operations_graphify_read_sidecar_free",
+        "nexus_context_operations_graphify_read_verified_inputs"
+      ],
+      "label": "Graph navigation and source verification",
+      "rationale": "The read method chooses a checked generation, bounded graph navigation or directed paths; containment exceptions, sidecar-free reads, source confirmation and matched comparisons qualify any conclusions."
+    },
+    "158": {
+      "members": [
+        "nexus_context_references_repository_template",
+        "nexus_context_references_repository_template_components_and_relationships",
+        "nexus_context_references_repository_template_knowledge_ownership_and_authority",
+        "nexus_context_references_repository_template_material_scopes_and_constraints",
+        "nexus_context_references_repository_template_project_context_project_name",
+        "nexus_context_references_repository_template_purpose_and_project_view",
+        "nexus_context_references_repository_template_reading_routes",
+        "nexus_context_references_repository_template_real_project_question_or_task",
+        "nexus_context_references_repository_template_reference_evidence_and_material_gaps",
+        "nexus_context_references_repository_template_sufficient_context"
+      ],
+      "label": "Project context map template",
+      "rationale": "This adaptation template prompts source-backed purpose, component relationships, reading routes, ownership and evidence gaps; template placeholders are not project facts."
+    },
+    "159": {
       "members": [
         "nexus_context_tools_graphify_canonical_text_and_runtime_identity",
         "nexus_context_tools_graphify_contents",
@@ -7199,23 +7305,55 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Graphify runtime and source coverage",
       "rationale": "The profile covers parser selection, canonical text, supported runtimes and launcher setup. The inferred link from the tools directory to the MCP fixture function tools() is a name match."
     },
-    "149": {
+    "160": {
       "members": [
-        "nexus_orchestration_tests_inputs_hermes",
-        "nexus_orchestration_tests_inputs_hermes_c27",
-        "nexus_orchestration_tests_inputs_hermes_c28",
-        "nexus_orchestration_tests_inputs_hermes_c29",
-        "nexus_orchestration_tests_inputs_hermes_c30",
-        "nexus_orchestration_tests_inputs_hermes_c31",
-        "nexus_orchestration_tests_inputs_hermes_c39",
-        "nexus_orchestration_tests_inputs_hermes_c40",
-        "nexus_orchestration_tests_inputs_hermes_c41",
-        "nexus_orchestration_tests_inputs_hermes_hermes_raw_cases"
+        "nexus_context_tools_graphify_export",
+        "nexus_context_tools_graphify_export_aggregation_direction_loss",
+        "nexus_context_tools_graphify_export_browser_dependencies",
+        "nexus_context_tools_graphify_export_commit_evidence_binding",
+        "nexus_context_tools_graphify_export_generated_note_ownership",
+        "nexus_context_tools_graphify_export_graphml_attribute_loss",
+        "nexus_context_tools_graphify_export_immutable_input_manifest",
+        "nexus_context_tools_graphify_export_namespace_resolution",
+        "nexus_context_tools_graphify_export_parallel_arc_preservation",
+        "nexus_context_tools_graphify_export_visual_degree_encoding"
       ],
-      "label": "Hermes delegation and ownership cases",
-      "rationale": "The fixtures cover bounded peer and child contributions, user-directed intake, disclosure limits and continuing working-chat ownership."
+      "label": "Graph export data and provenance limits",
+      "rationale": "The export reference describes browser dependencies and visual encoding, GraphML and note-destination losses, and directed namespace composition from immutable source and artifact blobs."
     },
-    "150": {
+    "161": {
+      "members": [
+        "nexus_context_tools_graphify_read",
+        "nexus_context_tools_graphify_read_community_inference_limits",
+        "nexus_context_tools_graphify_read_context_hub_cutoff",
+        "nexus_context_tools_graphify_read_fragment_transport",
+        "nexus_context_tools_graphify_read_impact_filter_scope",
+        "nexus_context_tools_graphify_read_requested_owner_coverage",
+        "nexus_context_tools_graphify_read_reverse_containment",
+        "nexus_context_tools_graphify_read_runtime_block_scope",
+        "nexus_context_tools_graphify_read_validated_dict_isolation",
+        "nexus_context_tools_graphify_read_whole_graph_loading"
+      ],
+      "label": "Managed graph read interface and traversal limits",
+      "rationale": "The technical reference distinguishes coverage and runtime gaps, fragment manifest transport, validated in-memory reads, whole-graph loading, explicit reverse-impact filters and native directional/undirected traversal limits."
+    },
+    "162": {
+      "members": [
+        "nexus_orchestration_tests_codex",
+        "nexus_orchestration_tests_codex_codex_decision_criteria",
+        "nexus_orchestration_tests_delegation",
+        "nexus_orchestration_tests_delegation_delegation_decision_criteria",
+        "nexus_orchestration_tests_delegation_evidence_and_stopping",
+        "nexus_orchestration_tests_inputs_codex",
+        "nexus_orchestration_tests_inputs_delegation",
+        "nexus_orchestration_tests_inputs_scenarios",
+        "nexus_orchestration_tests_scenarios",
+        "nexus_orchestration_tests_scenarios_orchestration_checks"
+      ],
+      "label": "Orchestration decision and evidence fixtures",
+      "rationale": "The fixture documents distinguish raw scenario inputs from Codex and delegation decision criteria. They define expected results and stopping constraints, not a claim that test cases passed."
+    },
+    "163": {
       "members": [
         "praxis_architecture_references_context_urban_service_capacity_allocation_allocate_without_double_credit",
         "praxis_architecture_references_context_urban_service_capacity_allocation_build_actual_route_eligibility",
@@ -7231,7 +7369,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Territorial service capacity allocation",
       "rationale": "The method puts demand and capacity on a shared basis, checks actual route eligibility, avoids double credit and retests changed parcels or populations."
     },
-    "151": {
+    "164": {
       "members": [
         "praxis_architecture_references_methods_visual_delivery_choose_a_useful_representation",
         "praxis_architecture_references_methods_visual_delivery_contents",
@@ -7247,7 +7385,23 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Architectural presentation techniques",
       "rationale": "The guide selects views and graphic conventions by the decision, checks precision and inspects requested SVG or raster outputs."
     },
-    "152": {
+    "165": {
+      "members": [
+        "praxis_architecture_references_normative_index",
+        "praxis_architecture_references_normative_index_normative_jurisdiction_modules",
+        "praxis_architecture_references_normative_ru_applicability",
+        "praxis_architecture_references_normative_ru_building_typologies",
+        "praxis_architecture_references_normative_ru_environment_and_interfaces",
+        "praxis_architecture_references_normative_ru_federal_framework",
+        "praxis_architecture_references_normative_ru_fire_and_accessibility",
+        "praxis_architecture_references_normative_ru_index",
+        "praxis_architecture_references_normative_ru_routes",
+        "praxis_architecture_references_normative_ru_territory_and_special_conditions"
+      ],
+      "label": "Architectural normative jurisdiction routes",
+      "rationale": "The index links Russian applicability, federal, building, fire/accessibility, environment, territory and special-condition records. An unknown or unsupported jurisdiction leaves normative conclusions open."
+    },
+    "166": {
       "members": [
         "praxis_architecture_references_normative_ru_applicability_apply_a_verified_seating_provision",
         "praxis_architecture_references_normative_ru_applicability_apply_the_route_to_a_bounded_change",
@@ -7263,7 +7417,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Applicability of Russian architectural requirements",
       "rationale": "The guide selects sources by use and work scope and demonstrates checks for area, seating, access and site or assembly conditions."
     },
-    "153": {
+    "167": {
       "members": [
         "praxis_architecture_references_normative_ru_index_contents",
         "praxis_architecture_references_normative_ru_index_coverage_and_date",
@@ -7279,7 +7433,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Russian architecture normative catalog",
       "rationale": "The index routes readers to thematic records and official discovery sources and documents coverage, evidence dispositions and maintenance."
     },
-    "154": {
+    "168": {
       "members": [
         "praxis_architecture_references_performance_comfort_daylight_view_construct_a_finite_canopy_ray_check",
         "praxis_architecture_references_performance_comfort_daylight_view_contents",
@@ -7295,7 +7449,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Daylight, views and occupied comfort",
       "rationale": "The method separates sun, sky, view and control, and tests room schemes and a finite canopy within bounded uncertainty."
     },
-    "155": {
+    "169": {
       "members": [
         "praxis_architecture_references_performance_comfort_multi_building_sun_change_height_position_and_resolution",
         "praxis_architecture_references_performance_comfort_multi_building_sun_combine_buildings_and_bound_the_result",
@@ -7311,23 +7465,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Multi-building direct-sun analysis",
       "rationale": "The method defines receivers, solids and times, combines shadows into intervals and tests sensitivity to position, height and resolution."
     },
-    "156": {
-      "members": [
-        "praxis_architecture_scripts_check_skill_orphan_table_rows",
-        "praxis_architecture_scripts_check_skill_orphan_table_rows_cells",
-        "praxis_architecture_scripts_check_skill_orphan_table_rows_header_at",
-        "praxis_architecture_scripts_check_skill_orphan_table_rows_outer_row",
-        "praxis_architecture_scripts_check_skill_rationale_88",
-        "praxis_architecture_scripts_test_check_skill_tablecontinuitytests",
-        "praxis_architecture_scripts_test_check_skill_tablecontinuitytests_test_blank_breaks_leave_provenance_rows_outside_table",
-        "praxis_architecture_scripts_test_check_skill_tablecontinuitytests_test_fenced_code_and_inline_code_are_not_orphans",
-        "praxis_architecture_scripts_test_check_skill_tablecontinuitytests_test_valid_separate_tables_and_prose",
-        "praxis_architecture_scripts_test_check_skill_tablecontinuitytests_test_validator_reports_file_and_actual_line"
-      ],
-      "label": "Markdown table continuity tests",
-      "rationale": "The architecture checker locates detached rows after blank lines. Tests cover valid separate tables, code examples and correct file and line reporting."
-    },
-    "157": {
+    "170": {
       "members": [
         "praxis_hvac_references_normative_ru_buildings_sp_117",
         "praxis_hvac_references_normative_ru_buildings_sp_118",
@@ -7343,7 +7481,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Russian HVAC catalog for public and tall buildings",
       "rationale": "The records cover public and administrative buildings, mixed-use and tall projects, shopping centers, data centers and radon protection."
     },
-    "158": {
+    "171": {
       "members": [
         "praxis_hvac_references_normative_ru_products_tr_004",
         "praxis_hvac_references_normative_ru_products_tr_010",
@@ -7359,23 +7497,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Technical regulations in the Russian HVAC catalog",
       "rationale": "The catalog groups technical regulation records for equipment and related product and safety requirements."
     },
-    "159": {
-      "members": [
-        "praxis_tooling_profiles_cli",
-        "praxis_tooling_profiles_cli_command_line_interface",
-        "praxis_tooling_profiles_cli_design_for_repeated_calls",
-        "praxis_tooling_profiles_mcp",
-        "praxis_tooling_profiles_mcp_enforce_the_advertised_contract",
-        "praxis_tooling_profiles_mcp_mcp_adapter",
-        "praxis_tooling_profiles_mcp_use_an_existing_server",
-        "praxis_tooling_profiles_python",
-        "praxis_tooling_profiles_python_python_profile",
-        "praxis_tooling_tests_readme"
-      ],
-      "label": "CLI, MCP and Python integration profiles",
-      "rationale": "The profiles address repeatable command invocation, advertised MCP contracts, existing servers and Python execution, with qualification tests referenced."
-    },
-    "160": {
+    "172": {
       "members": [
         "forma_pdf_scripts_modify",
         "forma_pdf_scripts_modify_fields",
@@ -7390,7 +7512,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "PDF form preflight and filling",
       "rationale": "The pypdf routines restrict form edits to supported text widgets. The fixture checks changed values, retained field attributes and the appearance of untouched fields."
     },
-    "161": {
+    "173": {
       "members": [
         "forma_pdf_scripts_modify_assemble",
         "forma_pdf_scripts_modify_rationale_38",
@@ -7405,7 +7527,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "PDF page assembly and revision tests",
       "rationale": "Assembly and save routines apply page selections, rotation, cropping and notes. Synthetic album tests check geometry and preserve full survey records for comparison."
     },
-    "162": {
+    "174": {
       "members": [
         "forma_pdf_scripts_sheets_compare",
         "forma_pdf_scripts_sheets_compare_fingerprint",
@@ -7418,9 +7540,9 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
         "forma_project_space_references_materials_validate_inputs_and_deduplicate"
       ],
       "label": "Material and sheet fingerprints",
-      "rationale": "Project-space uses a draft fingerprint for publication and retries. PDF comparison independently uses rendered pixels and words for sheet alignment. The shared term explains the inferred link."
+      "rationale": "Project-space binds draft publication and retries to a request fingerprint. PDF sheet alignment independently uses a pixel-and-word fingerprint unless verified sheet keys are supplied. These are separate uses, not a code dependency."
     },
-    "163": {
+    "175": {
       "members": [
         "forma_pptx_assets_presets_academic_adaptation",
         "forma_pptx_assets_presets_academic_composition",
@@ -7435,7 +7557,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "PowerPoint research briefings",
       "rationale": "The academic preset pairs a claim and estimate with one exhibit, keeps the source caption nearby and places sampling limits and caveats in notes."
     },
-    "164": {
+    "176": {
       "members": [
         "forma_pptx_assets_presets_corporate_adaptation",
         "forma_pptx_assets_presets_corporate_composition",
@@ -7450,7 +7572,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "PowerPoint decision briefings",
       "rationale": "The corporate preset leads with a finding, aligns two options against one criterion and uses color to distinguish the aggregate or next action."
     },
-    "165": {
+    "177": {
       "members": [
         "forma_pptx_assets_presets_minimal_adaptation",
         "forma_pptx_assets_presets_minimal_composition",
@@ -7465,7 +7587,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "PowerPoint single-measure comparisons",
       "rationale": "The minimal preset emphasizes one measure, uses direct labels and separates the finding, supporting basis and next action while retaining provenance."
     },
-    "166": {
+    "178": {
       "members": [
         "forma_pptx_assets_presets_technical_adaptation",
         "forma_pptx_assets_presets_technical_composition",
@@ -7480,7 +7602,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "PowerPoint engineering reviews",
       "rationale": "The technical preset traces a schedule total to branch values and a schematic, preserving branch IDs, units, revision and calculation boundaries."
     },
-    "167": {
+    "179": {
       "members": [
         "forma_revit_assets_blocks_core_bounded_graph_adaptation_and_limits",
         "forma_revit_assets_blocks_core_bounded_graph_bounded_graph_traversal_with_shared_ownership",
@@ -7495,7 +7617,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Bounded graph traversal in Revit",
       "rationale": "The block applies traversal limits and exclusions while preserving shared ownership, cycles and edge provenance."
     },
-    "168": {
+    "180": {
       "members": [
         "forma_revit_assets_blocks_core_clr_property_access_adaptation_and_limits",
         "forma_revit_assets_blocks_core_clr_property_access_check_coverage",
@@ -7510,7 +7632,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Explicit CLR property access in Revit",
       "rationale": "The block reads a property through its declared CLR type and distinguishes missing properties from getter failures."
     },
-    "169": {
+    "181": {
       "members": [
         "forma_revit_assets_blocks_core_element_identity_adaptation_and_limits",
         "forma_revit_assets_blocks_core_element_identity_check_coverage",
@@ -7525,7 +7647,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Exact Revit family and type matching",
       "rationale": "The read-only block compares native identities in one document. Offline cases distinguish a unique type from missing, duplicate or unreadable candidates."
     },
-    "170": {
+    "182": {
       "members": [
         "forma_revit_assets_blocks_core_transaction_receipt_adaptation_and_limits",
         "forma_revit_assets_blocks_core_transaction_receipt_check_coverage",
@@ -7540,7 +7662,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Revit native transaction receipts",
       "rationale": "The block combines preflight, native writes and readback and records dry-run, commit, rollback and failure outcomes."
     },
-    "171": {
+    "183": {
       "members": [
         "forma_revit_assets_blocks_mep_connector_size_signature_adaptation_and_limits",
         "forma_revit_assets_blocks_mep_connector_size_signature_canonical_connector_size_signatures",
@@ -7555,7 +7677,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Revit connector size signatures",
       "rationale": "The block normalizes round and rectangular connector sizes in millimetres with deterministic orientation, tolerance and ordering."
     },
-    "172": {
+    "184": {
       "members": [
         "forma_revit_assets_blocks_mep_host_cover_map_adaptation_and_limits",
         "forma_revit_assets_blocks_mep_host_cover_map_check_coverage",
@@ -7570,7 +7692,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Revit MEP insulation and lining mapping",
       "rationale": "The block maps actual covers to hosts and distinguishes missing type metadata from missing physical cover."
     },
-    "173": {
+    "185": {
       "members": [
         "forma_revit_assets_blocks_mep_insulation_workset_adaptation_and_limits",
         "forma_revit_assets_blocks_mep_insulation_workset_check_coverage",
@@ -7585,7 +7707,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Revit insulation workset correction",
       "rationale": "The block temporarily changes the host workset, regenerates and restores it, then verifies the host and insulation after commit."
     },
-    "174": {
+    "186": {
       "members": [
         "forma_revit_assets_blocks_mep_nested_hierarchy_adaptation_and_limits",
         "forma_revit_assets_blocks_mep_nested_hierarchy_check_coverage",
@@ -7600,52 +7722,37 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Revit nested family hierarchy",
       "rationale": "The block traces explicit roots while retaining multiple parents, cycles, reachability and missing elements within traversal limits."
     },
-    "175": {
+    "187": {
       "members": [
-        "forma_revit_assets_blocks_mep_reference_level_adaptation_and_limits",
-        "forma_revit_assets_blocks_mep_reference_level_change_reference_level_while_preserving_absolute_height",
-        "forma_revit_assets_blocks_mep_reference_level_check_coverage",
-        "forma_revit_assets_blocks_mep_reference_level_contents",
-        "forma_revit_assets_blocks_mep_reference_level_contract",
-        "forma_revit_assets_blocks_mep_reference_level_implementation",
-        "forma_revit_assets_blocks_mep_reference_level_inputs_and_outputs",
-        "forma_revit_assets_blocks_mep_reference_level_provenance",
-        "forma_revit_assets_blocks_mep_reference_level_purpose"
+        "forma_revit_assets_blocks_views_graphic_overrides_adaptation_and_limits",
+        "forma_revit_assets_blocks_views_graphic_overrides_check_coverage",
+        "forma_revit_assets_blocks_views_graphic_overrides_contents",
+        "forma_revit_assets_blocks_views_graphic_overrides_contract",
+        "forma_revit_assets_blocks_views_graphic_overrides_implementation",
+        "forma_revit_assets_blocks_views_graphic_overrides_inputs_and_outputs",
+        "forma_revit_assets_blocks_views_graphic_overrides_preserving_graphic_override_preparation",
+        "forma_revit_assets_blocks_views_graphic_overrides_provenance",
+        "forma_revit_assets_blocks_views_graphic_overrides_purpose"
       ],
-      "label": "Revit reference level and absolute height",
-      "rationale": "The block plans a level change from absolute insertion height and verifies height and identity when applying it."
+      "label": "Revit surface foreground override preparation",
+      "rationale": "The graphics block prepares overrides for explicit element identifiers and RGB values while preserving unrelated per-view settings; the caller applies changes and owns the transaction."
     },
-    "176": {
+    "188": {
       "members": [
-        "forma_revit_assets_blocks_views_annotation_state",
-        "forma_revit_assets_blocks_views_annotation_state_adaptation_and_limits",
-        "forma_revit_assets_blocks_views_annotation_state_check_coverage",
-        "forma_revit_assets_blocks_views_annotation_state_contract",
-        "forma_revit_assets_blocks_views_annotation_state_dependent_annotation_state",
-        "forma_revit_assets_blocks_views_annotation_state_implementation",
-        "forma_revit_assets_blocks_views_annotation_state_inputs_and_outputs",
-        "forma_revit_assets_blocks_views_annotation_state_provenance",
-        "forma_revit_assets_blocks_views_annotation_state_purpose"
+        "forma_revit_assets_blocks_views_stable_reference_preflight_adaptation_and_limits",
+        "forma_revit_assets_blocks_views_stable_reference_preflight_check_coverage",
+        "forma_revit_assets_blocks_views_stable_reference_preflight_contents",
+        "forma_revit_assets_blocks_views_stable_reference_preflight_contract",
+        "forma_revit_assets_blocks_views_stable_reference_preflight_implementation",
+        "forma_revit_assets_blocks_views_stable_reference_preflight_inputs_and_outputs",
+        "forma_revit_assets_blocks_views_stable_reference_preflight_provenance",
+        "forma_revit_assets_blocks_views_stable_reference_preflight_purpose",
+        "forma_revit_assets_blocks_views_stable_reference_preflight_scoped_stable_reference_preflight"
       ],
-      "label": "Revit annotation preservation",
-      "rationale": "The C# block compares tag targets, head positions and dimension references before and after a change. The coverage notes identify a dimension deletion and rollback scenario."
+      "label": "Scoped Revit stable reference preflight",
+      "rationale": "This block defines contract, inputs, implementation, adaptation limits and coverage for scoped stable reference checks."
     },
-    "177": {
-      "members": [
-        "forma_revit_assets_blocks_views_view_domain_adaptation_and_limits",
-        "forma_revit_assets_blocks_views_view_domain_check_coverage",
-        "forma_revit_assets_blocks_views_view_domain_contents",
-        "forma_revit_assets_blocks_views_view_domain_contract",
-        "forma_revit_assets_blocks_views_view_domain_explicit_view_domain_membership",
-        "forma_revit_assets_blocks_views_view_domain_implementation",
-        "forma_revit_assets_blocks_views_view_domain_inputs_and_outputs",
-        "forma_revit_assets_blocks_views_view_domain_provenance",
-        "forma_revit_assets_blocks_views_view_domain_purpose"
-      ],
-      "label": "Revit view-domain membership",
-      "rationale": "The block tests points against explicit polygon loops, including holes and disconnected regions."
-    },
-    "178": {
+    "189": {
       "members": [
         "forma_xlsx_assets_presets_academic_academic_research_data",
         "forma_xlsx_assets_presets_academic_adaptation",
@@ -7660,7 +7767,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Excel research observations",
       "rationale": "The academic preset preserves observation order, identifiers and missing values, separates derived statistics and ties displayed precision to source resolution."
     },
-    "179": {
+    "190": {
       "members": [
         "forma_xlsx_assets_presets_corporate_adaptation",
         "forma_xlsx_assets_presets_corporate_composition",
@@ -7675,7 +7782,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Excel management summaries",
       "rationale": "The corporate preset highlights a reconciled total for a specified period, states the comparison basis and preserves separate precision for ratios."
     },
-    "180": {
+    "191": {
       "members": [
         "forma_xlsx_assets_presets_minimal_adaptation",
         "forma_xlsx_assets_presets_minimal_composition",
@@ -7690,7 +7797,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Excel working tables",
       "rationale": "The minimal preset keeps totals outside sortable records and calls for checks of filters, new entries, export precision and printed legibility."
     },
-    "181": {
+    "192": {
       "members": [
         "forma_xlsx_assets_presets_technical_adaptation",
         "forma_xlsx_assets_presets_technical_composition",
@@ -7705,52 +7812,52 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Excel engineering calculations",
       "rationale": "The technical preset places inputs beside units and sources, separates factors from intermediate results and reconciles totals, charts and printed values after scale changes."
     },
-    "182": {
+    "193": {
       "members": [
-        "nexus_context_tools_graphify_export_compose_a_scoped_namespace_view",
-        "nexus_context_tools_graphify_export_compose_from_immutable_local_git_inputs",
-        "nexus_context_tools_graphify_export_contents",
-        "nexus_context_tools_graphify_export_graphify_export_and_namespace_interfaces",
-        "nexus_context_tools_graphify_export_html_and_report",
-        "nexus_context_tools_graphify_export_managed_separate_views",
-        "nexus_context_tools_graphify_export_optional_exporters",
-        "nexus_context_tools_graphify_export_source_ledger",
-        "nexus_context_tools_graphify_export_visual_encoding_and_annotation"
+        "nexus_context_operations_graphify_compatibility",
+        "nexus_context_operations_graphify_compatibility_assess_graphify_compatibility",
+        "nexus_context_operations_graphify_compatibility_conclude_with_current_rights",
+        "nexus_context_operations_graphify_compatibility_coverage_ceiling",
+        "nexus_context_operations_graphify_compatibility_native_roundtrip",
+        "nexus_context_operations_graphify_compatibility_proof_limits",
+        "nexus_context_operations_graphify_compatibility_qualified_verdict",
+        "nexus_context_operations_graphify_compatibility_recorded_input",
+        "nexus_context_operations_graphify_compatibility_select_checks_for_the_requested_guarantees"
       ],
-      "label": "Graphify exports and namespace views",
-      "rationale": "The export reference explains HTML and SVG encodings, separate output formats and composition of namespaced views from immutable Git inputs."
+      "label": "Graphify compatibility criteria",
+      "rationale": "The compatibility operation selects representative coverage and limit probes, native Linux/Windows transfer checks and evidence-qualified verdicts, distinguishing replay, active semantic reading and rendered-view observation."
     },
-    "183": {
+    "194": {
       "members": [
-        "nexus_context_tools_graphify_maintenance_assess_a_previous_immutable_generation",
-        "nexus_context_tools_graphify_maintenance_contents",
-        "nexus_context_tools_graphify_maintenance_graphify_maintenance_and_publication_interfaces",
-        "nexus_context_tools_graphify_maintenance_input_identity_and_reuse_assessment",
-        "nexus_context_tools_graphify_maintenance_portable_state_and_validation_api",
-        "nexus_context_tools_graphify_maintenance_prepare_exact_inputs_for_publication",
-        "nexus_context_tools_graphify_maintenance_publish_a_validated_trio_from_an_isolated_clone",
-        "nexus_context_tools_graphify_maintenance_sealing_and_publication_model",
-        "nexus_context_tools_graphify_maintenance_source_ledger"
+        "nexus_methodology_operations_investigate",
+        "nexus_methodology_references_experiments",
+        "nexus_methodology_references_models",
+        "nexus_methodology_skill",
+        "nexus_methodology_skill_cloud_inventory_boundary",
+        "nexus_methodology_skill_investigation_outputs",
+        "nexus_methodology_skill_migration_grant",
+        "nexus_methodology_skill_migration_stages",
+        "nexus_methodology_skill_numerical_credibility"
       ],
-      "label": "Graphify reuse and publication",
-      "rationale": "The maintenance reference connects portable validation state and input identity to reuse decisions, sealing the three artifacts and publishing exact bytes from an isolated clone."
+      "label": "Methodology investigation and evidence controls",
+      "rationale": "Methodology routes diagnosis, comparison and evaluation, separates inventory and authorized migration, and sets reproducible experiment/model verification and distinct authorization for local cloud materialization."
     },
-    "184": {
+    "195": {
       "members": [
-        "nexus_orchestration_tests_test_harness_pools_harnesspooltest",
-        "nexus_orchestration_tests_test_harness_pools_harnesspooltest_check_payload",
-        "nexus_orchestration_tests_test_harness_pools_harnesspooltest_check_payload_receive",
-        "nexus_orchestration_tests_test_harness_pools_harnesspooltest_test_caller_ceiling_matrix",
-        "nexus_orchestration_tests_test_harness_pools_harnesspooltest_test_codex_roles",
-        "nexus_orchestration_tests_test_harness_pools_harnesspooltest_test_hermes_responses_payload",
-        "nexus_orchestration_tests_test_harness_pools_harnesspooltest_test_hermes_routes",
-        "nexus_orchestration_tests_test_harness_pools_hermes_map",
-        "yaml"
+        "nexus_orchestration_tests_inputs_hermes_c27",
+        "nexus_orchestration_tests_inputs_hermes_c28",
+        "nexus_orchestration_tests_inputs_hermes_c29",
+        "nexus_orchestration_tests_inputs_hermes_c30",
+        "nexus_orchestration_tests_inputs_hermes_c31",
+        "nexus_orchestration_tests_inputs_hermes_c39",
+        "nexus_orchestration_tests_inputs_hermes_c40",
+        "nexus_orchestration_tests_inputs_hermes_c41",
+        "nexus_orchestration_tests_inputs_hermes_hermes_raw_cases"
       ],
-      "label": "Codex and Hermes model routing tests",
-      "rationale": "HarnessPoolTest reads role definitions and YAML routes, checks model eligibility by caller and inspects the selected model and effort in mocked Responses requests."
+      "label": "Hermes specialist delegation and source-sharing cases",
+      "rationale": "Hermes raw scenarios distinguish specialist and arbiter scope, local children from addressable working chats, sharing grants, recovery and continuation, peer routing, direct intake and later corrections. They specify cases rather than execution results."
     },
-    "185": {
+    "196": {
       "members": [
         "praxis_architecture_references_composition_facade_panel_and_joint_budget_carry_the_budget_through_the_junction",
         "praxis_architecture_references_composition_facade_panel_and_joint_budget_compare_repairs_at_the_actual_interface",
@@ -7765,7 +7872,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Facade panel, joint and opening budget",
       "rationale": "The method protects the occupied opening, carries dimensions through the junction, and tests installation error and movement separately."
     },
-    "186": {
+    "197": {
       "members": [
         "praxis_architecture_references_construction_structure_roof_and_span_choose_a_spanning_mechanism_and_its_boundaries",
         "praxis_architecture_references_construction_structure_roof_and_span_choose_where_the_thermal_boundary_follows_the_roof",
@@ -7780,7 +7887,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Roof span, structure and enclosure",
       "rationale": "The method coordinates spanning mechanisms, ridge support, three-dimensional stability, roof drainage and the thermal boundary."
     },
-    "187": {
+    "198": {
       "members": [
         "praxis_architecture_references_context_urban_vehicle_and_parking_geometry_carry_the_route_through_servicing_and_section",
         "praxis_architecture_references_context_urban_vehicle_and_parking_geometry_changed_vehicle_and_entry",
@@ -7795,7 +7902,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Vehicle movement and parking geometry",
       "rationale": "The method constructs a parking module and checks vehicle motion, access, servicing, and section through changed conditions."
     },
-    "188": {
+    "199": {
       "members": [
         "praxis_architecture_references_methods_comparison_check_adjacency_and_access_as_separate_relationships",
         "praxis_architecture_references_methods_comparison_compare_options_consistently",
@@ -7810,7 +7917,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Architectural option comparison",
       "rationale": "The guide frames a decision, screens data, separates adjacency from access, and compares alternatives with sensitivity and reproducibility checks."
     },
-    "189": {
+    "200": {
       "members": [
         "praxis_architecture_references_normative_ru_routes_contents",
         "praxis_architecture_references_normative_ru_routes_documentation",
@@ -7825,7 +7932,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Russian normative routes by architecture task",
       "rationale": "The routes organize record selection by work stage, territory, use, existing premises, safety, environment and documentation."
     },
-    "190": {
+    "201": {
       "members": [
         "praxis_architecture_references_performance_comfort_natural_exhaust_topology_architectural_topology_of_natural_exhaust",
         "praxis_architecture_references_performance_comfort_natural_exhaust_topology_broken_transfer_cross_connection_and_changed_floor_count",
@@ -7840,7 +7947,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Natural exhaust topology",
       "rationale": "The method traces supply, transfer and extract chains, reserves shaft and roof interfaces, and tests reversals and cross-connections."
     },
-    "191": {
+    "202": {
       "members": [
         "praxis_architecture_references_typologies_exhibition_choose_an_object_specific_light_and_enclosure_response",
         "praxis_architecture_references_typologies_exhibition_construct_viewing_and_sequence",
@@ -7855,7 +7962,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Exhibition planning and object replacement",
       "rationale": "The method coordinates exhibits, audiences, viewing sequences, object-specific lighting and full replacement access."
     },
-    "192": {
+    "203": {
       "members": [
         "praxis_architecture_references_typologies_housing_access_and_court_choose_a_dwelling_and_access_family_together",
         "praxis_architecture_references_typologies_housing_access_and_court_connect_home_court_and_servicing",
@@ -7870,7 +7977,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Housing access and court planning",
       "rationale": "The method develops dwelling and access types together and connects internal use, the court and servicing."
     },
-    "193": {
+    "204": {
       "members": [
         "praxis_architecture_references_typologies_housing_section_variants_carry_wet_rooms_shafts_and_ground_through_levels",
         "praxis_architecture_references_typologies_housing_section_variants_common_fitted_unit_and_regular_section",
@@ -7885,7 +7992,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Residential section variants",
       "rationale": "The method transforms regular sections into turning or end variants and checks wet rooms, shafts, ground and reconnected interfaces."
     },
-    "194": {
+    "205": {
       "members": [
         "praxis_architecture_sources_index_contents",
         "praxis_architecture_sources_index_locality_and_necessary_external_evidence",
@@ -7900,7 +8007,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Architecture source roles and authority",
       "rationale": "The register distinguishes original synthesis, recovered methods, normative evidence and external technical sources by role and locality."
     },
-    "195": {
+    "206": {
       "members": [
         "praxis_architecture_third_party_notices_applied_site_guidance",
         "praxis_architecture_third_party_notices_claude_skills_for_computational_designers",
@@ -7915,7 +8022,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Architecture third-party notices",
       "rationale": "Notices record attribution and source families for design packs, architectural literature, site, housing, solar, volume and exhibition material."
     },
-    "196": {
+    "207": {
       "members": [
         "praxis_hvac_references_normative_ru_buildings_sp_257",
         "praxis_hvac_references_normative_ru_buildings_sp_376",
@@ -7930,36 +8037,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Russian HVAC catalog for housing and accommodation",
       "rationale": "Records cover apartment and single-family housing, rentals, temporary accommodation, dormitories and hotels within the building catalog."
     },
-    "197": {
-      "members": [
-        "praxis_hvac_references_requirements_check_an_air_requirement",
-        "praxis_hvac_references_requirements_choose_the_text",
-        "praxis_hvac_references_requirements_extended_reading_when_available",
-        "praxis_hvac_references_requirements_identify_the_governing_basis",
-        "praxis_hvac_references_requirements_read_and_cite",
-        "praxis_hvac_references_requirements_selecting_hvac_requirements",
-        "praxis_hvac_references_requirements_statutum_for_hvac_decisions",
-        "praxis_hvac_references_requirements_turn_a_provision_into_a_check",
-        "praxis_hvac_references_requirements_worked_selection"
-      ],
-      "label": "HVAC requirement selection and verification",
-      "rationale": "The method identifies governing authority, selects and cites exact text, then turns the applicable provision into an engineering check."
-    },
-    "198": {
-      "members": [
-        "agents_integration",
-        "agents_reuse_and_freshness",
-        "agents_skill_composition",
-        "agents_skills",
-        "agents_templates",
-        "agents_usage",
-        "agents_verification_material",
-        "agents_working_on_skills_itself"
-      ],
-      "label": "Skills selection and integration rules",
-      "rationale": "The root instructions cover project and standalone selection, reuse of current instructions, skill composition, evidence retention and adaptation of templates for other projects."
-    },
-    "199": {
+    "208": {
       "members": [
         "forma_docx_references_design_system_color_and_printing",
         "forma_docx_references_design_system_design_system",
@@ -7973,7 +8051,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Word design selection and typography",
       "rationale": "The design reference compares four presets and maps text and page roles to typography, available fonts, glyph checks and grayscale print contrast."
     },
-    "200": {
+    "209": {
       "members": [
         "forma_docx_references_page_composition_budget_the_page",
         "forma_docx_references_page_composition_density",
@@ -7987,7 +8065,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Word pagination and layout repair",
       "rationale": "The page guide budgets usable space and corrects stranded headings, clipped cells and misplaced captions while preserving reading order, source coverage and image legibility."
     },
-    "201": {
+    "210": {
       "members": [
         "forma_revit_assets_blocks_core_checked_model_edit_adaptation_and_limits",
         "forma_revit_assets_blocks_core_checked_model_edit_check_coverage",
@@ -8001,7 +8079,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Revit checked edits and rollback",
       "rationale": "The block verifies a child transaction inside a transaction group and checks original state after dry-run rollback."
     },
-    "202": {
+    "211": {
       "members": [
         "forma_revit_assets_blocks_core_joint_check_adaptation_and_limits",
         "forma_revit_assets_blocks_core_joint_check_check_coverage",
@@ -8015,7 +8093,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Revit physical port and joint checks",
       "rationale": "The block checks a port against expected state or verifies the geometry of a physical pair."
     },
-    "203": {
+    "212": {
       "members": [
         "forma_revit_assets_blocks_core_parameter_access_adaptation_and_limits",
         "forma_revit_assets_blocks_core_parameter_access_check_coverage",
@@ -8029,7 +8107,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Verified Revit parameter writes",
       "rationale": "The block resolves a unique instance or type parameter, prepares a typed change and checks the result inside a caller-owned transaction. Offline tests cover units and invalid inputs."
     },
-    "204": {
+    "213": {
       "members": [
         "forma_revit_assets_blocks_core_parameter_access_inputs_and_outputs",
         "praxis_tooling_tests_test_records_interfaces",
@@ -8043,7 +8121,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Record interface readback tests",
       "rationale": "The tooling tests query SQLite to check CLI and MCP effects, contention and restart behavior. The Revit parameter result field readback shares the helper name but has a separate contract."
     },
-    "205": {
+    "214": {
       "members": [
         "forma_revit_assets_blocks_core_physical_connectors_adaptation_and_limits",
         "forma_revit_assets_blocks_core_physical_connectors_check_coverage",
@@ -8057,7 +8135,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Revit verified HVAC topology",
       "rationale": "The block captures physical ports and reciprocal joints, then uses declared internal passages to build a traversable network."
     },
-    "206": {
+    "215": {
       "members": [
         "forma_revit_assets_blocks_core_physical_hvac_adaptation_and_limits",
         "forma_revit_assets_blocks_core_physical_hvac_check_coverage",
@@ -8071,7 +8149,21 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Revit HVAC connector access",
       "rationale": "The block locates physical connectors and their pairs, including end ports by point and rectangular cross-sections."
     },
-    "207": {
+    "216": {
+      "members": [
+        "forma_revit_assets_blocks_core_port_snapshot_adaptation_and_limits",
+        "forma_revit_assets_blocks_core_port_snapshot_check_coverage",
+        "forma_revit_assets_blocks_core_port_snapshot_contract",
+        "forma_revit_assets_blocks_core_port_snapshot_implementation",
+        "forma_revit_assets_blocks_core_port_snapshot_inputs_and_outputs",
+        "forma_revit_assets_blocks_core_port_snapshot_physical_port_snapshot",
+        "forma_revit_assets_blocks_core_port_snapshot_provenance",
+        "forma_revit_assets_blocks_core_port_snapshot_purpose"
+      ],
+      "label": "Revit physical port snapshots",
+      "rationale": "The block groups the port-snapshot contract, input and output, implementation, adaptation limits, provenance and coverage."
+    },
+    "217": {
       "members": [
         "forma_revit_assets_blocks_mep_fitting_check_adaptation_and_limits",
         "forma_revit_assets_blocks_mep_fitting_check_check_coverage",
@@ -8085,7 +8177,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Revit fitting verification",
       "rationale": "The block checks an installed fitting separately from the outer duct ends."
     },
-    "208": {
+    "218": {
       "members": [
         "forma_revit_assets_blocks_mep_takeoff_geometry_adaptation_and_limits",
         "forma_revit_assets_blocks_mep_takeoff_geometry_check_coverage",
@@ -8099,7 +8191,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Revit takeoff alignment and location",
       "rationale": "The block locates a perpendicular approach and verifies the resulting takeoff."
     },
-    "209": {
+    "219": {
       "members": [
         "forma_revit_assets_blocks_mep_terminal_attachment_adaptation_and_limits",
         "forma_revit_assets_blocks_mep_terminal_attachment_check_coverage",
@@ -8113,7 +8205,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Revit direct duct attachment",
       "rationale": "The block inspects or restores the physical attachment of a terminal to a duct."
     },
-    "210": {
+    "220": {
       "members": [
         "forma_revit_references_native_smoke_add_a_native_smoke_scenario",
         "forma_revit_references_native_smoke_baseline_fixture",
@@ -8127,7 +8219,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Native Revit C# fixtures",
       "rationale": "The guide defines compatibility, block composition and fixtures for fixed joints and direct attachment of a terminal to a round duct."
     },
-    "211": {
+    "221": {
       "members": [
         "forma_revit_references_runtime_clr_property_binding_and_inheritance",
         "forma_revit_references_runtime_compatibility",
@@ -8141,7 +8233,21 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Revit runtime and API compatibility",
       "rationale": "The reference covers host adapters, release-specific APIs, CLR binding and evidence for an execution profile."
     },
-    "212": {
+    "222": {
+      "members": [
+        "forma_revit_scripts_test_core_blocks_coretests_test_commit_finalizer_status_is_not_assumed",
+        "forma_revit_scripts_test_core_blocks_coretests_test_commit_finalizer_status_is_not_assumed_commit",
+        "forma_revit_scripts_test_core_blocks_coretests_test_commit_finalizer_status_is_not_assumed_dispose",
+        "forma_revit_scripts_test_core_blocks_coretests_test_commit_finalizer_status_is_not_assumed_getfailurehandlingoptions",
+        "forma_revit_scripts_test_core_blocks_coretests_test_commit_finalizer_status_is_not_assumed_getstatus",
+        "forma_revit_scripts_test_core_blocks_coretests_test_commit_finalizer_status_is_not_assumed_init",
+        "forma_revit_scripts_test_core_blocks_coretests_test_commit_finalizer_status_is_not_assumed_setfailurehandlingoptions",
+        "forma_revit_scripts_test_core_blocks_coretests_test_commit_finalizer_status_is_not_assumed_start"
+      ],
+      "label": "Revit commit finalizer status test",
+      "rationale": "The test double exposes commit/status and failure-handling methods. The named test checks that finalizer success is not assumed."
+    },
+    "223": {
       "members": [
         "forma_revit_scripts_test_core_blocks_coretests_test_failed_rollback_retains_transaction_and_statuses",
         "forma_revit_scripts_test_core_blocks_coretests_test_failed_rollback_retains_transaction_and_statuses_dispose",
@@ -8155,7 +8261,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Revit failed rollback receipt test",
       "rationale": "The mock exercises rollback failure and checks retention of the transaction object and its status evidence."
     },
-    "213": {
+    "224": {
       "members": [
         "forma_revit_scripts_test_view_blocks_ref",
         "forma_revit_scripts_test_view_blocks_ref_createreferenceinlink",
@@ -8169,7 +8275,21 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Revit reference preflight tests",
       "rationale": "Mock references exercise host and linked element resolution, unloaded links, missing transforms and the distinction between invalid references and unsuitable geometry."
     },
-    "214": {
+    "225": {
+      "members": [
+        "nexus_context_tools_graphify_maintenance_assess_a_previous_immutable_generation",
+        "nexus_context_tools_graphify_maintenance_contents",
+        "nexus_context_tools_graphify_maintenance_graphify_maintenance_and_publication_interfaces",
+        "nexus_context_tools_graphify_maintenance_portable_state_and_validation_api",
+        "nexus_context_tools_graphify_maintenance_prepare_exact_inputs_for_publication",
+        "nexus_context_tools_graphify_maintenance_publish_a_validated_trio_from_an_isolated_clone",
+        "nexus_context_tools_graphify_maintenance_sealing_and_publication_model",
+        "nexus_context_tools_graphify_maintenance_source_ledger"
+      ],
+      "label": "Graph maintenance and Git publication procedure",
+      "rationale": "Maintenance sections route previous-generation assessment, portable-state validation, exact-input preparation, coherent trio sealing and isolated-clone publication."
+    },
+    "226": {
       "members": [
         "nexus_methodology_references_experiments_comparing_revisions_of_a_working_method",
         "nexus_methodology_references_experiments_design_the_smallest_discriminating_check",
@@ -8183,7 +8303,21 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Experiment design and evidence",
       "rationale": "The reference establishes the current method, chooses a discriminating check, prepares reproducible execution and verifies data before interpretation."
     },
-    "215": {
+    "227": {
+      "members": [
+        "nexus_orchestration_tests_inputs_scenarios_o1",
+        "nexus_orchestration_tests_inputs_scenarios_o2",
+        "nexus_orchestration_tests_inputs_scenarios_o3",
+        "nexus_orchestration_tests_inputs_scenarios_o4",
+        "nexus_orchestration_tests_inputs_scenarios_o5",
+        "nexus_orchestration_tests_inputs_scenarios_o6",
+        "nexus_orchestration_tests_inputs_scenarios_o7",
+        "nexus_orchestration_tests_inputs_scenarios_working_chat_decisions"
+      ],
+      "label": "Hermes working-chat lifecycle scenarios",
+      "rationale": "The working-chat cases address user appointment, limits, uncertain creation and retry, scoped downstream appointment, archival and continued allowance, dependencies, corrected data, route selection and collecting existing results."
+    },
+    "228": {
       "members": [
         "nexus_workflow_templates_assignment_boundary",
         "nexus_workflow_templates_assignment_execution_correction_task_subtask_pass_contribution",
@@ -8197,7 +8331,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Workflow assignment template",
       "rationale": "The template specifies work boundaries, sources, prerequisites, findings, responsibility, return and verification for an execution or correction."
     },
-    "216": {
+    "229": {
       "members": [
         "nexus_workflow_templates_project",
         "nexus_workflow_templates_project_checkpoints_and_records",
@@ -8211,7 +8345,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Workflow project template",
       "rationale": "The template records project goal, scope, results, ownership, checkpoints and task sources."
     },
-    "217": {
+    "230": {
       "members": [
         "praxis_architecture_references_construction_materials_timber_and_joints_choose_support_topology_and_visible_expression_together",
         "praxis_architecture_references_construction_materials_timber_and_joints_contents",
@@ -8225,7 +8359,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Timber joints and weathering",
       "rationale": "The method coordinates support, grain and differential movement, protects exposed ends and reserves assembly and replacement access."
     },
-    "218": {
+    "231": {
       "members": [
         "praxis_architecture_references_construction_structure_frame_and_core_carry_core_routes_and_support_through_every_level",
         "praxis_architecture_references_construction_structure_frame_and_core_choose_frame_and_stability_action_with_the_plan",
@@ -8239,7 +8373,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Frame and vertical core coordination",
       "rationale": "The method ties support and stability to the plan, separates coordination pitch from clearance, and routes equipment and access across floors."
     },
-    "219": {
+    "232": {
       "members": [
         "praxis_architecture_references_construction_structure_walls_floors_openings_contents",
         "praxis_architecture_references_construction_structure_walls_floors_openings_develop_a_wall_opening_as_support_and_use",
@@ -8253,7 +8387,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Walls, floors and structural openings",
       "rationale": "The method links wall roles to floor direction, resolves support at openings and accommodates differential movement."
     },
-    "220": {
+    "233": {
       "members": [
         "praxis_architecture_references_program_building_volume_building_volume_boundary_solids_and_reconciliation",
         "praxis_architecture_references_program_building_volume_change_the_height_or_boundary",
@@ -8267,7 +8401,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Building volume and boundary reconciliation",
       "rationale": "The method selects the volume definition, builds nonoverlapping solids and tests mixed roofs, wings, basements and open courts."
     },
-    "221": {
+    "234": {
       "members": [
         "praxis_architecture_references_space_planning_spatial_relationships_choose_how_spaces_meet",
         "praxis_architecture_references_space_planning_spatial_relationships_compose_for_the_actual_approach_and_sequence",
@@ -8281,7 +8415,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Spatial relationships and movement",
       "rationale": "The method compares how spaces meet, places movement relative to occupied space and gives linking spaces a defined program and boundary."
     },
-    "222": {
+    "235": {
       "members": [
         "praxis_hvac_references_delivery_calculation_record",
         "praxis_hvac_references_delivery_commissioning_and_handover",
@@ -8295,7 +8429,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "HVAC engineering records and handover",
       "rationale": "The reference relates calculation records, drawings, schedules and interface assignments to review, revision, commissioning and handover."
     },
-    "223": {
+    "236": {
       "members": [
         "praxis_hvac_references_installation_access_and_replacement",
         "praxis_hvac_references_installation_bounded_revision",
@@ -8309,7 +8443,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "HVAC physical coordination and revisions",
       "rationale": "The reference addresses equipment and route placement, openings, insulation, drainage, access and replacement in bounded revisions."
     },
-    "224": {
+    "237": {
       "members": [
         "praxis_hvac_references_networks_air_and_water_distribution_networks",
         "praxis_hvac_references_networks_balancing",
@@ -8323,7 +8457,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "HVAC air and water distribution networks",
       "rationale": "The method connects section and junction losses, parallel paths and balancing to fan and pump selection and valve iteration."
     },
-    "225": {
+    "238": {
       "members": [
         "praxis_tooling_tests_test_effects",
         "praxis_tooling_tests_test_effects_check_move",
@@ -8337,7 +8471,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Visible PDF effect test",
       "rationale": "The synthetic fixture checks a moved mark at two render scales, verifies a fixed control and detects a stale substitute."
     },
-    "226": {
+    "239": {
       "members": [
         "forma_docx_references_templates_and_editing_content_mapping",
         "forma_docx_references_templates_and_editing_facts_versus_design",
@@ -8350,7 +8484,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Word templates and existing document editing",
       "rationale": "The reference selects an edit route through inspection and preserves facts, content mappings, styles and complex structures."
     },
-    "227": {
+    "240": {
       "members": [
         "forma_docx_references_visual_qa_content_gate",
         "forma_docx_references_visual_qa_inspect_all_latest_pages",
@@ -8363,7 +8497,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Word visual acceptance",
       "rationale": "The gates cover structure, content, every rendered page and template trials."
     },
-    "228": {
+    "241": {
       "members": [
         "forma_revit_references_installation_and_joints_continuous_duct_runs",
         "forma_revit_references_installation_and_joints_direct_air_terminals_on_round_ducts",
@@ -8376,7 +8510,33 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Revit MEP installation and joints",
       "rationale": "The reference covers duct runs, fitting installation, external joints, takeoff alignment, size groups and direct terminal attachment."
     },
-    "229": {
+    "242": {
+      "members": [
+        "forma_revit_scripts_test_composition_parametercompositiontests",
+        "forma_revit_scripts_test_composition_parametercompositiontests_setup",
+        "forma_revit_scripts_test_composition_parametercompositiontests_test_exact_native_element_id_and_failed_setter_result",
+        "forma_revit_scripts_test_composition_parametercompositiontests_test_exact_native_element_id_and_failed_setter_result_init",
+        "forma_revit_scripts_test_composition_parametercompositiontests_test_exact_native_element_id_and_failed_setter_result_integervalue",
+        "forma_revit_scripts_test_composition_parametercompositiontests_test_exact_native_element_id_and_failed_setter_result_reject_after_setting",
+        "forma_revit_scripts_test_composition_parametercompositiontests_test_stale_value_and_rebound_type_do_not_call_setter"
+      ],
+      "label": "Revit parameter composition tests",
+      "rationale": "The offline tests cover native ElementId semantics, rejected setters and refusal to mutate on stale values or rebound types."
+    },
+    "243": {
+      "members": [
+        "forma_revit_scripts_test_mep_blocks_doc",
+        "forma_revit_scripts_test_mep_blocks_doc_getelement",
+        "forma_revit_scripts_test_mep_blocks_doc_regenerate",
+        "forma_revit_scripts_test_mep_blocks_failureandscopetests_setup",
+        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_different_document_with_same_project_uid_rejected",
+        "forma_revit_scripts_test_mep_blocks_failureandscopetests_test_foreign_level_rejected_during_plan",
+        "forma_revit_scripts_test_mep_blocks_referenceleveltests_setup"
+      ],
+      "label": "Revit document identity and foreign-scope rejection tests",
+      "rationale": "The document test double and scope cases address foreign documents with the same project identifier and rejection of foreign levels during scope-bound execution."
+    },
+    "244": {
       "members": [
         "forma_revit_scripts_test_mep_blocks_referenceleveltests",
         "forma_revit_scripts_test_mep_blocks_referenceleveltests_plan",
@@ -8389,7 +8549,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Revit reference-level execution tests",
       "rationale": "The fixtures exercise dry runs, missing transactions, successful changes, incompatible or stale inputs and rollback after an unexpected height change."
     },
-    "230": {
+    "245": {
       "members": [
         "github_workflows_context_graph_stage_steps",
         "github_workflows_context_graph_steps_id",
@@ -8402,20 +8562,20 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Graph staging workflow steps",
       "rationale": "The workflow steps select and check out inputs, run the managed Graphify refresh and upload staged evidence under declared conditions."
     },
-    "231": {
+    "246": {
       "members": [
-        "nexus_context_tools_graphify_linux_build_a_project_graph_on_linux_or_a_cloud_worker",
-        "nexus_context_tools_graphify_linux_build_and_read_in_one_linux_session",
-        "nexus_context_tools_graphify_linux_contents",
-        "nexus_context_tools_graphify_linux_github_actions",
-        "nexus_context_tools_graphify_linux_prepare_the_host_and_choose_the_target",
-        "nexus_context_tools_graphify_linux_retain_the_result_and_repeat_work",
-        "nexus_context_tools_graphify_linux_select_a_bounded_project_policy"
+        "nexus_context_tools_context_graph_directed_path",
+        "nexus_context_tools_context_graph_directed_route_limit",
+        "nexus_context_tools_test_graphify_run_nativepathtests",
+        "nexus_context_tools_test_graphify_run_nativepathtests_test_exact_ids_win_over_labels_and_source_paths",
+        "nexus_context_tools_test_graphify_run_nativepathtests_test_exact_route_matches_native_hop_and_confidence_semantics",
+        "nexus_context_tools_test_graphify_run_nativepathtests_test_no_path_label_is_not_a_native_success_header",
+        "nexus_context_tools_test_graphify_run_nativepathtests_test_query_source_extraction_has_no_unbound_namespace"
       ],
-      "label": "Linux graph preparation and reuse",
-      "rationale": "The guide connects host selection and policy with building, reading and retaining a generation."
+      "label": "Directed Graphify paths and route regression checks",
+      "rationale": "The context_graph function reports bounded directed shortest paths with an eight-hop limit. Native-path tests exercise ID precedence, evidence and confidence rendering, and absent-path handling."
     },
-    "232": {
+    "247": {
       "members": [
         "nexus_context_tools_refresh_context_graph_baseline_continuity",
         "nexus_context_tools_refresh_context_graph_community_handoff",
@@ -8428,7 +8588,20 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Graph refresh checkpoints",
       "rationale": "The refresh function separates early return, structural receipts, semantic plans, interpretation and final checks."
     },
-    "233": {
+    "248": {
+      "members": [
+        "nexus_methodology_templates_result_template",
+        "nexus_methodology_templates_result_template_basis",
+        "nexus_methodology_templates_result_template_conclusion_on_the_question",
+        "nexus_methodology_templates_result_template_credibility",
+        "nexus_methodology_templates_result_template_further_action",
+        "nexus_methodology_templates_result_template_observations",
+        "nexus_methodology_templates_result_template_result_check_id_name"
+      ],
+      "label": "Methodology result template",
+      "rationale": "The template structures a bounded result around its basis, observations, conclusion, credibility and follow-up."
+    },
+    "249": {
       "members": [
         "nexus_orchestration_references_hermes_profile_choose_the_hermes_route",
         "nexus_orchestration_references_hermes_profile_context_and_evidence",
@@ -8441,7 +8614,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Hermes execution profiles and working chats",
       "rationale": "The profile describes route choice, installation or repair, same-profile minions, and context and evidence for specialists."
     },
-    "234": {
+    "250": {
       "members": [
         "nexus_workflow_references_linear_execution_apply_a_change",
         "nexus_workflow_references_linear_execution_automatic_effects",
@@ -8454,7 +8627,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Linear execution and responsibility",
       "rationale": "The reference reads the team workflow before changes and accounts for dependencies, issue defaults, automatic effects and owner action."
     },
-    "235": {
+    "251": {
       "members": [
         "praxis_architecture_assets_studies_quarter_massing_comparison_a_three_corner_buildings",
         "praxis_architecture_assets_studies_quarter_massing_comparison_b_six_straight_buildings",
@@ -8467,7 +8640,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Quarter massing comparison",
       "rationale": "The study compares three corner buildings with six straight buildings on a shared area and footprint basis and tests changed conditions."
     },
-    "236": {
+    "252": {
       "members": [
         "praxis_architecture_assets_styles_art_nouveau_casa_batllo_analysis_a_small_changed_brief",
         "praxis_architecture_assets_styles_art_nouveau_casa_batllo_analysis_casa_batlló_adapting_a_house_through_space_and_craft",
@@ -8480,7 +8653,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Casa Batlló architectural analysis",
       "rationale": "The case connects inspected evidence and historical classification to spatial and craft mechanisms and tests their use under a changed brief."
     },
-    "237": {
+    "253": {
       "members": [
         "praxis_architecture_assets_styles_baroque_san_carlo_alle_quattro_fontane_analysis_a_small_changed_brief",
         "praxis_architecture_assets_styles_baroque_san_carlo_alle_quattro_fontane_analysis_contents",
@@ -8493,7 +8666,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "San Carlo alle Quattro Fontane architectural analysis",
       "rationale": "The case separates inspected findings and historical limits from rival interpretations and a changed-brief exercise."
     },
-    "238": {
+    "254": {
       "members": [
         "praxis_architecture_assets_styles_classical_pantheon_analysis_architectural_interpretation",
         "praxis_architecture_assets_styles_classical_pantheon_analysis_arrangement_observed_in_the_inspected_representations",
@@ -8506,7 +8679,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Pantheon architectural analysis",
       "rationale": "The case studies a directed threshold and central room and documents transfer, a failed variant and its correction."
     },
-    "239": {
+    "255": {
       "members": [
         "praxis_architecture_assets_styles_renaissance_villa_rotonda_analysis_architectural_interpretation",
         "praxis_architecture_assets_styles_renaissance_villa_rotonda_analysis_arrangement_observed_and_reported",
@@ -8519,7 +8692,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Villa La Rotonda architectural analysis",
       "rationale": "The case studies a shared center and differentiated edges and traces a changed-brief transfer through failure and correction."
     },
-    "240": {
+    "256": {
       "members": [
         "praxis_architecture_references_composition_styles_precedent_transfer_compare_directions_through_the_same_brief",
         "praxis_architecture_references_composition_styles_precedent_transfer_contents",
@@ -8532,7 +8705,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Architectural style and precedent transfer",
       "rationale": "The method reads the object before classification, distinguishes variants, and transfers mechanisms through a common or changed brief."
     },
-    "241": {
+    "257": {
       "members": [
         "praxis_architecture_references_construction_existing_adaptation_choose_retain_repair_or_replace_against_the_changed_use",
         "praxis_architecture_references_construction_existing_adaptation_connect_replacement_work_to_the_actual_retained_substrate",
@@ -8545,7 +8718,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Adaptation of existing buildings",
       "rationale": "The method turns a partial survey into conditional decisions, connects new work to retained fabric, and checks usable states during occupied work."
     },
-    "242": {
+    "258": {
       "members": [
         "praxis_architecture_references_construction_structure_ground_and_basement_contents",
         "praxis_architecture_references_construction_structure_ground_and_basement_decide_what_actually_needs_to_be_below_ground",
@@ -8558,7 +8731,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Basements and neighboring ground support",
       "rationale": "The method separates support, soil retention and water control and tracks below-ground decisions into neighboring construction."
     },
-    "243": {
+    "259": {
       "members": [
         "praxis_architecture_references_context_site_site_and_context_choose_how_the_building_meets_its_edges",
         "praxis_architecture_references_context_site_site_and_context_compose_entrance_threshold_and_outdoor_room",
@@ -8571,7 +8744,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Architectural site and context",
       "rationale": "The method translates topography, climate, parcel edges and servicing into entrances, thresholds, outdoor rooms and section decisions."
     },
-    "244": {
+    "260": {
       "members": [
         "praxis_architecture_references_program_area_to_massing_allocate_housing_area_to_footprints_and_storeys",
         "praxis_architecture_references_program_area_to_massing_allocate_length_and_storeys",
@@ -8584,7 +8757,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Housing area and massing allocation",
       "rationale": "The method sets an area target, allocates footprint and storeys, and tests mixed heights against section evidence."
     },
-    "245": {
+    "261": {
       "members": [
         "praxis_architecture_references_space_planning_occupied_state_fit_contents",
         "praxis_architecture_references_space_planning_occupied_state_fit_correct_an_l_shaped_studio_without_borrowing_area",
@@ -8597,20 +8770,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Occupied room fit across changing states",
       "rationale": "The method checks containment, overlaps and complete moves under changing loads and times, with an L-shaped studio example."
     },
-    "246": {
-      "members": [
-        "praxis_architecture_scripts_check_skill",
-        "praxis_architecture_scripts_check_skill_anchors",
-        "praxis_architecture_scripts_check_skill_heading_bases",
-        "praxis_architecture_scripts_check_skill_prose",
-        "praxis_architecture_scripts_check_skill_rationale_2",
-        "praxis_architecture_scripts_check_skill_rationale_29",
-        "urllib_parse"
-      ],
-      "label": "Architecture link checks",
-      "rationale": "Heading anchors and prose filtering support read-only structural validation of skill documents."
-    },
-    "247": {
+    "262": {
       "members": [
         "praxis_architecture_skill_architecture",
         "praxis_architecture_skill_choose_the_operation",
@@ -8623,7 +8783,20 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Architecture method selection",
       "rationale": "The entry links a design question to operations, shared conventions and completion checks."
     },
-    "248": {
+    "263": {
+      "members": [
+        "praxis_hvac_references_calculators_peak",
+        "praxis_hvac_references_calculators_preliminary_hvac_calculators",
+        "praxis_hvac_references_calculators_return",
+        "praxis_hvac_references_calculators_section",
+        "praxis_hvac_references_calculators_state",
+        "praxis_hvac_references_calculators_verification",
+        "praxis_hvac_references_calculators_water"
+      ],
+      "label": "Preliminary HVAC calculation methods and verification",
+      "rationale": "The calculation guide provides moist-air, hydronic, return, peak and section methods with units, validity boundaries and verification guidance. Arithmetic agreement is distinct from measurement or compliance evidence."
+    },
+    "264": {
       "members": [
         "praxis_hvac_references_loads_choose_the_service_arrangement",
         "praxis_hvac_references_loads_coincident_demand",
@@ -8636,7 +8809,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "HVAC demand, zoning and thermal loads",
       "rationale": "The reference links receptor conditions and service availability to zone heat balances, hourly loads, coincidence and system choice."
     },
-    "249": {
+    "265": {
       "members": [
         "praxis_hvac_references_normative_ru_buildings_sp_251",
         "praxis_hvac_references_normative_ru_buildings_sp_252",
@@ -8649,7 +8822,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Russian HVAC catalog for education",
       "rationale": "The records cover childcare, general and supplemental education, vocational and higher education, and children's camps."
     },
-    "250": {
+    "266": {
       "members": [
         "praxis_hvac_references_smoke_controls_and_acceptance",
         "praxis_hvac_references_smoke_coupled_levels_and_relief",
@@ -8662,7 +8835,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Smoke control scenarios and acceptance",
       "rationale": "The reference connects hot gas paths, makeup air, smoke layers, pressure, door states and coupled levels to controls and acceptance checks."
     },
-    "251": {
+    "267": {
       "members": [
         "praxis_hvac_references_ventilation_capture_and_replacement_air",
         "praxis_hvac_references_ventilation_outdoor_air_and_supply",
@@ -8675,7 +8848,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Ventilation air paths and terminal selection",
       "rationale": "The ventilation.md section group includes “Transfer and natural driving pressure” and “Ventilation and room air distribution”."
     },
-    "252": {
+    "268": {
       "members": [
         "forma_docx_operations_review_compare_versions",
         "forma_docx_operations_review_edit_or_review",
@@ -8687,7 +8860,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Word inspection and review",
       "rationale": "Extraction, editing and comparison each feed document verification."
     },
-    "253": {
+    "269": {
       "members": [
         "forma_docx_references_markdown_input",
         "forma_docx_references_markdown_input_inventory_and_parser",
@@ -8699,7 +8872,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Markdown input to Word",
       "rationale": "The sections describe parser inventory, semantic mapping and handling unsupported source content."
     },
-    "254": {
+    "270": {
       "members": [
         "forma_docx_references_preset_format_canonical_parameter_table",
         "forma_docx_references_preset_format_capture_status_and_review",
@@ -8711,7 +8884,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Word preset parameters",
       "rationale": "Preset sections, capture status and the millimetre helper describe how settings are represented."
     },
-    "255": {
+    "271": {
       "members": [
         "forma_project_space_references_workflow_combined_task_and_material_operations",
         "forma_project_space_references_workflow_project_and_topic_actions",
@@ -8723,19 +8896,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Project-space task and material actions",
       "rationale": "Project and topic operations meet task deadlines, material changes and reporting."
     },
-    "256": {
-      "members": [
-        "forma_revit_references_transactions_one_owner",
-        "forma_revit_references_transactions_preview_and_rollback_probes",
-        "forma_revit_references_transactions_primary_evidence",
-        "forma_revit_references_transactions_readback_and_statuses",
-        "forma_revit_references_transactions_receipt",
-        "forma_revit_references_transactions_transactions_and_receipts"
-      ],
-      "label": "Revit transaction ownership and receipts",
-      "rationale": "The transactions.md section group includes “Preview and rollback probes” and “Transactions and receipts”."
-    },
-    "257": {
+    "272": {
       "members": [
         "forma_revit_scripts_test_view_blocks_api_modules",
         "forma_revit_scripts_test_view_blocks_link",
@@ -8747,7 +8908,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Revit linked-document test doubles",
       "rationale": "The fixture supplies a link document and total transform to the test API."
     },
-    "258": {
+    "273": {
       "members": [
         "forma_revit_scripts_test_view_blocks_domaintests",
         "forma_revit_scripts_test_view_blocks_domaintests_setup",
@@ -8759,19 +8920,31 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "View-domain boundary tests",
       "rationale": "Domain tests cover holes, disjoint loops, tolerances and invalid coordinates."
     },
-    "259": {
+    "274": {
       "members": [
-        "nexus_context_tools_context_graph_directed_path",
-        "nexus_context_tools_context_graph_directed_route_limit",
-        "nexus_context_tools_test_graphify_run_nativepathtests",
-        "nexus_context_tools_test_graphify_run_nativepathtests_test_exact_ids_win_over_labels_and_source_paths",
-        "nexus_context_tools_test_graphify_run_nativepathtests_test_exact_route_matches_native_hop_and_confidence_semantics",
-        "nexus_context_tools_test_graphify_run_nativepathtests_test_no_path_label_is_not_a_native_success_header"
+        "nexus_methodology_references_models_choose_sufficient_rigor",
+        "nexus_methodology_references_models_distinguish_physical_and_technical_factors",
+        "nexus_methodology_references_models_establish_the_model_s_role",
+        "nexus_methodology_references_models_make_assumptions_explicit",
+        "nexus_methodology_references_models_model_formalization_and_verification",
+        "nexus_methodology_references_models_separate_verification_levels"
       ],
-      "label": "Directed path compatibility",
-      "rationale": "Native path tests check identifier priority, hop limits, confidence and no-path handling."
+      "label": "Model formalization and verification",
+      "rationale": "The methodology reference defines a model's role, chooses sufficient rigor, separates physical from technical factors and makes assumptions and verification levels explicit."
     },
-    "260": {
+    "275": {
+      "members": [
+        "nexus_methodology_templates_experiment_template",
+        "nexus_methodology_templates_experiment_template_check_check_id_name",
+        "nexus_methodology_templates_experiment_template_check_plan",
+        "nexus_methodology_templates_experiment_template_execution_and_changes",
+        "nexus_methodology_templates_experiment_template_question_and_grounds",
+        "nexus_methodology_templates_experiment_template_reproduction_and_handoff"
+      ],
+      "label": "Experiment and verification plan template",
+      "rationale": "The methodology template structures the question, controls, baseline, variables, observations and units, repetitions, reproduction and handoff, execution and amendments."
+    },
+    "276": {
       "members": [
         "nexus_workflow_operations_acceptance_acceptance",
         "nexus_workflow_operations_acceptance_complete_work",
@@ -8783,19 +8956,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Review and acceptance decisions",
       "rationale": "The acceptance.md section group includes “Retain an accepted outcome” and “Correct or reopen”."
     },
-    "261": {
-      "members": [
-        "nexus_workflow_references_github_profile_common_arrangements",
-        "nexus_workflow_references_github_profile_github",
-        "nexus_workflow_references_github_profile_locate_the_record",
-        "nexus_workflow_references_linear_profile_find_the_right_record",
-        "nexus_workflow_references_linear_profile_linear",
-        "nexus_workflow_references_linear_profile_resume_from_either_side"
-      ],
-      "label": "Resuming linked GitHub and Linear work",
-      "rationale": "Both profiles explain record lookup and how to resume from either side."
-    },
-    "262": {
+    "277": {
       "members": [
         "nexus_workflow_templates_accepted_summary_corrections_and_accepted_decisions",
         "nexus_workflow_templates_accepted_summary_problems_and_causes",
@@ -8807,7 +8968,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Accepted result summary",
       "rationale": "The accepted-summary.md section group includes “Corrections and accepted decisions” and “Problems and causes”."
     },
-    "263": {
+    "278": {
       "members": [
         "nexus_workflow_templates_handoff_checks",
         "nexus_workflow_templates_handoff_continue",
@@ -8819,7 +8980,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Task handoff evidence",
       "rationale": "The handoff.md section group includes “Revision and evidence” and “Remaining work”."
     },
-    "264": {
+    "279": {
       "members": [
         "praxis_architecture_assets_styles_brutalism_barbican_analysis_barbican_a_common_pedestrian_landscape_with_inhabited_edges",
         "praxis_architecture_assets_styles_brutalism_barbican_analysis_contents",
@@ -8831,7 +8992,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Barbican pedestrian space",
       "rationale": "The analysis.md section group includes “Barbican: a common pedestrian landscape with inhabited edges” and “Original bounded adaptation: a town learning hub”."
     },
-    "265": {
+    "280": {
       "members": [
         "praxis_architecture_assets_styles_gothic_chartres_cathedral_analysis_chartres_cathedral_hierarchy_across_bays_routes_and_historical_layers",
         "praxis_architecture_assets_styles_gothic_chartres_cathedral_analysis_contents",
@@ -8843,7 +9004,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Chartres bays and routes",
       "rationale": "The analysis.md section group includes “Chartres Cathedral: hierarchy across bays, routes and historical layers” and “Original transfer, failed version and correction”."
     },
-    "266": {
+    "281": {
       "members": [
         "praxis_architecture_assets_styles_modernism_villa_savoye_analysis_contents",
         "praxis_architecture_assets_styles_modernism_villa_savoye_analysis_identity_and_evidence",
@@ -8855,7 +9016,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Villa Savoye promenade",
       "rationale": "The analysis.md section group includes “Villa Savoye: support order and an inhabited promenade” and “Original bounded adaptation: a neighborhood workshop”."
     },
-    "267": {
+    "282": {
       "members": [
         "praxis_architecture_assets_styles_organic_fallingwater_analysis_contents",
         "praxis_architecture_assets_styles_organic_fallingwater_analysis_fallingwater_anchoring_rooms_and_extending_their_occupied_edge",
@@ -8867,7 +9028,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Fallingwater and occupied edges",
       "rationale": "The analysis.md section group includes “Fallingwater: anchoring rooms and extending their occupied edge” and “Original bounded adaptation: a woodland visitor shelter”."
     },
-    "268": {
+    "283": {
       "members": [
         "praxis_architecture_references_composition_styles_classical_gothic_renaissance_classical_gothic_and_renaissance_directions",
         "praxis_architecture_references_composition_styles_classical_gothic_renaissance_classical_order_depth_and_a_legible_whole",
@@ -8879,7 +9040,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Classical, Gothic and Renaissance design",
       "rationale": "The classical-gothic-renaissance.md section group includes “Renaissance: related rooms, articulated fronts and a measured whole” and “Gothic: repeated bays, sectional hierarchy and filtered light”."
     },
-    "269": {
+    "284": {
       "members": [
         "praxis_architecture_references_composition_styles_index_contents",
         "praxis_architecture_references_composition_styles_index_declared_perimeter",
@@ -8891,7 +9052,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Architectural precedent selection",
       "rationale": "The index.md section group includes “Use a case without importing its project” and “Style directions and selected cases”."
     },
-    "270": {
+    "285": {
       "members": [
         "praxis_architecture_references_composition_styles_modern_organic_brutalist_brutalism_articulated_mass_construction_and_collective_space",
         "praxis_architecture_references_composition_styles_modern_organic_brutalist_contents",
@@ -8903,7 +9064,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Modern, organic and Brutalist design",
       "rationale": "The modern-organic-brutalist.md section group includes “Brutalism: articulated mass, construction and collective space” and “Organic architecture: site, occupation and a coherent whole”."
     },
-    "271": {
+    "286": {
       "members": [
         "praxis_architecture_references_index_architectural_knowledge_subjects_owners_and_coverage",
         "praxis_architecture_references_index_canonical_owners_and_interfaces",
@@ -8915,7 +9076,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Architectural source navigation",
       "rationale": "The index.md section group includes “Architectural knowledge: subjects, owners and coverage” and “Read a coupled decision without loading the corpus”."
     },
-    "272": {
+    "287": {
       "members": [
         "praxis_architecture_references_methods_completion_close_the_revision_and_state_remaining_conditions",
         "praxis_architecture_references_methods_completion_completion_for_the_requested_architectural_use",
@@ -8927,7 +9088,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Architectural completion checks",
       "rationale": "The completion.md section group includes “Close the revision and state remaining conditions” and “Reconcile schedule membership and field meaning”."
     },
-    "273": {
+    "288": {
       "members": [
         "praxis_architecture_references_performance_comfort_acoustics_and_air_acoustic_paths_and_air_modes",
         "praxis_architecture_references_performance_comfort_acoustics_and_air_acoustic_paths_and_ventilation_choices",
@@ -8939,7 +9100,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Acoustics and ventilation modes",
       "rationale": "The acoustics-and-air.md section group includes “Acoustic paths and ventilation choices” and “Make a spatial response to each path”."
     },
-    "274": {
+    "289": {
       "members": [
         "praxis_architecture_references_performance_lifecycle_intervention_and_cost_compare_equivalent_function_over_time",
         "praxis_architecture_references_performance_lifecycle_intervention_and_cost_contents",
@@ -8951,7 +9112,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Intervention cost over time",
       "rationale": "The intervention-and-cost.md section group includes “Compare equivalent function over time” and “Trace a complete maintenance journey”."
     },
-    "275": {
+    "290": {
       "members": [
         "praxis_architecture_references_program_area_ledger_area_boundary_and_ledger",
         "praxis_architecture_references_program_area_ledger_connect_the_ledger_to_geometry",
@@ -8963,7 +9124,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Area boundaries and geometry",
       "rationale": "The area-ledger.md section group includes “How can areas be counted once and compared?” and “Connect the ledger to geometry”."
     },
-    "276": {
+    "291": {
       "members": [
         "praxis_architecture_references_space_vertical_stair_section_build_and_test_the_walking_profile",
         "praxis_architecture_references_space_vertical_stair_section_contents",
@@ -8975,7 +9136,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Stair walking envelope",
       "rationale": "The stair-section.md section group includes “Repair a conflict by changing the actual section” and “Worked conditional section of a return stair”."
     },
-    "277": {
+    "292": {
       "members": [
         "praxis_architecture_references_typologies_housing_dwelling_fit_contents",
         "praxis_architecture_references_typologies_housing_dwelling_fit_furnished_dwelling_fit",
@@ -8987,7 +9148,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Furnished dwelling fit",
       "rationale": "The dwelling-fit.md section group includes “Worked family fit and the cost of a study place” and “Worked narrow compact fit and dining repair”."
     },
-    "278": {
+    "293": {
       "members": [
         "praxis_hvac_references_air_treatment_coil_selection",
         "praxis_hvac_references_air_treatment_mixing_and_recovery",
@@ -8999,7 +9160,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Moist air and coil selection",
       "rationale": "The air-treatment.md section group includes “Surface cooling and moisture control” and “Moist air and air conditioning”."
     },
-    "279": {
+    "294": {
       "members": [
         "praxis_hvac_references_normative_ru_index_school",
         "praxis_hvac_references_normative_ru_index_как_установить_требование",
@@ -9011,7 +9172,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Russian HVAC requirements",
       "rationale": "The Russian source index groups jurisdiction, selection routes and coverage. The school label alone cannot determine applicability."
     },
-    "280": {
+    "295": {
       "members": [
         "praxis_hvac_references_performance_control_sequences",
         "praxis_hvac_references_performance_controls_energy_sound_and_evidence",
@@ -9023,7 +9184,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Controls, energy and acoustic checks",
       "rationale": "The performance.md section group includes “Controls, energy, sound and evidence” and “Energy and comparison”."
     },
-    "281": {
+    "296": {
       "members": [
         "praxis_hvac_references_plant_active_volume_and_recovery",
         "praxis_hvac_references_plant_cooling_and_rejection",
@@ -9035,7 +9196,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Heating and cooling plant",
       "rationale": "The plant.md section group includes “Heating, heat supply and cooling plant” and “Active volume and recovery”."
     },
-    "282": {
+    "297": {
       "members": [
         "praxis_tooling_references_sources_additional_design_evidence",
         "praxis_tooling_references_sources_backend_comparison",
@@ -9047,7 +9208,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Integration design sources",
       "rationale": "The sources.md section group includes “Dependency and notice boundaries” and “Method transfer by operation”."
     },
-    "283": {
+    "298": {
       "members": [
         "praxis_tooling_tests_readme_compatibility_and_limits",
         "praxis_tooling_tests_readme_minimal_consumer_examples",
@@ -9059,7 +9220,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Tool qualification",
       "rationale": "The README.md section group includes “Selection and transfer review” and “Minimal consumer examples”."
     },
-    "284": {
+    "299": {
       "members": [
         "forma_docx_agents_openai",
         "forma_docx_agents_openai_interface",
@@ -9070,7 +9231,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "DOCX agent metadata",
       "rationale": "The agent interface groups the display name, short description and default prompt in forma/docx/agents/openai.yaml."
     },
-    "285": {
+    "300": {
       "members": [
         "forma_docx_operations_adaptation_adaptation",
         "forma_docx_operations_adaptation_apply",
@@ -9081,7 +9242,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Applying a Word template",
       "rationale": "Mapping the existing structure precedes filling and delivery checks."
     },
-    "286": {
+    "301": {
       "members": [
         "forma_docx_operations_borrowing_borrowing",
         "forma_docx_operations_borrowing_capture",
@@ -9092,7 +9253,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Capturing a Word design",
       "rationale": "A reviewed reproduction connects source inspection with saving a preset."
     },
-    "287": {
+    "302": {
       "members": [
         "forma_pdf_agents_openai",
         "forma_pdf_agents_openai_interface",
@@ -9103,7 +9264,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "PDF agent metadata",
       "rationale": "The agent interface groups the display name, short description and default prompt in forma/pdf/agents/openai.yaml."
     },
-    "288": {
+    "303": {
       "members": [
         "forma_pptx_agents_openai",
         "forma_pptx_agents_openai_interface",
@@ -9114,7 +9275,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "PowerPoint agent metadata",
       "rationale": "The agent interface groups the display name, short description and default prompt in forma/pptx/agents/openai.yaml."
     },
-    "289": {
+    "304": {
       "members": [
         "forma_project_space_skill_establish_the_working_context",
         "forma_project_space_skill_execute_the_user_s_operation",
@@ -9125,7 +9286,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Project-space operation routing",
       "rationale": "The application entry maps the requested outcome to execution and verification in a defined workspace."
     },
-    "290": {
+    "305": {
       "members": [
         "forma_revit_agents_openai",
         "forma_revit_agents_openai_interface",
@@ -9136,7 +9297,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Revit agent metadata",
       "rationale": "The agent interface groups the display name, short description and default prompt in forma/revit/agents/openai.yaml."
     },
-    "291": {
+    "306": {
       "members": [
         "forma_revit_scripts_test_view_blocks_ogs",
         "forma_revit_scripts_test_view_blocks_ogs_init",
@@ -9147,7 +9308,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Revit foreground override test doubles",
       "rationale": "The Ogs test object exposes foreground pattern color, identity and visibility methods."
     },
-    "292": {
+    "307": {
       "members": [
         "forma_revit_scripts_test_view_blocks_view",
         "forma_revit_scripts_test_view_blocks_view_aregraphicsoverridesallowed",
@@ -9158,7 +9319,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Revit view override fixture",
       "rationale": "The mock View exposes graphics permissions and methods to read and set element overrides."
     },
-    "293": {
+    "308": {
       "members": [
         "forma_xlsx_agents_openai",
         "forma_xlsx_agents_openai_interface",
@@ -9169,7 +9330,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Excel agent metadata",
       "rationale": "The agent interface groups the display name, short description and default prompt in forma/xlsx/agents/openai.yaml."
     },
-    "294": {
+    "309": {
       "members": [
         "github_workflows_context_graph_inputs_phase",
         "github_workflows_context_graph_phase_default",
@@ -9180,7 +9341,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Graph workflow phases",
       "rationale": "The phase input defines its allowed choices and default for graph staging."
     },
-    "295": {
+    "310": {
       "members": [
         "github_workflows_context_graph_on",
         "github_workflows_context_graph_on_push",
@@ -9191,18 +9352,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Graph staging triggers",
       "rationale": "Push paths and workflow dispatch are grouped under the workflow trigger."
     },
-    "296": {
-      "members": [
-        "nexus_context_operations_graphify_build_assemble_and_interpret_the_mixed_result",
-        "nexus_context_operations_graphify_build_build_and_inspect_the_structural_baseline",
-        "nexus_context_operations_graphify_build_build_graph_evidence",
-        "nexus_context_operations_graphify_build_select_and_prepare_the_corpus",
-        "nexus_context_operations_graphify_build_semantic_reading_and_reconciliation"
-      ],
-      "label": "Graph construction stages",
-      "rationale": "The build guide takes a selected corpus through structural extraction, semantic reading and mixed interpretation."
-    },
-    "297": {
+    "311": {
       "members": [
         "nexus_context_tools_test_graphify_run_managedcachetests",
         "nexus_context_tools_test_graphify_run_managedcachetests_test_custom_hermes_home_overlap_in_both_directions",
@@ -9213,7 +9363,18 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Graphify cache isolation tests",
       "rationale": "The tests check cache placement, replacement failure and preservation of a ready environment."
     },
-    "298": {
+    "312": {
+      "members": [
+        "nexus_context_tools_validate_context_fragments_assess_reuse",
+        "nexus_context_tools_validate_context_fragments_full_rebuild_conditions",
+        "nexus_context_tools_validate_context_fragments_missing_source_confirmation",
+        "nexus_context_tools_validate_context_fragments_rationale_754",
+        "nexus_context_tools_validate_context_fragments_transitive_invalidation"
+      ],
+      "label": "Graph reuse, deletion and invalidation assessment",
+      "rationale": "The validator assesses reuse read-only, requires prior-hash removal evidence and propagates source and owner-shard invalidation; membership or policy changes require full reconsideration."
+    },
+    "313": {
       "members": [
         "nexus_methodology_agents_openai",
         "nexus_methodology_agents_openai_interface",
@@ -9224,18 +9385,29 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Methodology agent metadata",
       "rationale": "The agent interface groups the display name, short description and default prompt in nexus/methodology/agents/openai.yaml."
     },
-    "299": {
+    "314": {
       "members": [
-        "nexus_orchestration_references_codex_profile_codex",
-        "nexus_orchestration_references_codex_profile_context_and_evidence",
-        "nexus_orchestration_references_codex_profile_independent_working_chats",
-        "nexus_orchestration_references_codex_profile_install_or_repair",
-        "nexus_orchestration_references_codex_profile_select_a_route"
+        "nexus_methodology_operations_investigate_compare_prior_work",
+        "nexus_methodology_operations_investigate_design_or_evaluate_a_working_method",
+        "nexus_methodology_operations_investigate_diagnose_a_discrepancy",
+        "nexus_methodology_operations_investigate_interpret_existing_evidence",
+        "nexus_methodology_operations_investigate_investigate"
       ],
-      "label": "Codex execution routes",
-      "rationale": "The profile.md section group includes “Independent working chats” and “Context and evidence”."
+      "label": "Investigate, compare and evaluate working methods",
+      "rationale": "The methodology investigation operation routes discrepancy diagnosis, prior-work comparison, procedure evaluation and interpretation of existing evidence."
     },
-    "300": {
+    "315": {
+      "members": [
+        "nexus_methodology_templates_evidence_map_template",
+        "nexus_methodology_templates_evidence_map_template_claims_and_evidence",
+        "nexus_methodology_templates_evidence_map_template_evidence_map_question",
+        "nexus_methodology_templates_evidence_map_template_implications_for_the_investigation",
+        "nexus_methodology_templates_evidence_map_template_scope_and_coverage"
+      ],
+      "label": "Investigation evidence map template",
+      "rationale": "The template organizes claim scope and search coverage, evidence status and source locations, transfer gaps, remaining unknowns and the next verification step."
+    },
+    "316": {
       "members": [
         "nexus_workflow_operations_definition_amend_a_contract",
         "nexus_workflow_operations_definition_define_the_unit",
@@ -9246,7 +9418,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Assignment definition",
       "rationale": "The definition.md section group includes “Prepare an assignment or correction” and “Amend a contract”."
     },
-    "301": {
+    "317": {
       "members": [
         "nexus_workflow_operations_reconcile_decide_what_follows",
         "nexus_workflow_operations_reconcile_establish_what_still_holds",
@@ -9257,7 +9429,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Reconciliation and write recovery",
       "rationale": "The reconcile.md section group includes “Reconcile the request and the result” and “Recover a partial or uncertain write”."
     },
-    "302": {
+    "318": {
       "members": [
         "nexus_workflow_references_github_access_check_the_live_route",
         "nexus_workflow_references_github_access_github_access_by_operation",
@@ -9268,7 +9440,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "GitHub operation access",
       "rationale": "The access.md section group includes “GitHub access by operation” and “Interface limitations”."
     },
-    "303": {
+    "319": {
       "members": [
         "nexus_workflow_references_github_issues_change_work_state",
         "nexus_workflow_references_github_issues_choose_the_unit",
@@ -9279,7 +9451,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "GitHub issue intake and state",
       "rationale": "The issues.md section group includes “Issues and related work” and “Triage and definition”."
     },
-    "304": {
+    "320": {
       "members": [
         "nexus_workflow_references_interaction_across_units",
         "nexus_workflow_references_interaction_record_the_facts_that_change",
@@ -9290,7 +9462,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Work ownership and transfer",
       "rationale": "The interaction.md section group includes “Record the facts that change” and “Responsibility and transfer”."
     },
-    "305": {
+    "321": {
       "members": [
         "nexus_workflow_references_linear_comments_choose_the_conversation",
         "nexus_workflow_references_linear_comments_discussions_and_retained_decisions",
@@ -9301,7 +9473,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Linear discussion and decisions",
       "rationale": "The comments.md section group includes “Discussions and retained decisions” and “Choose the conversation”."
     },
-    "306": {
+    "322": {
       "members": [
         "nexus_workflow_tests_scenarios_optional_reminder",
         "nexus_workflow_tests_scenarios_partial_result_and_retry",
@@ -9312,7 +9484,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Workflow recovery scenarios",
       "rationale": "The scenarios.md section group includes “Partial result and retry” and “Records and handoff”."
     },
-    "307": {
+    "323": {
       "members": [
         "praxis_architecture_agents_openai",
         "praxis_architecture_agents_openai_interface",
@@ -9323,7 +9495,18 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Architecture agent metadata",
       "rationale": "The agent interface groups the display name, short description and default prompt in praxis/architecture/agents/openai.yaml."
     },
-    "308": {
+    "324": {
+      "members": [
+        "praxis_architecture_assets_studies_housing_yield_recount",
+        "praxis_architecture_assets_studies_housing_yield_recount_count_the_actual_floor_variants",
+        "praxis_architecture_assets_studies_housing_yield_recount_evidence_and_use",
+        "praxis_architecture_assets_studies_housing_yield_recount_fix_the_definitions_and_starting_allowance",
+        "praxis_architecture_assets_studies_housing_yield_recount_recount_housing_yield_across_different_floors"
+      ],
+      "label": "Housing yield across floor variants",
+      "rationale": "The study fixes definitions and starting allowance, recounts actual floor variants and states its evidence and use boundaries."
+    },
+    "325": {
       "members": [
         "praxis_architecture_operations_concept_concept",
         "praxis_architecture_operations_concept_inputs",
@@ -9334,7 +9517,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Architectural concept scope",
       "rationale": "The concept operation connects its selected scope with inputs, procedure and result."
     },
-    "309": {
+    "326": {
       "members": [
         "praxis_architecture_operations_development_development",
         "praxis_architecture_operations_development_inputs",
@@ -9345,7 +9528,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Design refinement",
       "rationale": "The development.md section group includes “Select the refinement” and “Development”."
     },
-    "310": {
+    "327": {
       "members": [
         "praxis_architecture_operations_documentation_coordinate_a_design_issue",
         "praxis_architecture_operations_documentation_documentation",
@@ -9356,7 +9539,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Architectural documentation",
       "rationale": "The documentation.md section group includes “Coordinate a design issue” and “Documentation”."
     },
-    "311": {
+    "328": {
       "members": [
         "praxis_architecture_references_composition_massing_mass_and_void_how_should_mass_and_void_organize_the_site_and_rooms",
         "praxis_architecture_references_composition_massing_mass_and_void_mass_void_and_massing_operations",
@@ -9367,7 +9550,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Mass and void",
       "rationale": "The mass-and-void.md section group includes “How should mass and void organize the site and rooms?” and “What the massing operations change”."
     },
-    "312": {
+    "329": {
       "members": [
         "praxis_architecture_references_composition_massing_parti_generate_and_compare_partis",
         "praxis_architecture_references_composition_massing_parti_how_can_different_partis_be_generated_and_compared",
@@ -9378,7 +9561,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Comparing architectural partis",
       "rationale": "The parti.md section group includes “How can different partis be generated and compared?” and “Organizational types are working hypotheses”."
     },
-    "313": {
+    "330": {
       "members": [
         "praxis_architecture_references_composition_material_expression_how_should_materials_express_and_support_the_design",
         "praxis_architecture_references_composition_material_expression_material_and_tectonic_vocabulary",
@@ -9389,7 +9572,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Material expression",
       "rationale": "The material-expression.md section group includes “How should materials express and support the design?” and “Material expression and tectonics”."
     },
-    "314": {
+    "331": {
       "members": [
         "praxis_architecture_references_composition_styles_character_to_decisions_character_and_style_decisions",
         "praxis_architecture_references_composition_styles_character_to_decisions_coherent_character_can_be_produced_by_different_traits",
@@ -9400,7 +9583,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Style as design decisions",
       "rationale": "The character-to-decisions.md section group includes “Coherent character can be produced by different traits” and “How can a requested style become design decisions?”."
     },
-    "315": {
+    "332": {
       "members": [
         "praxis_architecture_references_methods_bounded_revision_bounded_revision_and_uncertainty",
         "praxis_architecture_references_methods_bounded_revision_communicate_conditions_and_remaining_decisions",
@@ -9411,7 +9594,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Bounded revisions",
       "rationale": "The bounded-revision.md section group includes “How should a bounded revision or comparison be judged?” and “Communicate conditions and remaining decisions”."
     },
-    "316": {
+    "333": {
       "members": [
         "praxis_architecture_references_program_demand_activity_and_concurrent_demand",
         "praxis_architecture_references_program_demand_provenance_and_use_limits",
@@ -9422,7 +9605,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Concurrent activity demand",
       "rationale": "The demand.md section group includes “What activities and capacity must the program accommodate?” and “Turn an incomplete brief into testable demand”."
     },
-    "317": {
+    "334": {
       "members": [
         "praxis_architecture_references_program_relationships_program_relationships",
         "praxis_architecture_references_program_relationships_provenance_and_use_limits",
@@ -9433,7 +9616,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Program relationships",
       "rationale": "The relationships.md section group includes “Turn relationships into an organizing scheme” and “Which relationships must the plan satisfy?”."
     },
-    "318": {
+    "335": {
       "members": [
         "praxis_architecture_references_space_circulation_access_and_closure_access_and_complete_closure",
         "praxis_architecture_references_space_circulation_access_and_closure_how_do_people_and_goods_move_through_access_zones",
@@ -9444,7 +9627,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Access zones and closure",
       "rationale": "The access-and-closure.md section group includes “How do people and goods move through access zones?” and “Make a closed zone a complete boundary”."
     },
-    "319": {
+    "336": {
       "members": [
         "praxis_architecture_references_typologies_index_building_use_families",
         "praxis_architecture_references_typologies_index_housing_and_cross_domain_applications",
@@ -9455,7 +9638,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Building use families",
       "rationale": "The index.md section group includes “Select a family by its operating commitments” and “Housing and cross-domain applications”."
     },
-    "320": {
+    "337": {
       "members": [
         "praxis_architecture_sources_applied_site_methods_building_bulletin_103",
         "praxis_architecture_sources_applied_site_methods_manual_for_streets_2007",
@@ -9466,7 +9649,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Site planning evidence",
       "rationale": "The applied-site-methods.md section group includes “Selected primary evidence for applied site methods” and “Verification and authority limits”."
     },
-    "321": {
+    "338": {
       "members": [
         "praxis_architecture_sources_housing_and_exhaust_dwelling_ventilation_interfaces",
         "praxis_architecture_sources_housing_and_exhaust_housing_design_and_actual_fronts",
@@ -9477,7 +9660,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Housing and exhaust evidence",
       "rationale": "The housing-and-exhaust.md section group includes “Selected evidence for housing variants and exhaust topology” and “Housing design and actual fronts”."
     },
-    "322": {
+    "339": {
       "members": [
         "praxis_architecture_sources_volume_and_exhibition_boundaries",
         "praxis_architecture_sources_volume_and_exhibition_collection_light",
@@ -9488,7 +9671,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Building volume and exhibition evidence",
       "rationale": "The evidence covers measurement boundaries, collection lighting and visitor visibility."
     },
-    "323": {
+    "340": {
       "members": [
         "praxis_hvac_references_evidence_evidence_and_applicability",
         "praxis_hvac_references_evidence_method_ownership",
@@ -9499,7 +9682,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "HVAC evidence selection",
       "rationale": "The evidence.md section group includes “Provenance and coverage” and “Select requirements”."
     },
-    "324": {
+    "341": {
       "members": [
         "praxis_hvac_references_index_building_interfaces",
         "praxis_hvac_references_index_demand_and_use",
@@ -9510,7 +9693,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "HVAC subject routes",
       "rationale": "The index.md section group includes “Building interfaces” and “HVAC subject map”."
     },
-    "325": {
+    "342": {
       "members": [
         "praxis_hvac_skill_choose_an_operation",
         "praxis_hvac_skill_find_a_method",
@@ -9521,7 +9704,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "HVAC operation scope",
       "rationale": "The entry distinguishes whole-system work from a local change when selecting a method."
     },
-    "326": {
+    "343": {
       "members": [
         "praxis_hvac_sources_index_applied_methods_and_evidence_boundaries",
         "praxis_hvac_sources_index_engineering_practice",
@@ -9532,7 +9715,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "HVAC source limits",
       "rationale": "The index.md section group includes “Applied methods and evidence boundaries” and “HVAC source decisions”."
     },
-    "327": {
+    "344": {
       "members": [
         "forma_docx_operations_creation_author",
         "forma_docx_operations_creation_creation",
@@ -9542,7 +9725,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Word document creation",
       "rationale": "Authoring follows structure and design selection and ends with delivery checks."
     },
-    "328": {
+    "345": {
       "members": [
         "forma_pptx_operations_presets_apply",
         "forma_pptx_operations_presets_borrow_and_apply_a_design",
@@ -9552,7 +9735,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Presentation preset transfer",
       "rationale": "The operation links inspection and extraction of a presentation design to its application."
     },
-    "329": {
+    "346": {
       "members": [
         "forma_revit_assets_blocks_catalog_block_catalog",
         "forma_revit_assets_blocks_catalog_core",
@@ -9562,17 +9745,17 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Revit block catalog",
       "rationale": "The catalog.md section group includes “Block catalog” and “views”."
     },
-    "330": {
+    "347": {
       "members": [
-        "forma_revit_skill_reuse_the_block_library",
-        "forma_revit_skill_revit",
-        "forma_revit_skill_shared_contract",
-        "forma_revit_skill_technical_methods"
+        "forma_revit_references_physical_topology_internal_passages",
+        "forma_revit_references_physical_topology_network_coverage",
+        "forma_revit_references_physical_topology_physical_mep_topology",
+        "forma_revit_references_physical_topology_physical_port_pairs"
       ],
-      "label": "Revit block reuse",
-      "rationale": "The entry routes technical work through shared usage rules and the block library."
+      "label": "Revit physical MEP topology",
+      "rationale": "The physical topology guidance distinguishes physical port pairs, internal passages and network coverage."
     },
-    "331": {
+    "348": {
       "members": [
         "forma_xlsx_references_profiles_calculation_and_print_probe",
         "forma_xlsx_references_profiles_execution_profiles",
@@ -9582,7 +9765,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Workbook execution profiles",
       "rationale": "The profiles separate static inspection, preservation during edits and calculation or print checks."
     },
-    "332": {
+    "349": {
       "members": [
         "github_workflows_context_graph_evidence_path_default",
         "github_workflows_context_graph_evidence_path_description",
@@ -9592,47 +9775,17 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Graph evidence directory input",
       "rationale": "The evidence_path input carries the location and default for the staged evidence."
     },
-    "333": {
+    "350": {
       "members": [
-        "nexus_orchestration_operations_arbitration_arbitration",
-        "nexus_orchestration_operations_arbitration_count_new_working_chats",
-        "nexus_orchestration_operations_arbitration_organize_the_contribution",
-        "nexus_orchestration_operations_arbitration_resolve_cross_stream_findings"
+        "nexus_methodology_references_method_evaluation_sources",
+        "nexus_methodology_references_method_evaluation_sources_further_design_sources",
+        "nexus_methodology_references_method_evaluation_sources_retained_upstream_mit_notice",
+        "nexus_methodology_references_method_evaluation_sources_sources_for_evaluating_working_methods"
       ],
-      "label": "Arbiter responsibilities and chat limits",
-      "rationale": "The arbitration.md section group includes “Resolve cross-stream findings” and “Organize the contribution”."
+      "label": "Working-method source provenance",
+      "rationale": "The methodology source record identifies adopted investigation and evaluation references, further design sources and the retained upstream MIT notice."
     },
-    "334": {
-      "members": [
-        "nexus_orchestration_operations_dispatch_bind_the_package_to_live_controls",
-        "nexus_orchestration_operations_dispatch_check_and_send",
-        "nexus_orchestration_operations_dispatch_dispatch",
-        "nexus_orchestration_operations_dispatch_prepare_an_accessible_task_package"
-      ],
-      "label": "Agent dispatch checks",
-      "rationale": "The dispatch.md section group includes “Prepare an accessible task package” and “Bind the package to live controls”."
-    },
-    "335": {
-      "members": [
-        "nexus_orchestration_references_hermes_setup",
-        "nexus_orchestration_references_hermes_setup_hermes_delegation_setup",
-        "nexus_orchestration_references_hermes_setup_prepare_the_configuration",
-        "nexus_orchestration_references_hermes_setup_qualify_then_activate"
-      ],
-      "label": "Hermes delegation setup",
-      "rationale": "Configuration preparation and qualification precede activation."
-    },
-    "336": {
-      "members": [
-        "nexus_orchestration_tests_test_installation_installationtests",
-        "nexus_orchestration_tests_test_installation_installationtests_test_case_pairs",
-        "nexus_orchestration_tests_test_installation_installationtests_test_independent_harness_modules",
-        "nexus_orchestration_tests_test_installation_installationtests_test_relocated_runtime_package"
-      ],
-      "label": "Orchestration installation tests",
-      "rationale": "The test methods check case pairs, independent harness modules and relocated installations."
-    },
-    "337": {
+    "351": {
       "members": [
         "nexus_workflow_operations_execution_execution",
         "nexus_workflow_operations_execution_maintain_the_working_record",
@@ -9642,7 +9795,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Execution and handoff",
       "rationale": "The execution.md section group includes “Maintain the working record” and “Verify and hand off”."
     },
-    "338": {
+    "352": {
       "members": [
         "nexus_workflow_operations_projects_assess_results",
         "nexus_workflow_operations_projects_establish_scope",
@@ -9652,7 +9805,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Project checkpoint assessment",
       "rationale": "Scope, related work and verified results define a checkpoint."
     },
-    "339": {
+    "353": {
       "members": [
         "nexus_workflow_references_composition_distinguish_relationships",
         "nexus_workflow_references_composition_information_roles_and_links",
@@ -9662,7 +9815,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Ownership across records",
       "rationale": "The composition.md section group includes “Information roles and links” and “Distinguish relationships”."
     },
-    "340": {
+    "354": {
       "members": [
         "nexus_workflow_references_github_comments_continue_work",
         "nexus_workflow_references_github_comments_issue_conversations_and_retained_outcomes",
@@ -9672,7 +9825,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "GitHub review and summaries",
       "rationale": "The comments.md section group includes “Issue conversations and retained outcomes” and “Publish or correct a summary”."
     },
-    "341": {
+    "355": {
       "members": [
         "nexus_workflow_references_github_planning_fields_and_automation",
         "nexus_workflow_references_github_planning_milestones_and_projects",
@@ -9682,7 +9835,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "GitHub milestones and projects",
       "rationale": "The planning.md section group includes “Milestones and Projects” and “Fields and automation”."
     },
-    "342": {
+    "356": {
       "members": [
         "nexus_workflow_references_linear_issues_choose_the_unit",
         "nexus_workflow_references_linear_issues_define_or_amend",
@@ -9692,7 +9845,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Linear issue intake",
       "rationale": "The issues.md section group includes “Issues and intake” and “Choose the unit”."
     },
-    "343": {
+    "357": {
       "members": [
         "nexus_workflow_references_modules_available_profiles",
         "nexus_workflow_references_modules_profile_contract",
@@ -9702,7 +9855,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Workflow tool selection",
       "rationale": "The modules.md section group includes “Available profiles” and “Profile contract”."
     },
-    "344": {
+    "358": {
       "members": [
         "nexus_workflow_skill_authority_and_language",
         "nexus_workflow_skill_continue_and_reconcile",
@@ -9712,7 +9865,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Workflow operation selection",
       "rationale": "The entry connects authority and language rules with continuation and reconciliation."
     },
-    "345": {
+    "359": {
       "members": [
         "praxis_architecture_assets_studies_corner_community_building_a_corner_community_building_public_presence_and_a_quiet_garden",
         "praxis_architecture_assets_studies_corner_community_building_corner_community_building",
@@ -9722,7 +9875,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Corner community building",
       "rationale": "The corner-community-building.md section group includes “A corner community building: public presence and a quiet garden” and “Methods used in this study”."
     },
-    "346": {
+    "360": {
       "members": [
         "praxis_architecture_assets_studies_hall_services_hall_with_services",
         "praxis_architecture_assets_studies_hall_services_methods_used_in_this_study",
@@ -9732,7 +9885,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Hall and service coordination",
       "rationale": "The hall-services.md section group includes “Worked progression: hall overlaid with services” and “Methods used in this study”."
     },
-    "347": {
+    "361": {
       "members": [
         "praxis_architecture_assets_studies_reading_pavilions_methods_used_in_this_study",
         "praxis_architecture_assets_studies_reading_pavilions_provenance_and_use_limits",
@@ -9742,27 +9895,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Reading pavilions in two climates",
       "rationale": "The reading-pavilions.md section group includes “Two Russian reading pavilions: climate and use change the edge” and “Two Russian reading pavilions”."
     },
-    "348": {
-      "members": [
-        "praxis_architecture_assets_studies_sloping_library_a_sloping_library_shared_reading_quiet_work_and_an_ordered_facade",
-        "praxis_architecture_assets_studies_sloping_library_methods_used_in_this_study",
-        "praxis_architecture_assets_studies_sloping_library_provenance_and_use_limits",
-        "praxis_architecture_assets_studies_sloping_library_sloping_library"
-      ],
-      "label": "Library on a slope",
-      "rationale": "The sloping-library.md section group includes “A sloping library: shared reading, quiet work and an ordered facade” and “Methods used in this study”."
-    },
-    "349": {
-      "members": [
-        "praxis_architecture_assets_studies_street_reading_room_methods_used_in_this_study",
-        "praxis_architecture_assets_studies_street_reading_room_provenance_and_use_limits",
-        "praxis_architecture_assets_studies_street_reading_room_street_reading_room",
-        "praxis_architecture_assets_studies_street_reading_room_worked_progression_street_reading_room"
-      ],
-      "label": "Street reading room",
-      "rationale": "The street-reading-room.md section group includes “Worked progression: street reading room” and “Methods used in this study”."
-    },
-    "350": {
+    "362": {
       "members": [
         "praxis_architecture_operations_analysis_analysis",
         "praxis_architecture_operations_analysis_inputs",
@@ -9772,7 +9905,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Architectural analysis",
       "rationale": "The analysis.md sections describe analysis and its procedure and result."
     },
-    "351": {
+    "363": {
       "members": [
         "praxis_architecture_operations_brief_brief",
         "praxis_architecture_operations_brief_inputs",
@@ -9782,17 +9915,37 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Architectural brief",
       "rationale": "The brief.md sections describe brief and its procedure and result."
     },
-    "352": {
+    "364": {
       "members": [
-        "praxis_architecture_references_composition_massing_section_form_how_can_section_generate_form",
-        "praxis_architecture_references_composition_massing_section_form_provenance_and_use_limits",
-        "praxis_architecture_references_composition_massing_section_form_related_decisions",
-        "praxis_architecture_references_composition_massing_section_form_section_as_a_form_generator"
+        "praxis_architecture_operations_optimization_inputs",
+        "praxis_architecture_operations_optimization_optimization",
+        "praxis_architecture_operations_optimization_procedure",
+        "praxis_architecture_operations_optimization_result"
       ],
-      "label": "Section as form generator",
-      "rationale": "The section-form.md section group includes “How can section generate form?” and “Section as a form generator”."
+      "label": "Architecture optimization operation",
+      "rationale": "Inputs, procedure and result headings define the bounded optimization operation."
     },
-    "353": {
+    "365": {
+      "members": [
+        "praxis_architecture_operations_presentation_inputs",
+        "praxis_architecture_operations_presentation_presentation",
+        "praxis_architecture_operations_presentation_procedure",
+        "praxis_architecture_operations_presentation_result"
+      ],
+      "label": "User-requested architectural presentation",
+      "rationale": "The operation defines inputs, presentation procedure and requested result; it requires format-appropriate inspection and separates design validation from polished delivery."
+    },
+    "366": {
+      "members": [
+        "praxis_architecture_operations_review_inputs",
+        "praxis_architecture_operations_review_procedure",
+        "praxis_architecture_operations_review_result",
+        "praxis_architecture_operations_review_review"
+      ],
+      "label": "Architectural review and correction",
+      "rationale": "The review operation evaluates the actual result against the brief, requirements and supporting evidence; prioritizes located actionable findings; and distinguishes blockers, redesign and remaining conditions from closure authority."
+    },
+    "367": {
       "members": [
         "praxis_architecture_references_construction_structure_support_concepts_choose_support_logic_with_the_plan",
         "praxis_architecture_references_construction_structure_support_concepts_provenance_and_use_limits",
@@ -9802,7 +9955,17 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Structural supports and plan",
       "rationale": "The support-concepts.md section group includes “Choose support logic with the plan” and “Support concepts with the plan”."
     },
-    "354": {
+    "368": {
+      "members": [
+        "praxis_architecture_references_context_site_arrival_and_setting_arrival_and_setting",
+        "praxis_architecture_references_context_site_arrival_and_setting_how_should_the_design_respond_to_site_and_arrival",
+        "praxis_architecture_references_context_site_arrival_and_setting_provenance_and_use_limits",
+        "praxis_architecture_references_context_site_arrival_and_setting_related_decisions"
+      ],
+      "label": "Site arrival and setting",
+      "rationale": "The site reference routes design questions about arrival and setting with related decisions and provenance/use limits."
+    },
+    "369": {
       "members": [
         "praxis_architecture_references_performance_lifecycle_durability_durability_and_maintenance_of_materials",
         "praxis_architecture_references_performance_lifecycle_durability_exposure_durability_and_maintenance",
@@ -9812,7 +9975,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Durability and maintenance",
       "rationale": "The durability.md section group includes “Durability and maintenance of materials” and “Exposure, durability and maintenance”."
     },
-    "355": {
+    "370": {
       "members": [
         "praxis_architecture_references_program_capacity_and_room_demand_capacity_and_room_demand",
         "praxis_architecture_references_program_capacity_and_room_demand_derive_a_provisional_capacity_and_room_envelope",
@@ -9822,7 +9985,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Room demand and capacity",
       "rationale": "The capacity-and-room-demand.md section group includes “Derive a provisional capacity and room envelope” and “Capacity and room demand”."
     },
-    "356": {
+    "371": {
       "members": [
         "praxis_architecture_references_program_floors_and_change_how_should_the_program_occupy_floors_and_adapt_over_time",
         "praxis_architecture_references_program_floors_and_change_program_by_floor_and_over_time",
@@ -9832,7 +9995,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Floor allocation over time",
       "rationale": "The reference relates program distribution to future adaptation and identifies source limits."
     },
-    "357": {
+    "372": {
       "members": [
         "praxis_architecture_references_program_shared_use_provenance_and_use_limits",
         "praxis_architecture_references_program_shared_use_related_decisions",
@@ -9842,7 +10005,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Shared use over time",
       "rationale": "The shared-use.md section group includes “Test shared use as an occupancy and resource timeline” and “Shared use and resource timelines”."
     },
-    "358": {
+    "373": {
       "members": [
         "praxis_architecture_references_program_support_program_infer_the_missing_program_from_the_use",
         "praxis_architecture_references_program_support_program_provenance_and_use_limits",
@@ -9852,7 +10015,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Supporting program",
       "rationale": "The support-program.md section group includes “Infer the missing program from the use” and “Supporting program”."
     },
-    "359": {
+    "374": {
       "members": [
         "praxis_architecture_references_space_circulation_inclusive_and_emergency_interfaces_inclusive_and_emergency_interfaces",
         "praxis_architecture_references_space_circulation_inclusive_and_emergency_interfaces_inclusive_use_and_fire_spatial_coordination",
@@ -9862,17 +10025,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Inclusive access and fire coordination",
       "rationale": "The inclusive-and-emergency-interfaces.md section group includes “Inclusive use and fire spatial coordination” and “Inclusive and emergency interfaces”."
     },
-    "360": {
-      "members": [
-        "praxis_architecture_references_space_vertical_section_and_services_budget_the_section_and_routes",
-        "praxis_architecture_references_space_vertical_section_and_services_provenance_and_use_limits",
-        "praxis_architecture_references_space_vertical_section_and_services_related_decisions",
-        "praxis_architecture_references_space_vertical_section_and_services_section_and_services_reservations"
-      ],
-      "label": "Section and service space",
-      "rationale": "The section-and-services.md section group includes “Section and services reservations” and “Budget the section and routes”."
-    },
-    "361": {
+    "375": {
       "members": [
         "praxis_architecture_references_typologies_mixed_use_combine_families_at_an_explicit_interface",
         "praxis_architecture_references_typologies_mixed_use_combine_families_at_an_explicit_interface_method",
@@ -9882,7 +10035,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Mixed-use interfaces",
       "rationale": "The mixed-use.md section group includes “Combine families at an explicit interface — method” and “Combine families at an explicit interface”."
     },
-    "362": {
+    "376": {
       "members": [
         "praxis_architecture_sources_precedents_contents",
         "praxis_architecture_sources_precedents_precedents_primary_evidence_interpretation_and_rights",
@@ -9892,7 +10045,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Architectural precedents and rights",
       "rationale": "The precedents.md section group includes “Precedents: primary evidence, interpretation and rights” and “Styles and identified objects”."
     },
-    "363": {
+    "377": {
       "members": [
         "praxis_hvac_maintenance_coverage_cross_subject_cases",
         "praxis_hvac_maintenance_coverage_hvac_coverage_and_verification",
@@ -9902,7 +10055,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "HVAC coverage and reproduction",
       "rationale": "The coverage.md section group includes “HVAC coverage and verification” and “Reproduction and maintenance”."
     },
-    "364": {
+    "378": {
       "members": [
         "praxis_hvac_maintenance_verification_applied_decision_checks",
         "praxis_hvac_maintenance_verification_decision_coverage",
@@ -9912,7 +10065,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "HVAC decision acceptance",
       "rationale": "The verification.md section group includes “Transfer from equipment, routing and schematic practice” and “Applied decision checks”."
     },
-    "365": {
+    "379": {
       "members": [
         "praxis_hvac_references_combined_case_changing_an_air_handler_serving_two_zones",
         "praxis_hvac_references_combined_case_filter_change_with_fixed_outer_joints",
@@ -9922,7 +10075,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Two-zone air handler retrofit",
       "rationale": "The combined-case.md section group includes “Changing an air handler serving two zones” and “Filter change with fixed outer joints”."
     },
-    "366": {
+    "380": {
       "members": [
         "praxis_hvac_references_field_cases_from_a_brief_to_a_release_decision",
         "praxis_hvac_references_field_cases_jurisdiction_changes",
@@ -9932,7 +10085,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "HVAC field decisions",
       "rationale": "The field-cases.md section group includes “From a brief to a release decision” and “Occupied wing and evening kitchen”."
     },
-    "367": {
+    "381": {
       "members": [
         "praxis_hvac_scripts_test_calculators_commandlinetests",
         "praxis_hvac_scripts_test_calculators_commandlinetests_run_command",
@@ -9942,7 +10095,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "HVAC calculator command tests",
       "rationale": "CommandLineTests exercises documented inputs and the absence of results on bad input."
     },
-    "368": {
+    "382": {
       "members": [
         "praxis_tooling_references_coverage_before_building",
         "praxis_tooling_references_coverage_choose_tests_by_what_can_fail",
@@ -9952,7 +10105,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Integration failure coverage",
       "rationale": "The coverage.md section group includes “Choose tests by what can fail” and “From a request to evidence”."
     },
-    "369": {
+    "383": {
       "members": [
         "praxis_tooling_references_output_check_effects_in_the_delivered_output",
         "praxis_tooling_references_output_map_the_pipeline",
@@ -9962,17 +10115,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Delivered output verification",
       "rationale": "The output.md section group includes “Check effects in the delivered output” and “Verify an effect independently”."
     },
-    "370": {
-      "members": [
-        "praxis_tooling_references_state_and_lifecycle_choose_persistence_deliberately",
-        "praxis_tooling_references_state_and_lifecycle_commit_a_file_backed_edit",
-        "praxis_tooling_references_state_and_lifecycle_plan_preview_and_execute",
-        "praxis_tooling_references_state_and_lifecycle_state_and_lifecycle"
-      ],
-      "label": "Persistent tool state and edits",
-      "rationale": "The state-and-lifecycle.md section group includes “Choose persistence deliberately” and “Commit a file-backed edit”."
-    },
-    "371": {
+    "384": {
       "members": [
         "forma_docx_references_sources",
         "forma_docx_references_sources_review_and_comparison",
@@ -9981,7 +10124,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Word review sources",
       "rationale": "The reference records provenance for document review and comparison."
     },
-    "372": {
+    "385": {
       "members": [
         "forma_docx_skill_common_principles",
         "forma_docx_skill_docx",
@@ -9990,16 +10133,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Word method routing",
       "rationale": "The format entry connects common principles to selective loading by operation."
     },
-    "373": {
-      "members": [
-        "forma_revit_scripts_test_view_blocks_collector",
-        "forma_revit_scripts_test_view_blocks_collector_init",
-        "forma_revit_scripts_test_view_blocks_collector_ofclass"
-      ],
-      "label": "Revit collector test double",
-      "rationale": "The Collector fixture includes its constructor and class filtering operation."
-    },
-    "374": {
+    "386": {
       "members": [
         "github_workflows_context_graph_evidence_repository_description",
         "github_workflows_context_graph_evidence_repository_type",
@@ -10008,7 +10142,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Graph evidence repository input",
       "rationale": "The graph workflow defines the type and description of its evidence_repository input."
     },
-    "375": {
+    "387": {
       "members": [
         "github_workflows_context_graph_inputs_policy",
         "github_workflows_context_graph_policy_description",
@@ -10017,7 +10151,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Graph selection policy input",
       "rationale": "The graph workflow defines the type and description of its policy input."
     },
-    "376": {
+    "388": {
       "members": [
         "github_workflows_context_graph_inputs_target_ref",
         "github_workflows_context_graph_target_ref_description",
@@ -10026,7 +10160,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Graph target revision input",
       "rationale": "The graph workflow defines the type and description of its target_ref input."
     },
-    "377": {
+    "389": {
       "members": [
         "github_workflows_context_graph_inputs_target_repository",
         "github_workflows_context_graph_target_repository_description",
@@ -10035,7 +10169,25 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Graph target repository input",
       "rationale": "The graph workflow defines the type and description of its target_repository input."
     },
-    "378": {
+    "390": {
+      "members": [
+        "nexus_methodology_skill_authority_and_access",
+        "nexus_methodology_skill_methodology",
+        "nexus_methodology_skill_optional_forms"
+      ],
+      "label": "Methodology authority and forms",
+      "rationale": "The methodology entry sets access boundaries and authority for investigation or migration, and points to optional forms when existing project documents are insufficient."
+    },
+    "391": {
+      "members": [
+        "nexus_workflow_references_github_profile_common_arrangements",
+        "nexus_workflow_references_github_profile_github",
+        "nexus_workflow_references_github_profile_locate_the_record"
+      ],
+      "label": "GitHub record roles and ownership",
+      "rationale": "The GitHub profile identifies records by host, owner and issue or pull request and distinguishes intake, project, definition, operation, outcome and evidence roles, including transfers across external records."
+    },
+    "392": {
       "members": [
         "nexus_workflow_references_linear_planning_choose_the_planning_object",
         "nexus_workflow_references_linear_planning_planning_and_progress",
@@ -10044,7 +10196,25 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Linear planning and progress",
       "rationale": "The sections connect the choice of planning object with progress reporting."
     },
-    "379": {
+    "393": {
+      "members": [
+        "nexus_workflow_references_linear_profile_find_the_right_record",
+        "nexus_workflow_references_linear_profile_linear",
+        "nexus_workflow_references_linear_profile_resume_from_either_side"
+      ],
+      "label": "Linear record routing and cross-record resume",
+      "rationale": "The Linear profile locates records by information role and resumes work whether Linear owns the task or only holds a contribution, retaining identity and existing assignment boundaries."
+    },
+    "394": {
+      "members": [
+        "praxis_architecture_references_typologies_learning_evidence_and_applicability",
+        "praxis_architecture_references_typologies_learning_learning_clusters_and_preparation",
+        "praxis_architecture_references_typologies_learning_learning_clusters_and_preparation_method"
+      ],
+      "label": "Learning clusters and preparation",
+      "rationale": "The typology method addresses classroom, group and practical learning settings with preparation, storage and access constraints. Its evidence/applicability section distinguishes design hypotheses from regulatory claims."
+    },
+    "395": {
       "members": [
         "praxis_architecture_references_typologies_libraries_evidence_and_applicability",
         "praxis_architecture_references_typologies_libraries_libraries_as_reader_and_collection_systems",
@@ -10053,7 +10223,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Readers and collections",
       "rationale": "The libraries.md sections describe libraries as reader and collection systems and its scope of application."
     },
-    "380": {
+    "396": {
       "members": [
         "praxis_architecture_references_typologies_short_stay_evidence_and_applicability",
         "praxis_architecture_references_typologies_short_stay_short_stay_rooms_and_recurring_service",
@@ -10062,25 +10232,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Short stays and service",
       "rationale": "The short-stay.md sections describe short-stay rooms and recurring service and its scope of application."
     },
-    "381": {
-      "members": [
-        "praxis_tooling_references_interface_design",
-        "praxis_tooling_references_interface_design_interface_contract",
-        "praxis_tooling_references_interface_design_test_the_boundary_before_the_first_write"
-      ],
-      "label": "Tool interface boundaries",
-      "rationale": "The interface-design.md section group includes “Test the boundary before the first write” and “Interface contract”."
-    },
-    "382": {
-      "members": [
-        "praxis_tooling_skill_choose_the_entry",
-        "praxis_tooling_skill_take_the_assignment",
-        "praxis_tooling_skill_tooling"
-      ],
-      "label": "Tooling assignment intake",
-      "rationale": "The entry covers taking an assignment and choosing a tooling route."
-    },
-    "383": {
+    "397": {
       "members": [
         "forma_pptx_operations_create_composition",
         "forma_pptx_operations_create_reuse_a_layout"
@@ -10088,7 +10240,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Composing slides from layouts",
       "rationale": "The creation operation ties composition to the reuse of presentation layouts."
     },
-    "384": {
+    "398": {
       "members": [
         "forma_pptx_references_profiles_execution_profiles",
         "forma_pptx_references_profiles_package_commands"
@@ -10096,7 +10248,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Presentation package commands",
       "rationale": "The execution profiles describe commands operating on a slide package."
     },
-    "385": {
+    "399": {
       "members": [
         "forma_pptx_tests_readme_presets",
         "forma_pptx_tests_readme_repeatable_checks"
@@ -10104,63 +10256,7 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
       "label": "Repeatable presentation preset checks",
       "rationale": "The test guide includes repeatable checks for presentation presets."
     },
-    "386": {
-      "members": [
-        "praxis_tooling_operations_adapt_refine_from_actual_coverage",
-        "praxis_tooling_operations_adapt_reuse_and_adapt"
-      ],
-      "label": "Tool adaptation",
-      "rationale": "The adapt.md section group includes “Refine from actual coverage” and “Reuse and adapt”."
-    },
-    "387": {
-      "members": [
-        "praxis_tooling_operations_design_choose_an_integration",
-        "praxis_tooling_operations_design_define_the_minimum_complete_workflow"
-      ],
-      "label": "Minimum integration workflow",
-      "rationale": "The design.md section group includes “Define the minimum complete workflow” and “Choose an integration”."
-    },
-    "388": {
-      "members": [
-        "praxis_tooling_operations_discover_discover_a_capability",
-        "praxis_tooling_operations_discover_reconstruct_an_unfamiliar_workflow"
-      ],
-      "label": "Capability discovery",
-      "rationale": "The discover.md section group includes “Reconstruct an unfamiliar workflow” and “Discover a capability”."
-    },
-    "389": {
-      "members": [
-        "praxis_tooling_operations_verify_reconcile_before_delivery",
-        "praxis_tooling_operations_verify_verify_and_hand_off"
-      ],
-      "label": "Tool verification and handoff",
-      "rationale": "The verify.md section group includes “Reconcile before delivery” and “Verify and hand off”."
-    },
-    "390": {
-      "members": [
-        "praxis_tooling_references_authorization",
-        "praxis_tooling_references_authorization_authority_and_trust_boundaries"
-      ],
-      "label": "Tool authority boundaries",
-      "rationale": "The authorization.md sections describe authority and trust boundaries and its scope of application."
-    },
-    "391": {
-      "members": [
-        "praxis_tooling_references_deployment_delivery_in_the_selected_environment",
-        "praxis_tooling_references_deployment_make_the_delivered_tool_discoverable"
-      ],
-      "label": "Deployment and discoverability",
-      "rationale": "The deployment.md section group includes “Delivery in the selected environment” and “Make the delivered tool discoverable”."
-    },
-    "392": {
-      "members": [
-        "praxis_tooling_references_integration_methods",
-        "praxis_tooling_references_integration_methods_mechanism_selection"
-      ],
-      "label": "Integration mechanism choice",
-      "rationale": "The integration-methods.md sections describe mechanism selection and its scope of application."
-    },
-    "393": {
+    "400": {
       "members": [
         "github_scripts_context_graph_portability"
       ],
@@ -10223,4 +10319,4 @@ Input identity: `0ede4d9144650b44ed5a33f61655592c3b9e6aa1f44050b093814b96dcd0739
 
 HTML needs JavaScript and its pinned CDN; rendering was not verified by data export. This is a staged result. Portable reuse requires the documented profile/dependency checks; publication requires the separate authorized commit step.
 
-<!-- context-generation:b9871977c0f20e79ae8101ec906030f006f2d6792c389935e5cba5d7123d02c2 -->
+<!-- context-generation:0d89f7e9e5fc01d58e9140e96b872c54bb4e2ca3f98540c52afe61dcece87894 -->
