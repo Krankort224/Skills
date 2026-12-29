@@ -18,7 +18,7 @@ If `main` advances, check which applicable files changed and reconsider selectio
 
 ## Working on Skills itself
 
-For changes or questions about this repository, start with its [project map](nexus/context/references/repository.md). The [selection policy](nexus/context/references/graph-policy.json) and [generated graph](nexus/context/references/graphify/) are maintained alongside the map in Context references for Skills alone. Run the [shared launcher](nexus/context/tools/graphify_run.py) with this checkout as the target root and those explicit paths. When using Skills for another project, follow that project's own entry and sources.
+For changes or questions about this repository, start with its [project map](nexus/context/references/repository.md). When [Context](nexus/context/SKILL.md#project-graph-in-everyday-work) calls for graph work, use the [shared launcher](nexus/context/tools/graphify_run.py) with this checkout as the target root, its [selection policy](nexus/context/references/graph-policy.json) and [generated graph](nexus/context/references/graphify/). For another project, follow that project's own entry and sources.
 
 ## Skill composition
 
