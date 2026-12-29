@@ -107,6 +107,12 @@ async function flow(file, values, total, revision, preset = 'technical', testLin
   // Normalize exporter quirks in these generated parts only.
   const zip = await JSZip.loadAsync(await ppt.write({outputType: 'nodebuffer'}))
   await normalizeWorkbook(zip)
+  // The two layouts share one master. Remove only the exporter's unused declaration.
+  if (!zip.file('ppt/slideMasters/slideMaster2.xml')) {
+    const types = '[Content_Types].xml'
+    zip.file(types, (await zip.file(types).async('string')).replace(
+      /<Override PartName="\/ppt\/slideMasters\/slideMaster2\.xml"[^>]*\/>/, ''))
+  }
   const main = 'ppt/presentation.xml'
   const presentation = await zip.file(main).async('string')
   zip.file(main, presentation.replace(

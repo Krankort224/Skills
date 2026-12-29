@@ -5,6 +5,7 @@ import math
 import sys
 from hashlib import sha256
 from pathlib import Path
+from unittest.mock import patch
 
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 from pypdf import PdfReader, PdfWriter
@@ -18,7 +19,7 @@ from reportlab.pdfgen.canvas import Canvas
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from modify import assemble, fields, fill, preflight, save
-from sheets import compare, survey
+from sheets import compare, recognize, survey
 
 
 def pdf_dict(**kwargs):
@@ -154,6 +155,15 @@ def check(folder, font, skip_ocr):
     assert len(table["cells"]) == 3 and (200, rows[2]["visible"][3]-1200, 1700,
                                          rows[2]["visible"][3]-1050) in table["cells"]
     geometry(rows[2])
+    # A successful process returning plain text is not an empty scan.
+    with patch("sheets.subprocess.run") as run:
+        run.return_value.stdout = b"DUCT PLAN A1\n"
+        try:
+            recognize(Image.new("RGB", (8, 8)), (0, 0, 8, 8), (0, 0, 8, 8), [], "eng")
+        except ValueError as error:
+            assert "TSV" in str(error)
+        else:
+            raise AssertionError("Plain OCR text silently discarded")
     if not skip_ocr:
         selected = survey(source, ocr={i: ("eng", [[90, 90, 980, 350], [2010, 1460, 2200, 1590]])
                                       for i in (1, 2)})

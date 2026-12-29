@@ -49,6 +49,9 @@ class DeckTest(unittest.TestCase):
             deck.edit(edited, {"runs": [item]})
 
     def test_two_layouts(self):
+        types = deck.parse(self.parts["[Content_Types].xml"])
+        for part in types.findall("{*}Override"):
+            self.assertIn(part.attrib["PartName"].lstrip("/"), self.parts)
         layouts = {link["target"] for name in [self.a, self.b]
                    for link in self.info["links"][name].values() if link["kind"] == "slideLayout"}
         self.assertEqual(len(layouts), 2)

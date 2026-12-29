@@ -44,12 +44,20 @@ def recognize(image, region, visible, native, language):
         raise ValueError("OCR region outside visible page")
     data = io.BytesIO()
     image.crop(clip).save(data, "PNG")
-    proc = subprocess.run(["tesseract", "stdin", "stdout", "-l", language, "--psm", "6", "tsv"],
+    proc = subprocess.run(["tesseract", "stdin", "stdout", "-l", language, "--psm", "6",
+                           "-c", "tessedit_create_tsv=1"],
                           input=data.getvalue(), capture_output=True, timeout=90, check=True)
+    rows = proc.stdout.decode().splitlines()
+    if not rows or rows[0].split("\t") != [
+            "level", "page_num", "block_num", "par_num", "line_num", "word_num",
+            "left", "top", "width", "height", "conf", "text"]:
+        raise ValueError("Expected Tesseract TSV output with word positions")
     kept, review = [], []
-    for row in proc.stdout.decode().splitlines()[1:]:
+    for row in rows[1:]:
         cols = row.split("\t", 11)
-        if len(cols) != 12 or cols[0] != "5" or not cols[-1].strip():
+        if len(cols) != 12:
+            raise ValueError("Incomplete Tesseract TSV row")
+        if cols[0] != "5" or not cols[-1].strip():
             continue
         i, j, w, h = map(int, cols[6:10])
         a, b = x+(clip[0]+i)/sx, y+(clip[1]+j)/sy

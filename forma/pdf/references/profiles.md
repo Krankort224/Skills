@@ -24,7 +24,7 @@ readings = survey("album.pdf", ocr={2: ("eng", [[90, 90, 980, 350]])})
 
 Use verified register keys in physical order. Without registers only unique identical RGB and native text pairs align. Treat reported changes as leads and inspect the corresponding records and proofs. Page numbers are one-based. Words, raster extents, table cells and paths follow pdfplumber's top-down coordinates. The rendered area is `visible`. Page dictionaries and viewport boxes use unrotated PDF coordinates. Check agreement before mapping complex origins, rotations, unusual UserUnit values or cropped pages.
 
-The OCR option runs local Tesseract on selected rectangular blocks. Check installed languages and review every collision. An overlap over half the smaller word area diverts that OCR word to `collisions`. Bad native text still needs adjudication. The script returns observations separately and never adds an invisible text layer. Image boxes alone cannot distinguish scans and photos. Default table extraction needs visual confirmation, especially for merged, borderless and rotated tables.
+The OCR option runs local Tesseract on selected rectangular blocks and requires TSV word positions. Check installed languages and review every collision. An overlap over half the smaller word area diverts that OCR word to `collisions`. Verify identifiers, signs and powers such as `A1`, `±` and `м³/ч` against the image even at high confidence. Bad native text still needs adjudication. The script returns observations separately and never adds an invisible text layer. Image boxes alone cannot distinguish scans and photos. Default table extraction needs visual confirmation, especially for merged, borderless and rotated tables.
 
 ## Write candidates
 
